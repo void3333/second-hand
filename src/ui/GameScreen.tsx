@@ -10,6 +10,7 @@ import { BuildStamp } from './BuildStamp'
 import { useEffect } from 'react'
 import { watchFps } from '../store/perf'
 import { useSettings } from '../store/settings'
+import { DayBanner } from './DayBanner'
 import { FxLayer } from './FxLayer'
 import { Intro } from './Intro'
 import { SceneBackdrop } from './SceneBackdrop'
@@ -91,6 +92,7 @@ export function GameScreen() {
       <BuildStamp />
       <OptionsModal />
       <FxLayer />
+      <DayBanner />
     </>
   )
 }

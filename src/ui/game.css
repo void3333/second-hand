@@ -771,8 +771,7 @@ body::after {
 .bottom .log { background: rgba(201, 195, 176, 0.9); }
 
 /* Próximo dia: a ação principal, sempre na cor da marca. */
-.actions .btn--primary { background: var(--brand); color: #f1efe6; }
-.actions .btn--primary:hover:not(:disabled) { background: #557c72; }
+.actions .btn--primary { color: #f1efe6; }
 
 /* ---- selo de build (cantos da tela), como num pré-lançamento ---- */
 .game { padding-top: 15px; padding-bottom: 15px; }
@@ -1245,3 +1244,18 @@ html[data-quality='low'] .title__shade, html[data-quality='low'] .intro__vignett
 .backdrop__canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; opacity: 0; transition: opacity 400ms; }
 .backdrop__canvas[data-ready='1'] { opacity: 1; }
 .game { isolation: isolate; }
+
+/* ---- dopamina: contagem, pop, faixa do dia ---- */
+.countup { display: inline-block; transition: color 200ms; }
+.countup--up { color: #2f8a52; animation: count-bump 450ms ease-out; }
+.countup--down { color: #a8432b; animation: count-bump 450ms ease-out; }
+@keyframes count-bump { 0% { transform: scale(1); } 30% { transform: scale(1.18); } 100% { transform: scale(1); } }
+.shelf-item { animation: shelf-pop 380ms cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+@keyframes shelf-pop { 0% { transform: scale(0.4) translateY(-14px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.daybanner { position: fixed; inset: 0; z-index: 65; display: grid; place-items: center; pointer-events: none; animation: day-fade 1700ms ease both; background: radial-gradient(circle, rgba(255, 214, 140, 0.35), rgba(20, 16, 24, 0.55)); }
+.daybanner__card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 34px; background: var(--paper); border: 3px solid var(--card-edge); box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35); clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); animation: day-rise 1700ms cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+.daybanner__card b { font-size: 34px; }
+.daybanner__sun { width: 34px; height: 34px; background: #f3c969; box-shadow: 0 0 0 4px #e0a83c, 0 0 28px 10px rgba(255, 200, 100, 0.6); border-radius: 50%; }
+@keyframes day-fade { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes day-rise { 0% { transform: translateY(30px) scale(0.9); } 20% { transform: none; } 100% { transform: translateY(-8px); } }
+html[data-quality='low'] .daybanner { background: rgba(20, 16, 24, 0.5); }

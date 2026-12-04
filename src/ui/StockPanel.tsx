@@ -23,7 +23,7 @@ function useCell(): number {
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
   }, [])
-  return width >= 1800 ? 96 : width >= 1500 ? 80 : 64
+  return width >= 1800 ? 120 : width >= 1500 ? 96 : width >= 1200 ? 80 : 64
 }
 
 function StockCard({ item, bonus, onRotate }: { readonly item: StockItem; readonly bonus: number; readonly onRotate: () => void }) {

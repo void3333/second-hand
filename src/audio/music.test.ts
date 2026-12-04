@@ -27,10 +27,10 @@ describe('music plan', () => {
     }
   })
 
-  it('title is soft (no arpeggio or hats) and lite mode drops them too', () => {
-    expect(planBar('title', 0).some((n) => n.kind === 'arp' || n.kind === 'hat')).toBe(false)
-    expect(planBar('calm', 0, false).some((n) => n.kind === 'arp' || n.kind === 'hat')).toBe(false)
-    expect(planBar('calm', 0).some((n) => n.kind === 'arp')).toBe(true)
+  it('title has no drums and lite mode keeps only pad and bass', () => {
+    expect(planBar('title', 0).some((n) => n.kind === 'kick' || n.kind === 'brush')).toBe(false)
+    expect(planBar('calm', 0, false).every((n) => n.kind === 'pad' || n.kind === 'bass')).toBe(true)
+    expect(planBar('calm', 0).some((n) => n.kind === 'keys')).toBe(true)
   })
 
   it('tense mode uses a different chord set', () => {

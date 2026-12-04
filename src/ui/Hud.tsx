@@ -14,6 +14,7 @@ import { itemById } from '../store/catalog'
 import { useGameStore } from '../store/gameStore'
 import { formatMoney } from './format'
 import { rankProgress } from '../sim'
+import { CountUp } from './CountUp'
 import { Icon } from './Icon'
 
 /** Color meaning used everywhere: good = green, caution = amber, danger = red, brand = teal. */
@@ -67,7 +68,7 @@ export function Hud() {
       </div>
       <div className="hud__block">
         <span className="hud__label"><Icon name="icon-money" />Dinheiro</span>
-        <span className={`hud__value tone--${moneyTone}`}>{formatMoney(game.money)}</span>
+        <span className={`hud__value tone--${moneyTone}`}><CountUp value={game.money} format={formatMoney} /></span>
         <span className={`hud__sub ${delta > 0 ? 'tone--good' : delta < 0 ? 'tone--danger' : ''}`}>
           {delta === 0 ? 'hoje: R$ 0' : `hoje: ${delta > 0 ? '+' : '−'}${formatMoney(Math.abs(delta))}`}
         </span>

@@ -258,23 +258,24 @@ export function play(name: Sfx): void {
 
 // ---- música ----
 
-function playNote(kind: 'pad' | 'bass' | 'arp' | 'hat', t: number, secs: number, midi: number, vol: number): void {
+function playNote(kind: 'pad' | 'bass' | 'keys' | 'kick' | 'brush', t: number, secs: number, midi: number, vol: number): void {
   if (!ctx || !musicBus) return
-  if (kind === 'hat') {
+  if (kind === 'brush') {
     if (!noiseBuffer) return
     const src = ctx.createBufferSource()
     src.buffer = noiseBuffer
     const f = ctx.createBiquadFilter()
-    f.type = 'highpass'
-    f.frequency.value = 7000
+    f.type = 'bandpass'
+    f.frequency.value = 5200
     const g = ctx.createGain()
-    g.gain.setValueAtTime(vol, t)
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05)
+    g.gain.setValueAtTime(0.0001, t)
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.02)
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16)
     src.connect(f)
     f.connect(g)
     g.connect(musicBus)
     src.start(t, Math.random() * 0.5)
-    src.stop(t + 0.07)
+    src.stop(t + 0.2)
     src.onended = () => {
       src.disconnect()
       g.disconnect()
@@ -286,35 +287,88 @@ function playNote(kind: 'pad' | 'bass' | 'arp' | 'hat', t: number, secs: number,
   const filter = ctx.createBiquadFilter()
   filter.type = 'lowpass'
   osc.frequency.value = midiToHz(midi)
-  if (kind === 'pad') {
+  let end = secs
+  if (kind === 'kick') {
+    osc.type = 'sine'
+    osc.frequency.setValueAtTime(130, t)
+    osc.frequency.exponentialRampToValueAtTime(42, t + 0.14)
+    filter.frequency.value = 400
+    g.gain.setValueAtTime(vol, t)
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22)
+    end = 0.22
+  } else if (kind === 'pad') {
     osc.type = 'triangle'
-    filter.frequency.value = 1400
+    filter.frequency.value = 900
     g.gain.setValueAtTime(0.0001, t)
-    g.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.8, secs * 0.4))
+    g.gain.exponentialRampToValueAtTime(vol, t + Math.min(1.2, secs * 0.45))
     g.gain.exponentialRampToValueAtTime(0.0001, t + secs)
   } else if (kind === 'bass') {
     osc.type = 'sine'
-    filter.frequency.value = 600
+    filter.frequency.value = 500
     g.gain.setValueAtTime(0.0001, t)
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.02)
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.03)
     g.gain.exponentialRampToValueAtTime(0.0001, t + secs)
   } else {
-    osc.type = 'square'
-    filter.frequency.setValueAtTime(2600, t)
-    filter.frequency.exponentialRampToValueAtTime(700, t + secs)
+    // Electric piano: a sine plus a quiet octave that dies away fast, soft attack.
+    osc.type = 'sine'
+    filter.frequency.setValueAtTime(3200, t)
+    filter.frequency.exponentialRampToValueAtTime(900, t + secs)
     g.gain.setValueAtTime(0.0001, t)
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.01)
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.012)
+    g.gain.exponentialRampToValueAtTime(vol * 0.35, t + 0.25)
     g.gain.exponentialRampToValueAtTime(0.0001, t + secs)
+    if (!lite) {
+      const bell = ctx.createOscillator()
+      const bg = ctx.createGain()
+      bell.type = 'sine'
+      bell.frequency.value = midiToHz(midi) * 2
+      bg.gain.setValueAtTime(vol * 0.5, t)
+      bg.gain.exponentialRampToValueAtTime(0.0001, t + 0.35)
+      bell.connect(bg)
+      bg.connect(musicBus)
+      bell.start(t)
+      bell.stop(t + 0.4)
+      bell.onended = () => {
+        bell.disconnect()
+        bg.disconnect()
+      }
+    }
   }
   osc.connect(filter)
   filter.connect(g)
   g.connect(musicBus)
   osc.start(t)
-  osc.stop(t + secs + 0.05)
+  osc.stop(t + end + 0.05)
   osc.onended = () => {
     osc.disconnect()
     filter.disconnect()
     g.disconnect()
+  }
+}
+
+/** A few soft vinyl pops per bar: the "old record" warmth. */
+function crackle(t: number, secs: number): void {
+  if (!ctx || !noiseBuffer || !musicBus) return
+  const pops = 3 + Math.floor(Math.random() * 3)
+  for (let i = 0; i < pops; i++) {
+    const at = t + Math.random() * secs
+    const src = ctx.createBufferSource()
+    src.buffer = noiseBuffer
+    const f = ctx.createBiquadFilter()
+    f.type = 'highpass'
+    f.frequency.value = 2500
+    const g = ctx.createGain()
+    g.gain.setValueAtTime(0.004 + Math.random() * 0.01, at)
+    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.012)
+    src.connect(f)
+    f.connect(g)
+    g.connect(musicBus)
+    src.start(at, Math.random() * 0.8)
+    src.stop(at + 0.02)
+    src.onended = () => {
+      src.disconnect()
+      g.disconnect()
+    }
   }
 }
 
@@ -326,6 +380,7 @@ function scheduleMusic(): void {
     for (const n of planBar(mode, barIndex, !lite)) {
       playNote(n.kind, nextBarTime + n.beat * secPerBeat, n.beats * secPerBeat, n.midi, n.vol)
     }
+    if (!lite) crackle(nextBarTime, BEATS_PER_BAR * secPerBeat)
     nextBarTime += BEATS_PER_BAR * secPerBeat
     barIndex++
   }
