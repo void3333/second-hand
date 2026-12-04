@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { PROSPER_NET_WORTH } from '../sim'
+import { play } from '../audio/engine'
 import { useGameStore } from '../store/gameStore'
 import { INTRO } from '../store/intro'
 import { assetUrl, formatMoney } from './format'
 import { Picture } from './Picture'
+import { SceneBackdrop } from './SceneBackdrop'
 
 const CHARS_PER_TICK = 1
 const TICK_MS = 24
@@ -15,7 +17,10 @@ function Typewriter({ text, onDone }: { readonly text: string; readonly onDone: 
 
   useEffect(() => {
     if (done) return
-    const id = setInterval(() => setCount((c) => Math.min(text.length, c + CHARS_PER_TICK)), TICK_MS)
+    const id = setInterval(() => {
+      setCount((c) => Math.min(text.length, c + CHARS_PER_TICK))
+      play('type')
+    }, TICK_MS)
     return () => clearInterval(id)
   }, [done, text])
 
@@ -60,7 +65,9 @@ export function Intro() {
 
   return (
     <main className="intro" aria-label="Introdução">
-      <div key={`bg${index}`} className="intro__scene" style={{ backgroundImage: `url(${assetUrl('scenes', slide.scene)})` }} />
+      <div key={`bg${index}`} className="intro__scene">
+        <SceneBackdrop src={assetUrl('scenes', slide.scene)} />
+      </div>
       <div className="intro__vignette" />
       <button type="button" className="btn btn--small intro__skip" onClick={finish}>
         Pular (Esc)

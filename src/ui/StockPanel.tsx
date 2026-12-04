@@ -4,6 +4,7 @@ import { bonusFor, findCombos, repairDays, scrapValue, shelfScore, shelfSize } f
 import { itemById } from '../store/catalog'
 import { repairCost, useGameStore } from '../store/gameStore'
 import { formatMoney, itemImageUrl } from './format'
+import { play } from '../audio/engine'
 import { Icon } from './Icon'
 import { Picture } from './Picture'
 
@@ -123,6 +124,7 @@ export function StockPanel() {
   function onDown(e: React.PointerEvent<HTMLDivElement>, item: StockItem) {
     if (e.button !== 0) return
     e.currentTarget.setPointerCapture(e.pointerId)
+    play('pickup')
     origin.current = { x: e.clientX, y: e.clientY }
     setSelected(item.uid)
     setDragNow({ uid: item.uid, dx: 0, dy: 0, rotated: false, moved: false })

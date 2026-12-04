@@ -1,4 +1,4 @@
-import { PREMISES } from '../sim'
+import { LAST_DAY, PREMISES } from '../sim'
 import { useGameStore } from '../store/gameStore'
 import { assetUrl } from './format'
 import { CounterPanel } from './CounterPanel'
@@ -7,7 +7,13 @@ import { NewsModal, NightModal, ShopModal } from './Modals'
 import { SidePanel } from './SidePanel'
 import { StockPanel } from './StockPanel'
 import { BuildStamp } from './BuildStamp'
+import { useEffect } from 'react'
+import { watchFps } from '../store/perf'
+import { useSettings } from '../store/settings'
+import { FxLayer } from './FxLayer'
 import { Intro } from './Intro'
+import { SceneBackdrop } from './SceneBackdrop'
+import { OptionsModal } from './OptionsModal'
 import { EndingScreen, TitleScreen } from './Screens'
 import { Tutorial } from './Tutorial'
 import './game.css'
@@ -34,9 +40,11 @@ function Playing() {
   const nextDay = useGameStore((s) => s.nextDay)
   const toTitle = useGameStore((s) => s.toTitle)
   const scene = assetUrl('scenes', `${premises}-day`)
+  const day = useGameStore((s) => s.game.day)
 
   return (
-    <main className="game" style={{ backgroundImage: `url(${scene})` }} data-place={PREMISES[premises].id}>
+    <main className="game" data-place={PREMISES[premises].id}>
+      <SceneBackdrop fixed src={scene} day={Math.min(1, (day - 1) / (LAST_DAY - 1))} />
       <Hud />
       <div className="stage">
         <CounterPanel />
@@ -56,9 +64,14 @@ function Playing() {
           <button type="button" className="btn btn--primary btn--big" onClick={nextDay}>
             Próximo dia
           </button>
-          <button type="button" className="btn btn--small" onClick={toTitle}>
-            Menu
-          </button>
+          <div className="actions__row">
+            <button type="button" className="btn btn--small" onClick={toTitle}>
+              Menu
+            </button>
+            <button type="button" className="btn btn--small" onClick={() => useSettings.getState().setOpen(true)}>
+              Opções
+            </button>
+          </div>
         </div>
       </div>
       {modal === 'news' && <NewsModal />}
@@ -70,10 +83,14 @@ function Playing() {
 
 export function GameScreen() {
   const screen = useGameStore((s) => s.screen)
+  const downgrade = useSettings((s) => s.downgrade)
+  useEffect(() => watchFps(downgrade), [downgrade])
   return (
     <>
       {screen === 'title' ? <TitleScreen /> : screen === 'intro' ? <Intro /> : screen === 'ended' ? <EndingScreen /> : <Playing />}
       <BuildStamp />
+      <OptionsModal />
+      <FxLayer />
     </>
   )
 }

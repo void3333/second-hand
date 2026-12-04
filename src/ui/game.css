@@ -1025,7 +1025,9 @@ button:disabled { cursor: not-allowed; }
 .title__logo span:last-child { color: #8fd0c0; text-shadow: 0 3px 0 #3d8a78, 0 6px 0 #1f5448, 0 9px 0 #0c2620, 4px 12px 14px rgba(0, 0, 0, 0.6); }
 .title__tag { margin: 18px 0 0; font-size: 18px; color: #f1ebd8; text-shadow: 2px 2px 0 #000; }
 .title__menu { margin-top: auto; display: flex; flex-direction: column; gap: 6px; width: min(300px, 80vw); }
-.title__menu .btn { font-size: 20px; padding: 6px 12px; }
+.title__menu .btn,
+.title__menu .btn:hover:not(:disabled),
+.title__menu .btn:active:not(:disabled) { font-size: 20px; padding: 6px 12px; }
 .title__dates { margin: 14px 0 0; font: 18px var(--font-mono); letter-spacing: 0.12em; color: #cfc7ad; text-shadow: 1px 1px 0 #000; }
 .title__legal { position: absolute; left: 0; right: 0; bottom: 20px; margin: 0; padding: 0 5vw; border: 0; text-align: center; font: 13px/1.2 var(--font-mono); color: rgba(224, 218, 196, 0.6); }
 @keyframes logo-in { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
@@ -1204,3 +1206,42 @@ html, body, button, input { font-variant-ligatures: none; font-feature-settings:
 .haggle { gap: 2px; }
 .dial__price { font-size: 30px; }
 .dial__mood .small { font-size: 11px; }
+
+/* ---- opções ---- */
+.opt__row { display: grid; grid-template-columns: 80px 1fr 48px; align-items: center; gap: 10px; margin: 6px 0; }
+.opt__value { font: 18px var(--font-mono); text-align: right; }
+.opt__range { margin: 0; }
+.opt__choices { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.actions__row { display: flex; gap: 6px; }
+.actions__row .btn { flex: 1; }
+
+/* ---- níveis de qualidade (html[data-quality]) ----
+   high: tudo. medium: sem movimento de fundo e menos sombras. low: sem animação, sombra, clip-path nem filtros. */
+html[data-quality='medium'] .intro__scene { animation: intro-fade 700ms ease-out both; }
+html[data-quality='medium'] .title__logo { animation: none; }
+html[data-quality='low'] *,
+html[data-quality='low'] *::before,
+html[data-quality='low'] *::after {
+  animation: none !important;
+  transition: none !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-quality='low'] .window { clip-path: none; }
+html[data-quality='low'] .intro__scene { inset: 0; }
+html[data-quality='low'] .title__shade, html[data-quality='low'] .intro__vignette { background: rgba(0, 0, 0, 0.35); }
+@media (prefers-reduced-motion: reduce) {
+  .intro__scene, .title__logo, .haggle__face, .intro__box, .intro__caret { animation: none !important; }
+}
+
+/* camada de partículas (canvas) */
+.fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 70; }
+
+/* ---- cenário com shader ---- */
+.backdrop { position: absolute; inset: 0; background-size: cover; background-position: center; pointer-events: none; }
+.backdrop--fixed { position: fixed; z-index: -1; }
+.backdrop__canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; opacity: 0; transition: opacity 400ms; }
+.backdrop__canvas[data-ready='1'] { opacity: 1; }
+.game { isolation: isolate; }

@@ -13,6 +13,7 @@ import {
 import { itemById } from '../store/catalog'
 import { useGameStore } from '../store/gameStore'
 import { formatMoney } from './format'
+import { rankProgress } from '../sim'
 import { Icon } from './Icon'
 
 /** Color meaning used everywhere: good = green, caution = amber, danger = red, brand = teal. */
@@ -82,6 +83,9 @@ export function Hud() {
         <span className="hud__label"><Icon name="icon-reputation" />Reputação</span>
         <span className="hud__value">{game.reputation}/100</span>
         <Meter value={game.reputation} tone={repTone} label="Reputação" />
+        <span className="hud__sub" title="Posto na carreira: vendas, lucro, metas e reputação">
+          {rankProgress(game).rank.name} {Math.round(rankProgress(game).progress * 100)}%
+        </span>
         {nextPlace && (
           <span className="hud__sub">
             {nextPlace.name.split(' ')[0]} pede {nextPlace.minReputation} e {formatMoney(nextPlace.cost)}

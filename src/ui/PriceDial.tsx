@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { Mood } from '../sim'
+import { play } from '../audio/engine'
 import { formatMoney } from './format'
 
 export interface Preset {
@@ -48,7 +49,10 @@ export function PriceDial({ value, min, max, onChange, presets, mood, lines, dan
         value={value}
         aria-label={label}
         style={{ ['--danger' as string]: `${danger}%` }}
-        onChange={(e) => onChange(Number(e.target.value))}
+        onChange={(e) => {
+          play('tick')
+          onChange(Number(e.target.value))
+        }}
       />
       <div className="dial__scale">
         <span>{formatMoney(min)}</span>

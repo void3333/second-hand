@@ -1,0 +1,38 @@
+/**
+ * Things that happen in the game, announced to whoever listens (sound, particles).
+ * The store emits; nothing here knows about audio or the screen. No listeners = no cost.
+ */
+export type GameEvent =
+  | { readonly type: 'buy'; readonly price: number }
+  | { readonly type: 'sale'; readonly price: number; readonly profit: number }
+  | { readonly type: 'error' }
+  | { readonly type: 'goal' }
+  | { readonly type: 'newDay'; readonly day: number }
+  | { readonly type: 'haggle'; readonly outcome: 'counter' | 'walked' }
+  | { readonly type: 'shelfMove' }
+  | { readonly type: 'combo'; readonly size: number }
+  | { readonly type: 'inspect'; readonly bad: boolean }
+  | { readonly type: 'repair' }
+  | { readonly type: 'scrap' }
+  | { readonly type: 'rankup'; readonly rank: number }
+  | { readonly type: 'ending'; readonly win: boolean }
+  | { readonly type: 'start' }
+
+type Listener = (event: GameEvent) => void
+
+const listeners = new Set<Listener>()
+
+export function emit(event: GameEvent): void {
+  for (const l of listeners) {
+    try {
+      l(event)
+    } catch {
+      // A broken listener (audio/fx) must never break the game.
+    }
+  }
+}
+
+export function onGameEvent(listener: Listener): () => void {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}

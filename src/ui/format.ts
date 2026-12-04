@@ -2,13 +2,22 @@ export function formatMoney(value: number): string {
   return `R$ ${value.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}`
 }
 
+/** Groups that have a light copy in public/assets/web (made by scripts/optimize-web.mjs). */
+const WEB_EXT: Readonly<Record<string, string>> = { scenes: 'jpg', characters: 'png', items: 'png', fx: 'png' }
+
 export function itemImageUrl(image: string): string {
-  return `${import.meta.env.BASE_URL}assets/items/${image}`
+  return `${import.meta.env.BASE_URL}assets/web/items/${image}`
 }
 
 /** Scenes, characters, UI etc. live under public/assets/<group>/<name>.png. */
 export function assetUrl(group: string, name: string): string {
-  return `${import.meta.env.BASE_URL}assets/${group}/${name}.png`
+  const ext = WEB_EXT[group]
+  return ext ? `${import.meta.env.BASE_URL}assets/web/${group}/${name}.${ext}` : `${import.meta.env.BASE_URL}assets/${group}/${name}.png`
+}
+
+/** The full-size original of a light copy (dev only: the build removes originals). */
+export function originalOf(src: string): string {
+  return src.replace('/assets/web/', '/assets/').replace(/.jpg$/, '.png')
 }
 
 export const CATEGORY_LABEL: Record<string, string> = {

@@ -3,14 +3,17 @@ import { itemById } from '../store/catalog'
 import { useGameStore } from '../store/gameStore'
 import { assetUrl, formatMoney } from './format'
 import { BUILD, PRODUCT_ID, VERSION } from './buildInfo'
+import { useSettings } from '../store/settings'
 import { Picture } from './Picture'
+import { SceneBackdrop } from './SceneBackdrop'
 
 export function TitleScreen() {
   const hasSave = useGameStore((s) => s.hasSave)
   const beginIntro = useGameStore((s) => s.beginIntro)
   const continueGame = useGameStore((s) => s.continueGame)
   return (
-    <main className="title" style={{ backgroundImage: `url(${assetUrl('scenes', 'title-key-art')})` }}>
+    <main className="title">
+      <SceneBackdrop src={assetUrl('scenes', 'title-key-art')} />
       <div className="title__shade" />
       <div className="title__content">
         <p className="title__kicker">Garagem do Tio Zé · 1999</p>
@@ -33,6 +36,9 @@ export function TitleScreen() {
             }}
           >
             Novo jogo
+          </button>
+          <button type="button" className="btn" onClick={() => useSettings.getState().setOpen(true)}>
+            Opções
           </button>
         </nav>
         <p className="title__dates">1º de setembro a 31 de dezembro de 1999</p>

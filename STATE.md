@@ -14,6 +14,7 @@ Atualizado: 2026-12-04
 - Pendências humanas: candidatura H5 Games Ads; escolher provedor Pix.
 - Alpha jogável (122 dias, 3 lugares, roubados, fiscalização, eventos, metas, 6 finais, tutorial, save). Regras em GAME_DESIGN.md ("Estrutura do jogo — alpha"). Jogo em http://localhost:5173.
 - Arte: painel `npm run art` (porta 5174) com itens + 97 lotes de assets; fatiadores `npm run slice` (itens) e `npm run slice:assets`. Catálogo de 1001 itens em art/catalog.json -> `npm run art:export` gera src/data/items.json. Lotes 1-7 prontos.
+- Marco 7 de arte: cinco cenários e as quatro camadas da garagem registrados no painel. A montagem de parede, piso, prateleiras e balcão foi conferida em uma prévia; a integração ao jogo segue pendente.
 - Decisão do dia: NÃO commitar durante o expediente; commit único no fim. Jogo é para tablet e PC (paisagem), não celular.
 - Balanceamento feito com bots (src/store/balance.test.ts, `BALANCE=1`): esperto ~50%, arriscado ~20%, poupador ~10%, novato 0%. Novo: ferro-velho (descartar falso/roubado). Preços de lugares, melhorias e finais ajustados (ver GAME_DESIGN).
 - Próximo: intro do Tio Zé, mais finais de derrota e eventos de meio de jogo, UX do balcão (painéis semitransparentes), ligar arte de UI quando o marco 5 fechar.
@@ -23,3 +24,10 @@ Atualizado: 2026-12-04
 - Visual (2026-12-04): fontes pixel locais em `public/assets/fonts` (Pixelify Sans + VT323, licença OFL incluída), sem ligaduras. Janelas com barra de título da arte (`.window:has(> .titlebar)`). Título novo (logotipo grande) e introdução cinematográfica (`src/ui/Intro.tsx`, textos em `src/store/intro.ts`, tela `intro` na store; Esc pula). Ideia tirada de Probably Stolen: só o clima (pixel art, texto pixel sobre fundo escuro); as fontes ou a UI dele não foram confirmadas.
 - Janelas v2 (2026-12-04): moldura em border-image + cantos chanfrados (clip-path), barra de título como filho comum, 3 superfícies (papel/cartão/poço escuro) — nada mais claro que o papel. Prateleira em poço escuro; célula 64/80/96 px conforme a largura da tela. Fonte composta 'SH Pixel': letras Pixelify, dígitos/$/% e Z em VT323 (na Pixelify o 5 vira S e o Z vira 2). Faces da mesma família precisam do mesmo font-weight, senão o unicode-range é ignorado.
 - Régua de pechincha (2026-12-04): proposta e preço de venda viram slider (`src/ui/PriceDial.tsx`) com atalhos, fala e rosto que reagem. Humor é palpite com ruído fixo de ±12% (`src/sim/mood.ts`, MOOD_FUZZ): ajuda a achar o limite sem revelá-lo. Rodadas de paciência continuam limitando. Bots de balanceamento usam a sim direto, não são afetados; humanos devem pechinchar melhor (reavaliar MOOD_FUZZ).
+
+## Sensação de jogo, áudio, FX e desempenho (Claude)
+- Áudio 100% procedural (WebAudio, sem arquivos): `src/audio` (SFX + música gerativa calma/tensa), eventos em `src/store/events.ts`.
+- Opções (som e qualidade auto/baixa/média/alta, persistido) + vigia de FPS que rebaixa a qualidade sozinho; `html[data-quality]` no CSS.
+- `FxLayer` (partículas em canvas, limite por nível) e `SceneBackdrop` (shader WebGL; CSS puro no nível baixo).
+- Imagens otimizadas em `public/assets/web` (`npm run web:optimize`); build alvo safari13.
+- Posto de carreira (`sim/rank.ts`) no HUD com som/confete ao subir. Falta: perks por posto, ouvir/testar em tablet real.

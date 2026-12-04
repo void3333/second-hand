@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CATEGORY_LABEL } from './format'
+import { CATEGORY_LABEL, originalOf } from './format'
 
 interface Props {
   readonly src: string
@@ -15,6 +15,7 @@ interface Props {
  */
 export function Picture({ src, alt, className = '', category }: Props) {
   const [failed, setFailed] = useState(false)
+  const [useOriginal, setUseOriginal] = useState(false)
   if (failed) {
     return (
       <div className={`placeholder ${className}`} role="img" aria-label={alt} title={alt}>
@@ -22,5 +23,11 @@ export function Picture({ src, alt, className = '', category }: Props) {
       </div>
     )
   }
-  return <img className={`sprite ${className}`} src={src} alt={alt} onError={() => setFailed(true)} draggable={false} />
+  return <img className={`sprite ${className}`} src={useOriginal ? originalOf(src) : src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onError={() => (useOriginal || originalOf(src) === src ? setFailed(true) : setUseOriginal(true))}
+      draggable={false}
+    />
 }

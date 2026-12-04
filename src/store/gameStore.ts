@@ -33,6 +33,8 @@ import {
   upgradeById,
   PREMISES,
   BUYOUT_COST,
+  ENDINGS,
+  rankIndex,
 } from '../sim'
 import type {
   Buyer,
@@ -46,6 +48,7 @@ import type {
   SellerOffer,
 } from '../sim'
 import { ITEMS, itemById } from './catalog'
+import { emit } from './events'
 import { clearSave, loadSave, writeSave } from './save'
 import { ERROR_TEXT, FINDING_TEXT, money, nameOf, noteText } from './texts'
 import { TUTORIAL } from './tutorial'
@@ -182,6 +185,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
     const goals = completeGoals(game)
     const ending = checkEnding(goals.state, (id) => itemById(id))
     const logs = goals.done.map((g) => `Meta cumprida: ${g.name}! ${g.rewardMoney > 0 ? `+${money(g.rewardMoney)}` : ''}`.trim())
+    if (goals.done.length > 0) emit({ type: 'goal' })
     const log = logs.length > 0 ? addLog(extra.log ?? get().log, ...logs) : (extra.log ?? get().log)
     if (ending) return finish(goals.state, ending, { ...extra, log })
     put({ ...extra, game: goals.state, log })
@@ -189,12 +193,14 @@ export const useGameStore = create<GameStore>()((set, get) => {
 
   function finish(game: GameState, ending: EndingId, extra: Partial<GameStore> = {}): void {
     clearSave()
+    emit({ type: 'ending', win: ENDINGS[ending].win })
     set({ ...extra, game, ending, screen: 'ended', modal: null, hasSave: false })
   }
 
   function apply(result: Result, onOk: (game: GameState) => void): void {
     if (!result.ok) {
       set({ log: addLog(get().log, ERROR_TEXT[result.error]) })
+      emit({ type: 'error' })
       return
     }
     onOk(result.state)
@@ -214,6 +220,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
     const offer = sellers[0]
     if (!offer) return
     apply(buyItem(game, offer.def, price, buyOptionsFor(game, offer)), (bought) => {
+      emit({ type: 'buy', price })
       const next = nextSeller(bought, sellers)
       settle(next.game, {
         sellers: next.sellers,
@@ -229,7 +236,10 @@ export const useGameStore = create<GameStore>()((set, get) => {
     if (!buyer) return
     const uid = buyer.stockUid
     const name = nameOf(game.stock.find((s) => s.uid === uid)?.defId ?? '')
+    const paid = game.stock.find((s) => s.uid === uid)?.paid ?? 0
     apply(sellItem(game, uid, price), (sold) => {
+      emit({ type: 'sale', price, profit: price - paid })
+      if (rankIndex(sold) > rankIndex(game)) emit({ type: 'rankup', rank: rankIndex(sold) })
       const gone = new Set(buyers.filter((b) => b.stockUid === uid).map((b) => b.id))
       settle(sold, {
         buyers: buyers.filter((b) => !gone.has(b.id)),
@@ -253,6 +263,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
     },
 
     beginIntro: () => {
+      emit({ type: 'start' })
       clearSave()
       set({ ...fresh(), screen: 'intro', hasSave: false })
     },
@@ -280,11 +291,13 @@ export const useGameStore = create<GameStore>()((set, get) => {
       if (outcome.kind === 'accepted') {
         completePurchase(outcome.price, 'Fechou! Você comprou ')
       } else if (outcome.kind === 'countered') {
+        emit({ type: 'haggle', outcome: 'counter' })
         set({
           negotiation: outcome.negotiation,
           log: addLog(log, `Você propôs ${money(price)}. O vendedor baixou para ${money(outcome.negotiation.ask)}.`),
         })
       } else {
+        emit({ type: 'haggle', outcome: 'walked' })
         const next = nextSeller(game, sellers)
         put({
           game: next.game,
@@ -319,12 +332,14 @@ export const useGameStore = create<GameStore>()((set, get) => {
         sellUnit(buyerId, outcome.price, bonus)
       } else if (outcome.kind === 'counter') {
         const kept = { ...outcome.buyer, maxPrice: buyer.maxPrice }
+        emit({ type: 'haggle', outcome: 'counter' })
         set({
           buyers: buyers.map((b) => (b.id === buyerId ? kept : b)),
           bids: { ...bids, [buyerId]: outcome.bid },
           log: addLog(log, `O cliente achou caro e ofereceu ${money(outcome.bid)}.`),
         })
       } else {
+        emit({ type: 'haggle', outcome: 'walked' })
         set({
           buyers: buyers.filter((b) => b.id !== buyerId),
           bids: Object.fromEntries(Object.entries(bids).filter(([id]) => id !== buyerId)),
@@ -372,9 +387,10 @@ export const useGameStore = create<GameStore>()((set, get) => {
       if (!item || !def) return set({ log: addLog(log, ERROR_TEXT.ITEM_NOT_FOUND) })
       const cost = repairCost(def)
       const days = repairDays(game)
-      apply(startRepair(game, uid, cost, days), (next) =>
-        settle(next, { log: addLog(log, `Reparo de ${def.name} iniciado: ${money(cost)}, ${days} dia(s).`) }),
-      )
+      apply(startRepair(game, uid, cost, days), (next) => {
+        emit({ type: 'repair' })
+        settle(next, { log: addLog(log, `Reparo de ${def.name} iniciado: ${money(cost)}, ${days} dia(s).`) })
+      })
     },
 
     scrap: (uid) => {
@@ -384,6 +400,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
       if (!item || !def) return set({ log: addLog(log, ERROR_TEXT.ITEM_NOT_FOUND) })
       const refund = scrapValue(def)
       apply(scrapItem(game, uid, refund), (next) => {
+        emit({ type: 'scrap' })
         const gone = new Set(buyers.filter((b) => b.stockUid === uid).map((b) => b.id))
         settle(next, {
           buyers: buyers.filter((b) => !gone.has(b.id)),
@@ -399,6 +416,10 @@ export const useGameStore = create<GameStore>()((set, get) => {
         set({ log: addLog(get().log, ERROR_TEXT[result.error]) })
         return false
       }
+      const before = Math.max(0, ...findCombos(get().game.stock, (id) => itemById(id)).map((c) => c.uids.length))
+      const after = Math.max(0, ...findCombos(result.state.stock, (id) => itemById(id)).map((c) => c.uids.length))
+      emit({ type: 'shelfMove' })
+      if (after > before) emit({ type: 'combo', size: after })
       set({ game: result.state })
       return true
     },
@@ -415,7 +436,11 @@ export const useGameStore = create<GameStore>()((set, get) => {
       const { game, findings, log } = get()
       if (findings[uid]) return set({ log: addLog(log, 'Este item já foi avaliado.') })
       const result = inspectItem(game, uid)
-      if (!result.ok) return set({ log: addLog(log, ERROR_TEXT[result.error]) })
+      if (!result.ok) {
+        emit({ type: 'error' })
+        return set({ log: addLog(log, ERROR_TEXT[result.error]) })
+      }
+      emit({ type: 'inspect', bad: result.finding !== 'nothing' })
       settle(
         {
           ...game,
@@ -437,6 +462,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
         const notes = result.notes.map(noteText)
         return finish(result.state, result.ending, { log: addLog(log, ...notes) })
       }
+      emit({ type: 'newDay', day: result.state.day })
       const crowd = dayCrowd(result.state, false)
       const notes = result.notes.map(noteText)
       const day = crowd.game.day

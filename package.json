@@ -15,6 +15,9 @@
     "art:export": "node scripts/export-items.mjs",
     "slice:assets": "node scripts/slice-assets.mjs",
     "ui:optimize": "node scripts/optimize-ui.mjs",
+    "web:optimize": "node scripts/optimize-web.mjs",
+    "predev": "node scripts/optimize-web.mjs",
+    "prebuild": "node scripts/optimize-web.mjs",
     "art:assets": "node art/build-assets.mjs"
   },
   "dependencies": {

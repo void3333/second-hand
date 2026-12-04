@@ -9,7 +9,7 @@ import {
 import { useGameStore } from '../store/gameStore'
 import { formatMoney } from './format'
 
-function Modal({ title, onClose, children }: { title: string; onClose?: () => void; children: React.ReactNode }) {
+export function Modal({ title, onClose, children }: { title: string; onClose?: () => void; children: React.ReactNode }) {
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-label={title}>
       <div className="window modal">
