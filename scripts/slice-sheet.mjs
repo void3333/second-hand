@@ -20,7 +20,7 @@ const KEY_START = 20 // magentaness below this is fully opaque
 const KEY_RANGE = 235 // magentaness range mapped from opaque to transparent
 const ALPHA_CUT = 0.15 // below this opacity a pixel is background noise
 const ALPHA_FULL = 0.9 // above this opacity a pixel is treated as solid
-const ID_PATTERN = /^[a-z]+-\d{2}$/
+const ID_PATTERN = /^[a-z]+-\d{2,3}$/
 
 /** How magenta a pixel is: both red and blue clearly above green. 0..255 */
 function magentaness(r, g, b) {

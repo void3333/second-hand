@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Second Hand — Painel de arte</title>
+<style>
+  :root {
+    --bg:#171614; --panel:#23221f; --panel2:#2c2b27; --line:#3d3b36; --text:#ece6d4; --dim:#9b9684;
+    --teal:#7aa597; --teal-d:#3f5f56; --warn:#d9a441; --bad:#c9603a; --ok:#6fb08f;
+    /* verde = feito/recompensa · âmbar = agora/atenção · teal = meta · cinza = depois · vermelho = erro */
+    --now:#e0a83c; --now-bg:#3a2d16; --later:#6f6a5e;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.5 system-ui, 'Segoe UI', sans-serif; display:grid; grid-template-columns:360px 1fr; height:100vh; }
+  button { background:var(--panel2); color:var(--text); border:1px solid var(--line); padding:7px 12px; cursor:pointer; font:inherit; border-radius:4px; }
+  button:hover { border-color:var(--teal); }
+  button.primary { background:var(--teal); color:#0f1412; border-color:var(--teal); font-weight:600; }
+  button.on { border-color:var(--teal); color:var(--teal); }
+  button:disabled { opacity:.4; cursor:default; }
+  .small { color:var(--dim); font-size:12px; }
+  kbd { border:1px solid var(--line); border-bottom-width:2px; padding:0 5px; border-radius:3px; font-size:11px; color:var(--dim); }
+
+  /* ---- barra lateral ---- */
+  aside { border-right:1px solid var(--line); display:flex; flex-direction:column; min-height:0; background:var(--panel); }
+  .side-top { padding:14px 14px 10px; border-bottom:1px solid var(--line); }
+  h1 { font-size:15px; margin:0 0 8px; display:flex; justify-content:space-between; align-items:center; }
+  h1 a { font-size:12px; font-weight:400; color:var(--teal); text-decoration:none; }
+  .bar { height:8px; background:var(--bg); border-radius:4px; overflow:hidden; }
+  .bar > i { display:block; height:100%; background:var(--teal); transition:width .3s; }
+
+  .road { padding:8px 10px; border-bottom:1px solid var(--line); max-height:260px; overflow:auto; }
+  .road h3 { margin:2px 4px 6px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); }
+  .ms { display:grid; grid-template-columns:22px 1fr auto; gap:2px 8px; align-items:center; padding:5px 6px; border-radius:4px; cursor:pointer; }
+  .ms:hover { background:var(--panel2); }
+  .ms.cur { background:var(--now-bg); box-shadow:inset 3px 0 var(--now); }
+  .ms.cur .n { border-color:var(--now); color:var(--now); }
+  .ms.later { opacity:.5; }
+  .ms.later .mbar i { background:var(--later); }
+  .ms.full .mbar i { background:var(--ok); }
+  .road h3.later-h { margin-top:10px; }
+  .ms .n { width:20px; height:20px; border-radius:50%; background:var(--bg); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:11px; color:var(--dim); }
+  .ms.full .n { background:#2f5b45; color:#fff; border-color:var(--ok); }
+  .ms .mbar { grid-column:2 / 4; height:3px; background:var(--bg); border-radius:2px; overflow:hidden; }
+  .ms .mbar i { display:block; height:100%; background:var(--teal); }
+  .ms .t { font-size:13px; }
+  .ms .c { font-size:11px; color:var(--dim); }
+  .badge-test { font-size:10px; background:var(--warn); color:#1a1408; padding:0 6px; border-radius:8px; font-weight:700; }
+
+  .controls { padding:8px 12px; border-bottom:1px solid var(--line); display:grid; grid-template-columns:1fr auto; gap:6px; }
+  .controls select, .controls input { background:var(--bg); color:var(--text); border:1px solid var(--line); padding:6px; border-radius:4px; font:inherit; min-width:0; }
+  .controls input { grid-column:1 / 3; }
+  .filters { display:flex; gap:4px; }
+  .filters button { padding:5px 8px; font-size:12px; }
+  #list { overflow:auto; flex:1; }
+  .sec { position:sticky; top:0; background:var(--panel); padding:6px 12px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--dim); border-bottom:1px solid var(--line); z-index:1; }
+  .row { display:flex; justify-content:space-between; gap:8px; padding:7px 12px; cursor:pointer; border-bottom:1px solid #2a2926; }
+  .row:hover { background:var(--panel2); }
+  .row.active { background:var(--now-bg); box-shadow:inset 3px 0 var(--now); }
+  .row.later { color:var(--later); }
+  .sec.later { color:var(--later); }
+  .goal { margin-top:10px; padding:10px; border:1px solid var(--teal-d); border-radius:6px; background:#1f2a27; }
+  .goal b { color:var(--teal); }
+  .goal.done { border-color:var(--ok); background:#1f2d24; }
+  .goal.done b { color:var(--ok); }
+  .goal .bar > i { background:var(--teal); }
+  .goal.done .bar > i { background:var(--ok); }
+  .goal .small { margin-top:4px; }
+  .row.done { color:var(--dim); }
+  .row span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+  /* ---- principal ---- */
+  main { overflow:auto; padding:18px 26px 60px; }
+  .wrap { max-width:1000px; margin:0 auto; }
+  h2 { margin:0; font-size:22px; }
+  .head { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:4px; }
+  .tag { display:inline-block; padding:1px 8px; border:1px solid var(--line); color:var(--dim); font-size:11px; border-radius:9px; }
+  .tag.ms-tag { color:var(--now); border-color:#6b5220; }
+  .tag.ms-tag.later { color:var(--later); border-color:var(--line); }
+  .tag.done { color:var(--ok); border-color:var(--ok); }
+
+  .banner { border:1px solid var(--warn); background:#33291a; padding:12px 14px; border-radius:6px; margin-bottom:16px; }
+  .banner b { color:var(--warn); }
+  .banner .acts { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .banner a { text-decoration:none; }
+  .next-up { border:1px solid #6b5220; background:var(--now-bg); padding:10px 14px; border-radius:6px; margin-bottom:16px; font-size:13px; }
+  .next-up b { color:var(--now); }
+  .later-note { border:1px solid var(--line); background:var(--panel); color:var(--dim); padding:10px 14px; border-radius:6px; margin-bottom:16px; font-size:13px; }
+  .win { border:1px solid var(--ok); background:#1f2d24; padding:12px 14px; border-radius:6px; margin-bottom:16px; }
+  .win b { color:var(--ok); }
+
+  .step { margin:18px 0 6px; display:flex; align-items:center; gap:10px; font-weight:600; }
+  .step i { width:22px; height:22px; border-radius:50%; background:#6b5220; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-style:normal; font-size:12px; }
+  .hint { color:var(--dim); font-size:12.5px; margin:0 0 6px 32px; }
+
+  .items { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:10px; margin:8px 0; }
+  .items.wide { grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); }
+  .card { background:var(--panel); border:1px solid var(--line); padding:8px; border-radius:6px; }
+  .card .thumb { width:100%; aspect-ratio:1; background:#101010 repeating-conic-gradient(#191817 0% 25%, #1f1e1c 0% 50%) 50%/14px 14px; display:flex; align-items:center; justify-content:center; border-radius:4px; overflow:hidden; }
+  .items.wide .thumb { aspect-ratio:16/9; }
+  .card img { max-width:100%; max-height:100%; object-fit:contain; image-rendering:pixelated; }
+  .card b { display:block; margin-top:6px; font-size:13px; }
+
+  pre { background:#101010; border:1px solid var(--line); padding:12px; white-space:pre-wrap; word-break:break-word; margin:6px 0; font:12.5px/1.5 ui-monospace, Consolas, monospace; max-height:300px; overflow:auto; border-radius:6px; }
+  .row-acts { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0; }
+  .drop { border:2px dashed var(--line); background:var(--panel); padding:34px 20px; text-align:center; cursor:pointer; border-radius:8px; transition:.15s; }
+  .drop:hover, .drop.over { border-color:var(--teal); background:#22302b; }
+  .drop b { display:block; font-size:16px; margin-bottom:4px; }
+  .result { white-space:pre-wrap; font-size:12.5px; padding:10px; margin-top:8px; border:1px solid var(--line); border-radius:6px; }
+  .result.ok { border-color:var(--ok); background:#1f2d24; } .result.bad { border-color:var(--bad); background:#33201a; }
+  .drop.busy { border-color:var(--now); background:var(--now-bg); }
+  details { margin:12px 0; } summary { cursor:pointer; color:var(--dim); }
+  .nav { display:flex; gap:8px; margin-top:22px; padding-top:14px; border-top:1px solid var(--line); flex-wrap:wrap; align-items:center; }
+  .nav .sp { flex:1; }
+  .toast { position:fixed; right:18px; bottom:18px; background:var(--teal); color:#0f1412; padding:8px 14px; border-radius:6px; font-weight:600; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .toast.show { opacity:1; }
+</style>
+</head>
+<body>
+<aside>
+  <div class="side-top">
+    <h1>Second Hand · Arte <a href="http://localhost:5173/" target="_blank" rel="noopener">abrir o jogo ↗</a></h1>
+    <div class="bar"><i id="barFill" style="width:0"></i></div>
+    <div class="small" id="progressText">carregando…</div>
+    <div class="goal" id="goal"></div>
+  </div>
+  <div class="road" id="road"></div>
+  <div class="controls">
+    <select id="view"></select>
+    <div class="filters">
+      <button data-filter="pending" class="on" title="Só pendentes">Pend.</button>
+      <button data-filter="all" title="Todos">Todos</button>
+    </div>
+    <input id="search" type="search" placeholder="buscar nome, id ou lote…" />
+  </div>
+  <div id="list"></div>
+</aside>
+<main id="main"><div class="wrap">carregando…</div></main>
+<div class="toast" id="toast"></div>
+
+<script>
+const GAME_URL = 'http://localhost:5173/'
+const ITEM_MILESTONE = 8
+/** A meta do alpha: fechar até o marco 6. Extras (7) e itens (8) ficam para depois. */
+const GOAL_MILESTONE = 6
+const isLater = (n) => n > GOAL_MILESTONE
+const NL = String.fromCharCode(10)
+const $ = (id) => document.getElementById(id)
+const pad = (b) => String(b).padStart(3, '0')
+
+let state = null
+let view = 'queue'
+let filter = 'pending'
+let query = ''
+const selected = {} // visão -> chave do lote atual
+let pasteHandler = null
+
+/* ---------------- dados ---------------- */
+const itemEntries = () => state.batches.map((b) => ({ key: 'i' + b.batch, kind: 'items', ref: b.batch, label: 'Lote ' + pad(b.batch) + ' (itens)', tier: ITEM_MILESTONE, rank: 10000 + b.batch, group: 'items', ...b }))
+const assetEntries = (list) => list.map((b) => ({ key: b.id, kind: 'assets', ref: b.id, label: b.title, ...b }))
+
+function entries(v) {
+  if (v === 'items') return itemEntries()
+  if (v === 'queue') return [...assetEntries(state.assetBatches), ...itemEntries()].sort((a, b) => a.tier - b.tier || a.rank - b.rank)
+  return assetEntries(state.assetBatches.filter((b) => b.group === v)).sort((a, b) => a.rank - b.rank)
+}
+
+const viewKeys = () => ['queue', 'items', ...Object.keys(state.groups)]
+const viewLabel = (k) => (k === 'queue' ? 'Roadmap (fila)' : k === 'items' ? 'Só itens' : state.groups[k].label)
+const ms = (n) => state.tiers[n] ?? { label: 'Itens', why: '', test: '' }
+
+function msStats(n) {
+  const all = n === ITEM_MILESTONE ? itemEntries() : state.assetBatches.filter((b) => b.tier === n)
+  const done = all.filter((b) => b.done).length
+  return { done, total: all.length, full: all.length > 0 && done === all.length }
+}
+const msTested = (n) => Boolean(state.tested?.[n])
+/** Primeiro marco (1 a 7) concluído que ainda não foi testado no jogo. */
+const readyToTest = () => [1, 2, 3, 4, 5, 6, 7].find((n) => msStats(n).full && !msTested(n))
+/** Primeiro marco com lotes pendentes. */
+const currentMilestone = () => [1, 2, 3, 4, 5, 6, 7, 8].find((n) => !msStats(n).full)
+
+async function load() {
+  state = await (await fetch('/api/state')).json()
+  for (const k of viewKeys()) {
+    const list = entries(k)
+    if (!list.some((e) => e.key === selected[k])) selected[k] = (list.find((e) => !e.done) ?? list[0])?.key
+  }
+  render()
+}
+
+function matches(e) {
+  if (filter === 'pending' && e.done) return false
+  if (!query) return true
+  const q = query.toLowerCase()
+  return e.label.toLowerCase().includes(q) || e.items.some((i) => i.name.toLowerCase().includes(q) || i.id.includes(q))
+}
+
+/* ---------------- barra lateral ---------------- */
+function renderSide() {
+  const doneItems = state.batches.filter((b) => b.done).reduce((s, b) => s + b.items.length, 0)
+  const doneAssets = state.assetBatches.filter((b) => b.done).length
+  $('barFill').style.width = ((doneItems + doneAssets) / (state.total + state.assetBatches.length)) * 100 + '%'
+  $('progressText').textContent = 'Assets ' + doneAssets + '/' + state.assetBatches.length + ' lotes · Itens ' + doneItems + '/' + state.total
+
+  // Meta: lotes dos marcos 1 a 6.
+  const goalBatches = state.assetBatches.filter((b) => b.tier <= GOAL_MILESTONE)
+  const goalDone = goalBatches.filter((b) => b.done).length
+  const goalFull = goalDone === goalBatches.length
+  $('goal').className = 'goal' + (goalFull ? ' done' : '')
+  $('goal').innerHTML = '<b>' + (goalFull ? '✓ Meta cumprida: marcos 1 a 6' : 'Meta: chegar ao marco 6 (' + ms(GOAL_MILESTONE).label + ')') + '</b>' +
+    '<div class="bar" style="margin-top:6px"><i style="width:' + (goalDone / goalBatches.length) * 100 + '%"></i></div>' +
+    '<div class="small">' + goalDone + ' de ' + goalBatches.length + ' lotes · extras e itens ficam para depois</div>'
+
+  const cur = currentMilestone()
+  const ready = readyToTest()
+  const road = $('road')
+  road.innerHTML = '<h3>Até a meta</h3>'
+  for (let n = 1; n <= ITEM_MILESTONE; n++) {
+    if (n === GOAL_MILESTONE + 1) road.insertAdjacentHTML('beforeend', '<h3 class="later-h">Depois da meta</h3>')
+    const s = msStats(n)
+    const row = document.createElement('div')
+    row.className = 'ms' + (s.full ? ' full' : '') + (n === cur ? ' cur' : '') + (isLater(n) && n !== cur ? ' later' : '')
+    const flag = n === ready ? '<span class="badge-test">TESTAR</span>' : '<span class="c">' + s.done + '/' + s.total + '</span>'
+    row.innerHTML = '<span class="n">' + (s.full ? '✓' : n) + '</span><span class="t">' + ms(n).label + '</span>' + flag +
+      '<div class="mbar"><i style="width:' + (s.total ? (s.done / s.total) * 100 : 0) + '%"></i></div>'
+    row.onclick = () => {
+      view = 'queue'
+      const first = entries('queue').find((e) => e.tier === n && !e.done) ?? entries('queue').find((e) => e.tier === n)
+      if (first) go(first.key, false)
+    }
+    road.appendChild(row)
+  }
+
+  const sel = $('view')
+  sel.innerHTML = viewKeys().map((k) => '<option value="' + k + '"' + (k === view ? ' selected' : '') + '>' + viewLabel(k) + '</option>').join('')
+
+  const listEl = $('list')
+  listEl.innerHTML = ''
+  const list = entries(view).filter(matches)
+  let lastTier = null
+  for (const e of list) {
+    if (view === 'queue' && e.tier !== lastTier) {
+      lastTier = e.tier
+      const h = document.createElement('div')
+      h.className = 'sec' + (isLater(e.tier) ? ' later' : '')
+      h.textContent = e.tier + ' · ' + ms(e.tier).label + (isLater(e.tier) ? ' (depois da meta)' : '')
+      listEl.appendChild(h)
+    }
+    const row = document.createElement('div')
+    row.className = 'row' + (e.key === selected[view] ? ' active' : '') + (e.done ? ' done' : '') + (isLater(e.tier) ? ' later' : '')
+    row.innerHTML = '<span>' + (e.done ? '✓ ' : '') + e.label + '</span><span class="small">' + e.items.length + '</span>'
+    row.onclick = () => go(e.key)
+    listEl.appendChild(row)
+    if (e.key === selected[view]) setTimeout(() => row.scrollIntoView({ block: 'nearest' }), 0)
+  }
+  if (!list.length) listEl.innerHTML = '<div class="small" style="padding:14px">Nada aqui.</div>'
+}
+
+/* ---------------- painel principal ---------------- */
+function renderMain() {
+  const list = entries(view)
+  const e = list.find((x) => x.key === selected[view])
+  const main = $('main')
+  if (!e) { main.innerHTML = '<div class="wrap"><h2>Nada aqui 🎉</h2></div>'; return }
+  const idx = list.indexOf(e)
+  const t = ms(e.tier)
+  const wide = e.group === 'scenes' || e.group === 'layers' || e.group === 'textures'
+  const ref = e.group === 'textures' ? 'Texturas não precisam de referência de estilo.' : 'Anexe <code>' + state.referenceSheet + '</code> (folha de referência de estilo) no chat de imagens.'
+
+  const ready = readyToTest()
+  const cur = currentMilestone()
+  let top = ''
+  if (e.missing) {
+    top += '<div class="banner"><b>⚠ Este lote estava marcado como feito, mas faltam arquivos em public/assets:</b><div style="margin-top:4px">' + e.missing.join(', ') + '</div><div class="small" style="margin-top:4px">Envie a imagem de novo na caixa do Passo 2.</div></div>'
+  }
+  if (ready) {
+    top += '<div class="banner"><b>🎮 Marco ' + ready + ' — ' + ms(ready).label + ' concluído. Hora de testar o jogo!</b><div style="margin-top:4px">' + ms(ready).test + '</div>' +
+      '<div class="acts"><a href="' + GAME_URL + '" target="_blank" rel="noopener"><button class="primary">Abrir o jogo ↗</button></a><button id="tested">Já testei ✓</button></div></div>'
+  } else if (cur && isLater(cur)) {
+    top += '<div class="win"><b>🏁 Meta cumprida: marcos 1 a 6 prontos.</b><div style="margin-top:4px">Daqui em diante é extra (camadas, props, texturas) e itens. Peça para ligar a arte nova no jogo antes de seguir.</div></div>'
+  } else if (cur) {
+    const s = msStats(cur)
+    top += '<div class="next-up">Próximo marco: <b>' + cur + ' · ' + ms(cur).label + '</b> — faltam ' + (s.total - s.done) + ' lote(s). Quando fechar, o painel avisa para testar o jogo.</div>'
+  }
+
+  main.innerHTML = '<div class="wrap">' + top +
+    (isLater(e.tier) && !(cur && isLater(cur)) ? '<div class="later-note">Este lote é de <b>depois da meta</b> (marco ' + e.tier + '). Dá para fazer, mas o que destrava o jogo agora são os marcos 1 a 6.</div>' : '') +
+    '<div class="head"><h2>' + e.label + '</h2><span class="tag ms-tag' + (isLater(e.tier) ? ' later' : '') + '">marco ' + e.tier + ' · ' + t.label + '</span><span class="tag">' + (e.mode ?? 'itens') + '</span>' + (e.done ? '<span class="tag done">feito ✓</span>' : '') + '</div>' +
+    '<div class="small">' + e.items.length + ' ' + (e.items.length === 1 ? 'imagem' : 'imagens') + (e.kind === 'items' ? ' · da esquerda para a direita na folha' : '') + '</div>' +
+    '<div class="items' + (wide ? ' wide' : '') + '">' + e.items.map((i, n) =>
+      '<div class="card"><div class="thumb"><img src="' + i.thumbs[0] + '?v=' + (state.stamp ?? 0) + '" alt="" onerror="this.style.visibility=\'hidden\'" /></div>' +
+      '<b>' + (n + 1) + '. ' + i.name + '</b><span class="small">' + i.id + (i.rarity ? ' · ' + i.rarity + ' · R$ ' + i.basePrice : '') + '</span></div>').join('') + '</div>' +
+
+    '<div class="step"><i>1</i> Gerar a imagem</div>' +
+    '<p class="hint">' + ref + ' O prompt já foi copiado ao abrir este lote; se precisar de novo, use o botão. Atalho: <kbd>C</kbd></p>' +
+    '<div class="row-acts"><button class="primary" id="copyPrompt">Copiar prompt</button></div>' +
+    '<details><summary>Ver o prompt</summary><pre id="promptBox"></pre></details>' +
+
+    '<div class="step"><i>2</i> Enviar a imagem</div>' +
+    '<p class="hint">Baixe sem renomear e arraste para a caixa (ou cole com <kbd>Ctrl</kbd>+<kbd>V</kbd>). O painel guarda em <code>' + rawName(e) + '</code>, fatia, marca como feito e abre o próximo lote.</p>' +
+    '<div class="drop" id="drop"><b>Solte a imagem aqui</b><span class="small">ou clique para escolher o arquivo · também funciona colar com Ctrl+V</span></div>' +
+    '<input type="file" id="file" accept="image/*" hidden />' +
+    '<div id="result"></div>' +
+
+    '<details><summary>Manual: comandos PowerShell e commit</summary>' +
+    '<div class="row-acts"><button id="copyCmd">Copiar comandos</button></div><pre id="cmdBox"></pre>' +
+    '<div class="small">Commit (só no fim do expediente):</div><div class="row-acts"><button id="copyCommit">Copiar commit</button></div><pre id="commitBox"></pre></details>' +
+
+    '<div class="nav"><button id="prev"' + (idx === 0 ? ' disabled' : '') + '>← Anterior</button><button id="next"' + (idx === list.length - 1 ? ' disabled' : '') + '>Próximo →</button>' +
+    '<span class="sp"></span><button id="toggle">' + (e.done ? 'Desmarcar como feito' : 'Marcar como feito (sem enviar)') + '</button></div></div>'
+
+  $('promptBox').textContent = e.prompt
+  $('cmdBox').textContent = e.commands
+  $('commitBox').textContent = e.commit
+  $('copyPrompt').onclick = () => copy(e.prompt)
+  $('copyCmd').onclick = () => copy(e.commands)
+  $('copyCommit').onclick = () => copy(e.commit)
+  $('prev').onclick = () => go(list[idx - 1].key)
+  $('next').onclick = () => go(list[idx + 1].key)
+  if ($('tested')) $('tested').onclick = async () => { await post('/api/tested', { id: ready, done: true }); await load(); toast('Marco ' + ready + ' testado') }
+
+  $('toggle').onclick = async () => {
+    await post('/api/done', { kind: e.kind, id: e.ref, done: !e.done })
+    await load()
+  }
+
+  const send = async (file, replace) => {
+    if (!file) return
+    const out = $('result')
+    out.className = 'result'
+    out.textContent = 'Enviando e fatiando…'
+    $('drop').classList.add('busy')
+    const r = await fetch('/api/upload?kind=' + e.kind + '&id=' + encodeURIComponent(e.ref) + (replace ? '&replace=1' : ''), { method: 'POST', body: await file.arrayBuffer() })
+    const j = await r.json()
+    $('drop')?.classList.remove('busy')
+    if (r.status === 409) {
+      if (confirm('Este lote já tem uma folha salva. Substituir? (a antiga vai para raw/_old)')) return send(file, true)
+      out.textContent = 'Cancelado.'
+      return
+    }
+    if (!j.ok) {
+      out.className = 'result bad'
+      out.textContent = (j.error ?? 'Falhou.') + NL + (j.output ?? '')
+      return
+    }
+    const wasReady = readyToTest()
+    await load()
+    state.stamp = Date.now()
+    const fresh = entries(view)
+    const here = fresh.findIndex((y) => y.key === e.key)
+    const n = fresh.find((x, k) => !x.done && k > here) ?? fresh.find((x) => !x.done)
+    if (n) go(n.key)
+    const o2 = $('result')
+    if (o2) {
+      o2.className = 'result ok'
+      o2.textContent = '✓ ' + e.label + ' concluído. ' + (n ? 'Próximo lote aberto e prompt copiado.' : 'Fila inteira feita!') + NL + (j.output ?? '')
+    }
+    if (readyToTest() && readyToTest() !== wasReady) toast('Marco concluído! Hora de testar o jogo 🎮')
+  }
+  const drop = $('drop')
+  drop.onclick = () => $('file').click()
+  $('file').onchange = (ev) => send(ev.target.files[0], false)
+  drop.ondragover = (ev) => { ev.preventDefault(); drop.classList.add('over') }
+  drop.ondragleave = () => drop.classList.remove('over')
+  drop.ondrop = (ev) => { ev.preventDefault(); drop.classList.remove('over'); send(ev.dataTransfer.files[0], false) }
+  pasteHandler = (ev) => { const f = [...(ev.clipboardData?.files ?? [])][0]; if (f) send(f, false) }
+  window.__current = { e, list, idx }
+}
+
+function render() { renderSide(); renderMain() }
+
+/** Abre um lote e copia o prompt (um clique a menos por lote). */
+function go(key, copyIt = true) {
+  selected[view] = key
+  render()
+  $('main').scrollTop = 0
+  const e = entries(view).find((x) => x.key === key)
+  if (e && copyIt) navigator.clipboard?.writeText(e.prompt).then(() => toast('Prompt copiado'), () => {})
+}
+
+/* ---------------- utilidades ---------------- */
+const rawName = (e) => (e.kind === 'items' ? 'raw/lote' + e.ref + '.png' : 'raw/' + e.ref + '.png')
+const post = (url, body) => fetch(url, { method: 'POST', body: JSON.stringify(body) })
+let toastTimer = null
+function toast(text) {
+  const t = $('toast')
+  t.textContent = text
+  t.classList.add('show')
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1500)
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text) } catch {
+    const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove()
+  }
+  toast('Copiado')
+}
+
+document.addEventListener('paste', (ev) => pasteHandler?.(ev))
+window.addEventListener('dragover', (ev) => ev.preventDefault())
+window.addEventListener('drop', (ev) => ev.preventDefault())
+document.addEventListener('keydown', (ev) => {
+  if (ev.target instanceof HTMLInputElement || ev.target instanceof HTMLSelectElement || ev.ctrlKey || ev.metaKey) return
+  const c = window.__current
+  if (!c) return
+  if (ev.key === 'ArrowRight' && c.list[c.idx + 1]) go(c.list[c.idx + 1].key)
+  if (ev.key === 'ArrowLeft' && c.list[c.idx - 1]) go(c.list[c.idx - 1].key)
+  if (ev.key.toLowerCase() === 'c') copy(c.e.prompt)
+})
+document.querySelectorAll('[data-filter]').forEach((btn) => {
+  btn.onclick = () => {
+    filter = btn.dataset.filter
+    document.querySelectorAll('[data-filter]').forEach((x) => x.classList.toggle('on', x === btn))
+    render()
+  }
+})
+$('view').onchange = (ev) => { view = ev.target.value; render() }
+$('search').oninput = (ev) => { query = ev.target.value.trim(); render() }
+load()
+</script>
+</body>
+</html>

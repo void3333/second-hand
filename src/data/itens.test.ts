@@ -1,37 +1,23 @@
 import { describe, expect, it } from 'vitest'
 import rawItems from './items.json'
 
-const CATEGORIES = ['audio', 'video', 'games', 'phones', 'computing']
+const CATEGORIES = [
+  'audio', 'video', 'games', 'phones', 'computing', 'photo',
+  'office', 'toys', 'tools', 'home', 'music', 'car',
+]
 const RARITIES = ['common', 'uncommon', 'rare']
-const KEYS = ['id', 'name', 'category', 'basePrice', 'rarity', 'defectChance', 'fakeChance', 'image']
+const KEYS = ['id', 'name', 'category', 'basePrice', 'rarity', 'defectChance', 'fakeChance', 'image', 'hasArt']
 const BRANDS = [
-  'sony',
-  'nintendo',
-  'sega',
-  'nokia',
-  'motorola',
-  'panasonic',
-  'philips',
-  'samsung',
-  'toshiba',
-  'apple',
-  'ibm',
-  'microsoft',
-  'atari',
-  'playstation',
-  'game boy',
-  'gameboy',
-  'walkman',
-  'discman',
-  'xbox',
-  'tamagotchi',
+  'sony', 'nintendo', 'sega', 'nokia', 'motorola', 'panasonic', 'philips', 'samsung',
+  'toshiba', 'apple', 'ibm', 'microsoft', 'atari', 'playstation', 'game boy', 'gameboy',
+  'walkman', 'discman', 'xbox', 'tamagotchi',
 ]
 
 const items = rawItems as Array<Record<string, unknown>>
 
-describe('items.json', () => {
-  it('has exactly 30 items', () => {
-    expect(items).toHaveLength(30)
+describe('items.json (exported from art/catalog.json)', () => {
+  it('has exactly 1001 items', () => {
+    expect(items).toHaveLength(1001)
   })
 
   it('every item has exactly the schema keys', () => {
@@ -40,16 +26,16 @@ describe('items.json', () => {
     }
   })
 
-  it('ids are unique, lowercase and shaped like "audio-01"', () => {
+  it('ids are unique, lowercase and shaped like "audio-001"', () => {
     const ids = items.map((i) => String(i.id))
     expect(new Set(ids).size).toBe(ids.length)
-    for (const id of ids) expect(id).toMatch(/^[a-z]+-\d{2}$/)
+    for (const id of ids) expect(id).toMatch(/^[a-z]+-[0-9]{3}$/)
   })
 
-  it('categories are valid, 6 items each', () => {
+  it('categories are valid and every one has at least 60 items', () => {
     for (const i of items) expect(CATEGORIES).toContain(i.category)
     for (const c of CATEGORIES) {
-      expect(items.filter((i) => i.category === c)).toHaveLength(6)
+      expect(items.filter((i) => i.category === c).length).toBeGreaterThanOrEqual(60)
     }
   })
 
@@ -57,27 +43,27 @@ describe('items.json', () => {
     for (const i of items) expect(RARITIES).toContain(i.rarity)
   })
 
-  it('basePrice is an integer between 15 and 900', () => {
+  it('basePrice is an integer between 5 and 1500', () => {
     for (const i of items) {
       expect(Number.isInteger(i.basePrice)).toBe(true)
-      expect(i.basePrice as number).toBeGreaterThanOrEqual(15)
-      expect(i.basePrice as number).toBeLessThanOrEqual(900)
+      expect(i.basePrice as number).toBeGreaterThanOrEqual(5)
+      expect(i.basePrice as number).toBeLessThanOrEqual(1500)
     }
   })
 
-  it('defectChance in 0.05..0.45 and fakeChance in 0..0.35', () => {
+  it('defectChance in 0.05..0.6 and fakeChance in 0..0.35', () => {
     for (const i of items) {
       expect(i.defectChance as number).toBeGreaterThanOrEqual(0.05)
-      expect(i.defectChance as number).toBeLessThanOrEqual(0.45)
+      expect(i.defectChance as number).toBeLessThanOrEqual(0.6)
       expect(i.fakeChance as number).toBeGreaterThanOrEqual(0)
       expect(i.fakeChance as number).toBeLessThanOrEqual(0.35)
     }
   })
 
-  it('image is the id plus .png and names are non-empty', () => {
+  it('image is a png of the same category (the 30 first keep their old 2-digit file)', () => {
     for (const i of items) {
-      expect(i.image).toBe(`${String(i.id)}.png`)
-      expect(typeof i.name).toBe('string')
+      expect(String(i.image)).toMatch(/^[a-z]+-[0-9]{2,3}\.png$/)
+      expect(String(i.image).startsWith(`${String(i.category)}-`)).toBe(true)
       expect((i.name as string).trim().length).toBeGreaterThan(0)
     }
   })
@@ -95,11 +81,11 @@ describe('items.json', () => {
 
   it('starts with the 5 already-designed items, in order', () => {
     expect(items.slice(0, 5).map((i) => i.id)).toEqual([
-      'audio-01',
-      'video-01',
-      'games-01',
-      'phones-01',
-      'audio-02',
+      'audio-001',
+      'video-001',
+      'games-001',
+      'phones-001',
+      'audio-002',
     ])
   })
 })

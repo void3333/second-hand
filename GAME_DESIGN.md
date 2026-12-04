@@ -47,3 +47,26 @@ Toca-fitas portátil, monitor CRT 14", console torre verde-azulado com controle,
 
 ## Monetização (só após MVP jogável; ver TASKS.md)
 Free com anúncios recompensados opcionais (só onde permitido) + Premium compra única sem anúncios via Pix (compra, não doação). Preços são hipóteses a validar.
+
+## Estrutura do jogo — alpha (v0.1.x)
+Pesquisa: o loop de "Probably Stolen" (lojista que compra de clientes, revende com lucro, paga aluguel semanal crescente, sofre fiscalização de contrabando, garimpa de noite com risco e tem muitos finais de derrota) e a essência dos mundos da Rockstar (sistema de atenção/risco que reage ao que você faz, mundo reativo com eventos, progressão em camadas, metas de curto/médio/longo prazo). Marcos de produção usados: vertical slice -> alpha (completo em mecânicas, arte provisória) -> beta (conteúdo travado, polimento).
+
+- **Calendário**: dia 1 = 1/9/1999; fim em 31/12/1999 (dia 122). Aluguel a cada 7 dias, cresce 5% da base por semana; semanas 1 e 2 pagam metade; uma falta é perdoada (o Tio Zé), a segunda é despejo.
+- **Lugares**: Garagem (6 vagas) -> Lojinha na Rua 7 (14 vagas, R$ 2.500, aluguel R$ 200, rep. 45) -> Box na Galeria (30 vagas, R$ 9.000, aluguel R$ 500, rep. 65). Garagem: 2 vendedores e 3 clientes por dia; cada lugar acrescenta +3 (lojinha) ou +6 (galeria) ao fluxo. Mais lugar = mais vendedores e clientes por dia, mais categorias, aluguel maior.
+- **Balcão**: fila de vendedores (honesto, apertado, esquisito). Esquisitos trazem mercadoria roubada (55%) e falsificada (x2); pode haver pista visível. Negociação com piso oculto, até 3 rodadas.
+- **Estoque**: inspeção (acerta às vezes; revela defeito, falso ou roubado), reparo, itens garimpados de graça.
+- **Clientes**: 3 tipos (pechinchador, colecionador, apressado) com preço máximo oculto; pedem preço, recebem contraproposta se a paciência permitir. Encomendas com prêmio e prazo.
+- **Risco**: atenção da polícia (0 a 100) sobe ao vender roubado e em apreensões, cai 2 por dia. Fiscalização apreende roubados e multa; com atenção >= 60 vira prisão. Furto sem alarme. Atenção 100 = prisão.
+- **Eventos**: 10 notícias do dia (feira, novela, dólar, chuva, queima do rival, golpe de falsificados, Natal, bug do milênio, fiscalização, furto).
+- **Metas**: 14, com dinheiro e reputação de prêmio. **Melhorias**: 10, compra única.
+- **Finais** (6): Dono do Ponto (compra o box por R$ 22.000), Virada Próspera (patrimônio >= R$ 9.000 no Ano-Novo), Virada no Vermelho, Despejado, Preso por Receptação, Loja Interditada (reputação 0).
+- **Telas**: tela cheia para PC e tablet em paisagem (celular fora do escopo). Arte que ainda não existe aparece como placeholder liso, nunca como desenho gerado por código.
+
+### Balanceamento (medido por bots)
+`BALANCE=1 npx vitest run src/store/balance.test.ts --reporter=verbose` (RUNS=60) faz 4 perfis jogarem partidas completas. Alvo e resultado atual (40 itens com arte no pool):
+- Novato (aceita tudo, sem inspeção): 0% de vitória, quase sempre Loja Interditada. Jogar sem cuidado tem que perder.
+- Cuidadoso (só poupa, não cresce): ~10% (quase sempre Virada no Vermelho). Poupar não basta.
+- Esperto (inspeciona, barganha, abre a lojinha e compra só melhorias que se pagam): ~50%.
+- Arriscado (compra e vende roubado): ~20% de vitória e ~38% de prisão. Alto risco, alto retorno.
+- Ferro-velho: itens falsos ou roubados descobertos podem ser descartados por 12% do preço de tabela. Sem isso o estoque enchia de falsificados e o jogo travava.
+- Melhorias baratearam (R$ 250 a R$ 2.500) porque antes não se pagavam no prazo. A atenção da polícia cai 3 por dia (5 com alarme) e cada venda de roubado soma 5.

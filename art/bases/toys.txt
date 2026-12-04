@@ -1,0 +1,18 @@
+Carrinho de controle remoto|remote-controlled toy car with chunky wheels and an antenna|45|c|com tração 4x4~with big off-road tires~1.5;de corrida~with a low wedge shell~1.3;com controle de pistola~with a pistol-grip transmitter~1.2
+Robô de brinquedo|battery-powered tin-like toy robot with blocky arms and a antenna|55|c|que anda~with stepping legs~1.2;com luzes~with two blank lamp eyes~1.3;gigante~in an extra tall body~1.8
+Helicóptero de controle remoto|toy remote control helicopter with a tail rotor and a short skid frame|90|u|com luzes~with lamps in the nose~1.2;com controle duplo~with two stick transmitter~1.5;pequeno~in a mini size~0.8
+Barco de controle remoto|toy remote control boat with a plastic hull and a small prop|75|c|de corrida~with a sharp hull~1.3;com buzina~with a horn grille~1.1;de pesca~with a bait tray~1.2
+Trenzinho elétrico|electric toy train set with an oval track and a transformer|120|u|com estação~with a toy station building~1.4;de dois trens~with two locomotives~1.7;com controle~with a speed controller~1.2
+Pista de carrinhos elétrica|electric slot car track with two cars and two hand controllers|140|u|com looping~with a vertical loop~1.5;com contador~with a lap counter box~1.4;pequena~with a shorter track~0.7
+Teclado de brinquedo|toy keyboard with colored keys and a small speaker|40|c|com microfone~with a toy microphone~1.3;de duas oitavas~with only two octaves~0.8;com ritmos~with rhythm buttons~1.2
+Pelúcia eletrônica|plush toy with a hidden speaker and a button pad in its paw|35|c|que fala~with a little voice grille~1.4;que anda~with small wheel feet~1.6;com luzes~with glowing ears~1.3
+Boneca falante|talking doll with a speaker in its chest and a pull string|50|c|com cabelo~with long rooted hair~1.1;que anda~with stepping legs~1.5;mini~in a small size~0.7
+Aquário eletrônico|handheld water game toy with small rings and a clear tank|15|c|de dois botões~with two big buttons~1.2;com ventosa~with a suction cup~1.1;gigante~in a large format~1.6
+Jogo de memória eletrônico|electronic memory game with four big lit colored pads|45|c|portátil~in a pocket size~0.8;com som~with a speaker grille~1.1;de mesa~in a large table size~1.4
+Laboratório de eletrônica de brinquedo|electronics kit box with spring terminals and small components|60|u|com rádio~with a radio coil~1.3;com alarme~with a buzzer~1.2;avançado~with many spring terminals~1.8
+Lanterna espacial|toy sci-fi flashlight with a ribbed barrel and a clear dome|18|c|que faz barulho~with a speaker grille~1.3;de luz roxa~with a dome lens~1.2;de mão~with a pistol handle~1.1
+Telefone de brinquedo|toy phone with a chunky receiver and a dial|25|c|com som~with a ringing speaker~1.2;com corda~with a pull toy cord~1.1;com visor~with a small colored window~1.3
+Binóculo de brinquedo|toy binoculars with wide lenses and a plastic strap|12|c|com luz~with a small lamp~1.3;de visão noturna~with green lenses~1.5;compacto~with a small body~0.8
+Dinossauro elétrico|battery powered toy dinosaur with a hinged jaw and a tail|70|u|gigante~in a large format~1.6;que ruge~with a speaker in its chest~1.3;que anda~with tracked feet~1.4
+Carro de pedal elétrico|ride-on toy car with a seat, a steering wheel and a battery box|250|r|com buzina~with a horn button~1.1;de dois lugares~with two seats~1.5;de corrida~with a low spoiler~1.3
+Gravador infantil|toddler tape recorder with a big handle and chunky buttons|40|c|com microfone~with a toy microphone~1.2;com rádio~with a small dial~1.1;de cores vivas~in a bright plastic body~1.1

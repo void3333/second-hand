@@ -1,0 +1,125 @@
+import { makeOffer } from './offers'
+import type { Offer } from './offers'
+import { nextRandom } from './rng'
+import { askMultiplier, defectAdd, fakeMultiplier, priceMultiplier } from './events'
+import type { Category, GameState, ItemDef } from './types'
+import type { BuyOptions } from './actions'
+
+export type SellerType = 'honest' | 'desperate' | 'shady'
+
+export interface SellerRules {
+  readonly weight: number
+  /** Multiplies the asking price. */
+  readonly ask: number
+  /** Chance that the unit is stolen. */
+  readonly stolenChance: number
+  /** Multiplies the item's fakeChance. */
+  readonly fakeMult: number
+}
+
+export const SELLER_TYPES: Readonly<Record<SellerType, SellerRules>> = {
+  honest: { weight: 6, ask: 1, stolenChance: 0, fakeMult: 1 },
+  desperate: { weight: 2, ask: 0.8, stolenChance: 0.05, fakeMult: 1 },
+  shady: { weight: 3, ask: 0.65, stolenChance: 0.55, fakeMult: 2 },
+}
+
+const SELLER_ORDER: readonly SellerType[] = ['honest', 'desperate', 'shady']
+
+/** Categories on sale at each place. */
+const CATEGORIES_BY_PREMISES: Readonly<Record<string, readonly Category[]>> = {
+  garage: ['audio', 'video', 'games', 'phones', 'computing', 'toys'],
+  shop: ['audio', 'video', 'games', 'phones', 'computing', 'toys', 'office', 'home', 'photo', 'tools', 'music'],
+  gallery: ['audio', 'video', 'games', 'phones', 'computing', 'toys', 'office', 'home', 'photo', 'tools', 'music', 'car'],
+}
+
+/** Rare units only show up once the shop has a name. */
+export const RARE_MIN_REPUTATION = 35
+
+export const STOLEN_CLUES: readonly string[] = [
+  'O número de série foi raspado.',
+  'Tem etiqueta de outra loja arrancada na lateral.',
+  'O vendedor não tem nota nem caixa e olha para a porta.',
+  'A capa tem um nome riscado com caneta.',
+]
+/** Chance the stolen unit shows a clue at the counter. */
+export const CLUE_CHANCE = 0.55
+
+/** A seller at the counter. The hidden fields drive what the bought unit becomes. */
+export interface SellerOffer extends Offer {
+  readonly seller: SellerType
+  /** Hidden to the player. */
+  readonly stolen: boolean
+  readonly clue: string | null
+}
+
+export function categoriesFor(premises: string): readonly Category[] {
+  return CATEGORIES_BY_PREMISES[premises] ?? []
+}
+
+export function availablePool(state: GameState, items: readonly ItemDef[]): readonly ItemDef[] {
+  const allowed = CATEGORIES_BY_PREMISES[state.premises] ?? []
+  const pool = items.filter(
+    (i) => allowed.includes(i.category) && (state.reputation >= RARE_MIN_REPUTATION || i.rarity !== 'rare'),
+  )
+  return pool.length > 0 ? pool : items
+}
+
+function pickSeller(roll: number, heat: number): SellerType {
+  // The shadier crowd keeps coming when the shop already has a reputation for it.
+  const weights = SELLER_ORDER.map((t) => SELLER_TYPES[t].weight + (t === 'shady' ? heat / 25 : 0))
+  const total = weights.reduce((a, b) => a + b, 0)
+  let acc = 0
+  for (let i = 0; i < SELLER_ORDER.length; i++) {
+    acc += weights[i] ?? 0
+    if (roll * total < acc) return SELLER_ORDER[i] as SellerType
+  }
+  return 'honest'
+}
+
+/** Today's queue of sellers. Put the returned rngState back in GameState. */
+export function makeSellerQueue(
+  state: GameState,
+  items: readonly ItemDef[],
+  count: number,
+): { offers: readonly SellerOffer[]; rngState: number } {
+  const pool = availablePool(state, items)
+  let current: GameState = state
+  const offers: SellerOffer[] = []
+
+  for (let i = 0; i < count; i++) {
+    const rolled = makeOffer(current, pool)
+    const [typeRoll, a] = nextRandom(rolled.rngState)
+    const [stolenRoll, b] = nextRandom(a)
+    const [clueRoll, c] = nextRandom(b)
+    const [clueIdxRoll, d] = nextRandom(c)
+    current = { ...current, rngState: d }
+
+    const seller = pickSeller(typeRoll, state.heat)
+    const rules = SELLER_TYPES[seller]
+    const stolen = stolenRoll < rules.stolenChance
+    const clue =
+      stolen && clueRoll < CLUE_CHANCE
+        ? (STOLEN_CLUES[Math.floor(clueIdxRoll * STOLEN_CLUES.length)] ?? null)
+        : null
+    const ask = Math.max(
+      1,
+      Math.round(
+        rolled.offer.askingPrice *
+          rules.ask *
+          askMultiplier(state) *
+          priceMultiplier(state, rolled.offer.def.category),
+      ),
+    )
+    offers.push({ def: rolled.offer.def, askingPrice: ask, seller, stolen, clue })
+  }
+  return { offers, rngState: current.rngState }
+}
+
+/** What the purchase from this seller does to the unit (events + seller type). */
+export function buyOptionsFor(state: GameState, offer: SellerOffer): BuyOptions {
+  return {
+    stolen: offer.stolen,
+    defectAdd: defectAdd(state),
+    fakeMult: fakeMultiplier(state) * SELLER_TYPES[offer.seller].fakeMult,
+  }
+}

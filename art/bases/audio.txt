@@ -1,0 +1,24 @@
+# Formato: nome pt|assunto em inglês|preço R$|c/u/r|variação pt~extra en~multiplicador de preço;...
+Rádio relógio|bedside clock radio with a dark blank display window and two knobs|30|c|com alarme duplo~with two small bells on top~1.2;compacto~in a slim wedge shape~0.9;com toca-fitas~with a cassette door on the front~1.6
+Gravador microcassete|handheld micro-cassette recorder with a tiny speaker grille|40|c|com microfone externo~with a cabled clip microphone~1.3;para ditado~with a large slide switch~1.1;de bolso~pocket sized and thin~0.8
+Aparelho de som 3 em 1|stereo shelf system with radio, cassette deck and a turntable lid|120|u|com caixas grandes~with two big matching speaker boxes~1.4;compacto~compact cabinet with small speakers~0.8;com CD~with a top-loading CD tray~1.6
+Toca-discos|belt-drive turntable with a hinged dust cover|90|u|com tampa fumê~with a smoked plastic lid~1.2;em maleta~built into a suitcase-style case~1.1;profissional~with a heavy metal platter and long tonearm~2.2
+Caixa de som amplificada|powered desktop speaker with one round driver|45|c|para computador~small cube speaker~1.1;com subwoofer~with a bulky bass box~1.8;com alça~with a carry handle~1.3
+Amplificador estéreo|stereo amplifier with many knobs and sliders|140|u|com equalizador~with a row of equalizer sliders~1.4;de alta potência~with large heat-sink fins on the sides~1.8;pequeno~small compact cabinet~0.7
+Receiver|stereo receiver with a tuning dial window|180|u|com sintonizador digital~with a dark digital tuner window~1.3;de alta potência~wide cabinet with a big volume knob~1.9;com painel de madeira~with wood-grain side panels~1.5
+Deck de fita duplo|dual cassette deck with two tape doors|110|u|com gravação rápida~with high-speed dubbing buttons~1.2;com medidores~with two level-meter windows~1.4;compacto~slim half-height cabinet~0.8
+Mini system|tall micro hi-fi tower with a CD door and a cassette door|230|u|com três CDs~with a three-disc carousel~1.5;com equalizador~with a graphic equalizer bar~1.3;com caixas torre~with two tall tower speakers~1.7
+Rádio de ondas curtas|world-band portable radio with a telescopic antenna and tuning wheel|55|c|com bússola~with a small compass on the handle~1.2;de bolso~with a tiny pocket body~0.8;com alça de couro~with a leather carry strap~1.3
+Toca-fitas esportivo|rugged sports cassette player with a rubber body|50|c|à prova d'água~with sealed rubber flaps~1.3;com rádio~with a radio slider~1.3;com clipe~with a belt clip~0.9
+CD player esportivo|portable CD player with an anti-shock rubber ring|130|u|com bateria extra~with a clip-on battery pack~1.3;com controle no fio~with a remote on the cable~1.2;ultrafino~with an extra thin metal body~1.6
+Player de mini-disco|portable mini-disc player with a small slot and tiny buttons|280|u|gravador~with a record button and microphone jack~1.4;compacto~with a very small body~1.1;com controle remoto~with a wired remote~1.2
+Fone de ouvido grande|large over-ear headphones with a padded band|40|c|com controle de volume~with an inline volume knob~1.2;sem fio~with a charging transmitter base~2.5;de estúdio~with a thick coiled cable~2.0
+Fone de botão|tiny in-ear earbuds with a short cord|8|c|com clipe~with a cable clip~1.2;com estojo~with a small hard case~1.5;com controle~with an inline slider~1.3
+Microfone de mão|handheld dynamic microphone with a mesh head|35|c|com fio longo~with a long coiled cable~1.2;com chave~with a switch on the grip~1.1;profissional~with a heavy metal body~2.4
+Karaokê|karaoke player with two microphone jacks and a tape slot|90|u|com dois microfones~with two attached microphones~1.5;portátil~with a carry handle~0.9;com tela~with a small dark screen~1.8
+Rádio-gravador estéreo|boombox with two big speakers and a double cassette door|95|c|com equalizador~with a row of EQ sliders~1.3;com CD~with a top CD lid~1.8;gigante~extra wide with a huge handle~2.2
+Rádio de pilha|pocket transistor radio with a round speaker grille|18|c|com fone~with an earphone cable~1.2;com acabamento de madeira~with a wood-look front~1.3;com antena telescópica~with a long antenna~1.1
+Mesa de som|small mixing desk with rows of faders and knobs|260|u|de 4 canais~with four channel strips~1.0;de 8 canais~with eight channel strips~1.8;com efeitos~with a built-in effects panel~1.5
+Gravador de rolo|reel-to-reel tape recorder with two large spools|320|r|portátil~with a carry handle~0.8;com caixas~with matching side speakers~1.4;de estúdio~with a heavy metal chassis~2.0
+Rádio vitrola retrô|retro tabletop radio-phonograph in a wooden cabinet|200|u|com tampa~with a lift-up lid~1.1;de madeira escura~in a dark wood cabinet~1.3;compacto~in a smaller cabinet~0.8
+Caixas de som de estante|pair of bookshelf speakers with fabric grilles|70|c|com grade removível~with a removable front grille~1.2;de duas vias~with a visible tweeter and woofer~1.5;de madeira~in real wood boxes~1.8

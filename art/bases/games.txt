@@ -1,0 +1,21 @@
+Console de CD 32 bits|front-loading 32-bit disc console with a rounded gray body and two controller ports|290|u|com controle duplo~with two matching controllers~1.3;com cartão de memória~with a small memory card plugged in~1.1;compacto~in a smaller redesigned case~0.9
+Console 8 bits clone|knock-off 8-bit cartridge console with a toy-like case and cartridge slot|45|c|com pistola de luz~with a light gun plugged in~1.3;com 100 jogos~with a built-in game selector knob~1.2;com controle sem fio~with a wireless pad~1.4
+Console de cartucho 16 bits portátil|handheld 16-bit color console with a wide screen and a cartridge slot|240|u|com lupa~with a clip-on magnifier~1.1;com cabo link~with a link cable~1.2;com adaptador de tv~with a TV adapter~1.5
+Videogame de bolso|tiny pocket game with a small dark LCD and a cross-shaped pad|30|c|com relógio~with a clock button~1.1;de dois jogos~with a second button cluster~1.2;com chaveiro~with a keychain loop~0.8
+Mini game de bichinho virtual|egg-shaped virtual pet toy with three small buttons and a tiny screen|35|c|com corrente~with a ball chain~1.1;de dois bichinhos~with a second screen on the back~1.4;de cor translúcida~in a translucent shell~1.3
+Joystick arcade|arcade-style joystick with a ball top and big round buttons|45|c|com turbo~with a row of turbo switches~1.3;com seis botões~with six buttons~1.4;com fio longo~with a very long cable~1.1
+Controle sem fio|wireless game pad with an infrared emitter and a receiver dongle|40|c|com vibração~with rumble motors visible in the grip~1.5;de seis botões~with six face buttons~1.3;em formato de volante~shaped like a small steering wheel~1.6
+Volante para videogame|racing wheel with a clamp base and a pedal box|90|u|com câmbio~with a shifter lever~1.3;com pedais duplos~with two pedals~1.2;com vibração~with force motors in the base~1.6
+Pistola de luz|toy light gun with a long barrel and a cable|35|c|com coronha~with a shoulder stock~1.3;com pedal~with a foot pedal~1.2;dupla~as a matching pair~1.8
+Tapete de dança|floor dance mat with arrow pads and a plastic mat base|120|u|duplo~two mats side by side~1.8;dobrável~with a foldable seam~1.1;de metal~with a metal frame~1.6
+Máquina de fliperama de mesa|tabletop arcade cabinet with a tiny screen and joystick|220|u|com dois jogadores~with two joysticks~1.4;de madeira~with a wood body~1.2;com moedeiro~with a coin slot~1.3
+Fliperama de pé|upright arcade cabinet with a marquee area, control panel and coin door|900|r|de dois jogadores~with two control sets~1.3;de luta~with a six-button panel~1.1;compacto~in a mini cabinet~0.7
+Memory card|small game memory card with a gold contact edge|20|c|de alta capacidade~with a larger translucent shell~1.5;com chaveiro~with a keychain hole~1.1;de cor transparente~with a see-through case~1.3
+Caixa de cartuchos|stack of loose game cartridges with plain worn faces|40|c|variados~with mixed cartridge shapes~1.0;raros~with unusual wide cartridges~2.5;clone~with cheap gray cartridges~0.7
+Adaptador de cartucho|cartridge adapter converter block with two slots|30|c|duplo~with two slots~1.3;para jogos importados~with a wider slot~1.5;com chave~with a region switch~1.2
+Consolinho de TV com jogos embutidos|plug-and-play TV game stick with a box and two pads|50|c|com 50 jogos~with one pad~1.0;com dois controles~with two pads~1.4;com pistola~with a light gun~1.6
+Console de jogos de mesa eletrônico|electronic tabletop game console with a segmented display|65|c|de corrida~with a toy car dashboard~1.2;de futebol~with a mini field layout~1.2;de tiro~with a gun dock~1.3
+Cabo de vídeo para console|bundle of console AV cables with colored plugs|10|c|com adaptador RF~with an RF switch box~1.5;com saída S-vídeo~with an S-video plug~1.6;longo~with extra long coiled cables~1.2
+Fonte de console|console power adapter with a heavy brick and cable|15|c|universal~with a voltage selector~1.4;compacta~with a smaller brick~0.9;com cabo duplo~with two output leads~1.2
+Capa de console|hard travel case for a console with foam inserts|40|c|com alça~with a shoulder strap~1.2;para portátil~for a handheld console~0.8;com divisórias~with cartridge slots~1.3
+Cartucho de simulador de voo|large cartridge with a ribbed top and a plain face|60|c|com bateria~with a battery compartment~1.3;transparente~in a translucent shell~1.5;de tamanho duplo~in a double-size shell~1.6

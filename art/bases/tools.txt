@@ -1,0 +1,18 @@
+Multímetro digital|handheld digital multimeter with a rotary dial and test leads|55|c|analógico~with a needle meter window~0.9;com garras~with clip leads~1.2;profissional~with a rubber holster~2.0
+Ferro de solda|pen soldering iron with a stand and a coiled wire holder|25|c|de 60 watts~with a larger handle~1.3;com ponta fina~with a thin tip~1.1;com suporte~with a spring holder~1.1
+Estação de solda|temperature-controlled soldering station with a base and a dial|130|u|com ventilador~with a hot air handle~1.8;digital~with a blank display~1.5;básica~with a small base~0.7
+Osciloscópio|bench oscilloscope with a round screen and rows of knobs|480|r|de dois canais~with two input jacks~1.3;portátil~with a handle~0.9;digital~with a flat screen~1.8
+Fonte de bancada|bench power supply with two knobs and meter windows|180|u|dupla~with two output sections~1.6;simples~with one output~0.8;com display~with blank displays~1.4
+Gerador de funções|function generator with a big dial and a row of switches|220|u|portátil~in a handheld case~0.8;de bancada~in a wide case~1.0;com contador~with a counter window~1.4
+Alicate amperímetro|clamp meter with hinged jaws and a dial|70|c|digital~with a blank display~1.3;analógico~with a needle window~1.0;compacto~in a small body~0.8
+Detector de metais|metal detector with a long shaft, a round coil and a control box|180|u|com fone~with a headphone cable~1.2;de praia~with a waterproof coil~1.4;compacto~with a short shaft~0.8
+Furadeira elétrica|corded power drill with a pistol grip and a chuck|90|c|de impacto~with a big chuck and rubber grip~1.3;a bateria~with a battery pack~1.8;com maleta~with a hard case~1.2
+Parafusadeira elétrica|cordless screwdriver with a pistol grip and a charge base|75|c|com duas baterias~with two battery packs~1.3;compacta~with a short body~0.8;com luz~with a lamp ring~1.2
+Serra tico-tico|jig saw with a thin blade and a trigger handle|110|u|com laser~with a small light window~1.3;pendular~with an orbit knob~1.4;compacta~with a small body~0.8
+Lixadeira orbital|orbital sander with a flat round pad and a dust box|95|c|com coletor~with a dust bag~1.2;de cinta~with a belt~1.3;compacta~with a small pad~0.8
+Aspirador de pó portátil|handheld vacuum with a nozzle, a dust cup and a pistol grip|60|c|com bateria~with a rechargeable base~1.4;de carro~with a long coiled cord~0.9;com escova~with a rotating brush~1.3
+Soprador térmico|heat gun with a long nozzle and a trigger handle|55|c|com regulagem~with a dial~1.3;com bicos~with a set of nozzles~1.4;compacto~with a small body~0.8
+Medidor de distância|ultrasonic distance meter with a handle and a blank display|90|u|a laser~with a small laser window~1.6;de mão~with a rubber grip~1.0;com tripé~with a mini tripod~1.3
+Termômetro infravermelho|infrared thermometer gun with a trigger and a dark window|140|u|com ponteiro laser~with a pointer beam window~1.3;de bolso~with a small body~0.8;industrial~with a rubber boot~1.7
+Rádio de obra|construction site radio with a metal cage and a rubber base|150|u|à prova d'água~with sealed rubber flaps~1.3;com carregador~with a charger port~1.2;com luz~with a lamp panel~1.3
+Lanterna de mão|heavy handheld flashlight with a ribbed barrel and a switch|30|c|de acampamento~with a big round head~1.2;de alta potência~with a larger reflector~1.5;recarregável~with a charge plug~1.4

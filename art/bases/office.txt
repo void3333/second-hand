@@ -1,0 +1,20 @@
+Calculadora de mesa|desktop calculator with a blank dark display strip and rubber keys|25|c|com impressora~with a paper roll~1.6;científica~with extra function keys~1.4;solar~with a solar panel strip~1.1
+Calculadora de bolso|pocket calculator with a small display window and tiny buttons|10|c|com tampa~with a sliding cover~1.2;científica~with extra function keys~1.5;de cor translúcida~in a see-through case~1.2
+Agenda eletrônica|electronic organizer with a flip lid, a small screen and many tiny keys|80|u|com teclado grande~with larger keys~1.3;com cartão~with a card slot~1.2;de bolso~in a slim pocket body~0.8
+Tradutor eletrônico|pocket electronic translator with a small screen and a QWERTY block|110|u|com voz~with a speaker grille~1.5;compacto~in a small clam shell~0.8;com tampa de couro~with a leather folder cover~1.2
+Máquina de escrever elétrica|electric typewriter with a paper roller and a typebar basket|140|u|com visor~with a small correction window~1.4;portátil~with a carry case~1.0;com memória~with a tiny memory panel~1.7
+Máquina de escrever manual|manual typewriter with round keys, a carriage lever and a ribbon spool|90|u|portátil~in a small case~0.9;de metal~in a dark metal body~1.3;de cor creme~in a cream body~1.1
+Copiadora pequena|small desktop copier with a lid and a paper tray|320|u|com alimentador~with a feeder on top~1.4;de cor~with a color toner door~1.8;portátil~with a handle~0.8
+Fragmentadora de papel|paper shredder with a slot on top and a bin|65|c|de mesa~in a small bin size~0.8;de corte cruzado~with a bigger motor body~1.5;com cesto grande~with a large bin~1.3
+Encadernadora|binding machine with a comb punch and a lever|75|c|térmica~with a heating strip~1.5;manual~with a big lever~1.0;de espiral~with a spiral feed~1.2
+Plastificadora|small thermal laminator with a wide slot and a power cord|70|c|de A3~with an extra wide slot~1.6;com cortador~with a cutter bar~1.2;compacta~with a narrow slot~0.8
+Relógio de ponto|time clock punch machine with a card slot and a dark window|130|u|de parede~with a wall plate~1.0;com impressão~with a printer slot~1.5;com bateria~with a battery box~1.2
+Caixa registradora|cash register with a pull drawer, a number keypad and a blank display|260|u|com impressora~with a paper roll~1.4;de gaveta dupla~with two drawers~1.6;de teclado grande~with a big key grid~1.2
+Leitor de código de barras|handheld barcode scanner with a cable and a red window|90|u|com base~with a stand~1.2;sem fio~with a battery base~1.8;de caneta~in a pen shape~0.8
+Etiquetadora|tape printer with a keyboard, a tape slot and a cut lever|55|c|portátil~in a pocket body~0.9;com impressão dupla~with two tape slots~1.5;de mesa~in a big desk body~1.3
+Telefone para escritório|multi-line office phone with many lamp buttons|90|c|com viva-voz~with a speaker button~1.3;com visor~with a blank display~1.4;de parede~wall mounted~1.1
+Projetor de apresentação|LCD projector with a big lens, a vent and a handle|700|r|de alta luminosidade~with a bigger lens~1.4;portátil~with a smaller body~0.9;com controle~with a remote pointer~1.2
+Ventilador de escritório|small desk fan with a cage and a clip stand|20|c|com pinça~with a clamp base~1.1;oscilante~with a swivel base~1.2;com luz~with a lamp head~1.4
+Lâmpada de mesa|articulated desk lamp with a metal shade|30|c|de braço duplo~with a double arm~1.3;com lupa~with a magnifier ring~1.6;fluorescente~with a tube head~1.2
+Quadro eletrônico|electronic whiteboard with a frame and a pen tray|240|u|com impressora~with a paper roll slot~1.8;portátil~with fold-out legs~0.9;de duas faces~with a flip frame~1.3
+Aparelho de ponto eletrônico|biometric style fingerprint reader box with a glass window|300|r|com teclado~with a number pad~1.3;de parede~with a wall bracket~1.0;com bateria~with a battery box~1.2

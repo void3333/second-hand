@@ -1,0 +1,18 @@
+Teclado eletrônico|electronic keyboard with piano keys, rows of buttons and a speaker panel|180|u|com 61 teclas~with a long keyboard~1.3;com sequenciador~with a small sequencer panel~1.4;compacto~with fewer keys~0.7
+Teclado sintetizador|analog-style synthesizer with knobs and sliders above the keys|520|r|com pitch bend~with a wheel on the left~1.2;com 76 teclas~with a long keyboard~1.4;modular~with patch cables hanging~1.8
+Piano digital|upright digital piano with a flat top and a music stand|600|r|com pedais~with three pedals~1.2;com banco~with a matching bench~1.3;portátil~with a slim case~0.8
+Caixa de ritmos|drum machine with square pads and a row of small knobs|160|u|com pads grandes~with large pads~1.2;com sequenciador~with a step bar~1.4;compacta~with a small body~0.8
+Amplificador de guitarra|guitar combo amplifier with a woven grille and a row of knobs|160|u|com reverb~with a spring tank panel~1.3;de 100 watts~in a bigger cabinet~1.7;pequeno~in a practice size~0.6
+Pedal de efeito|guitar effects pedal with a sturdy box and a stomp switch|65|c|de distorção~with a big knob~1.2;de delay~with a time knob~1.4;multiefeitos~with several switches~2.0
+Afinador eletrônico|clip-on guitar tuner with a blank small meter and a jack|30|c|de pedal~in a floor pedal box~1.5;com microfone~with a built-in microphone~1.1;de relógio~with a wristband~0.9
+Violão eletroacústico|acoustic guitar with a pickup and a jack|220|u|com cutaway~with a cut body corner~1.3;com tampa de madeira~with a bright wood top~1.1;de nylon~with a classical neck~1.0
+Guitarra elétrica|solid body electric guitar with a bridge and three knobs|350|u|com ponte flutuante~with a floating bridge~1.4;de dois captadores~with two pickups~1.0;de cor metálica~in a metal finish~1.2
+Baixo elétrico|four-string electric bass with a long neck|340|u|de cinco cordas~with five strings~1.3;com braço sem trastes~with a smooth neck~1.2;ativo~with a battery cover~1.4
+Bateria eletrônica|electronic drum kit with round pads and a small module|580|r|com pedais~with a kick pad~1.3;compacta~with fewer pads~0.7;com banco~with a stool~1.2
+Microfone de estúdio|studio condenser microphone with a mesh head and a shock mount|140|u|com pedestal~with a floor stand~1.3;com filtro pop~with a nylon screen~1.2;de mesa~with a desk stand~0.9
+Interface de áudio|desktop audio interface with knobs and combo jacks|160|u|de oito entradas~with eight inputs~1.8;portátil~in a small box~0.8;com fonte~with a power brick~1.2
+Gravador de quatro pistas|four-track tape recorder with faders and a cassette door|280|u|com mixer~with a larger mixer strip~1.3;portátil~with a smaller body~0.8;com efeitos~with an effects section~1.4
+Metrônomo|wind-up pyramid metronome with a swinging arm|20|c|eletrônico~with a small speaker box~1.2;de bolso~with a small body~0.8;com luz~with a lamp~1.1
+Cabo de guitarra|coiled guitar instrument cable with metal plugs|15|c|longo~with a very long cable~1.3;com ângulo~with right angle plugs~1.1;blindado~with a thick sleeve~1.4
+Harmônica|metal mouth organ with a row of holes|12|c|cromática~with a slide button~1.8;grande~in a long body~1.3;com estojo~with a small hard case~1.2
+Flauta doce elétrica|plastic recorder flute with a small pickup|20|c|de metal~in a metal body~1.5;com microfone~with a built-in mic~1.3;dupla~with two pipes~1.4

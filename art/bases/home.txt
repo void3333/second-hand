@@ -1,0 +1,22 @@
+Ventilador de coluna|tall pedestal fan with a round guard and a tilt head|55|c|oscilante~with a swivel base~1.2;de teto~hanging from a ceiling mount~1.6;com controle~with a wall remote box~1.4
+Ventilador de mesa|desk fan with a round cage and a stand base|30|c|de metal~with a metal cage and blades~1.4;oscilante~with a swivel knob~1.2;pequeno~in a small size~0.7
+Aquecedor elétrico|electric space heater with a red grille and a cord|50|c|de óleo~with fins like a radiator~1.8;de cerâmica~with a small ceramic housing~1.4;com ventilador~with a front fan grille~1.3
+Ar-condicionado de janela|window air conditioner with a front grille and a vent|550|r|de 7500 BTU~in a smaller case~0.8;com controle remoto~with a flat remote beside it~1.3;de 12000 BTU~in a big boxy case~1.5
+Geladeira pequena|small bar fridge with a handle and a rounded door|320|u|com frigobar~with a small freezer door~1.3;de coluna dupla~with two doors~1.6;de cor creme~in cream paint~1.0
+Liquidificador|blender with a glass jar and a motor base|45|c|de aço~with a metal jar~1.3;com duas velocidades~with a speed knob~1.1;pequeno~with a small jar~0.8
+Batedeira|stand mixer with two beaters and a bowl|70|c|com tigela grande~with a big steel bowl~1.4;de mão~in a handheld form~0.6;com tampa~with a lid~1.1
+Sanduicheira|sandwich maker with a hinged top and a handle|40|c|dupla~with two plates~1.4;com grelha~with ribbed plates~1.2;compacta~with a small body~0.8
+Cafeteira elétrica|coffee maker with a glass pot and a filter basket|45|c|de espresso~with a small steam wand~1.8;de 30 xícaras~with a bigger pot~1.5;com timer~with a dial timer~1.3
+Torradeira|two-slice toaster with a lever and a crumb tray|35|c|de quatro fatias~with four slots~1.6;com visor~with a small window~1.3;pequena~in a small size~0.8
+Ferro elétrico|steam iron with a clear water tank and a cord|40|c|a vapor~with a steam burst button~1.4;de viagem~in a small travel body~0.7;com spray~with a spray nozzle~1.2
+Ferro de passar a seco|dry iron with a heavy metal sole and a plain handle|25|c|de metal~in dull steel~1.1;com regulador~with a dial~1.1;com cabo longo~with a long cord~1.0
+Panela elétrica de arroz|electric rice cooker with a lid and a handle|50|c|de 10 xícaras~in a big size~1.5;com timer~with a dial~1.3;pequena~in a mini size~0.7
+Secador de cabelo|hair dryer with a pistol grip and a nozzle|30|c|de viagem~in a foldable form~0.9;profissional~with a long barrel~1.6;com difusor~with a diffuser cone~1.3
+Máquina de costura|sewing machine with a hand wheel and a needle arm|180|u|portátil~with a handle~0.9;elétrica~with a foot pedal~1.4;com bordado~with a decorative dial~1.6
+Aspirador de pó|upright vacuum cleaner with a handle and a bag|85|c|com saco lavável~with a cloth bag~1.1;de trenó~in a canister form~1.2;com escova elétrica~with a rolling brush~1.5
+Enceradeira|floor polisher with a round pad and a long handle|90|u|com dois discos~with twin pads~1.5;de baixa altura~with a low body~1.1;com cabo longo~with a long cord~1.0
+Relógio despertador|alarm clock with two bells and a blank round dial face|20|c|digital~with a blank rectangular window~1.2;com rádio~with a small speaker~1.3;com luz~with a lamp button~1.1
+Televisor de cozinha|small kitchen TV with a swivel arm and handle|110|u|com rádio~with a dial~1.2;de parede~with a wall bracket~1.0;com tela colorida~with a tiny color tube~1.4
+Máquina de lavar roupa|top-loading washing machine with a round lid and a control panel|400|u|com centrífuga~with a spin dial~1.3;de duas cubas~with twin tubs~1.1;compacta~in a small size~0.8
+Forno elétrico|countertop electric oven with a glass door and two dials|130|u|com grill~with a visible heating bar~1.3;de 30 litros~in a big size~1.4;pequeno~with a small door~0.8
+Micro-ondas|microwave oven with a window, a turntable and a mechanical dial|240|u|com grill~with a heating bar~1.3;digital~with a blank display~1.4;pequeno~in a small size~0.8

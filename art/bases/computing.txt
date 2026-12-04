@@ -1,0 +1,28 @@
+Monitor de computador monocromático|monochrome computer monitor with a green tinted glass and a swivel base|90|c|âmbar~with amber tinted glass~1.0;de 12 polegadas~with a larger twelve inch tube~1.2;com ajuste de brilho~with a front brightness slider~1.1
+Teclado de computador ergonômico|split ergonomic keyboard with a wrist rest|60|u|com apoio de pulso~with a wide wrist pad~1.2;com fio espiral~with a coiled cable~1.0;sem fio~with an infrared receiver~1.7
+Mouse óptico|early optical mouse with a flat base and a red lens window|35|c|com três botões~with three buttons~1.2;com roda~with a scroll wheel~1.5;sem fio~with an infrared dongle~1.8
+Trackball|desktop trackball with a big ball and two buttons|45|c|com quatro botões~with four buttons~1.3;para canhotos~mirrored layout~1.0;sem fio~with an infrared emitter~1.6
+Joystick para computador|desktop flight stick with a base and a throttle lever|40|c|com manete~with a separate throttle~1.6;com gatilho~with a trigger and hat switch~1.3;com ventosas~with suction cups~1.1
+Mesa digitalizadora|drawing tablet with a stylus on a cord|110|u|grande~with a large working area~1.8;com caneta sem fio~with a cordless stylus~1.5;compacta~with a small working area~0.7
+Scanner de mão|handheld scanner with a thin slot and a cable|90|u|colorido~with a tinted window~1.5;com guia~with a plastic guide rail~1.1;com interface paralela~with a thick parallel cable~1.0
+Scanner de mesa|flatbed scanner with a hinged lid and a visible light bar|180|u|com adaptador de slides~with a lid light panel~1.4;rápido~with a bulky motor housing~1.3;compacto~with a slim case~0.9
+Impressora matricial|dot matrix printer with a wide carriage and tractor feed paper|140|c|de 24 agulhas~with a bigger print head~1.3;com carro largo~with an extra-wide carriage~1.6;com alimentador de folhas~with a sheet feeder~1.3
+Impressora a laser|desktop laser printer with a front paper tray and a toner door|420|u|com bandeja dupla~with two paper trays~1.4;de rede~with a network card slot~1.5;compacta~with a small body~0.8
+Impressora colorida|desktop color inkjet printer with a fold-out paper support|240|u|fotográfica~with a photo tray~1.5;com scanner~with a flatbed top~1.8;portátil~in a slim case~0.9
+Disco rígido externo|external hard drive box with a fan grille and a thick cable|160|u|de 4 GB~with a larger case~1.0;com ventilador~with a front fan grille~1.2;de gaveta~with a removable tray~1.3
+Unidade de disquete externa|external floppy disk drive box with a slot and eject button|55|c|de dois discos~with two floppy slots~1.5;compacta~in a slim case~0.9;com alça~with a small handle~1.0
+Unidade de disco removível|external removable cartridge disk drive with a wide slot and a small cartridge|130|u|de 250 MB~with a bigger cartridge slot~1.3;com SCSI~with a SCSI connector~1.2;com cabo paralelo~with a parallel cable~1.0
+Gravador de CD|external CD burner with a tray and a fan vent|420|r|de alta velocidade~with a fast vent slot~1.3;com SCSI~with a SCSI cable stub~1.2;compacto~in a small slim case~0.9
+Placa de som|computer sound card with an edge connector and a row of jacks|60|c|com conector de joystick~with a game port~1.1;com chip grande~with a large chip~1.3;de alta fidelidade~with gold plated jacks~1.5
+Placa de vídeo|computer graphics card with a large heat sink and a metal bracket|140|u|com dissipador~with a big heat sink fan~1.4;com memória extra~with extra memory chip rows~1.3;de aceleração 3D~with a second processor chip~1.8
+Placa de modem interna|internal modem card with two phone jacks and a metal bracket|50|c|de 33.6K~with a small chip cluster~1.0;com fax~with a second phone jack~1.1;de alta velocidade~with a larger chip~1.3
+Placa-mãe|computer motherboard with rows of slots and a large socket|180|u|com soquete duplo~with two processor sockets~1.8;com slots extras~with extra expansion slots~1.2;compacta~in a small board format~0.8
+Processador|ceramic processor chip with gold pins and a metal heat spreader|220|u|com cooler~with a fan and clip attached~1.3;em cartucho~in a slot cartridge shell~1.5;de alta frequência~with a larger heat sink~1.8
+Memória RAM|stick memory module with chips on both sides and a gold edge|40|c|de 32 MB~with eight chips~1.0;de 64 MB~with sixteen chips~1.8;de 128 MB~with a dense chip row~3.0
+Gabinete de computador|computer tower case with front bays and a power button|110|c|mini torre~in a small tower~0.8;torre média~in a mid tower~1.0;torre grande~in a full tower~1.5
+Fonte de computador|computer power supply box with a fan and a bundle of cables|55|c|de 300 watts~with a bigger fan~1.3;com chave~with a rear switch~1.0;silenciosa~with a large quiet fan~1.4
+Estabilizador de tensão|desktop voltage stabilizer with outlets and an indicator window|45|c|de 1000 VA~with a bigger body~1.5;com filtro de linha~with a surge panel~1.2;para monitor~in a compact body~0.8
+No-break|small battery backup unit with a front panel and a power cable|120|u|de 600 VA~with a larger body~1.3;com bateria extra~with an external battery~1.6;compacto~in a slim body~0.8
+Filtro de linha|power strip with several outlets and a switch|12|c|com seis tomadas~with six outlets~1.3;com fusível~with a reset button~1.2;com cabo longo~with a very long cable~1.1
+Notebook com tela colorida|laptop with a color screen and a trackpad|1100|r|com leitor de CD~with a front CD slot~1.3;com bateria extra~with an extra slim battery~1.1;ultrafino~with a thin body~1.5
+Computador portátil de bolso|palm-size organizer computer with a stylus slot and a tiny screen|320|u|com caneta~with a stylus on a string~1.1;com teclado~with a thumb keyboard~1.3;com base~with a docking cradle~1.2

@@ -9,7 +9,12 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "slice": "node scripts/slice-sheet.mjs"
+    "slice": "node scripts/slice-sheet.mjs",
+    "art": "node tools/art-board/server.mjs",
+    "art:build": "node art/build-catalog.mjs",
+    "art:export": "node scripts/export-items.mjs",
+    "slice:assets": "node scripts/slice-assets.mjs",
+    "art:assets": "node art/build-assets.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

@@ -1,0 +1,486 @@
+import { create } from 'zustand'
+import {
+  answerAsk,
+  buyItem,
+  categoriesFor,
+  buyOptionsFor,
+  buyUpgrade,
+  canBuyout,
+  checkEnding,
+  completeGoals,
+  counterOffer,
+  createInitialState,
+  deliverOrder,
+  endDay,
+  generateBuyers,
+  inspectItem,
+  makeSellerQueue,
+  moveTo,
+  openNegotiation,
+  repairDays,
+  scavenge,
+  sellItem,
+  scrapItem,
+  scrapValue,
+  startRepair,
+  traffic,
+  upgradeById,
+  PREMISES,
+  BUYOUT_COST,
+} from '../sim'
+import type {
+  Buyer,
+  EndingId,
+  Finding,
+  GameState,
+  ItemDef,
+  Negotiation,
+  PremisesId,
+  Result,
+  SellerOffer,
+} from '../sim'
+import { ITEMS, itemById } from './catalog'
+import { clearSave, loadSave, writeSave } from './save'
+import { ERROR_TEXT, FINDING_TEXT, money, nameOf, noteText } from './texts'
+import { TUTORIAL } from './tutorial'
+
+
+const MAX_LOG = 40
+const REPAIR_COST_RATIO = 0.25
+
+export function repairCost(def: ItemDef): number {
+  return Math.round(def.basePrice * REPAIR_COST_RATIO)
+}
+
+export interface LogEntry {
+  readonly id: number
+  readonly text: string
+}
+
+export type Screen = 'title' | 'playing' | 'ended'
+export type Modal = 'shop' | 'night' | 'news' | null
+
+export interface GameStore {
+  readonly screen: Screen
+  readonly hasSave: boolean
+  readonly game: GameState
+  /** Sellers waiting today. The first one is at the counter. */
+  readonly sellers: readonly SellerOffer[]
+  readonly negotiation: Negotiation | null
+  readonly buyers: readonly Buyer[]
+  /** Pending counter-bids from buyers (by buyer id). */
+  readonly bids: Readonly<Record<string, number>>
+  readonly findings: Readonly<Record<string, Finding>>
+  readonly log: readonly LogEntry[]
+  /** The morning report. */
+  readonly news: readonly string[]
+  readonly modal: Modal
+  readonly nightDone: boolean
+  readonly ending: EndingId | null
+  readonly tutorialStep: number
+  readonly tutorialOn: boolean
+
+  newGame: () => void
+  continueGame: () => void
+  toTitle: () => void
+  acceptOffer: () => void
+  counter: (price: number) => void
+  declineOffer: () => void
+  askBuyer: (buyerId: string, price: number) => void
+  acceptBid: (buyerId: string) => void
+  refuseBid: (buyerId: string) => void
+  deliver: (orderId: string, uid: string) => void
+  repair: (uid: string) => void
+  scrap: (uid: string) => void
+  inspect: (uid: string) => void
+  nextDay: () => void
+  buyUpgrade: (id: string) => void
+  moveTo: (id: PremisesId) => void
+  scavenge: (spotId: string) => void
+  buyout: () => void
+  setModal: (modal: Modal) => void
+  tutorialNext: () => void
+  tutorialSkip: () => void
+}
+
+let nextLogId = 1
+function addLog(log: readonly LogEntry[], ...texts: string[]): readonly LogEntry[] {
+  const fresh = texts.map((text) => ({ id: nextLogId++, text })).reverse()
+  return [...fresh, ...log].slice(0, MAX_LOG)
+}
+
+const allowedCategories = (game: GameState) => categoriesFor(game.premises)
+
+/** Rolls the day's sellers (and opens the first negotiation) and buyers. */
+function dayCrowd(game: GameState, tutorialFirstDay: boolean) {
+  const t = traffic(game)
+  const queue = makeSellerQueue(game, ITEMS, t.sellers)
+  // Day 1 is gentle: honest sellers only, so the tutorial never starts with a trap.
+  const offers = tutorialFirstDay
+    ? queue.offers.map((o) => ({ ...o, seller: 'honest' as const, stolen: false, clue: null }))
+    : queue.offers
+  let g: GameState = { ...game, rngState: queue.rngState }
+  const first = offers[0]
+  let negotiation: Negotiation | null = null
+  if (first) {
+    const opened = openNegotiation(g.rngState, first)
+    negotiation = opened.negotiation
+    g = { ...g, rngState: opened.rngState }
+  }
+  const arrivals = generateBuyers(g, (id) => itemById(id), t.buyers)
+  g = { ...g, rngState: arrivals.rngState }
+  return { game: g, sellers: offers, negotiation, buyers: arrivals.buyers }
+}
+
+function fresh(): Pick<
+  GameStore,
+  'game' | 'sellers' | 'negotiation' | 'buyers' | 'bids' | 'findings' | 'log' | 'news' | 'modal' | 'nightDone' | 'ending' | 'tutorialStep' | 'tutorialOn'
+> {
+  const crowd = dayCrowd(createInitialState(Date.now() >>> 0), true)
+  return {
+    game: crowd.game,
+    sellers: crowd.sellers,
+    negotiation: crowd.negotiation,
+    buyers: crowd.buyers,
+    bids: {},
+    findings: {},
+    log: addLog([], 'Setembro de 1999. A garagem do Tio Zé é sua. Boa sorte!'),
+    news: [],
+    modal: null,
+    nightDone: false,
+    ending: null,
+    tutorialStep: 0,
+    tutorialOn: true,
+  }
+}
+
+export const useGameStore = create<GameStore>()((set, get) => {
+  /** Sets state, then advances the tutorial while its current step is satisfied. */
+  function put(partial: Partial<GameStore>): void {
+    set(partial)
+    let { tutorialStep, tutorialOn, game, findings } = get()
+    while (tutorialOn) {
+      const step = TUTORIAL[tutorialStep]
+      if (!step || !step.done || !step.done(game, Object.keys(findings).length)) break
+      tutorialStep += 1
+    }
+    if (tutorialStep !== get().tutorialStep) set({ tutorialStep })
+  }
+
+  /** Goals + instant endings after any action that changes the game state. */
+  function settle(game: GameState, extra: Partial<GameStore> = {}): void {
+    const goals = completeGoals(game)
+    const ending = checkEnding(goals.state, (id) => itemById(id))
+    const logs = goals.done.map((g) => `Meta cumprida: ${g.name}! ${g.rewardMoney > 0 ? `+${money(g.rewardMoney)}` : ''}`.trim())
+    const log = logs.length > 0 ? addLog(extra.log ?? get().log, ...logs) : (extra.log ?? get().log)
+    if (ending) return finish(goals.state, ending, { ...extra, log })
+    put({ ...extra, game: goals.state, log })
+  }
+
+  function finish(game: GameState, ending: EndingId, extra: Partial<GameStore> = {}): void {
+    clearSave()
+    set({ ...extra, game, ending, screen: 'ended', modal: null, hasSave: false })
+  }
+
+  function apply(result: Result, onOk: (game: GameState) => void): void {
+    if (!result.ok) {
+      set({ log: addLog(get().log, ERROR_TEXT[result.error]) })
+      return
+    }
+    onOk(result.state)
+  }
+
+  /** The seller at the counter is done: bring the next one. */
+  function nextSeller(game: GameState, sellers: readonly SellerOffer[]) {
+    const rest = sellers.slice(1)
+    const next = rest[0]
+    if (!next) return { game, sellers: rest, negotiation: null }
+    const opened = openNegotiation(game.rngState, next)
+    return { game: { ...game, rngState: opened.rngState }, sellers: rest, negotiation: opened.negotiation }
+  }
+
+  function completePurchase(price: number, prefix: string): void {
+    const { game, sellers, log } = get()
+    const offer = sellers[0]
+    if (!offer) return
+    apply(buyItem(game, offer.def, price, buyOptionsFor(game, offer)), (bought) => {
+      const next = nextSeller(bought, sellers)
+      settle(next.game, {
+        sellers: next.sellers,
+        negotiation: next.negotiation,
+        log: addLog(log, `${prefix}${offer.def.name} por ${money(price)}.`),
+      })
+    })
+  }
+
+  function sellUnit(buyerId: string, price: number): void {
+    const { game, buyers, bids, findings, log } = get()
+    const buyer = buyers.find((b) => b.id === buyerId)
+    if (!buyer) return
+    const uid = buyer.stockUid
+    const name = nameOf(game.stock.find((s) => s.uid === uid)?.defId ?? '')
+    apply(sellItem(game, uid, price), (sold) => {
+      const gone = new Set(buyers.filter((b) => b.stockUid === uid).map((b) => b.id))
+      settle(sold, {
+        buyers: buyers.filter((b) => !gone.has(b.id)),
+        bids: Object.fromEntries(Object.entries(bids).filter(([id]) => !gone.has(id))),
+        findings: Object.fromEntries(Object.entries(findings).filter(([k]) => k !== uid)),
+        log: addLog(log, `Você vendeu ${name} por ${money(price)}.`),
+      })
+    })
+  }
+
+  const saved = loadSave()
+
+  return {
+    ...fresh(),
+    screen: 'title',
+    hasSave: saved !== null,
+
+    newGame: () => {
+      clearSave()
+      set({ ...fresh(), screen: 'playing', hasSave: false })
+    },
+
+    continueGame: () => {
+      const s = loadSave()
+      if (!s) return
+      set({ ...s, screen: 'playing', hasSave: true })
+    },
+
+    toTitle: () => set({ screen: 'title', hasSave: loadSave() !== null, modal: null }),
+
+    acceptOffer: () => {
+      const neg = get().negotiation
+      if (neg) completePurchase(neg.ask, 'Você comprou ')
+    },
+
+    counter: (price) => {
+      const { negotiation, sellers, game, log } = get()
+      const offer = sellers[0]
+      if (!offer || !negotiation) return
+      const outcome = counterOffer(negotiation, price)
+      if (outcome.kind === 'accepted') {
+        completePurchase(outcome.price, 'Fechou! Você comprou ')
+      } else if (outcome.kind === 'countered') {
+        set({
+          negotiation: outcome.negotiation,
+          log: addLog(log, `Você propôs ${money(price)}. O vendedor baixou para ${money(outcome.negotiation.ask)}.`),
+        })
+      } else {
+        const next = nextSeller(game, sellers)
+        put({
+          game: next.game,
+          sellers: next.sellers,
+          negotiation: next.negotiation,
+          log: addLog(log, `Você propôs ${money(price)}. O vendedor foi embora irritado.`),
+        })
+      }
+    },
+
+    declineOffer: () => {
+      const { sellers, game, log } = get()
+      const offer = sellers[0]
+      if (!offer) return
+      const next = nextSeller(game, sellers)
+      put({
+        game: next.game,
+        sellers: next.sellers,
+        negotiation: next.negotiation,
+        log: addLog(log, `Você recusou: ${offer.def.name}.`),
+      })
+    },
+
+    askBuyer: (buyerId, price) => {
+      const { buyers, bids, log } = get()
+      const buyer = buyers.find((b) => b.id === buyerId)
+      if (!buyer) return
+      const outcome = answerAsk(buyer, price)
+      if (outcome.kind === 'buy') {
+        sellUnit(buyerId, outcome.price)
+      } else if (outcome.kind === 'counter') {
+        set({
+          buyers: buyers.map((b) => (b.id === buyerId ? outcome.buyer : b)),
+          bids: { ...bids, [buyerId]: outcome.bid },
+          log: addLog(log, `O cliente achou caro e ofereceu ${money(outcome.bid)}.`),
+        })
+      } else {
+        set({
+          buyers: buyers.filter((b) => b.id !== buyerId),
+          bids: Object.fromEntries(Object.entries(bids).filter(([id]) => id !== buyerId)),
+          log: addLog(log, `Você pediu ${money(price)}. O cliente achou caro e foi embora.`),
+        })
+      }
+    },
+
+    acceptBid: (buyerId) => {
+      const bid = get().bids[buyerId]
+      if (bid !== undefined) sellUnit(buyerId, bid)
+    },
+
+    refuseBid: (buyerId) => {
+      const { buyers, bids, log } = get()
+      set({
+        buyers: buyers.filter((b) => b.id !== buyerId),
+        bids: Object.fromEntries(Object.entries(bids).filter(([id]) => id !== buyerId)),
+        log: addLog(log, 'Você recusou a oferta do cliente. Ele foi embora.'),
+      })
+    },
+
+    deliver: (orderId, uid) => {
+      const { game, findings, log } = get()
+      const order = game.orders.find((o) => o.id === orderId)
+      apply(deliverOrder(game, orderId, uid), (next) => {
+        const delivered = next.orders.length < game.orders.length
+        settle(next, {
+          findings: delivered ? Object.fromEntries(Object.entries(findings).filter(([k]) => k !== uid)) : findings,
+          buyers: get().buyers.filter((b) => b.stockUid !== uid || !delivered),
+          log: addLog(
+            log,
+            delivered
+              ? `Encomenda entregue: ${nameOf(order?.defId ?? '')} por ${money(order?.price ?? 0)}.`
+              : 'O cliente recusou o aparelho: ele tem problema. Sua reputação caiu.',
+          ),
+        })
+      })
+    },
+
+    repair: (uid) => {
+      const { game, log } = get()
+      const item = game.stock.find((s) => s.uid === uid)
+      const def = item && itemById(item.defId)
+      if (!item || !def) return set({ log: addLog(log, ERROR_TEXT.ITEM_NOT_FOUND) })
+      const cost = repairCost(def)
+      const days = repairDays(game)
+      apply(startRepair(game, uid, cost, days), (next) =>
+        settle(next, { log: addLog(log, `Reparo de ${def.name} iniciado: ${money(cost)}, ${days} dia(s).`) }),
+      )
+    },
+
+    scrap: (uid) => {
+      const { game, buyers, bids, log } = get()
+      const item = game.stock.find((s) => s.uid === uid)
+      const def = item && itemById(item.defId)
+      if (!item || !def) return set({ log: addLog(log, ERROR_TEXT.ITEM_NOT_FOUND) })
+      const refund = scrapValue(def)
+      apply(scrapItem(game, uid, refund), (next) => {
+        const gone = new Set(buyers.filter((b) => b.stockUid === uid).map((b) => b.id))
+        settle(next, {
+          buyers: buyers.filter((b) => !gone.has(b.id)),
+          bids: Object.fromEntries(Object.entries(bids).filter(([id]) => !gone.has(id))),
+          log: addLog(log, `${def.name} foi para o ferro-velho: +${money(refund)}.`),
+        })
+      })
+    },
+
+    inspect: (uid) => {
+      const { game, findings, log } = get()
+      if (findings[uid]) return set({ log: addLog(log, 'Este item já foi avaliado.') })
+      const result = inspectItem(game, uid)
+      if (!result.ok) return set({ log: addLog(log, ERROR_TEXT[result.error]) })
+      settle(
+        {
+          ...game,
+          rngState: result.rngState,
+          stats: { ...game.stats, inspections: game.stats.inspections + 1 },
+        },
+        {
+          findings: { ...findings, [uid]: result.finding },
+          log: addLog(log, `${nameOf(game.stock.find((s) => s.uid === uid)?.defId ?? '')}: ${FINDING_TEXT[result.finding]}`),
+        },
+      )
+    },
+
+    nextDay: () => {
+      const { game, log, ending } = get()
+      if (ending) return
+      const result = endDay(game, (id) => itemById(id), ITEMS)
+      if (result.ending) {
+        const notes = result.notes.map(noteText)
+        return finish(result.state, result.ending, { log: addLog(log, ...notes) })
+      }
+      const crowd = dayCrowd(result.state, false)
+      const notes = result.notes.map(noteText)
+      const day = crowd.game.day
+      const goals = completeGoals(crowd.game)
+      const goalLogs = goals.done.map((g) => `Meta cumprida: ${g.name}!`)
+      const lines = [...notes, ...goalLogs.filter((g) => !notes.includes(g))]
+      const stillAlive = checkEnding(goals.state, (id) => itemById(id))
+      if (stillAlive) return finish(goals.state, stillAlive, { log })
+      put({
+        game: goals.state,
+        sellers: crowd.sellers,
+        negotiation: crowd.negotiation,
+        buyers: crowd.buyers,
+        bids: {},
+        nightDone: false,
+        news: lines.length > 0 ? lines : ['Um dia tranquilo na vizinhança.'],
+        modal: 'news',
+        log: addLog(log, `Amanheceu o dia ${day}.`, ...lines),
+      })
+    },
+
+    buyUpgrade: (id) => {
+      const { game, log } = get()
+      apply(buyUpgrade(game, id), (next) =>
+        settle(next, { log: addLog(log, `Melhoria comprada: ${upgradeById(id)?.name ?? id}.`) }),
+      )
+    },
+
+    moveTo: (id) => {
+      const { game, log } = get()
+      apply(moveTo(game, id), (next) =>
+        settle(next, { log: addLog(log, `Você se mudou para: ${PREMISES[id].name}!`) }),
+      )
+    },
+
+    scavenge: (spotId) => {
+      const { game, log, nightDone } = get()
+      if (nightDone) return set({ log: addLog(log, 'Você já saiu para garimpar esta noite.') })
+      const result = scavenge(game, spotId, ITEMS, allowedCategories(game))
+      if (!result.ok || !result.outcome) {
+        return set({ log: addLog(log, result.ok ? 'Nada aconteceu.' : ERROR_TEXT[result.error]) })
+      }
+      const outcome = result.outcome
+      const text =
+        outcome.kind === 'found'
+          ? `Você garimpou ${outcome.def.name} (de graça!). Falta descobrir o estado dele.`
+          : outcome.kind === 'junk'
+            ? 'Só achou sucata que não serve para nada.'
+            : `Você se machucou no garimpo e gastou ${money(outcome.cost)} no farmacêutico.`
+      settle(result.state, { nightDone: true, log: addLog(log, text) })
+    },
+
+    buyout: () => {
+      const { game } = get()
+      if (!canBuyout(game)) return set({ log: addLog(get().log, `Você precisa estar na Galeria com ${money(BUYOUT_COST)} em caixa.`) })
+      finish({ ...game, money: game.money - BUYOUT_COST }, 'buyout')
+    },
+
+    setModal: (modal) => set({ modal }),
+
+    tutorialNext: () => put({ tutorialStep: get().tutorialStep + 1 }),
+    tutorialSkip: () => set({ tutorialOn: false }),
+  }
+})
+
+// Autosave while playing.
+useGameStore.subscribe((s) => {
+  if (s.screen !== 'playing') return
+  writeSave({
+    game: s.game,
+    sellers: s.sellers,
+    negotiation: s.negotiation,
+    buyers: s.buyers,
+    bids: s.bids,
+    findings: s.findings,
+    log: s.log,
+    news: s.news,
+    modal: null,
+    nightDone: s.nightDone,
+    ending: null,
+    tutorialStep: s.tutorialStep,
+    tutorialOn: s.tutorialOn,
+  })
+})
+

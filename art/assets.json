@@ -1,0 +1,2320 @@
+{
+  "groups": {
+    "scenes": {
+      "label": "Cenários",
+      "dir": "scenes"
+    },
+    "layers": {
+      "label": "Camadas",
+      "dir": "layers"
+    },
+    "characters": {
+      "label": "Personagens",
+      "dir": "characters"
+    },
+    "ui": {
+      "label": "UI",
+      "dir": "ui"
+    },
+    "props": {
+      "label": "Props",
+      "dir": "props"
+    },
+    "textures": {
+      "label": "Texturas",
+      "dir": "textures"
+    },
+    "fx": {
+      "label": "Efeitos",
+      "dir": "fx"
+    }
+  },
+  "tiers": {
+    "1": {
+      "label": "Primeiro contato",
+      "why": "Tela de título, fundo da garagem e o Tio Zé no tutorial.",
+      "test": "Abra o jogo: a tela de título já aparece com arte, o balcão ganha o fundo da garagem e o Tio Zé aparece no tutorial."
+    },
+    "2": {
+      "label": "Balcão vivo",
+      "why": "Os 3 tipos de vendedor e os 3 tipos de cliente.",
+      "test": "Comece um Novo jogo e jogue o dia 1: vendedores aparecem no balcão e os clientes no painel lateral (de manhã, depois do primeiro dia)."
+    },
+    "3": {
+      "label": "Fim de jogo",
+      "why": "As 6 telas de final.",
+      "test": "Para ver um final rápido: jogue sem comprar nada até a segunda falta de aluguel (despejo). Os outros finais saem jogando bem ou mal."
+    },
+    "4": {
+      "label": "Crescer",
+      "why": "Fundos da lojinha e da galeria.",
+      "test": "Junte R$ 3.500, abra a Loja e mude para a Lojinha: o fundo do jogo troca. Depois a Galeria."
+    },
+    "5": {
+      "label": "Interface",
+      "why": "Botões, janelas, ícones e medidores. O jogo ainda não usa esses arquivos: depois deste marco, peça para ligar a interface à arte.",
+      "test": "Peça \"ligue a interface à arte nova\" e abra o jogo para ver botões, janelas e ícones desenhados."
+    },
+    "6": {
+      "label": "Mundo",
+      "why": "Cenários noturnos, ferro-velho, feira, mansão, personagens extras e efeitos principais.",
+      "test": "Peça para ligar a noite e o garimpo (ferro-velho, feira) ao jogo, e abra para ver."
+    },
+    "7": {
+      "label": "Extras",
+      "why": "Camadas de cenário, props, texturas, efeitos e variações. Pode esperar.",
+      "test": "Peça para usar as camadas, props e texturas nas cenas."
+    },
+    "8": {
+      "label": "Itens",
+      "why": "Os itens do catálogo. Cada lote novo entra no jogo na hora (categorias novas se abrem sozinhas).",
+      "test": "Abra o jogo: os itens novos já podem aparecer nas ofertas."
+    }
+  },
+  "batches": [
+    {
+      "id": "scenes-01",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "garage-day",
+      "names": [
+        "garage-day"
+      ],
+      "subjects": [
+        "interior of a cramped suburban garage turned into a used electronics shop in daylight: roll-up door half open with sunlight, a plain wooden counter, shelves with old gadgets, a workbench with tools, cardboard boxes, a dusty concrete floor"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 1,
+      "rank": 101,
+      "order": 1
+    },
+    {
+      "id": "scenes-02",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "garage-night",
+      "names": [
+        "garage-night"
+      ],
+      "subjects": [
+        "the same cramped garage electronics shop at night: a single hanging bulb, blue moonlight through the window, long dark corners, shelves of gadgets"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 6,
+      "rank": 604,
+      "order": 2
+    },
+    {
+      "id": "scenes-03",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "shop-day",
+      "names": [
+        "shop-day"
+      ],
+      "subjects": [
+        "interior of a small street-corner used electronics shop in daylight: glass display counter, wall shelves full of old TVs and radios, a cash register area, a front window with the street outside, tiled floor"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 4,
+      "rank": 400,
+      "order": 3
+    },
+    {
+      "id": "scenes-04",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "shop-night",
+      "names": [
+        "shop-night"
+      ],
+      "subjects": [
+        "the same small electronics shop at night: fluorescent tubes buzzing, orange street light through the window, a blinking neon shape (no letters) above the door"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 6,
+      "rank": 605,
+      "order": 4
+    },
+    {
+      "id": "scenes-05",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "gallery-day",
+      "names": [
+        "gallery-day"
+      ],
+      "subjects": [
+        "interior of a booth in a 1990s shopping gallery used electronics store: bright fluorescent ceiling, glass counters with gadgets, a polished tile floor, neighboring stores visible through the opening"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 4,
+      "rank": 401,
+      "order": 5
+    },
+    {
+      "id": "scenes-06",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "gallery-night",
+      "names": [
+        "gallery-night"
+      ],
+      "subjects": [
+        "the same gallery booth after hours: half the lights off, closed metal shutters of neighbors, security glow, empty corridor"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 6,
+      "rank": 606,
+      "order": 6
+    },
+    {
+      "id": "scenes-07",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "street-day",
+      "names": [
+        "street-day"
+      ],
+      "subjects": [
+        "a Brazilian city street in 1999 in daylight, seen from the shop door: small shops, power lines, parked old cars, a bus stop, cobbled sidewalk"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 6,
+      "rank": 607,
+      "order": 7
+    },
+    {
+      "id": "scenes-08",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "street-night",
+      "names": [
+        "street-night"
+      ],
+      "subjects": [
+        "the same Brazilian city street at night: warm street lamps, closed shutters, a stray dog, wet pavement"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 7,
+      "rank": 1007,
+      "order": 8
+    },
+    {
+      "id": "scenes-09",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "title-key-art",
+      "names": [
+        "title-key-art"
+      ],
+      "subjects": [
+        "dramatic key art for the game title screen: a glowing shop window full of used electronics at dusk, a pile of old gadgets in the foreground, a wide empty area at the top for the title"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 1,
+      "rank": 100,
+      "order": 9
+    },
+    {
+      "id": "scenes-10",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "workbench-closeup",
+      "names": [
+        "workbench-closeup"
+      ],
+      "subjects": [
+        "close view of a repair workbench: soldering iron, open CRT monitor, screwdrivers, a magnifier lamp, loose screws, a multimeter"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 7,
+      "rank": 1009,
+      "order": 10
+    },
+    {
+      "id": "scenes-11",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "counter-closeup",
+      "names": [
+        "counter-closeup"
+      ],
+      "subjects": [
+        "close view of the shop counter from the owner side: a small cash drawer, a hand bell, a ledger, a price tag gun, an old calculator"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 7,
+      "rank": 1010,
+      "order": 11
+    },
+    {
+      "id": "scenes-12",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "newsstand",
+      "names": [
+        "newsstand"
+      ],
+      "subjects": [
+        "a street newsstand of 1999 with magazines and newspapers whose pages are blank colored shapes (no readable text), a radio on the roof"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 7,
+      "rank": 1011,
+      "order": 12
+    },
+    {
+      "id": "scenes-13",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "dump",
+      "names": [
+        "dump"
+      ],
+      "subjects": [
+        "a scrapyard at night: heaps of discarded TVs, radios and cables, a rusty fence, a floodlight, fog"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 6,
+      "rank": 608,
+      "order": 13
+    },
+    {
+      "id": "scenes-14",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "fair",
+      "names": [
+        "fair"
+      ],
+      "subjects": [
+        "a pre-dawn street fair: tarps and tables piled with second-hand electronics, hanging bulbs, vendors silhouettes without detail, cardboard boxes"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 6,
+      "rank": 609,
+      "order": 14
+    },
+    {
+      "id": "scenes-15",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "mansion",
+      "names": [
+        "mansion"
+      ],
+      "subjects": [
+        "a mansion moving sale at the front yard: furniture and boxed electronics on the lawn, a big gate, early morning light"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 6,
+      "rank": 610,
+      "order": 15
+    },
+    {
+      "id": "scenes-16",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "tigrao-shop",
+      "names": [
+        "tigrao-shop"
+      ],
+      "subjects": [
+        "the rival shop on the other block: loud, cluttered, bright, with colorful cardboard banners (no text) and a pile of gadgets spilling out"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 7,
+      "rank": 1015,
+      "order": 16
+    },
+    {
+      "id": "scenes-17",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "end-buyout",
+      "names": [
+        "end-buyout"
+      ],
+      "subjects": [
+        "celebratory ending scene: the gallery booth now owned, golden evening light, a rolled-up lease paper and keys on the counter, confetti on the floor"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 3,
+      "rank": 303,
+      "order": 17
+    },
+    {
+      "id": "scenes-18",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "end-prosper",
+      "names": [
+        "end-prosper"
+      ],
+      "subjects": [
+        "New Year midnight ending: fireworks over the city seen through the shop window, a full-stocked shelf, a champagne bottle on the counter"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 3,
+      "rank": 302,
+      "order": 18
+    },
+    {
+      "id": "scenes-19",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "end-survivor",
+      "names": [
+        "end-survivor"
+      ],
+      "subjects": [
+        "bittersweet ending: the shop in grey morning light with half-empty shelves and a closing sign (no text) hanging on the door, a single box packed"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 3,
+      "rank": 301,
+      "order": 19
+    },
+    {
+      "id": "scenes-20",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "end-evicted",
+      "names": [
+        "end-evicted"
+      ],
+      "subjects": [
+        "eviction ending: the shop door chained with a new padlock, items piled on the sidewalk in the rain"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 3,
+      "rank": 300,
+      "order": 20
+    },
+    {
+      "id": "scenes-21",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "end-arrested",
+      "names": [
+        "end-arrested"
+      ],
+      "subjects": [
+        "arrest ending: police car lights reflecting in the shop window at night, blue and red glow on the shelves, an open empty crate"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 3,
+      "rank": 304,
+      "order": 21
+    },
+    {
+      "id": "scenes-22",
+      "group": "scenes",
+      "mode": "opaque",
+      "title": "end-shutdown",
+      "names": [
+        "end-shutdown"
+      ],
+      "subjects": [
+        "forced closure ending: a heavy official seal strip across the shop shutter, a few dusty items behind the glass, abandoned look"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 3,
+      "rank": 305,
+      "order": 22
+    },
+    {
+      "id": "layers-01",
+      "group": "layers",
+      "mode": "layer",
+      "title": "garage-wall",
+      "names": [
+        "garage-wall"
+      ],
+      "subjects": [
+        "only the back wall of a cramped garage shop with bare concrete and corrugated metal, filling the whole frame"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 7,
+      "rank": 1022,
+      "order": 23
+    },
+    {
+      "id": "layers-02",
+      "group": "layers",
+      "mode": "layer",
+      "title": "garage-floor",
+      "names": [
+        "garage-floor"
+      ],
+      "subjects": [
+        "only the floor of a cramped garage shop with bare concrete and corrugated metal seen from a fixed 3/4 camera, occupying the lower 40% of the frame, magenta above it"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 7,
+      "rank": 1023,
+      "order": 24
+    },
+    {
+      "id": "layers-03",
+      "group": "layers",
+      "mode": "layer",
+      "title": "garage-counter",
+      "names": [
+        "garage-counter"
+      ],
+      "subjects": [
+        "only the sales counter of a cramped garage shop with bare concrete and corrugated metal, occupying the lower middle of the frame, everything else magenta"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 7,
+      "rank": 1024,
+      "order": 25
+    },
+    {
+      "id": "layers-04",
+      "group": "layers",
+      "mode": "layer",
+      "title": "garage-shelves",
+      "names": [
+        "garage-shelves"
+      ],
+      "subjects": [
+        "only the wall shelving units of a cramped garage shop with bare concrete and corrugated metal filled with old gadgets, on the left and right sides of the frame, the center magenta"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 7,
+      "rank": 1025,
+      "order": 26
+    },
+    {
+      "id": "layers-05",
+      "group": "layers",
+      "mode": "layer",
+      "title": "shop-wall",
+      "names": [
+        "shop-wall"
+      ],
+      "subjects": [
+        "only the back wall of a small street-corner shop with painted brick and tiles, filling the whole frame"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 7,
+      "rank": 1026,
+      "order": 27
+    },
+    {
+      "id": "layers-06",
+      "group": "layers",
+      "mode": "layer",
+      "title": "shop-floor",
+      "names": [
+        "shop-floor"
+      ],
+      "subjects": [
+        "only the floor of a small street-corner shop with painted brick and tiles seen from a fixed 3/4 camera, occupying the lower 40% of the frame, magenta above it"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 7,
+      "rank": 1027,
+      "order": 28
+    },
+    {
+      "id": "layers-07",
+      "group": "layers",
+      "mode": "layer",
+      "title": "shop-counter",
+      "names": [
+        "shop-counter"
+      ],
+      "subjects": [
+        "only the sales counter of a small street-corner shop with painted brick and tiles, occupying the lower middle of the frame, everything else magenta"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 7,
+      "rank": 1028,
+      "order": 29
+    },
+    {
+      "id": "layers-08",
+      "group": "layers",
+      "mode": "layer",
+      "title": "shop-shelves",
+      "names": [
+        "shop-shelves"
+      ],
+      "subjects": [
+        "only the wall shelving units of a small street-corner shop with painted brick and tiles filled with old gadgets, on the left and right sides of the frame, the center magenta"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 7,
+      "rank": 1029,
+      "order": 30
+    },
+    {
+      "id": "layers-09",
+      "group": "layers",
+      "mode": "layer",
+      "title": "gallery-wall",
+      "names": [
+        "gallery-wall"
+      ],
+      "subjects": [
+        "only the back wall of a shopping gallery booth with laminate panels and bright fluorescent tubes, filling the whole frame"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 7,
+      "rank": 1030,
+      "order": 31
+    },
+    {
+      "id": "layers-10",
+      "group": "layers",
+      "mode": "layer",
+      "title": "gallery-floor",
+      "names": [
+        "gallery-floor"
+      ],
+      "subjects": [
+        "only the floor of a shopping gallery booth with laminate panels and bright fluorescent tubes seen from a fixed 3/4 camera, occupying the lower 40% of the frame, magenta above it"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 7,
+      "rank": 1031,
+      "order": 32
+    },
+    {
+      "id": "layers-11",
+      "group": "layers",
+      "mode": "layer",
+      "title": "gallery-counter",
+      "names": [
+        "gallery-counter"
+      ],
+      "subjects": [
+        "only the sales counter of a shopping gallery booth with laminate panels and bright fluorescent tubes, occupying the lower middle of the frame, everything else magenta"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 7,
+      "rank": 1032,
+      "order": 33
+    },
+    {
+      "id": "layers-12",
+      "group": "layers",
+      "mode": "layer",
+      "title": "gallery-shelves",
+      "names": [
+        "gallery-shelves"
+      ],
+      "subjects": [
+        "only the wall shelving units of a shopping gallery booth with laminate panels and bright fluorescent tubes filled with old gadgets, on the left and right sides of the frame, the center magenta"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "aspect": "16:9",
+      "tier": 7,
+      "rank": 1033,
+      "order": 34
+    },
+    {
+      "id": "characters-01",
+      "group": "characters",
+      "mode": "keyed",
+      "title": "Cliente pechinchador (A)",
+      "names": [
+        "haggler-a-neutral",
+        "haggler-a-happy",
+        "haggler-a-angry"
+      ],
+      "subjects": [
+        "bust portrait of a middle-aged woman with a shopping bag and a suspicious squint, neutral expression",
+        "bust portrait of a middle-aged woman with a shopping bag and a suspicious squint, happy expression",
+        "bust portrait of a middle-aged woman with a shopping bag and a suspicious squint, angry expression"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 2,
+      "rank": 201,
+      "order": 35
+    },
+    {
+      "id": "characters-02",
+      "group": "characters",
+      "mode": "keyed",
+      "title": "Cliente pechinchador (B)",
+      "names": [
+        "haggler-b-neutral",
+        "haggler-b-happy",
+        "haggler-b-angry"
+      ],
+      "subjects": [
+        "bust portrait of a grumpy old man in a flat cap holding a pocket calculator, neutral expression",
+        "bust portrait of a grumpy old man in a flat cap holding a pocket calculator, happy expression",
+        "bust portrait of a grumpy old man in a flat cap holding a pocket calculator, angry expression"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 7,
+      "rank": 1035,
+      "order": 36
+    },
+    {
+      "id": "characters-03",
+      "group": "characters",
+      "mode": "keyed",
+      "title": "Cliente colecionador (A)",
+      "names": [
+        "collector-a-neutral",
+        "collector-a-happy",
+        "collector-a-angry"
+      ],
+      "subjects": [
+        "bust portrait of a thin man with round glasses and a vest, carrying a thick catalog, neutral expression",
+        "bust portrait of a thin man with round glasses and a vest, carrying a thick catalog, happy expression",
+        "bust portrait of a thin man with round glasses and a vest, carrying a thick catalog, angry expression"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 2,
+      "rank": 203,
+      "order": 37
+    },
+    {
+      "id": "characters-04",
+      "group": "characters",
+      "mode": "keyed",
+      "title": "Cliente colecionador (B)",
+      "names": [
+        "collector-b-neutral",
+        "collector-b-happy",
+        "collector-b-angry"
+      ],
+      "subjects": [
+        "bust portrait of a elegant older woman with a pearl necklace and reading glasses, neutral expression",
+        "bust portrait of a elegant older woman with a pearl necklace and reading glasses, happy expression",
+        "bust portrait of a elegant older woman with a pearl necklace and reading glasses, angry expression"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 7,
+      "rank": 1037,
+      "order": 38
+    },
+    {
+      "id": "characters-05",
+      "group": "characters",
+      "mode": "keyed",
+      "title": "Cliente apressado (A)",
+      "names": [
+        "hurried-a-neutral",
+        "hurried-a-happy",
+        "hurried-a-angry"
+      ],
+      "subjects": [
+        "bust portrait of a young office worker with a loosened tie checking his wristwatch, neutral expression",
+        "bust portrait of a young office worker with a loosened tie checking his wristwatch, happy expression",
+        "bust portrait of a young office worker with a loosened tie checking his wristwatch, angry expression"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 2,
+      "rank": 205,
+      "order": 39
+    },
+    {
+      "id": "characters-06",
+      "group": "characters",
+      "mode": "keyed",
+      "title": "Cliente apressado (B)",
+      "names": [
+        "hurried-b-neutral",
+        "hurried-b-happy",
+        "hurried-b-angry"
+      ],
+      "subjects": [
+        "bust portrait of a delivery courier with a helmet under his arm, neutral expression",
+        "bust portrait of a delivery courier with a helmet under his arm, happy expression",
+        "bust portrait of a delivery courier with a helmet under his arm, angry expression"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 7,
+      "rank": 1039,
+      "order": 40
+    },
+    {
+      "id": "characters-07",
+      "group": "characters",
+      "mode": "keyed",
+      "title": "Vendedor honesto (A)",
+      "names": [
+        "seller-honest-a-neutral",
+        "seller-honest-a-happy",
+        "seller-honest-a-angry"
+      ],
+      "subjects": [
+        "bust portrait of a teenage boy with a backpack and a hopeful look, neutral expression",
+        "bust portrait of a teenage boy with a backpack and a hopeful look, happy expression",
+        "bust portrait of a teenage boy with a backpack and a hopeful look, angry expression"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 2,
+      "rank": 200,
+      "order": 41
+    },
+    {
+      "id": "characters-08",
+      "group": "characters",
+      "mode": "keyed",
+      "title": "Vendedor honesto (B)",
+      "names": [
+        "seller-honest-b-neutral",
+        "seller-honest-b-happy",
+        "seller-honest-b-angry"
+      ],
+      "subjects": [
+        "bust portrait of a retired man in a cardigan holding a small box of old gadgets, neutral expression",
+        "bust portrait of a retired man in a cardigan holding a small box of old gadgets, happy expression",
+        "bust portrait of a retired man in a cardigan holding a small box of old gadgets, angry expression"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 7,
+      "rank": 1041,
+      "order": 42
+    },
+    {
+      "id": "characters-09",
+      "group": "characters",
+      "mode": "keyed",
+      "title": "Vendedor apertado (A)",
+      "names": [
+        "seller-desperate-a-neutral",
+        "seller-desperate-a-happy",
+        "seller-desperate-a-angry"
+      ],
+      "subjects": [
+        "bust portrait of a tired woman with a baby sling and dark circles under her eyes, neutral expression",
+        "bust portrait of a tired woman with a baby sling and dark circles under her eyes, happy expression",
+        "bust portrait of a tired woman with a baby sling and dark circles under her eyes, angry expression"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 2,
+      "rank": 204,
+      "order": 43
+    },
+    {
+      "id": "characters-10",
+      "group": "characters",
+      "mode": "keyed",
+      "title": "Vendedor apertado (B)",
+      "names": [
+        "seller-desperate-b-neutral",
+        "seller-desperate-b-happy",
+        "seller-desperate-b-angry"
+      ],
+      "subjects": [
+        "bust portrait of a unshaven man in a wrinkled shirt, visibly sweating and nervous, neutral expression",
+        "bust portrait of a unshaven man in a wrinkled shirt, visibly sweating and nervous, happy expression",
+        "bust portrait of a unshaven man in a wrinkled shirt, visibly sweating and nervous, angry expression"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 7,
+      "rank": 1043,
+      "order": 44
+    },
+    {
+      "id": "characters-11",
+      "group": "characters",
+      "mode": "keyed",
+      "title": "Vendedor esquisito (A)",
+      "names": [
+        "seller-shady-a-neutral",
+        "seller-shady-a-happy",
+        "seller-shady-a-angry"
+      ],
+      "subjects": [
+        "bust portrait of a man in a hooded jacket and dark sunglasses glancing sideways, neutral expression",
+        "bust portrait of a man in a hooded jacket and dark sunglasses glancing sideways, happy expression",
+        "bust portrait of a man in a hooded jacket and dark sunglasses glancing sideways, angry expression"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 2,
+      "rank": 202,
+      "order": 45
+    },
+    {
+      "id": "characters-12",
+      "group": "characters",
+      "mode": "keyed",
+      "title": "Vendedor esquisito (B)",
+      "names": [
+        "seller-shady-b-neutral",
+        "seller-shady-b-happy",
+        "seller-shady-b-angry"
+      ],
+      "subjects": [
+        "bust portrait of a woman in a long coat holding a duffel bag with a sly smirk, neutral expression",
+        "bust portrait of a woman in a long coat holding a duffel bag with a sly smirk, happy expression",
+        "bust portrait of a woman in a long coat holding a duffel bag with a sly smirk, angry expression"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 7,
+      "rank": 1045,
+      "order": 46
+    },
+    {
+      "id": "characters-13",
+      "group": "characters",
+      "mode": "keyed",
+      "title": "Tio Zé (mentor)",
+      "names": [
+        "tio-ze-neutral",
+        "tio-ze-happy",
+        "tio-ze-angry",
+        "tio-ze-worried",
+        "tio-ze-surprised"
+      ],
+      "subjects": [
+        "bust portrait of Tio Zé, a warm heavyset older man with a gray mustache, a worn work apron and a pencil behind his ear, neutral expression",
+        "bust portrait of Tio Zé, a warm heavyset older man with a gray mustache, a worn work apron and a pencil behind his ear, happy expression",
+        "bust portrait of Tio Zé, a warm heavyset older man with a gray mustache, a worn work apron and a pencil behind his ear, angry expression",
+        "bust portrait of Tio Zé, a warm heavyset older man with a gray mustache, a worn work apron and a pencil behind his ear, worried expression",
+        "bust portrait of Tio Zé, a warm heavyset older man with a gray mustache, a worn work apron and a pencil behind his ear, surprised expression"
+      ],
+      "layout": {
+        "cols": 5,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 1,
+      "rank": 102,
+      "order": 47
+    },
+    {
+      "id": "characters-14",
+      "group": "characters",
+      "mode": "keyed",
+      "title": "Jogador (lojista)",
+      "names": [
+        "player-neutral",
+        "player-happy",
+        "player-angry",
+        "player-worried",
+        "player-surprised"
+      ],
+      "subjects": [
+        "bust portrait of the young shop owner, short messy hair, a plain t-shirt and a name-less apron, neutral expression",
+        "bust portrait of the young shop owner, short messy hair, a plain t-shirt and a name-less apron, happy expression",
+        "bust portrait of the young shop owner, short messy hair, a plain t-shirt and a name-less apron, angry expression",
+        "bust portrait of the young shop owner, short messy hair, a plain t-shirt and a name-less apron, worried expression",
+        "bust portrait of the young shop owner, short messy hair, a plain t-shirt and a name-less apron, surprised expression"
+      ],
+      "layout": {
+        "cols": 5,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 6,
+      "rank": 600,
+      "order": 48
+    },
+    {
+      "id": "characters-15",
+      "group": "characters",
+      "mode": "keyed",
+      "title": "NPC: fiscal-moura",
+      "names": [
+        "fiscal-moura-neutral",
+        "fiscal-moura-happy",
+        "fiscal-moura-angry"
+      ],
+      "subjects": [
+        "bust portrait of a stern city inspector in a cap and a gray shirt holding a clipboard, neutral expression",
+        "bust portrait of a stern city inspector in a cap and a gray shirt holding a clipboard, happy expression",
+        "bust portrait of a stern city inspector in a cap and a gray shirt holding a clipboard, angry expression"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 6,
+      "rank": 601,
+      "order": 49
+    },
+    {
+      "id": "characters-16",
+      "group": "characters",
+      "mode": "keyed",
+      "title": "NPC: rival-tigrao",
+      "names": [
+        "rival-tigrao-neutral",
+        "rival-tigrao-happy",
+        "rival-tigrao-angry"
+      ],
+      "subjects": [
+        "bust portrait of a flashy rival shop owner with a big mustache, a gold chain and a loud shirt, neutral expression",
+        "bust portrait of a flashy rival shop owner with a big mustache, a gold chain and a loud shirt, happy expression",
+        "bust portrait of a flashy rival shop owner with a big mustache, a gold chain and a loud shirt, angry expression"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 6,
+      "rank": 602,
+      "order": 50
+    },
+    {
+      "id": "characters-17",
+      "group": "characters",
+      "mode": "keyed",
+      "title": "NPC: dona-marta",
+      "names": [
+        "dona-marta-neutral",
+        "dona-marta-happy",
+        "dona-marta-angry"
+      ],
+      "subjects": [
+        "bust portrait of a kind collector regular, an older woman with a colorful scarf and a small purse, neutral expression",
+        "bust portrait of a kind collector regular, an older woman with a colorful scarf and a small purse, happy expression",
+        "bust portrait of a kind collector regular, an older woman with a colorful scarf and a small purse, angry expression"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 6,
+      "rank": 603,
+      "order": 51
+    },
+    {
+      "id": "characters-18",
+      "group": "characters",
+      "mode": "keyed",
+      "title": "NPC: ladrao",
+      "names": [
+        "ladrao-neutral",
+        "ladrao-happy",
+        "ladrao-angry"
+      ],
+      "subjects": [
+        "bust portrait of a burglar wearing a balaclava and a dark jacket, neutral expression",
+        "bust portrait of a burglar wearing a balaclava and a dark jacket, happy expression",
+        "bust portrait of a burglar wearing a balaclava and a dark jacket, angry expression"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 7,
+      "rank": 1051,
+      "order": 52
+    },
+    {
+      "id": "characters-19",
+      "group": "characters",
+      "mode": "keyed",
+      "title": "NPC: policial",
+      "names": [
+        "policial-neutral",
+        "policial-happy",
+        "policial-angry"
+      ],
+      "subjects": [
+        "bust portrait of a police officer in a 1990s uniform with a cap, neutral expression",
+        "bust portrait of a police officer in a 1990s uniform with a cap, happy expression",
+        "bust portrait of a police officer in a 1990s uniform with a cap, angry expression"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 7,
+      "rank": 1052,
+      "order": 53
+    },
+    {
+      "id": "characters-20",
+      "group": "characters",
+      "mode": "frames",
+      "title": "Caminhada: walk-a",
+      "names": [
+        "walk-a-01",
+        "walk-a-02",
+        "walk-a-03",
+        "walk-a-04",
+        "walk-a-05",
+        "walk-a-06"
+      ],
+      "subjects": [
+        "an adult customer in casual clothes with a shoulder bag, full body, side view, walking to the right"
+      ],
+      "layout": {
+        "cols": 6,
+        "rows": 1
+      },
+      "max": 512,
+      "cell": "512x768",
+      "direction": "a six-frame walk cycle (contact, down, passing, up, contact, passing), same size and ground line in every cell",
+      "tier": 7,
+      "rank": 1053,
+      "order": 54
+    },
+    {
+      "id": "characters-21",
+      "group": "characters",
+      "mode": "frames",
+      "title": "Caminhada: walk-b",
+      "names": [
+        "walk-b-01",
+        "walk-b-02",
+        "walk-b-03",
+        "walk-b-04",
+        "walk-b-05",
+        "walk-b-06"
+      ],
+      "subjects": [
+        "an older customer with a cane and a hat, full body, side view, walking to the right"
+      ],
+      "layout": {
+        "cols": 6,
+        "rows": 1
+      },
+      "max": 512,
+      "cell": "512x768",
+      "direction": "a six-frame walk cycle (contact, down, passing, up, contact, passing), same size and ground line in every cell",
+      "tier": 7,
+      "rank": 1054,
+      "order": 55
+    },
+    {
+      "id": "characters-22",
+      "group": "characters",
+      "mode": "frames",
+      "title": "Caminhada: walk-c",
+      "names": [
+        "walk-c-01",
+        "walk-c-02",
+        "walk-c-03",
+        "walk-c-04",
+        "walk-c-05",
+        "walk-c-06"
+      ],
+      "subjects": [
+        "a young customer with a hoodie carrying a boxed gadget, full body, side view, walking to the right"
+      ],
+      "layout": {
+        "cols": 6,
+        "rows": 1
+      },
+      "max": 512,
+      "cell": "512x768",
+      "direction": "a six-frame walk cycle (contact, down, passing, up, contact, passing), same size and ground line in every cell",
+      "tier": 7,
+      "rank": 1055,
+      "order": 56
+    },
+    {
+      "id": "ui-01",
+      "group": "ui",
+      "mode": "keyed",
+      "title": "Botão primary",
+      "names": [
+        "btn-primary-normal",
+        "btn-primary-hover",
+        "btn-primary-pressed",
+        "btn-primary-disabled"
+      ],
+      "subjects": [
+        "main action button in teal, normal state, wide rounded-rectangle shape with a chunky bevel and a blank plain face",
+        "main action button in teal, hover state, wide rounded-rectangle shape with a chunky bevel and a blank plain face",
+        "main action button in teal, pressed state, wide rounded-rectangle shape with a chunky bevel and a blank plain face",
+        "main action button in teal, disabled state, wide rounded-rectangle shape with a chunky bevel and a blank plain face"
+      ],
+      "layout": {
+        "cols": 2,
+        "rows": 2
+      },
+      "max": 768,
+      "tier": 5,
+      "rank": 500,
+      "order": 57
+    },
+    {
+      "id": "ui-02",
+      "group": "ui",
+      "mode": "keyed",
+      "title": "Botão secondary",
+      "names": [
+        "btn-secondary-normal",
+        "btn-secondary-hover",
+        "btn-secondary-pressed",
+        "btn-secondary-disabled"
+      ],
+      "subjects": [
+        "secondary action button in warm grey, normal state, wide rounded-rectangle shape with a chunky bevel and a blank plain face",
+        "secondary action button in warm grey, hover state, wide rounded-rectangle shape with a chunky bevel and a blank plain face",
+        "secondary action button in warm grey, pressed state, wide rounded-rectangle shape with a chunky bevel and a blank plain face",
+        "secondary action button in warm grey, disabled state, wide rounded-rectangle shape with a chunky bevel and a blank plain face"
+      ],
+      "layout": {
+        "cols": 2,
+        "rows": 2
+      },
+      "max": 768,
+      "tier": 5,
+      "rank": 501,
+      "order": 58
+    },
+    {
+      "id": "ui-03",
+      "group": "ui",
+      "mode": "keyed",
+      "title": "Botão danger",
+      "names": [
+        "btn-danger-normal",
+        "btn-danger-hover",
+        "btn-danger-pressed",
+        "btn-danger-disabled"
+      ],
+      "subjects": [
+        "warning button in muted dull red, normal state, wide rounded-rectangle shape with a chunky bevel and a blank plain face",
+        "warning button in muted dull red, hover state, wide rounded-rectangle shape with a chunky bevel and a blank plain face",
+        "warning button in muted dull red, pressed state, wide rounded-rectangle shape with a chunky bevel and a blank plain face",
+        "warning button in muted dull red, disabled state, wide rounded-rectangle shape with a chunky bevel and a blank plain face"
+      ],
+      "layout": {
+        "cols": 2,
+        "rows": 2
+      },
+      "max": 768,
+      "tier": 5,
+      "rank": 502,
+      "order": 59
+    },
+    {
+      "id": "ui-04",
+      "group": "ui",
+      "mode": "keyed",
+      "title": "Janelas",
+      "names": [
+        "panel-window",
+        "panel-plain",
+        "panel-inset"
+      ],
+      "subjects": [
+        "window frame with a dark title bar strip and a plain light grey empty body, beveled edges",
+        "plain beveled rectangular panel, empty",
+        "sunken inset panel with an inner shadow, empty"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 768,
+      "tier": 5,
+      "rank": 503,
+      "order": 60
+    },
+    {
+      "id": "ui-05",
+      "group": "ui",
+      "mode": "keyed",
+      "title": "Abas e etiquetas",
+      "names": [
+        "tab-active",
+        "tab-idle",
+        "price-tag-a",
+        "price-tag-b",
+        "price-tag-c"
+      ],
+      "subjects": [
+        "selected tab shape, empty",
+        "unselected tab shape, empty",
+        "blank paper price tag with a string hole",
+        "blank adhesive price sticker, round",
+        "blank cardboard hang tag"
+      ],
+      "layout": {
+        "cols": 5,
+        "rows": 1
+      },
+      "max": 384,
+      "tier": 5,
+      "rank": 510,
+      "order": 61
+    },
+    {
+      "id": "ui-06",
+      "group": "ui",
+      "mode": "keyed",
+      "title": "Selos",
+      "names": [
+        "badge-defect",
+        "badge-fake",
+        "badge-stolen",
+        "badge-repair",
+        "badge-new"
+      ],
+      "subjects": [
+        "round badge with a cracked gear symbol",
+        "round badge with a two-faced mask symbol",
+        "round badge with a broken padlock symbol",
+        "round badge with a wrench symbol",
+        "round badge with a star burst symbol"
+      ],
+      "layout": {
+        "cols": 5,
+        "rows": 1
+      },
+      "max": 256,
+      "tier": 5,
+      "rank": 507,
+      "order": 62
+    },
+    {
+      "id": "ui-07",
+      "group": "ui",
+      "mode": "keyed",
+      "title": "Balões de fala",
+      "names": [
+        "balloon-left",
+        "balloon-right",
+        "balloon-note"
+      ],
+      "subjects": [
+        "speech bubble with the tail pointing to the lower left, empty inside",
+        "speech bubble with the tail pointing to the lower right, empty inside",
+        "rectangular notepad paper note with torn top edge, empty"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 640,
+      "tier": 5,
+      "rank": 509,
+      "order": 63
+    },
+    {
+      "id": "ui-08",
+      "group": "ui",
+      "mode": "keyed",
+      "title": "Medidores",
+      "names": [
+        "meter-frame",
+        "meter-fill-teal",
+        "meter-fill-amber",
+        "meter-fill-red"
+      ],
+      "subjects": [
+        "long empty horizontal progress bar frame with a bevel",
+        "long horizontal bar fill texture in teal",
+        "long horizontal bar fill texture in amber",
+        "long horizontal bar fill texture in dull red"
+      ],
+      "layout": {
+        "cols": 1,
+        "rows": 4
+      },
+      "max": 768,
+      "tier": 5,
+      "rank": 508,
+      "order": 64
+    },
+    {
+      "id": "ui-09",
+      "group": "ui",
+      "mode": "keyed",
+      "title": "Ícones 1",
+      "names": [
+        "icon-money",
+        "icon-calendar",
+        "icon-reputation",
+        "icon-heat"
+      ],
+      "subjects": [
+        "chunky game icon of stack of banknotes and coins, no text",
+        "chunky game icon of wall calendar page, no text",
+        "chunky game icon of star medal, no text",
+        "chunky game icon of police siren light, no text"
+      ],
+      "layout": {
+        "cols": 2,
+        "rows": 2
+      },
+      "max": 256,
+      "tier": 5,
+      "rank": 504,
+      "order": 65
+    },
+    {
+      "id": "ui-10",
+      "group": "ui",
+      "mode": "keyed",
+      "title": "Ícones 2",
+      "names": [
+        "icon-rent",
+        "icon-inspect",
+        "icon-repair",
+        "icon-night"
+      ],
+      "subjects": [
+        "chunky game icon of house key on a ring, no text",
+        "chunky game icon of magnifying glass, no text",
+        "chunky game icon of crossed wrench and screwdriver, no text",
+        "chunky game icon of crescent moon, no text"
+      ],
+      "layout": {
+        "cols": 2,
+        "rows": 2
+      },
+      "max": 256,
+      "tier": 5,
+      "rank": 505,
+      "order": 66
+    },
+    {
+      "id": "ui-11",
+      "group": "ui",
+      "mode": "keyed",
+      "title": "Ícones 3",
+      "names": [
+        "icon-shop",
+        "icon-goals",
+        "icon-orders",
+        "icon-news"
+      ],
+      "subjects": [
+        "chunky game icon of shop awning, no text",
+        "chunky game icon of clipboard with checkmarks, no text",
+        "chunky game icon of cardboard parcel with a tag, no text",
+        "chunky game icon of folded newspaper, no text"
+      ],
+      "layout": {
+        "cols": 2,
+        "rows": 2
+      },
+      "max": 256,
+      "tier": 5,
+      "rank": 506,
+      "order": 67
+    },
+    {
+      "id": "ui-12",
+      "group": "ui",
+      "mode": "keyed",
+      "title": "Ícones 4",
+      "names": [
+        "icon-sound",
+        "icon-settings",
+        "icon-save",
+        "icon-help"
+      ],
+      "subjects": [
+        "chunky game icon of speaker with waves, no text",
+        "chunky game icon of gear, no text",
+        "chunky game icon of floppy disk, no text",
+        "chunky game icon of question mark sign, no text"
+      ],
+      "layout": {
+        "cols": 2,
+        "rows": 2
+      },
+      "max": 256,
+      "tier": 5,
+      "rank": 511,
+      "order": 68
+    },
+    {
+      "id": "ui-13",
+      "group": "ui",
+      "mode": "keyed",
+      "title": "Cursores e carimbos",
+      "names": [
+        "cursor-arrow",
+        "cursor-hand",
+        "cursor-wait",
+        "cursor-magnify",
+        "stamp-ok",
+        "stamp-no",
+        "stamp-star",
+        "stamp-warn"
+      ],
+      "subjects": [
+        "chunky pixel-style arrow mouse cursor",
+        "chunky pointing hand mouse cursor",
+        "chunky hourglass cursor",
+        "chunky magnifier cursor",
+        "round rubber stamp mark with a check symbol",
+        "round rubber stamp mark with a cross symbol",
+        "round rubber stamp mark with a star",
+        "triangular rubber stamp mark with an exclamation symbol"
+      ],
+      "layout": {
+        "cols": 4,
+        "rows": 2
+      },
+      "max": 256,
+      "tier": 5,
+      "rank": 512,
+      "order": 69
+    },
+    {
+      "id": "props-01",
+      "group": "props",
+      "mode": "keyed",
+      "title": "Props 1",
+      "names": [
+        "hand-bell",
+        "cash-drawer",
+        "price-gun",
+        "box-stack",
+        "wood-crate"
+      ],
+      "subjects": [
+        "brass counter hand bell",
+        "generic open cash drawer with plain notes",
+        "handheld price tag gun",
+        "stack of three cardboard shipping boxes",
+        "wooden crate half full of cables"
+      ],
+      "layout": {
+        "cols": 5,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 7,
+      "rank": 1069,
+      "order": 70
+    },
+    {
+      "id": "props-02",
+      "group": "props",
+      "mode": "keyed",
+      "title": "Props 2",
+      "names": [
+        "magnifier",
+        "multimeter",
+        "solder-iron",
+        "toolbox",
+        "screwdriver-set"
+      ],
+      "subjects": [
+        "handheld magnifying glass",
+        "handheld multimeter with probes",
+        "soldering iron on a stand",
+        "open metal toolbox with tools",
+        "row of screwdrivers on a rack"
+      ],
+      "layout": {
+        "cols": 5,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 7,
+      "rank": 1070,
+      "order": 71
+    },
+    {
+      "id": "props-03",
+      "group": "props",
+      "mode": "keyed",
+      "title": "Props 3",
+      "names": [
+        "desk-lamp",
+        "wall-clock",
+        "wall-calendar",
+        "calculator",
+        "news-stack"
+      ],
+      "subjects": [
+        "articulated desk lamp",
+        "round wall clock with a plain face",
+        "wall calendar with colored blank squares",
+        "big desktop calculator",
+        "stack of folded newspapers with blank color blocks"
+      ],
+      "layout": {
+        "cols": 5,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 7,
+      "rank": 1071,
+      "order": 72
+    },
+    {
+      "id": "props-04",
+      "group": "props",
+      "mode": "keyed",
+      "title": "Props 4",
+      "names": [
+        "ledger",
+        "padlock",
+        "small-safe",
+        "alarm-box",
+        "fire-ext"
+      ],
+      "subjects": [
+        "thick accounting ledger book",
+        "heavy padlock",
+        "small steel floor safe",
+        "wall alarm control box with a red lamp",
+        "red fire extinguisher"
+      ],
+      "layout": {
+        "cols": 5,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 7,
+      "rank": 1072,
+      "order": 73
+    },
+    {
+      "id": "props-05",
+      "group": "props",
+      "mode": "keyed",
+      "title": "Props 5",
+      "names": [
+        "tv-shelf",
+        "radio-pile",
+        "cable-bundle",
+        "coin-stack",
+        "bill-bundle"
+      ],
+      "subjects": [
+        "old CRT television sitting on a shelf board",
+        "pile of old radios",
+        "tangled bundle of cables and plugs",
+        "stack of coins",
+        "bundle of banknotes with a paper band, plain notes"
+      ],
+      "layout": {
+        "cols": 5,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 7,
+      "rank": 1073,
+      "order": 74
+    },
+    {
+      "id": "props-06",
+      "group": "props",
+      "mode": "keyed",
+      "title": "Props 6",
+      "names": [
+        "receipt-spike",
+        "plant-pot",
+        "trash-bin",
+        "neon-sign",
+        "door-bell"
+      ],
+      "subjects": [
+        "receipt spike with paper slips",
+        "dusty potted plant",
+        "metal trash bin with scrap",
+        "wall neon sign tube shape without letters",
+        "door with a hanging bell on a spring"
+      ],
+      "layout": {
+        "cols": 5,
+        "rows": 1
+      },
+      "max": 512,
+      "tier": 7,
+      "rank": 1074,
+      "order": 75
+    },
+    {
+      "id": "textures-01",
+      "group": "textures",
+      "mode": "opaque",
+      "title": "wood-floor",
+      "names": [
+        "wood-floor"
+      ],
+      "subjects": [
+        "worn wooden floorboards"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "aspect": "1:1",
+      "tile": true,
+      "tier": 7,
+      "rank": 1075,
+      "order": 76
+    },
+    {
+      "id": "textures-02",
+      "group": "textures",
+      "mode": "opaque",
+      "title": "wood-counter",
+      "names": [
+        "wood-counter"
+      ],
+      "subjects": [
+        "scratched varnished wood counter top"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "aspect": "1:1",
+      "tile": true,
+      "tier": 7,
+      "rank": 1076,
+      "order": 77
+    },
+    {
+      "id": "textures-03",
+      "group": "textures",
+      "mode": "opaque",
+      "title": "concrete",
+      "names": [
+        "concrete"
+      ],
+      "subjects": [
+        "stained concrete"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "aspect": "1:1",
+      "tile": true,
+      "tier": 7,
+      "rank": 1077,
+      "order": 78
+    },
+    {
+      "id": "textures-04",
+      "group": "textures",
+      "mode": "opaque",
+      "title": "brick",
+      "names": [
+        "brick"
+      ],
+      "subjects": [
+        "old painted brick wall"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "aspect": "1:1",
+      "tile": true,
+      "tier": 7,
+      "rank": 1078,
+      "order": 79
+    },
+    {
+      "id": "textures-05",
+      "group": "textures",
+      "mode": "opaque",
+      "title": "wallpaper",
+      "names": [
+        "wallpaper"
+      ],
+      "subjects": [
+        "faded 1980s patterned wallpaper (abstract shapes, no text)"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "aspect": "1:1",
+      "tile": true,
+      "tier": 7,
+      "rank": 1079,
+      "order": 80
+    },
+    {
+      "id": "textures-06",
+      "group": "textures",
+      "mode": "opaque",
+      "title": "metal-sheet",
+      "names": [
+        "metal-sheet"
+      ],
+      "subjects": [
+        "dented corrugated metal"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "aspect": "1:1",
+      "tile": true,
+      "tier": 7,
+      "rank": 1080,
+      "order": 81
+    },
+    {
+      "id": "textures-07",
+      "group": "textures",
+      "mode": "opaque",
+      "title": "pegboard",
+      "names": [
+        "pegboard"
+      ],
+      "subjects": [
+        "perforated tool pegboard"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "aspect": "1:1",
+      "tile": true,
+      "tier": 7,
+      "rank": 1081,
+      "order": 82
+    },
+    {
+      "id": "textures-08",
+      "group": "textures",
+      "mode": "opaque",
+      "title": "cardboard",
+      "names": [
+        "cardboard"
+      ],
+      "subjects": [
+        "creased brown cardboard"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "aspect": "1:1",
+      "tile": true,
+      "tier": 7,
+      "rank": 1082,
+      "order": 83
+    },
+    {
+      "id": "textures-09",
+      "group": "textures",
+      "mode": "opaque",
+      "title": "paper",
+      "names": [
+        "paper"
+      ],
+      "subjects": [
+        "yellowed lined notebook paper (no writing)"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "aspect": "1:1",
+      "tile": true,
+      "tier": 7,
+      "rank": 1083,
+      "order": 84
+    },
+    {
+      "id": "textures-10",
+      "group": "textures",
+      "mode": "opaque",
+      "title": "linoleum",
+      "names": [
+        "linoleum"
+      ],
+      "subjects": [
+        "cracked checkered linoleum"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "aspect": "1:1",
+      "tile": true,
+      "tier": 7,
+      "rank": 1084,
+      "order": 85
+    },
+    {
+      "id": "textures-11",
+      "group": "textures",
+      "mode": "opaque",
+      "title": "rubber-mat",
+      "names": [
+        "rubber-mat"
+      ],
+      "subjects": [
+        "black rubber mat with grooves"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "aspect": "1:1",
+      "tile": true,
+      "tier": 7,
+      "rank": 1085,
+      "order": 86
+    },
+    {
+      "id": "textures-12",
+      "group": "textures",
+      "mode": "opaque",
+      "title": "grime-overlay",
+      "names": [
+        "grime-overlay"
+      ],
+      "subjects": [
+        "dust and grime smudges on a mid-grey base, to use as an overlay"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "aspect": "1:1",
+      "tile": true,
+      "tier": 7,
+      "rank": 1086,
+      "order": 87
+    },
+    {
+      "id": "fx-01",
+      "group": "fx",
+      "mode": "frames",
+      "title": "Moeda girando",
+      "names": [
+        "coin-spin-01",
+        "coin-spin-02",
+        "coin-spin-03",
+        "coin-spin-04",
+        "coin-spin-05",
+        "coin-spin-06"
+      ],
+      "subjects": [
+        "a gold coin spinning on its vertical axis"
+      ],
+      "layout": {
+        "cols": 6,
+        "rows": 1
+      },
+      "max": 128,
+      "direction": "",
+      "tier": 6,
+      "rank": 611,
+      "order": 88
+    },
+    {
+      "id": "fx-02",
+      "group": "fx",
+      "mode": "frames",
+      "title": "Fumaça",
+      "names": [
+        "smoke-puff-01",
+        "smoke-puff-02",
+        "smoke-puff-03",
+        "smoke-puff-04",
+        "smoke-puff-05",
+        "smoke-puff-06"
+      ],
+      "subjects": [
+        "a puff of grey smoke growing and fading"
+      ],
+      "layout": {
+        "cols": 6,
+        "rows": 1
+      },
+      "max": 256,
+      "direction": "",
+      "tier": 7,
+      "rank": 1088,
+      "order": 89
+    },
+    {
+      "id": "fx-03",
+      "group": "fx",
+      "mode": "frames",
+      "title": "Faíscas de curto",
+      "names": [
+        "sparks-01",
+        "sparks-02",
+        "sparks-03",
+        "sparks-04",
+        "sparks-05",
+        "sparks-06"
+      ],
+      "subjects": [
+        "small electrical sparks flashing from a cable end"
+      ],
+      "layout": {
+        "cols": 6,
+        "rows": 1
+      },
+      "max": 256,
+      "direction": "",
+      "tier": 7,
+      "rank": 1089,
+      "order": 90
+    },
+    {
+      "id": "fx-04",
+      "group": "fx",
+      "mode": "frames",
+      "title": "Estática de TV",
+      "names": [
+        "tv-static-01",
+        "tv-static-02",
+        "tv-static-03",
+        "tv-static-04"
+      ],
+      "subjects": [
+        "a CRT television screen showing noisy static, four different noise patterns"
+      ],
+      "layout": {
+        "cols": 4,
+        "rows": 1
+      },
+      "max": 256,
+      "direction": "",
+      "tier": 7,
+      "rank": 1090,
+      "order": 91
+    },
+    {
+      "id": "fx-05",
+      "group": "fx",
+      "mode": "frames",
+      "title": "Neon piscando",
+      "names": [
+        "neon-flicker-01",
+        "neon-flicker-02",
+        "neon-flicker-03"
+      ],
+      "subjects": [
+        "a wall neon tube shape (no letters) on, half lit, and off"
+      ],
+      "layout": {
+        "cols": 3,
+        "rows": 1
+      },
+      "max": 256,
+      "direction": "",
+      "tier": 7,
+      "rank": 1091,
+      "order": 92
+    },
+    {
+      "id": "fx-06",
+      "group": "fx",
+      "mode": "frames",
+      "title": "Porta abrindo",
+      "names": [
+        "door-open-01",
+        "door-open-02",
+        "door-open-03",
+        "door-open-04"
+      ],
+      "subjects": [
+        "a shop door with a bell opening progressively: closed, ajar, half open, wide open"
+      ],
+      "layout": {
+        "cols": 4,
+        "rows": 1
+      },
+      "max": 384,
+      "direction": "",
+      "tier": 6,
+      "rank": 612,
+      "order": 93
+    },
+    {
+      "id": "fx-07",
+      "group": "fx",
+      "mode": "frames",
+      "title": "Poeira brilhando",
+      "names": [
+        "dust-motes-01",
+        "dust-motes-02",
+        "dust-motes-03",
+        "dust-motes-04",
+        "dust-motes-05",
+        "dust-motes-06"
+      ],
+      "subjects": [
+        "floating dust motes catching light, soft sparkles"
+      ],
+      "layout": {
+        "cols": 6,
+        "rows": 1
+      },
+      "max": 256,
+      "direction": "",
+      "tier": 7,
+      "rank": 1093,
+      "order": 94
+    },
+    {
+      "id": "fx-08",
+      "group": "fx",
+      "mode": "frames",
+      "title": "Contando dinheiro",
+      "names": [
+        "money-count-01",
+        "money-count-02",
+        "money-count-03",
+        "money-count-04",
+        "money-count-05",
+        "money-count-06"
+      ],
+      "subjects": [
+        "hands counting a bundle of plain banknotes, close view"
+      ],
+      "layout": {
+        "cols": 6,
+        "rows": 1
+      },
+      "max": 384,
+      "direction": "",
+      "tier": 7,
+      "rank": 1094,
+      "order": 95
+    },
+    {
+      "id": "fx-09",
+      "group": "fx",
+      "mode": "frames",
+      "title": "Lupa inspecionando",
+      "names": [
+        "magnify-scan-01",
+        "magnify-scan-02",
+        "magnify-scan-03",
+        "magnify-scan-04",
+        "magnify-scan-05",
+        "magnify-scan-06"
+      ],
+      "subjects": [
+        "a magnifying glass sweeping over a gadget, close view"
+      ],
+      "layout": {
+        "cols": 6,
+        "rows": 1
+      },
+      "max": 384,
+      "direction": "",
+      "tier": 7,
+      "rank": 1095,
+      "order": 96
+    },
+    {
+      "id": "fx-10",
+      "group": "fx",
+      "mode": "frames",
+      "title": "Solda esquentando",
+      "names": [
+        "solder-01",
+        "solder-02",
+        "solder-03",
+        "solder-04",
+        "solder-05",
+        "solder-06"
+      ],
+      "subjects": [
+        "a soldering iron tip touching a circuit board with a small glow and wisp of smoke"
+      ],
+      "layout": {
+        "cols": 6,
+        "rows": 1
+      },
+      "max": 384,
+      "direction": "",
+      "tier": 7,
+      "rank": 1096,
+      "order": 97
+    }
+  ]
+}

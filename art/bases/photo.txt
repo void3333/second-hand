@@ -1,0 +1,18 @@
+Câmera de filme 35 mm|compact 35 mm film camera with a pop-up flash and a small lens|75|c|com zoom~with a longer zoom lens barrel~1.4;com data~with a blank date back panel~1.1;à prova d'água~with rubber gaskets and a thick body~1.5
+Câmera descartável|disposable film camera in a cardboard-like plastic shell with a thumb wheel|12|c|com flash~with a flash window~1.3;panorâmica~with a wide lens~1.4;submarina~in a clear waterproof case~1.8
+Câmera instantânea|instant film camera with a wide front, a folded bellows look and a film slot|130|u|com flash giratório~with a flip flash bar~1.3;de lente dupla~with a double lens plate~1.5;em formato mini~with a small narrow body~0.9
+Câmera reflex 35 mm|35 mm SLR camera with a bulky prism hump and a removable lens|420|u|com lente zoom~with a long zoom lens~1.5;com motor de avanço~with a motor drive grip~1.4;de corpo preto~with a black textured body~1.2
+Câmera de médio formato|medium format camera with a waist-level finder and a big lens|650|r|com visor de prisma~with a prism finder~1.3;com lente grande-angular~with a wide lens~1.4;com chassi extra~with a spare film back~1.3
+Câmera digital primitiva|early digital camera with a small LCD, a flash and a stubby lens|520|r|com cartão~with a card slot flap~1.1;com zoom~with a bigger zoom lens~1.3;giratória~with a swiveling lens body~1.5
+Câmera panorâmica|wide format panoramic film camera with a long lens window|180|u|com flash~with a flash tower~1.2;de plástico~in a cheap plastic shell~0.7;de metal~in a metal shell~1.5
+Flash eletrônico|hot-shoe electronic camera flash with a swivel head|55|c|com cabo~with a coiled sync cable~1.2;de alta potência~with a larger flash head~1.5;pequeno~with a tiny head~0.8
+Tripé de câmera|extendable camera tripod with a pan handle and rubber feet|45|c|de alumínio~with silver aluminum legs~1.3;de mesa~with short folding legs~0.7;com cabeça de bola~with a ball head~1.4
+Lente zoom|camera zoom lens with ribbed rings and two caps|180|u|teleobjetiva~with a long tele barrel~1.6;grande-angular~with a wide short barrel~1.2;macro~with a short focusing barrel~1.4
+Binóculo|prismatic binoculars with ribbed barrels and a center focus wheel|60|c|com zoom~with a zoom lever~1.4;compacto~in a small folding shape~0.9;com estojo~with a leather case~1.2
+Luneta|spotting scope with a long barrel and a small tripod|130|u|com tripé de mesa~with a table tripod~1.2;de longo alcance~with a thicker barrel~1.5;com ocular~with a zoom eyepiece~1.3
+Projetor de fotos|slide viewer with a lit window and a lens bellows|55|c|com lupa~with a clip magnifier~1.2;portátil~with a fold-out light~1.1;de mesa~with a flat base~1.0
+Álbum de revelação|photo enlarger with a tall column, a lamp head and a baseboard|230|u|com timer~with a dial timer~1.3;de mesa~with a short column~0.8;com lente extra~with a spare lens~1.2
+Câmera de vigilância de fotos|small photo trap camera in a weatherproof box with a lens window|160|u|com infravermelho~with an infrared window~1.5;com caixa extra~with a lock box~1.2;compacta~with a small body~0.8
+Câmera de cinema super 8|super 8 movie camera with a big pistol grip and a zoom lens|240|r|com zoom motorizado~with a long motor zoom lens~1.4;com microfone~with a front microphone~1.3;compacta~with a smaller body~0.8
+Bolsa de câmera|padded camera bag with dividers and a flap|35|c|de couro~in dark leather~1.6;com alça larga~with a wide shoulder strap~1.1;pequena~in a small pouch size~0.7
+Filtro de lente|set of round lens filters in a pouch|25|c|polarizador~with a polarizer ring~1.4;colorido~with several tinted rings~1.2;de proteção~with a clear glass ring~0.8

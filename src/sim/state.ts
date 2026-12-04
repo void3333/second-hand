@@ -1,4 +1,16 @@
-import type { GameState } from './types'
+import type { GameState, GameStats } from './types'
+
+export const EMPTY_STATS: GameStats = {
+  bought: 0,
+  sold: 0,
+  profit: 0,
+  inspections: 0,
+  repairs: 0,
+  scavenged: 0,
+  stolenSold: 0,
+  fakesSold: 0,
+  ordersDone: 0,
+}
 
 export interface InitialOptions {
   readonly money?: number
@@ -15,5 +27,13 @@ export function createInitialState(seed: number, options: InitialOptions = {}): 
     stock: [],
     rngState: seed >>> 0,
     nextUid: 1,
+    premises: 'garage',
+    heat: 0,
+    upgrades: [],
+    event: null,
+    stats: EMPTY_STATS,
+    goalsDone: [],
+    orders: [],
+    graceUsed: false,
   }
 }

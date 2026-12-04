@@ -1,0 +1,18 @@
+Celular analógico compacto|small analog mobile phone with a stub antenna and a number pad|260|u|com tampa~with a flip keypad cover~1.3;com antena longa~with a long pull-up antenna~1.0;com bateria extra~with a spare slim battery~1.2
+Celular com visor de duas linhas|digital mobile phone with a small two-line display window and rubber keys|290|u|com antena curta~with a short stub antenna~1.0;com capinha~with a rubber boot~1.1;de cor translúcida~with a see-through shell~1.4
+Telefone público de cartão|payphone handset and box with a card slot|140|u|com fio blindado~with an armored steel cord~1.2;de parede~mounted on a wall plate~1.0;com cabine pequena~with a half hood~1.5
+Telefone de disco|rotary dial desk telephone with a heavy curved handset|60|u|de parede~wall mounted~1.1;com campainha~with bells under the base~1.3;de cor creme~in a cream plastic~1.1
+Telefone com identificador de chamadas|desk phone with a small blank display strip and big buttons|55|c|com viva-voz~with a speaker button~1.3;de parede~wall mounted~1.1;com secretária~with a tape answering door~1.8
+Secretária eletrônica|answering machine with a microcassette door and a row of buttons|70|c|digital~with a flat chip display~1.4;com duas fitas~with two tape doors~1.5;com viva-voz~with a speaker grille~1.3
+Telefone sem fio de longo alcance|cordless phone with a long antenna and a charging cradle|120|u|com identificador~with a small display~1.3;duplo~with two handsets~1.7;com viva-voz~with a speaker button~1.2
+Aparelho de fax|fax machine with a paper tray, a curled paper path and a handset|240|u|com secretária~with an answering tape door~1.3;com papel térmico~with a paper roll holder~0.9;compacto~in a small body~0.8
+Rádio comunicador|pair of walkie-talkies with short antennas and a belt clip|50|c|de longo alcance~with a longer antenna~1.5;com fone~with a clip speaker mic~1.3;com bateria recarregável~with a charge cradle~1.4
+Pager numérico|small numeric pager with a tiny blank screen and clip|45|c|com vibração~with a thick vibration motor bulge~1.2;com agenda~with an extra button row~1.3;de cor translúcida~in a translucent shell~1.2
+Telefone via rádio|radio telephone with a thick handset and a stub antenna|220|u|com base~with a desk base~1.3;com bateria grande~with a large battery pack~1.4;compacto~in a smaller body~0.8
+Carregador de celular|wall plug mobile phone charger with a coiled lead|15|c|de mesa~with a desk cradle~1.4;de carro~with a car plug end~0.9;universal~with a set of tip plugs~1.5
+Bateria de celular|slim rectangular mobile phone battery pack with metal contacts|30|c|de alta capacidade~with a thicker body~1.4;original~with a plain face~1.1;reserva~with a small carry pouch~1.2
+Capa de celular de couro|leather pouch for a mobile phone with a belt loop|18|c|com clipe~with a swivel belt clip~1.2;para antena~with an open top for an antenna~1.0;com costura contrastante~with bright stitching~1.1
+Antena externa de celular|external mobile phone antenna with a magnetic base and cable|40|c|para carro~with a roof mount~1.3;com ganho~with a taller whip~1.5;com adaptador~with a plug adapter~1.2
+Viva-voz de carro|hands-free car kit with a speaker box and a microphone|80|u|com suporte~with a phone holder cradle~1.3;sem fio~with a battery mic~1.5;com controle~with a remote button pod~1.2
+Interfone|apartment door intercom handset with a coiled cord and a buzzer button|45|c|de parede~with a wall plate~1.0;com vídeo~with a tiny black and white screen~2.2;duplo~with two stations~1.6
+Central telefônica|small office phone switchboard box with rows of line buttons|180|u|de quatro ramais~with four line keys~1.0;de oito ramais~with eight keys~1.5;com música de espera~with a tape slot~1.3

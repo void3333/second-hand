@@ -1,0 +1,24 @@
+Televisor CRT 29 polegadas|large 29-inch CRT television with a deep boxy back|520|u|com tela plana~with a flat glass screen~1.5;com entradas frontais~with a row of AV jacks on the front~1.1;com painel de botões~with a flip-down button panel~1.1
+Televisor portátil|small portable black and white TV with a telescopic antenna and handle|90|c|colorido~with a tiny color screen~1.6;com rádio~with a radio dial~1.2;com alça~with a fold-out handle~1.0
+TV com videocassete|CRT TV with a built-in VCR slot under the screen|380|u|de 14 polegadas~in a small 14 inch size~0.8;de 20 polegadas~in a mid 20 inch size~1.2;de 29 polegadas~in a very large cabinet~2.0
+Videocassete 4 cabeças|four-head VCR with a wide front panel and flap door|190|c|com jog dial~with a jog dial wheel~1.3;com relógio~with a dark clock window~1.1;compacto~with a slim body~0.9
+Videocassete duplo|dual deck VCR with two tape slots|260|u|com edição~with editing buttons~1.4;de alta velocidade~with a dubbing switch~1.2;pequeno~in a half-height body~0.8
+Reprodutor de disco a laser|large laser disc player with a front disc tray and heavy metal body|480|r|com saídas extras~with extra audio jacks~1.2;de dupla face~with a flip mechanism~1.5;portátil~with a carry handle~0.9
+Reprodutor de DVD|early DVD player with a slim front tray|500|r|com saídas de componente~with a rear jack cluster~1.2;compacto~with a very slim case~0.9;com karaokê~with two mic inputs~1.3
+Reprodutor de vídeo CD|video CD player with a front tray and simple buttons|130|c|com microfone~with a mic jack~1.2;compacto~with a small flat case~0.9;com karaokê~with echo knobs~1.3
+Decodificador de TV a cabo|cable TV set-top box with a row of channel buttons|70|c|com chave de bloqueio~with a lock switch~1.0;de parabólica~satellite receiver with a big tuning knob~1.6;com gaveta~with a smart card slot~1.3
+Antena interna de TV|indoor TV rabbit-ear antenna with a round weighted base|10|c|com amplificador~with a small amplifier box~1.8;de ambiente~with a wide loop antenna~1.2;com cabo longo~with a long coiled cable~1.1
+Antena parabólica pequena|small satellite dish with a bracket and feed arm|120|u|de 60 cm~sixty centimeter dish~0.9;de 90 cm~ninety centimeter dish~1.3;com receptor~with a box receiver beside it~1.7
+Projetor de slides|slide projector with a round tray and big lens|110|u|com carrossel~with a circular slide carousel~1.4;com controle por cabo~with a cable remote~1.2;portátil~in a small case~0.9
+Projetor super 8|super 8 film projector with two large reels|200|r|com som~with a speaker on the side~1.4;compacto~with a small folding body~0.8;com estojo~with a hard carry case~1.3
+Retroprojetor|overhead projector with a flat glass top and folding arm|150|u|dobrável~with a foldable arm~1.0;com lâmpada reserva~with a spare lamp compartment~1.2;grande~with a large wide base~1.6
+Filmadora VHS-C|small VHS-C camcorder with a flip viewfinder|390|u|com zoom grande~with a long zoom lens~1.3;com visor colorido~with a flip-out LCD screen~1.7;com alça~with a hand grip strap~1.0
+Câmera de vigilância|CCTV box camera with a bracket and cable|85|c|com lente varifocal~with a long lens~1.3;tipo domo~in a dome-shaped housing~1.5;com infravermelho~with a ring of infrared dots~2.0
+Monitor de vigilância|small black and white CCTV monitor in a metal case|75|c|de 9 polegadas~with a nine inch tube~0.9;de 12 polegadas~with a twelve inch tube~1.2;com seletor de câmeras~with a four-way camera switch~1.5
+Monitor CRT 17 polegadas|17-inch CRT computer monitor with a tilt base|260|u|com tela plana~with a flat glass screen~1.6;com alto-falantes~with built-in speaker bars~1.2;de cor creme~in a cream colored case~0.9
+TV de projeção|large rear projection television cabinet with a huge screen|700|r|com som surround~with side speaker boxes~1.3;de 50 polegadas~with an extra large screen~1.5;compacta~in a smaller cabinet~0.8
+Ilha de edição de vídeo|video editing controller deck with a jog wheel|420|r|com monitor~with a small monitor on top~1.5;de duas fontes~with two source inputs~1.2;em rack~in a metal rack case~1.0
+Filmadora Hi8|mid-size Hi8 camcorder with a big lens hood|480|u|com lanterna~with a clip-on video light~1.2;com tela dobrável~with a fold-out screen~1.6;compacta~with a smaller body~0.8
+Televisor CRT 21 polegadas|21-inch CRT television with a wide bezel and side speakers|290|u|com tela plana~with a flat glass screen~1.5;com teletexto~with a text button cluster~1.1;de cor prata~in a silver plastic case~1.2
+Conversor de áudio e vídeo|small RF modulator box with RCA jacks on one side|20|c|com chave de canal~with a channel switch~1.2;com fonte externa~with a power brick and cable~1.1;duplo~with two input rows~1.4
+Mesa de som de vídeo|video mixer with a fader bar and rows of small buttons|350|r|com efeitos~with an effects knob cluster~1.4;de quatro entradas~with four input rows~1.2;em maleta~in a flight case~1.3

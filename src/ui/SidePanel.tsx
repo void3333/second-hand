@@ -1,0 +1,185 @@
+import { useState } from 'react'
+import type { Buyer, Order } from '../sim'
+import { GOALS } from '../sim'
+import { itemById } from '../store/catalog'
+import { useGameStore } from '../store/gameStore'
+import { BUYER_LABEL } from '../store/texts'
+import { assetUrl, formatMoney, itemImageUrl } from './format'
+import { Picture } from './Picture'
+
+function BuyerRow({ buyer }: { readonly buyer: Buyer }) {
+  const unit = useGameStore((s) => s.game.stock.find((x) => x.uid === buyer.stockUid))
+  const bid = useGameStore((s) => s.bids[buyer.id])
+  const askBuyer = useGameStore((s) => s.askBuyer)
+  const acceptBid = useGameStore((s) => s.acceptBid)
+  const refuseBid = useGameStore((s) => s.refuseBid)
+  const def = unit && itemById(unit.defId)
+  // Suggested ask is the catalog price: the player does not know the buyer's max.
+  const [price, setPrice] = useState<string>(String(def?.basePrice ?? ''))
+  if (!def || !unit) return null
+  const asked = Math.round(Number(price))
+  const profit = Number.isFinite(asked) && asked > 0 ? asked - unit.paid : null
+
+  return (
+    <form
+      className="buyer"
+      onSubmit={(e) => {
+        e.preventDefault()
+        askBuyer(buyer.id, Math.round(Number(price)))
+      }}
+    >
+      <Picture className="portrait portrait--small" src={assetUrl('characters', `${buyer.type}-a-neutral`)} alt={buyer.type} category="cliente" />
+      <div className="buyer__main">
+        <p className="buyer__text">{BUYER_LABEL[buyer.type]}</p>
+        <p className="buyer__want">
+          Quer: <b>{def.name}</b> <span className="small">(pago {unit.paid === 0 ? 'achado' : formatMoney(unit.paid)})</span>
+        </p>
+        <Picture className="sprite--tiny" src={itemImageUrl(def.image)} alt={def.name} category={def.category} />
+        {bid !== undefined && (
+          <p className="buyer__bid">
+            Ele oferece <b>{formatMoney(bid)}</b>{' '}
+            <span className={bid - unit.paid >= 0 ? 'tone--good' : 'tone--danger'}>
+              ({bid - unit.paid >= 0 ? 'lucro +' : 'prejuízo −'}
+              {formatMoney(Math.abs(bid - unit.paid))})
+            </span>{' '}
+            <button type="button" className="btn btn--small btn--good" onClick={() => acceptBid(buyer.id)}>
+              Aceitar
+            </button>{' '}
+            <button type="button" className="btn btn--small" onClick={() => refuseBid(buyer.id)}>
+              Recusar
+            </button>
+          </p>
+        )}
+        <div className="button-row">
+          <input
+            className="input"
+            type="number"
+            min={1}
+            step={1}
+            inputMode="numeric"
+            aria-label="Seu preço em reais"
+            value={price}
+            onChange={(e) => setPrice(e.target.value)}
+          />
+          <button type="submit" className="btn btn--good">
+            {bid !== undefined ? 'Pedir mais' : 'Vender'}
+          </button>
+        </div>
+        {profit !== null && (
+          <p className={`small ${profit >= 0 ? 'tone--good' : 'tone--danger'}`}>
+            {profit >= 0 ? `lucro se vender: +${formatMoney(profit)}` : `prejuízo se vender: −${formatMoney(-profit)}`}
+          </p>
+        )}
+      </div>
+    </form>
+  )
+}
+
+function Customers() {
+  const buyers = useGameStore((s) => s.buyers)
+  if (buyers.length === 0) {
+    return <p className="empty-note">Nenhum cliente agora. Eles chegam de manhã, se houver estoque.</p>
+  }
+  return (
+    <>
+      {buyers.map((b) => (
+        <BuyerRow key={b.id} buyer={b} />
+      ))}
+    </>
+  )
+}
+
+function OrderRow({ order }: { readonly order: Order }) {
+  const day = useGameStore((s) => s.game.day)
+  const stock = useGameStore((s) => s.game.stock)
+  const deliver = useGameStore((s) => s.deliver)
+  const def = itemById(order.defId)
+  if (!def) return null
+  const matches = stock.filter((u) => u.defId === order.defId && u.repairDaysLeft === 0)
+
+  return (
+    <div className="order">
+      <Picture className="sprite--tiny" src={itemImageUrl(def.image)} alt={def.name} category={def.category} />
+      <div className="order__main">
+        <p>
+          <b>{def.name}</b> por <b>{formatMoney(order.price)}</b>
+        </p>
+        <p className="small">
+          Até o dia {order.deadline} ({Math.max(0, order.deadline - day)} dia(s) restantes)
+        </p>
+        {matches.length === 0 ? (
+          <p className="small">Você ainda não tem esse modelo.</p>
+        ) : (
+          matches.map((u) => (
+            <button key={u.uid} type="button" className="btn btn--small" onClick={() => deliver(order.id, u.uid)}>
+              Entregar este (pago {u.paid === 0 ? 'achado' : formatMoney(u.paid)})
+            </button>
+          ))
+        )}
+      </div>
+    </div>
+  )
+}
+
+function Orders() {
+  const orders = useGameStore((s) => s.game.orders)
+  if (orders.length === 0) return <p className="empty-note">Sem encomendas. Clientes deixam pedidos de vez em quando.</p>
+  return (
+    <>
+      <p className="small">Entregue o modelo certo, em bom estado, antes do prazo. Falso ou com defeito: o cliente recusa e a reputação cai.</p>
+      {orders.map((o) => (
+        <OrderRow key={o.id} order={o} />
+      ))}
+    </>
+  )
+}
+
+function Goals() {
+  const done = useGameStore((s) => s.game.goalsDone)
+  return (
+    <ul className="goals">
+      {GOALS.map((g) => {
+        const ok = done.includes(g.id)
+        return (
+          <li key={g.id} className={ok ? 'goal goal--done' : 'goal'}>
+            <b>{ok ? '✓ ' : ''}{g.name}</b>
+            <span className="small">
+              {g.description}
+              {g.rewardMoney > 0 ? ` +${formatMoney(g.rewardMoney)}` : ''}
+              {g.rewardReputation > 0 ? ` +${g.rewardReputation} rep.` : ''}
+            </span>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+type Tab = 'customers' | 'orders' | 'goals'
+
+export function SidePanel() {
+  const [tab, setTab] = useState<Tab>('customers')
+  const buyers = useGameStore((s) => s.buyers.length)
+  const orders = useGameStore((s) => s.game.orders.length)
+
+  return (
+    <section className="window side" aria-label="Clientes, encomendas e metas">
+      <div className="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected={tab === 'customers'} className={tab === 'customers' ? 'tab tab--on' : 'tab'} onClick={() => setTab('customers')}>
+          Clientes ({buyers})
+        </button>
+        <button type="button" role="tab" aria-selected={tab === 'orders'} className={tab === 'orders' ? 'tab tab--on' : 'tab'} onClick={() => setTab('orders')}>
+          Encomendas ({orders})
+        </button>
+        <button type="button" role="tab" aria-selected={tab === 'goals'} className={tab === 'goals' ? 'tab tab--on' : 'tab'} onClick={() => setTab('goals')}>
+          Metas
+        </button>
+      </div>
+      <div className="side__body">
+        {tab === 'customers' && <Customers />}
+        {tab === 'orders' && <Orders />}
+        {tab === 'goals' && <Goals />}
+      </div>
+    </section>
+  )
+}

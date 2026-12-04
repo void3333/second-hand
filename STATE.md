@@ -7,5 +7,13 @@ Atualizado: 2026-12-04
 - Decisão: MVP com 30 itens, 1 cenário, sem Phaser/Supabase/Notion.
 - Decisão: CrazyGames não paga durante o Basic Launch; enviar por volta do dia 10.
 - Decisão: Pix e anúncios só depois de o jogo estar jogável.
-- Próxima ação: Fase 0 do TASKS.md (projeto Vite + colar estes arquivos + commit).
+- T4a feito: `makeOffer` (src/sim/offers.ts), store Zustand (src/store), tela única (src/ui). 1 oferta por dia; sem botão de reparo na UI (a mensagem de erro vazaria defeito); reparo existe só na store (25% do preço, 2 dias).
+- T4b feito: `inspectItem` (src/sim/inspect.ts), 1 inspeção grátis por unidade do estoque, chance de errar (falso 60%, defeito 70%). Resultado fica na store (`findings`), não no GameState.
+- Reparo na UI feito: botão Reparar só aparece se a inspeção achou defeito (R$ 25% do preço, 2 dias).
+- T4c feito: negociação de compra (`src/sim/negotiate.ts`): contraproposta, reserva oculta do vendedor (70-90% do pedido), até 3 rodadas; abaixo de 50% do pedido ele vai embora. Estado `negotiation` na store; campo + botão Negociar no OfferPanel.
 - Pendências humanas: candidatura H5 Games Ads; escolher provedor Pix.
+- Alpha jogável (122 dias, 3 lugares, roubados, fiscalização, eventos, metas, 6 finais, tutorial, save). Regras em GAME_DESIGN.md ("Estrutura do jogo — alpha"). Jogo em http://localhost:5173.
+- Arte: painel `npm run art` (porta 5174) com itens + 97 lotes de assets; fatiadores `npm run slice` (itens) e `npm run slice:assets`. Catálogo de 1001 itens em art/catalog.json -> `npm run art:export` gera src/data/items.json. Lotes 1-7 prontos.
+- Decisão do dia: NÃO commitar durante o expediente; commit único no fim. Jogo é para tablet e PC (paisagem), não celular.
+- Balanceamento feito com bots (src/store/balance.test.ts, `BALANCE=1`): esperto ~50%, arriscado ~20%, poupador ~10%, novato 0%. Novo: ferro-velho (descartar falso/roubado). Preços de lugares, melhorias e finais ajustados (ver GAME_DESIGN).
+- Próximo: intro do Tio Zé, mais finais de derrota e eventos de meio de jogo, UX do balcão (painéis semitransparentes), ligar arte de UI quando o marco 5 fechar.

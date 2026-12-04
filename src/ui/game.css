@@ -1,0 +1,758 @@
+/* Second Hand — visual PS1/1999, feito para tela cheia em PC e tablet (paisagem). */
+:root {
+  --desk: #3b4a46;
+  --face: #c9c3b0;
+  --face-light: #e6e1d2;
+  --face-dark: #8a8577;
+  --ink: #302f2c;
+  --title: #454340;
+  --teal: #45675f;
+  --teal-light: #698c82;
+  --dust: #a69c85;
+  --warn: #b5532f;
+  --amber: #c99a2e;
+  --font: 'MS Sans Serif', Tahoma, Verdana, Geneva, sans-serif;
+}
+
+html,
+body {
+  background: #1d1c1a;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  color-scheme: light;
+  user-select: none;
+}
+
+input {
+  user-select: text;
+}
+
+/* Avisa em telas pequenas: o jogo não é para celular. */
+body::after {
+  content: 'Second Hand foi feito para tablet e PC. Use uma tela maior ou gire o aparelho.';
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  background: #1d1c1a;
+  color: var(--face-light);
+  font-size: 18px;
+}
+
+@media (max-width: 899px), (max-height: 519px) {
+  body::after {
+    display: flex;
+  }
+}
+
+/* ---- janelas biseladas ---- */
+.window {
+  background: var(--face);
+  border: 2px solid;
+  border-color: var(--face-light) var(--ink) var(--ink) var(--face-light);
+  box-shadow: 1px 1px 0 var(--face-dark);
+  min-height: 0;
+}
+
+.titlebar {
+  position: relative;
+  background: var(--title);
+  color: var(--face-light);
+  padding: 3px 8px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.titlebar__close {
+  position: absolute;
+  right: 4px;
+  top: 1px;
+  border: 0;
+  background: transparent;
+  color: var(--face-light);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.small {
+  font-size: 12px;
+  color: #5b5850;
+}
+
+.empty-note {
+  padding: 12px;
+  color: #5b5850;
+}
+
+.warn {
+  color: var(--warn);
+  font-weight: bold;
+}
+
+/* ---- botões e campos ---- */
+.btn {
+  font: inherit;
+  padding: 6px 12px;
+  background: var(--face);
+  color: var(--ink);
+  border: 2px solid;
+  border-color: var(--face-light) var(--ink) var(--ink) var(--face-light);
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--face-light);
+}
+
+.btn:active:not(:disabled) {
+  border-color: var(--ink) var(--face-light) var(--face-light) var(--ink);
+}
+
+.btn:disabled {
+  color: var(--face-dark);
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--teal-light);
+  color: #101414;
+  font-weight: bold;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: #7fa598;
+}
+
+.btn--big {
+  font-size: 16px;
+  padding: 10px 18px;
+}
+
+.btn--small {
+  font-size: 12px;
+  padding: 3px 8px;
+}
+
+.input {
+  font: inherit;
+  width: 110px;
+  padding: 5px 6px;
+  background: #fff;
+  border: 2px solid;
+  border-color: var(--ink) var(--face-light) var(--face-light) var(--ink);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 6px;
+}
+
+/* ---- imagens e placeholders ---- */
+.sprite {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.sprite--large {
+  width: 150px;
+  height: 150px;
+}
+
+.sprite--tiny {
+  width: 48px;
+  height: 48px;
+}
+
+.portrait {
+  width: 84px;
+  height: 84px;
+}
+
+.portrait--small {
+  width: 64px;
+  height: 64px;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  background: repeating-linear-gradient(45deg, #b9b3a0, #b9b3a0 6px, #c3bdaa 6px, #c3bdaa 12px);
+  border: 2px dashed var(--face-dark);
+  color: #5b5850;
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.1;
+  padding: 2px;
+}
+
+.sprite--large.placeholder {
+  width: 150px;
+  height: 150px;
+}
+.sprite--tiny.placeholder {
+  width: 48px;
+  height: 48px;
+  font-size: 9px;
+}
+.portrait.placeholder {
+  width: 84px;
+  height: 84px;
+}
+.portrait--small.placeholder {
+  width: 64px;
+  height: 64px;
+}
+.hidden-art {
+  display: none;
+}
+
+/* ---- tela de jogo ---- */
+.game {
+  height: 100%;
+  min-width: 900px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
+  padding: 8px;
+  background-color: var(--desk);
+  background-size: cover;
+  background-position: center;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(270px, 320px) 1fr minmax(290px, 360px);
+  gap: 8px;
+  min-height: 0;
+}
+
+.bottom {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(280px, 1.2fr) auto;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+/* ---- HUD ---- */
+.hud {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(110px, auto)) 1fr;
+  gap: 4px 20px;
+  padding: 6px 12px;
+  align-items: start;
+}
+
+.hud__block {
+  display: flex;
+  flex-direction: column;
+}
+
+.hud__block--alert .hud__value {
+  color: var(--warn);
+}
+
+.hud__label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #5b5850;
+}
+
+.hud__value {
+  font-size: 20px;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+}
+
+.hud__value--small {
+  font-size: 15px;
+}
+
+.hud__sub {
+  font-size: 12px;
+  color: #5b5850;
+}
+
+.meter {
+  height: 8px;
+  margin-top: 2px;
+  background: var(--face-light);
+  border: 1px solid var(--ink);
+}
+
+.meter__fill {
+  height: 100%;
+}
+.meter__fill--teal {
+  background: var(--teal);
+}
+.meter__fill--amber {
+  background: var(--amber);
+}
+.meter__fill--red {
+  background: var(--warn);
+}
+
+/* ---- painéis ---- */
+.counter,
+.stock,
+.side,
+.log {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.counter__body {
+  padding: 8px 10px;
+  overflow: auto;
+}
+
+.counter__who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.counter__seller {
+  margin: 0;
+  font-size: 12px;
+  color: #5b5850;
+}
+
+.counter__name {
+  margin: 4px 0;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.counter__text {
+  margin: 4px 0 0;
+}
+
+.counter__price {
+  margin: 0;
+  font-size: 26px;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+}
+
+.patience {
+  margin: 2px 0;
+  font-size: 12px;
+  color: #5b5850;
+}
+
+.clue {
+  margin: 4px 0;
+  padding: 4px 6px;
+  background: #e8d6a8;
+  border: 1px solid var(--amber);
+  font-size: 12px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 2px 0;
+}
+
+.chip {
+  padding: 1px 6px;
+  font-size: 11px;
+  background: var(--face-light);
+  border: 1px solid var(--face-dark);
+}
+
+.chip--dim {
+  color: #5b5850;
+}
+
+.stock .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  padding: 8px;
+  overflow: auto;
+  align-content: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px;
+  background: var(--face-light);
+  border: 2px solid;
+  border-color: var(--face-dark) var(--face-light) var(--face-light) var(--face-dark);
+  text-align: center;
+}
+
+.card--empty {
+  min-height: 150px;
+  justify-content: center;
+  color: var(--face-dark);
+  border-style: dashed;
+}
+
+.card__name {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.card__paid {
+  margin: 0;
+  font-size: 12px;
+  color: #5b5850;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  justify-content: center;
+  min-height: 18px;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 1px 5px;
+  background: var(--face);
+  border: 1px solid var(--face-dark);
+}
+.badge--warn {
+  background: #e0b8a6;
+  border-color: var(--warn);
+  color: #5d2412;
+}
+.badge--repair {
+  background: #d8cfa0;
+}
+.badge--done {
+  background: #b9d0c4;
+}
+
+/* ---- lateral ---- */
+.tabs {
+  display: flex;
+  background: var(--title);
+}
+
+.tab {
+  flex: 1;
+  font: inherit;
+  padding: 4px 6px;
+  color: var(--face-light);
+  background: var(--title);
+  border: 0;
+  border-right: 1px solid #00000040;
+  cursor: pointer;
+}
+
+.tab--on {
+  background: var(--teal);
+  font-weight: bold;
+}
+
+.side__body {
+  padding: 8px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.buyer,
+.order {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  background: var(--face-light);
+  border: 1px solid var(--face-dark);
+}
+
+.buyer__main,
+.order__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.buyer__main p,
+.order__main p {
+  margin: 0 0 2px;
+}
+
+.buyer__text {
+  font-size: 12px;
+  color: #5b5850;
+}
+
+.buyer__bid {
+  padding: 3px 5px;
+  background: #cfe0d6;
+  border: 1px solid var(--teal);
+}
+
+.goals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.goal {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 6px;
+  background: var(--face-light);
+  border: 1px solid var(--face-dark);
+}
+
+.goal--done {
+  opacity: 0.6;
+}
+
+/* ---- barra de baixo ---- */
+.log__list {
+  margin: 0;
+  padding: 6px 8px 6px 22px;
+  overflow: auto;
+  max-height: 120px;
+  font-size: 13px;
+}
+
+.tutorial {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: #efe2b6;
+  border-color: #fff5d2 #7a6a2e #7a6a2e #fff5d2;
+}
+
+.tutorial__main {
+  flex: 1;
+}
+
+.tutorial__text {
+  margin: 0 0 4px;
+  font-size: 13px;
+}
+
+/* ---- modais ---- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 20, 18, 0.65);
+  padding: 16px;
+}
+
+.modal {
+  width: min(680px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal__body {
+  padding: 10px 14px 14px;
+  overflow: auto;
+}
+
+.modal h3 {
+  margin: 10px 0 4px;
+}
+
+.news {
+  margin: 0 0 8px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.upgrades {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.upgrade {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 8px;
+  background: var(--face-light);
+  border: 1px solid var(--face-dark);
+}
+
+.upgrade--owned {
+  opacity: 0.6;
+}
+
+/* ---- título e fim ---- */
+.title,
+.ending {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--desk);
+  background-size: cover;
+  background-position: center;
+  padding: 16px;
+}
+
+.title__box,
+.ending__box {
+  width: min(560px, 100%);
+}
+
+.title__body,
+.ending__body {
+  padding: 18px 22px 22px;
+}
+
+.title__name {
+  margin: 0 0 6px;
+  font-size: 44px;
+  letter-spacing: 1px;
+  color: var(--teal);
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.title__tag {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.title__buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.ending__box--win .titlebar {
+  background: var(--teal);
+}
+
+.ending__body h1 {
+  margin: 0 0 8px;
+}
+
+.ending__stats {
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+/* ================================================================
+   Cores com significado (psicologia das cores, sempre o mesmo código):
+   verde = ganho/seguro · âmbar = atenção · vermelho = perigo/prejuízo
+   teal = marca e ação principal · roxo = ilícito (roubado)
+   raridade: cinza comum · azul incomum · dourado raro
+   ================================================================ */
+:root {
+  --good: #3f7d55;
+  --good-light: #cfe3d3;
+  --caution: #b8862a;
+  --caution-light: #f1e2b8;
+  --danger: #a8432b;
+  --danger-light: #efcdc2;
+  --brand: #45675f;
+  --illicit: #6b4a8a;
+  --illicit-light: #ddd0ea;
+  --common: #8a8577;
+  --uncommon: #3f6f9e;
+  --rare: #c9a227;
+}
+
+.tone--good { color: var(--good); }
+.tone--caution { color: var(--caution); }
+.tone--danger { color: var(--danger); }
+.tone--brand { color: var(--ink); }
+.tone-bg--good { background: var(--good); }
+.tone-bg--caution { background: var(--caution); }
+.tone-bg--danger { background: var(--danger); }
+.tone-bg--brand { background: var(--brand); }
+
+/* HUD: o aluguel ganha moldura colorida, é o número que mais pesa. */
+.hud__block--rent { padding-left: 8px; border-left: 4px solid var(--face-dark); }
+.tone-frame--good { border-left-color: var(--good); }
+.tone-frame--caution { border-left-color: var(--caution); background: linear-gradient(90deg, #f1e2b880, transparent); }
+.tone-frame--danger { border-left-color: var(--danger); background: linear-gradient(90deg, #efcdc2, transparent); animation: pulse-danger 1.6s ease-in-out infinite; }
+@keyframes pulse-danger { 50% { background: linear-gradient(90deg, #e6b3a3, transparent); } }
+.hud .small { font-weight: normal; }
+
+/* Botões por intenção. */
+.btn--good { background: var(--good); color: #f3f7f2; font-weight: bold; }
+.btn--good:hover:not(:disabled) { background: #4c9466; }
+.btn--danger { background: var(--danger-light); color: #5d2412; }
+.btn--danger:hover:not(:disabled) { background: #f6ddd4; }
+
+/* Balcão: selo do negócio e tipo de vendedor. */
+.deal { display: inline-block; vertical-align: middle; font-family: var(--font); font-size: 12px; color: #fff; padding: 2px 8px; margin-left: 6px; }
+.seller--honest { color: var(--good); font-weight: bold; }
+.seller--desperate { color: var(--caution); font-weight: bold; }
+.seller--shady { color: var(--illicit); font-weight: bold; }
+.clue { background: var(--illicit-light); border-color: var(--illicit); color: #3b2752; }
+
+/* Raridade: chip e borda de cima do card. */
+.rarity--common { border-color: var(--common); }
+.rarity--uncommon { border-color: var(--uncommon); color: var(--uncommon); font-weight: bold; }
+.rarity--rare { border-color: var(--rare); background: #f5e7b0; color: #6b5310; font-weight: bold; }
+.card { border-top-width: 4px; }
+.rarity-edge--common { border-top-color: var(--common); }
+.rarity-edge--uncommon { border-top-color: var(--uncommon); }
+.rarity-edge--rare { border-top-color: var(--rare); box-shadow: 0 0 0 1px #c9a22766 inset; }
+
+/* Achados da inspeção. */
+.badge--nothing { background: var(--good-light); border-color: var(--good); color: #24492f; }
+.badge--defect { background: var(--caution-light); border-color: var(--caution); color: #5e4310; }
+.badge--fake { background: var(--danger-light); border-color: var(--danger); color: #5d2412; }
+.badge--stolen { background: var(--illicit-light); border-color: var(--illicit); color: #3b2752; }
+.card--fake { background: #f6e4de; }
+.card--stolen { background: #ece4f3; }
+.card--defect { background: #f6efd9; }
+
+/* Painéis um pouco translúcidos: o cenário aparece atrás (a loja "existe"). */
+.stage .window { background: rgba(201, 195, 176, 0.9); }
+.stage .stock { background: rgba(201, 195, 176, 0.72); }
+.stock .card--empty { background: rgba(230, 225, 210, 0.45); }
+.bottom .log { background: rgba(201, 195, 176, 0.9); }
+
+/* Próximo dia: a ação principal, sempre na cor da marca. */
+.actions .btn--primary { background: var(--brand); color: #f1efe6; }
+.actions .btn--primary:hover:not(:disabled) { background: #557c72; }

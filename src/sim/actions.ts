@@ -7,6 +7,8 @@ const REP_SELL_GOOD = 1
 const REP_SELL_DEFECTIVE = -3
 const REP_SELL_FAKE = -10
 
+export const HEAT_SELL_STOLEN = 5
+
 const VALUE_FAKE = 0.25
 const VALUE_DEFECTIVE = 0.6
 
@@ -40,7 +42,20 @@ export function reputationDelta(item: StockItem): number {
  * Buy a unit at `price`. Hidden defect/fake flags are rolled here using the
  * state's own RNG, so results are deterministic for a given seed.
  */
-export function buyItem(state: GameState, def: ItemDef, price: number): Result {
+export interface BuyOptions {
+  /** The seller is a fence: the unit is stolen. */
+  readonly stolen?: boolean
+  /** Added to the item's defectChance / multiplies its fakeChance (events, seller type). */
+  readonly defectAdd?: number
+  readonly fakeMult?: number
+}
+
+export function buyItem(
+  state: GameState,
+  def: ItemDef,
+  price: number,
+  options: BuyOptions = {},
+): Result {
   if (!isValidMoney(price)) return fail('INVALID_PRICE')
   if (state.stock.length >= state.capacity) return fail('STOCK_FULL')
   if (state.money < price) return fail('INSUFFICIENT_FUNDS')
@@ -52,8 +67,9 @@ export function buyItem(state: GameState, def: ItemDef, price: number): Result {
     uid: `s${state.nextUid}`,
     defId: def.id,
     paid: price,
-    hasDefect: defectRoll < def.defectChance,
-    isFake: fakeRoll < def.fakeChance,
+    hasDefect: defectRoll < def.defectChance + (options.defectAdd ?? 0),
+    isFake: fakeRoll < def.fakeChance * (options.fakeMult ?? 1),
+    stolen: options.stolen ?? false,
     repaired: false,
     repairDaysLeft: 0,
   }
@@ -66,6 +82,30 @@ export function buyItem(state: GameState, def: ItemDef, price: number): Result {
       stock: [...state.stock, item],
       rngState: afterFake,
       nextUid: state.nextUid + 1,
+      stats: { ...state.stats, bought: state.stats.bought + 1 },
+    },
+  }
+}
+
+/** A unit found for free (scavenging): same hidden rolls, no payment. */
+export function addFoundItem(
+  state: GameState,
+  def: ItemDef,
+  options: BuyOptions = {},
+): Result {
+  if (state.stock.length >= state.capacity) return fail('STOCK_FULL')
+  const bought = buyItem({ ...state, money: Number.MAX_SAFE_INTEGER }, def, 1, options)
+  if (!bought.ok) return bought
+  const stock = bought.state.stock.map((s) =>
+    s.uid === `s${state.nextUid}` ? { ...s, paid: 0 } : s,
+  )
+  return {
+    ok: true,
+    state: {
+      ...bought.state,
+      money: state.money,
+      stock,
+      stats: { ...state.stats, scavenged: state.stats.scavenged + 1 },
     },
   }
 }
@@ -87,6 +127,7 @@ export function startRepair(state: GameState, uid: string, cost: number, days: n
       ...state,
       money: state.money - cost,
       stock: state.stock.map((s) => (s.uid === uid ? { ...s, repairDaysLeft: days } : s)),
+      stats: { ...state.stats, repairs: state.stats.repairs + 1 },
     },
   }
 }
@@ -104,7 +145,15 @@ export function sellItem(state: GameState, uid: string, price: number): Result {
       ...state,
       money: state.money + price,
       reputation: clampReputation(state.reputation + reputationDelta(item)),
+      heat: Math.min(100, state.heat + (item.stolen ? HEAT_SELL_STOLEN : 0)),
       stock: state.stock.filter((s) => s.uid !== uid),
+      stats: {
+        ...state.stats,
+        sold: state.stats.sold + 1,
+        profit: state.stats.profit + price - item.paid,
+        stolenSold: state.stats.stolenSold + (item.stolen ? 1 : 0),
+        fakesSold: state.stats.fakesSold + (item.isFake ? 1 : 0),
+      },
     },
   }
 }
@@ -121,5 +170,28 @@ export function advanceDay(state: GameState): GameState {
         ? { ...s, repairDaysLeft: 0, hasDefect: false, repaired: true }
         : { ...s, repairDaysLeft: left }
     }),
+  }
+}
+
+/** Share of the catalog price the scrapyard pays for a discarded unit. */
+export const SCRAP_RATIO = 0.12
+
+/** Scrapyard value of a unit (never less than R$ 1). */
+export function scrapValue(def: ItemDef): number {
+  return Math.max(1, Math.round(def.basePrice * SCRAP_RATIO))
+}
+
+/**
+ * Sends a unit to the scrapyard: frees the slot for a small refund, no reputation change.
+ * The way out for fakes, stolen goods and wrecks the player found but cannot sell.
+ */
+export function scrapItem(state: GameState, uid: string, refund: number): Result {
+  const item = state.stock.find((s) => s.uid === uid)
+  if (!item) return fail('ITEM_NOT_FOUND')
+  if (item.repairDaysLeft > 0) return fail('REPAIR_IN_PROGRESS')
+  if (!Number.isFinite(refund) || refund < 0) return fail('INVALID_PRICE')
+  return {
+    ok: true,
+    state: { ...state, money: state.money + refund, stock: state.stock.filter((s) => s.uid !== uid) },
   }
 }
