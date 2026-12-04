@@ -2,6 +2,7 @@ import { ENDINGS, LAST_DAY, dateOf } from '../sim'
 import { itemById } from '../store/catalog'
 import { useGameStore } from '../store/gameStore'
 import { assetUrl, formatMoney } from './format'
+import { BUILD, PRODUCT_ID, VERSION } from './buildInfo'
 import { Picture } from './Picture'
 
 export function TitleScreen() {
@@ -11,7 +12,7 @@ export function TitleScreen() {
   return (
     <main className="title" style={{ backgroundImage: `url(${assetUrl('scenes', 'title-key-art')})` }}>
       <div className="title__box window">
-        <div className="titlebar">1999</div>
+        <div className="titlebar">Second Hand · v{VERSION} · build {BUILD}</div>
         <div className="title__body">
           <h1 className="title__name">Second Hand</h1>
           <p className="title__tag">Compre barato. Confira bem. Venda caro. Pague o aluguel.</p>
@@ -32,6 +33,10 @@ export function TitleScreen() {
               Novo jogo
             </button>
           </div>
+          <p className="title__legal">
+            {PRODUCT_ID} · versão {VERSION} (build {BUILD}) · Pré-lançamento: conteúdo, valores e arte podem mudar.
+            Obra de ficção; marcas, produtos e pessoas são inventados.
+          </p>
         </div>
       </div>
     </main>

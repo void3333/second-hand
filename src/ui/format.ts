@@ -3,12 +3,12 @@ export function formatMoney(value: number): string {
 }
 
 export function itemImageUrl(image: string): string {
-  return `/assets/items/${image}`
+  return `${import.meta.env.BASE_URL}assets/items/${image}`
 }
 
 /** Scenes, characters, UI etc. live under public/assets/<group>/<name>.png. */
 export function assetUrl(group: string, name: string): string {
-  return `/assets/${group}/${name}.png`
+  return `${import.meta.env.BASE_URL}assets/${group}/${name}.png`
 }
 
 export const CATEGORY_LABEL: Record<string, string> = {
