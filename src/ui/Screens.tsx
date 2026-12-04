@@ -13,7 +13,7 @@ export function TitleScreen() {
   const continueGame = useGameStore((s) => s.continueGame)
   return (
     <main className="title">
-      <SceneBackdrop src={assetUrl('scenes', 'title-key-art')} />
+      <SceneBackdrop soft src={assetUrl('scenes', 'title-key-art')} />
       <div className="title__shade" />
       <div className="title__content">
         <p className="title__kicker">Garagem do Tio Zé · 1999</p>

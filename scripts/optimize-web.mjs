@@ -15,7 +15,7 @@ const OUT = path.join(ROOT, 'web')
 const GROUPS = {
   scenes: { ext: 'jpg', make: (img) => img.resize(1280, 720, { fit: 'cover' }).jpeg({ quality: 74, mozjpeg: true, progressive: true }) },
   // Fundo em foco suave: pequeno e borrado; o navegador estica suave. Funciona em qualquer nível de qualidade.
-  'scenes-soft': { from: 'scenes', ext: 'jpg', make: (img) => img.resize(480, 270, { fit: 'cover' }).blur(1.6).jpeg({ quality: 70, mozjpeg: true, progressive: true }) },
+  'scenes-soft': { from: 'scenes', ext: 'jpg', make: (img) => img.resize(640, 360, { fit: 'cover' }).blur(1.2).jpeg({ quality: 70, mozjpeg: true, progressive: true }) },
   characters: { ext: 'png', make: (img) => img.resize(256, 320, { fit: 'inside', withoutEnlargement: true }).png({ palette: true, quality: 85, compressionLevel: 9 }) },
   items: { ext: 'png', make: (img) => img.resize(256, 256, { fit: 'inside', withoutEnlargement: true }).png({ palette: true, quality: 85, compressionLevel: 9 }) },
   fx: { ext: 'png', make: (img) => img.resize(96, 96, { fit: 'inside', withoutEnlargement: true }).png({ palette: true, quality: 85, compressionLevel: 9 }) },
