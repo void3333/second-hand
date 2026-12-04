@@ -7,6 +7,7 @@ import { NewsModal, NightModal, ShopModal } from './Modals'
 import { SidePanel } from './SidePanel'
 import { StockPanel } from './StockPanel'
 import { BuildStamp } from './BuildStamp'
+import { Intro } from './Intro'
 import { EndingScreen, TitleScreen } from './Screens'
 import { Tutorial } from './Tutorial'
 import './game.css'
@@ -71,7 +72,7 @@ export function GameScreen() {
   const screen = useGameStore((s) => s.screen)
   return (
     <>
-      {screen === 'title' ? <TitleScreen /> : screen === 'ended' ? <EndingScreen /> : <Playing />}
+      {screen === 'title' ? <TitleScreen /> : screen === 'intro' ? <Intro /> : screen === 'ended' ? <EndingScreen /> : <Playing />}
       <BuildStamp />
     </>
   )

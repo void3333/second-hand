@@ -63,7 +63,7 @@ export interface LogEntry {
   readonly text: string
 }
 
-export type Screen = 'title' | 'playing' | 'ended'
+export type Screen = 'title' | 'intro' | 'playing' | 'ended'
 export type Modal = 'shop' | 'night' | 'news' | null
 
 export interface GameStore {
@@ -87,6 +87,8 @@ export interface GameStore {
   readonly tutorialOn: boolean
 
   newGame: () => void
+  beginIntro: () => void
+  finishIntro: () => void
   continueGame: () => void
   toTitle: () => void
   acceptOffer: () => void
@@ -249,6 +251,13 @@ export const useGameStore = create<GameStore>()((set, get) => {
       clearSave()
       set({ ...fresh(), screen: 'playing', hasSave: false })
     },
+
+    beginIntro: () => {
+      clearSave()
+      set({ ...fresh(), screen: 'intro', hasSave: false })
+    },
+
+    finishIntro: () => set({ screen: 'playing' }),
 
     continueGame: () => {
       const s = loadSave()

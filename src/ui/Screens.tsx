@@ -7,38 +7,40 @@ import { Picture } from './Picture'
 
 export function TitleScreen() {
   const hasSave = useGameStore((s) => s.hasSave)
-  const newGame = useGameStore((s) => s.newGame)
+  const beginIntro = useGameStore((s) => s.beginIntro)
   const continueGame = useGameStore((s) => s.continueGame)
   return (
     <main className="title" style={{ backgroundImage: `url(${assetUrl('scenes', 'title-key-art')})` }}>
-      <div className="title__box window">
-        <div className="titlebar">Second Hand · v{VERSION} · build {BUILD}</div>
-        <div className="title__body">
-          <h1 className="title__name">Second Hand</h1>
-          <p className="title__tag">Compre barato. Confira bem. Venda caro. Pague o aluguel.</p>
-          <p className="small">De 1º de setembro a 31 de dezembro de 1999, faça da garagem do Tio Zé a melhor loja de eletrônicos usados da cidade.</p>
-          <div className="title__buttons">
-            {hasSave && (
-              <button type="button" className="btn btn--primary btn--big" onClick={continueGame}>
-                Continuar
-              </button>
-            )}
-            <button
-              type="button"
-              className={hasSave ? 'btn btn--big' : 'btn btn--primary btn--big'}
-              onClick={() => {
-                if (!hasSave || window.confirm('Começar um jogo novo apaga o progresso salvo. Continuar?')) newGame()
-              }}
-            >
-              Novo jogo
+      <div className="title__shade" />
+      <div className="title__content">
+        <p className="title__kicker">Garagem do Tio Zé · 1999</p>
+        <h1 className="title__logo" aria-label="Second Hand">
+          <span>SECOND</span>
+          <span>HAND</span>
+        </h1>
+        <p className="title__tag">Compre barato. Confira bem. Venda caro. Pague o aluguel.</p>
+        <nav className="title__menu" aria-label="Menu">
+          {hasSave && (
+            <button type="button" className="btn btn--primary btn--big" onClick={continueGame}>
+              Continuar
             </button>
-          </div>
-          <p className="title__legal">
-            {PRODUCT_ID} · versão {VERSION} (build {BUILD}) · Pré-lançamento: conteúdo, valores e arte podem mudar.
-            Obra de ficção; marcas, produtos e pessoas são inventados.
-          </p>
-        </div>
+          )}
+          <button
+            type="button"
+            className={hasSave ? 'btn btn--big' : 'btn btn--primary btn--big'}
+            onClick={() => {
+              if (!hasSave || window.confirm('Começar um jogo novo apaga o progresso salvo. Continuar?')) beginIntro()
+            }}
+          >
+            Novo jogo
+          </button>
+        </nav>
+        <p className="title__dates">1º de setembro a 31 de dezembro de 1999</p>
       </div>
+      <p className="title__legal">
+        {PRODUCT_ID} · versão {VERSION} (build {BUILD}) · Pré-lançamento: conteúdo, valores e arte podem mudar.
+        Obra de ficção; marcas, produtos e pessoas são inventados.
+      </p>
     </main>
   )
 }
