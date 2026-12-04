@@ -14,7 +14,7 @@ Atualizado: 2026-12-04
 - Pendências humanas: candidatura H5 Games Ads; escolher provedor Pix.
 - Alpha jogável (122 dias, 3 lugares, roubados, fiscalização, eventos, metas, 6 finais, tutorial, save). Regras em GAME_DESIGN.md ("Estrutura do jogo — alpha"). Jogo em http://localhost:5173.
 - Arte: painel `npm run art` (porta 5174) com itens + 97 lotes de assets; fatiadores `npm run slice` (itens) e `npm run slice:assets`. Catálogo de 1001 itens em art/catalog.json -> `npm run art:export` gera src/data/items.json. Lotes 1-7 prontos.
-- Marco 7 de arte: cinco cenários e as quatro camadas de cada local (garagem e lojinha) registrados no painel e conferidos em prévias. O piso da lojinha foi recortado no contorno do rodapé. A integração ao jogo segue pendente; as camadas da galeria são as próximas.
+- Marco 7 de arte: 54/54 lotes gerados e registrados no painel. A última rodada fechou 41 lotes (galeria, personagens, props, texturas e efeitos). A galeria foi conferida montada e as 12 texturas foram conferidas em mosaico. Falta ligar as camadas, os props e as texturas ao jogo para o teste do marco.
 - Decisão do dia: NÃO commitar durante o expediente; commit único no fim. Jogo é para tablet e PC (paisagem), não celular.
 - Balanceamento feito com bots (src/store/balance.test.ts, `BALANCE=1`): esperto ~50%, arriscado ~20%, poupador ~10%, novato 0%. Novo: ferro-velho (descartar falso/roubado). Preços de lugares, melhorias e finais ajustados (ver GAME_DESIGN).
 - Próximo: intro do Tio Zé, mais finais de derrota e eventos de meio de jogo, UX do balcão (painéis semitransparentes), ligar arte de UI quando o marco 5 fechar.
@@ -33,3 +33,4 @@ Atualizado: 2026-12-04
 - Posto de carreira (`sim/rank.ts`) no HUD com som/confete ao subir. Falta: perks por posto, ouvir/testar em tablet real.
 - Resumo do fim do dia (estrelas, contagem, posto) antes do jornal; janela da loja com clientes no balcão e sino (`ShopWindow`).
 - Hora (08:00 → noite, só ambiente) e clima por dia (`sim/weather.ts`): luz por hora, cenário noturno às 19h, chuva visual + som. Falta: dopamina de sequência de vendas, perks de posto.
+- Sessão persistente (`save.ts`): F5/fechar a aba mantém tela, janela aberta, slide da intro, resumo do dia e hora. Menu na intro.

@@ -70,3 +70,73 @@ export function clearSave(): void {
     // ignore
   }
 }
+
+// ---- sessão: em que tela o jogador está (sobrevive a F5, fechar a aba, etc.) ----
+
+const SESSION_KEY = 'second-hand-session'
+
+export type ResumeScreen = 'title' | 'intro' | 'playing' | 'ended'
+
+/** Where the player was. The game itself lives in SaveData; this is the "which screen" part. */
+export interface SessionData {
+  readonly screen: ResumeScreen
+  readonly modal: 'shop' | 'night' | 'news' | 'summary' | null
+  readonly summary: unknown
+  readonly dayMark: unknown
+  readonly introIndex: number
+  readonly ending: string | null
+  /** Final state of a finished run (so the ending screen can be shown again). */
+  readonly endGame: GameState | null
+  /** In-game clock (minutes), so the hour is not reset by a reload. */
+  readonly minutes: number | null
+}
+
+export function writeSession(data: SessionData): void {
+  try {
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ version: SAVE_VERSION, data }))
+  } catch {
+    // ignore: the game still works, it just will not remember the screen
+  }
+}
+
+const SCREENS: readonly string[] = ['title', 'intro', 'playing', 'ended']
+const MODALS: readonly string[] = ['shop', 'night', 'news', 'summary']
+
+export function loadSession(): SessionData | null {
+  try {
+    const raw = localStorage.getItem(SESSION_KEY)
+    if (!raw) return null
+    const env = JSON.parse(raw) as { version?: number; data?: Partial<SessionData> }
+    const d = env.data
+    if (env.version !== SAVE_VERSION || !d || typeof d.screen !== 'string' || !SCREENS.includes(d.screen)) return null
+    return {
+      screen: d.screen as ResumeScreen,
+      modal: typeof d.modal === 'string' && MODALS.includes(d.modal) ? d.modal : null,
+      summary: d.summary ?? null,
+      dayMark: d.dayMark ?? null,
+      introIndex: typeof d.introIndex === 'number' && d.introIndex >= 0 ? Math.floor(d.introIndex) : 0,
+      ending: typeof d.ending === 'string' ? d.ending : null,
+      endGame: d.endGame && typeof d.endGame === 'object' ? (d.endGame as GameState) : null,
+      minutes: typeof d.minutes === 'number' ? d.minutes : null,
+    }
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Which screen to open on load. A screen that needs data (playing needs a save,
+ * ended needs the final state) falls back to the title when that data is missing.
+ */
+export function resolveResume(session: SessionData | null, save: SaveData | null, introLength: number): SessionData & { screen: ResumeScreen } {
+  const title: SessionData = { screen: 'title', modal: null, summary: null, dayMark: null, introIndex: 0, ending: null, endGame: null, minutes: null }
+  if (!session) return title
+  if (session.screen === 'playing') {
+    if (!save) return title
+    const modal = session.modal === 'summary' && !session.summary ? null : session.modal
+    return { ...session, modal }
+  }
+  if (session.screen === 'intro') return { ...session, modal: null, introIndex: Math.min(session.introIndex, Math.max(0, introLength - 1)) }
+  if (session.screen === 'ended') return session.ending && session.endGame ? { ...session, modal: null } : title
+  return title
+}

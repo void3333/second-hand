@@ -49,7 +49,9 @@ import type {
 } from '../sim'
 import { ITEMS, itemById } from './catalog'
 import { emit } from './events'
-import { clearSave, loadSave, writeSave } from './save'
+import { clearSave, loadSave, loadSession, resolveResume, writeSave, writeSession } from './save'
+import { INTRO } from './intro'
+import { useAmbient } from './ambient'
 import { ERROR_TEXT, FINDING_TEXT, money, nameOf, noteText } from './texts'
 import { TUTORIAL } from './tutorial'
 
@@ -111,6 +113,8 @@ export interface GameStore {
   readonly news: readonly string[]
   readonly modal: Modal
   readonly summary: DaySummary | null
+  /** Current slide of the opening (kept so a reload does not restart it). */
+  readonly introIndex: number
   readonly dayMark: DayMark | null
   readonly nightDone: boolean
   readonly ending: EndingId | null
@@ -141,6 +145,7 @@ export interface GameStore {
   buyout: () => void
   setModal: (modal: Modal) => void
   closeSummary: () => void
+  setIntroIndex: (index: number) => void
   tutorialNext: () => void
   tutorialSkip: () => void
 }
@@ -280,13 +285,25 @@ export const useGameStore = create<GameStore>()((set, get) => {
   }
 
   const saved = loadSave()
+  const resume = resolveResume(loadSession(), saved, INTRO.length)
+  const base =
+    resume.screen === 'playing' && saved
+      ? { ...fresh(), ...saved, game: normalizeShelf(saved.game, (id) => itemById(id)) }
+      : resume.screen === 'ended' && resume.endGame
+        ? { ...fresh(), game: resume.endGame }
+        : fresh()
+  if (resume.minutes !== null) useAmbient.setState({ minutes: resume.minutes })
 
   return {
-    ...fresh(),
-    screen: 'title',
-    summary: null,
-    dayMark: null,
+    ...base,
+    screen: resume.screen,
+    modal: resume.modal,
+    ending: resume.screen === 'ended' ? (resume.ending as EndingId) : null,
+    summary: resume.modal === 'summary' ? (resume.summary as DaySummary | null) : null,
+    dayMark: (resume.dayMark as DayMark | null) ?? null,
+    introIndex: resume.introIndex,
     hasSave: saved !== null,
+    setIntroIndex: (introIndex) => set({ introIndex }),
 
     newGame: () => {
       clearSave()
@@ -296,7 +313,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
     beginIntro: () => {
       emit({ type: 'start' })
       clearSave()
-      set({ ...fresh(), summary: null, dayMark: null, screen: 'intro', hasSave: false })
+      set({ ...fresh(), summary: null, dayMark: null, introIndex: 0, screen: 'intro', hasSave: false })
     },
 
     finishIntro: () => set({ screen: 'playing' }),
@@ -577,6 +594,32 @@ export const useGameStore = create<GameStore>()((set, get) => {
     tutorialSkip: () => set({ tutorialOn: false }),
   }
 })
+
+// Remember which screen the player is on (and the hour), always: F5 or closing the tab changes nothing.
+let lastSession = ''
+function saveSession(): void {
+  const s = useGameStore.getState()
+  const data = {
+    screen: s.screen,
+    modal: s.modal,
+    summary: s.summary,
+    dayMark: s.dayMark,
+    introIndex: s.introIndex,
+    ending: s.ending,
+    endGame: s.screen === 'ended' ? s.game : null,
+    minutes: Math.floor(useAmbient.getState().minutes / 5) * 5,
+  }
+  const json = JSON.stringify(data)
+  if (json === lastSession) return
+  lastSession = json
+  writeSession(data)
+}
+useGameStore.subscribe(saveSession)
+useAmbient.subscribe(saveSession)
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', saveSession)
+  document.addEventListener('visibilitychange', () => document.hidden && saveSession())
+}
 
 // Autosave while playing.
 useGameStore.subscribe((s) => {

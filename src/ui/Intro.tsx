@@ -37,14 +37,16 @@ function Typewriter({ text, onDone }: { readonly text: string; readonly onDone: 
 /** Cinematic opening: scene + dialogue, click/Enter/Space to go on, Esc to skip. */
 export function Intro() {
   const finish = useGameStore((s) => s.finishIntro)
-  const [index, setIndex] = useState(0)
+  const index = useGameStore((s) => s.introIndex)
+  const setIndex = useGameStore((s) => s.setIntroIndex)
+  const toTitle = useGameStore((s) => s.toTitle)
   const [typed, setTyped] = useState(false)
   const slide = INTRO[index]
   const last = index === INTRO.length - 1
 
   function advance() {
     if (last) finish()
-    else setIndex((i) => i + 1)
+    else setIndex(index + 1)
   }
 
   useEffect(() => {
@@ -69,9 +71,14 @@ export function Intro() {
         <SceneBackdrop soft src={assetUrl('scenes', slide.scene)} />
       </div>
       <div className="intro__vignette" />
-      <button type="button" className="btn btn--small intro__skip" onClick={finish}>
-        Pular (Esc)
-      </button>
+      <div className="intro__skip">
+        <button type="button" className="btn btn--small" onClick={toTitle}>
+          Menu
+        </button>
+        <button type="button" className="btn btn--small" onClick={finish}>
+          Pular (Esc)
+        </button>
+      </div>
       <section key={`s${index}`} className="intro__box window" onClick={() => typed && advance()}>
         <div className="titlebar">{slide.speaker ?? 'Setembro de 1999'}</div>
         <div className="intro__row">

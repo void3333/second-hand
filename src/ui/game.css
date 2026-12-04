@@ -1299,3 +1299,5 @@ html[data-quality='low'] .daybanner { background: rgba(20, 16, 24, 0.5); }
 
 .shopwin__flip { display: block; height: 100%; transform: scaleX(-1); }
 .shopwin__person > span { display: block; height: 100%; }
+
+.intro__skip { display: flex; gap: 6px; }
