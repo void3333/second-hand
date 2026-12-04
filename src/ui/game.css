@@ -178,7 +178,6 @@ body::after {
   width: 96px;
   height: 96px;
   object-fit: contain;
-  image-rendering: pixelated;
 }
 
 .sprite--large {
@@ -986,7 +985,7 @@ body::after {
 .meter .meter__fill.tone-bg--danger { background-image: url(/assets/ui-web/meter-fill-red.png); }
 
 /* Ícones e selos */
-.ico { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; object-fit: contain; image-rendering: pixelated; }
+.ico { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; object-fit: contain; }
 .badge .ico { width: 14px; height: 14px; margin-right: 2px; vertical-align: -3px; }
 
 /* Cursores do jogo */
@@ -1033,7 +1032,7 @@ button:disabled { cursor: not-allowed; }
 
 /* ---- introdução ---- */
 .intro { position: fixed; inset: 0; overflow: hidden; background: #0b0c0e; }
-.intro__scene { position: absolute; inset: -4%; background-size: cover; background-position: center; image-rendering: pixelated; animation: intro-drift 16s ease-out both, intro-fade 700ms ease-out both; }
+.intro__scene { position: absolute; inset: -4%; background-size: cover; background-position: center; animation: intro-drift 16s ease-out both, intro-fade 700ms ease-out both; }
 .intro__vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.7) 100%), linear-gradient(to bottom, rgba(0, 0, 0, 0.35), transparent 25%, transparent 55%, rgba(0, 0, 0, 0.6)); }
 .intro__skip { position: absolute; top: 24px; right: 20px; z-index: 3; }
 .intro__box { position: absolute; left: 50%; bottom: 7vh; transform: translateX(-50%); width: min(940px, 94vw); z-index: 2; background: rgba(214, 208, 188, 0.97); animation: intro-rise 380ms steps(6) both; cursor: pointer; }
@@ -1175,7 +1174,7 @@ html, body, button, input { font-variant-ligatures: none; font-feature-settings:
 .dial__range::-moz-range-track { height: 10px; border: 2px solid var(--ink); background: linear-gradient(to right, #a8432b var(--danger, 0%), #3b4a46 var(--danger, 0%)); }
 .dial__range::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none; width: 30px; height: 32px; margin-top: -11px; border: 0;
-  background: url(/assets/ui-web/price-tag-a.png) center / contain no-repeat; image-rendering: pixelated;
+  background: url(/assets/ui-web/price-tag-a.png) center / contain no-repeat;
 }
 .dial__range::-moz-range-thumb { width: 30px; height: 32px; border: 0; background: url(/assets/ui-web/price-tag-a.png) center / contain no-repeat; }
 .dial__range:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
@@ -1241,7 +1240,7 @@ html[data-quality='low'] .title__shade, html[data-quality='low'] .intro__vignett
 /* ---- cenário com shader ---- */
 .backdrop { position: absolute; inset: 0; background-size: cover; background-position: center; pointer-events: none; }
 .backdrop--fixed { position: fixed; z-index: -1; }
-.backdrop__canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; opacity: 0; transition: opacity 400ms; }
+.backdrop__canvas { width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 400ms; }
 .backdrop__canvas[data-ready='1'] { opacity: 1; }
 .game { isolation: isolate; }
 
@@ -1265,7 +1264,7 @@ html[data-quality='low'] .daybanner { background: rgba(20, 16, 24, 0.5); }
 .shopwin__people { position: absolute; inset: 0 0 16px 0; display: flex; align-items: flex-end; justify-content: center; gap: clamp(8px, 2vw, 36px); }
 .shopwin__person { height: 100%; animation: walk-in 700ms cubic-bezier(0.2, 0.9, 0.3, 1) both; }
 .shopwin__person--buyer { height: 88%; opacity: 0.95; }
-.shopwin__sprite { height: 100%; width: auto; display: block; image-rendering: pixelated; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.35)); animation: idle-bob 2.6s ease-in-out infinite; }
+.shopwin__sprite { height: 100%; width: auto; display: block; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.35)); animation: idle-bob 2.6s ease-in-out infinite; }
 .shopwin__person:nth-child(2n) .shopwin__sprite { animation-delay: 700ms; }
 .shopwin__counter { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: linear-gradient(#8a6a46, #5f4630); border-top: 3px solid #b8946a; box-shadow: 0 -4px 0 rgba(0, 0, 0, 0.25); }
 @keyframes walk-in { 0% { transform: translateX(120px); opacity: 0; } 100% { transform: none; opacity: 1; } }

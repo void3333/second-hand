@@ -13,10 +13,10 @@ const OUT = 'public/assets/ui-web'
 /** Largura/altura máxima (px) por prefixo do nome. Molduras 256 mantêm o corte de 9 fatias nítido. */
 const MAX = [
   ['cursor-', 32],
-  ['icon-', 64],
-  ['badge-', 48],
-  ['stamp-', 96],
-  ['price-tag-', 128],
+  ['icon-', 128],
+  ['badge-', 96],
+  ['stamp-', 192],
+  ['price-tag-', 256],
   ['balloon-', 320],
   ['btn-', 256],
   ['panel-', 256],

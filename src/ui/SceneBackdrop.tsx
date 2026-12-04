@@ -53,7 +53,7 @@ void main() {
 `
 
 /** Fraction of the CSS size the shader renders at. Smaller = faster and chunkier. */
-const SCALE: Readonly<Record<Tier, number>> = { low: 0, medium: 0.4, high: 0.55 }
+const SCALE: Readonly<Record<Tier, number>> = { low: 0, medium: 0.5, high: 0.75 }
 const ANIM_FPS = 24
 
 function compile(gl: WebGLRenderingContext, type: number, src: string): WebGLShader | null {

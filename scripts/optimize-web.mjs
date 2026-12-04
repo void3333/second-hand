@@ -13,12 +13,13 @@ const OUT = path.join(ROOT, 'web')
 
 /** Cada grupo: extensão final e como redimensionar. */
 const GROUPS = {
-  scenes: { ext: 'jpg', make: (img) => img.resize(1280, 720, { fit: 'cover' }).jpeg({ quality: 74, mozjpeg: true, progressive: true }) },
-  // Fundo em foco suave: pequeno e borrado; o navegador estica suave. Funciona em qualquer nível de qualidade.
-  'scenes-soft': { from: 'scenes', ext: 'jpg', make: (img) => img.resize(640, 360, { fit: 'cover' }).blur(1.2).jpeg({ quality: 70, mozjpeg: true, progressive: true }) },
-  characters: { ext: 'png', make: (img) => img.resize(256, 320, { fit: 'inside', withoutEnlargement: true }).png({ palette: true, quality: 85, compressionLevel: 9 }) },
-  items: { ext: 'png', make: (img) => img.resize(256, 256, { fit: 'inside', withoutEnlargement: true }).png({ palette: true, quality: 85, compressionLevel: 9 }) },
-  fx: { ext: 'png', make: (img) => img.resize(96, 96, { fit: 'inside', withoutEnlargement: true }).png({ palette: true, quality: 85, compressionLevel: 9 }) },
+  // A arte é o charme do jogo: mantém a resolução original (só recomprime). Nada de reduzir para economizar.
+  scenes: { ext: 'jpg', make: (img) => img.resize(1920, 1080, { fit: 'cover', withoutEnlargement: true }).jpeg({ quality: 90, mozjpeg: true, progressive: true, chromaSubsampling: '4:4:4' }) },
+  // Fundo em foco suave (atrás da interface): meia resolução e borrado; o navegador estica suavizando.
+  'scenes-soft': { from: 'scenes', ext: 'jpg', make: (img) => img.resize(960, 540, { fit: 'cover' }).blur(2.4).jpeg({ quality: 82, mozjpeg: true, progressive: true }) },
+  characters: { ext: 'png', make: (img) => img.png({ compressionLevel: 9, effort: 8 }) },
+  items: { ext: 'png', make: (img) => img.png({ compressionLevel: 9, effort: 8 }) },
+  fx: { ext: 'png', make: (img) => img.png({ compressionLevel: 9, effort: 8 }) },
 }
 
 async function mtime(file) {
