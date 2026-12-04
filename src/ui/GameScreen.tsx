@@ -53,7 +53,7 @@ function Playing() {
 
   return (
     <main className="game" data-place={PREMISES[premises].id}>
-      <SceneBackdrop fixed blur={3} src={scene} day={Math.min(1, (day - 1) / (LAST_DAY - 1))}>
+      <SceneBackdrop fixed soft src={scene} day={Math.min(1, (day - 1) / (LAST_DAY - 1))}>
         <DayLight />
         {raining && <div className="daylight daylight--rain" />}
       </SceneBackdrop>

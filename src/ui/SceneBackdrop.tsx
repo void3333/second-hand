@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSettings } from '../store/settings'
+import { softScene } from './format'
 import type { Tier } from '../store/settings'
 
 const VERT = `
@@ -70,14 +71,15 @@ interface Props {
   readonly day?: number
   /** Cover the whole window instead of the parent. */
   readonly fixed?: boolean
-  /** Soft focus in px, so the scene does not fight with the interface on top of it. */
-  readonly blur?: number
+  /** Use the pre-blurred copy of the scene, so it does not fight with the interface on top of it. */
+  readonly soft?: boolean
   /** Drawn on top of the scene (light tint, etc.), still behind the interface. */
   readonly children?: React.ReactNode
 }
 
 /** Draws the scene through a small WebGL shader on medium/high; a plain CSS image otherwise. */
-export function SceneBackdrop({ src, day = 0, fixed = false, blur = 0, children }: Props) {
+export function SceneBackdrop({ src: original, day = 0, fixed = false, soft = false, children }: Props) {
+  const src = soft ? softScene(original) : original
   const tier = useSettings((s) => s.tier)
   const canvas = useRef<HTMLCanvasElement>(null)
   const dayRef = useRef(day)
@@ -194,10 +196,7 @@ export function SceneBackdrop({ src, day = 0, fixed = false, blur = 0, children 
   }, [src, tier, useShader])
 
   return (
-    <div className={`backdrop${fixed ? ' backdrop--fixed' : ''}`} style={{
-        backgroundImage: `url(${src})`,
-        ...(blur > 0 ? { filter: `blur(${blur}px)`, inset: -blur * 3 } : null),
-      }} aria-hidden="true">
+    <div className={`backdrop${fixed ? ' backdrop--fixed' : ''}`} style={{ backgroundImage: `url(${src})` }} aria-hidden="true">
       {useShader && <canvas ref={canvas} className="backdrop__canvas" />}
       {children}
     </div>

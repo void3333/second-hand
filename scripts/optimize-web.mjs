@@ -14,6 +14,8 @@ const OUT = path.join(ROOT, 'web')
 /** Cada grupo: extensão final e como redimensionar. */
 const GROUPS = {
   scenes: { ext: 'jpg', make: (img) => img.resize(1280, 720, { fit: 'cover' }).jpeg({ quality: 74, mozjpeg: true, progressive: true }) },
+  // Fundo em foco suave: pequeno e borrado; o navegador estica suave. Funciona em qualquer nível de qualidade.
+  'scenes-soft': { from: 'scenes', ext: 'jpg', make: (img) => img.resize(480, 270, { fit: 'cover' }).blur(1.6).jpeg({ quality: 70, mozjpeg: true, progressive: true }) },
   characters: { ext: 'png', make: (img) => img.resize(256, 320, { fit: 'inside', withoutEnlargement: true }).png({ palette: true, quality: 85, compressionLevel: 9 }) },
   items: { ext: 'png', make: (img) => img.resize(256, 256, { fit: 'inside', withoutEnlargement: true }).png({ palette: true, quality: 85, compressionLevel: 9 }) },
   fx: { ext: 'png', make: (img) => img.resize(96, 96, { fit: 'inside', withoutEnlargement: true }).png({ palette: true, quality: 85, compressionLevel: 9 }) },
@@ -28,7 +30,7 @@ async function mtime(file) {
 }
 
 async function one(group, file, spec) {
-  const src = path.join(ROOT, group, file)
+  const src = path.join(ROOT, spec.from ?? group, file)
   const dest = path.join(OUT, group, `${path.parse(file).name}.${spec.ext}`)
   if ((await mtime(dest)) >= (await mtime(src))) return 0
   await spec.make(sharp(src)).toFile(dest)
@@ -41,7 +43,7 @@ for (const [group, spec] of Object.entries(GROUPS)) {
   await mkdir(path.join(OUT, group), { recursive: true })
   let files = []
   try {
-    files = (await readdir(path.join(ROOT, group))).filter((f) => f.toLowerCase().endsWith('.png'))
+    files = (await readdir(path.join(ROOT, spec.from ?? group))).filter((f) => f.toLowerCase().endsWith('.png'))
   } catch {
     continue
   }

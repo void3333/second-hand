@@ -15,6 +15,11 @@ export function assetUrl(group: string, name: string): string {
   return ext ? `${import.meta.env.BASE_URL}assets/web/${group}/${name}.${ext}` : `${import.meta.env.BASE_URL}assets/${group}/${name}.png`
 }
 
+/** The softly blurred copy of a scene (for backgrounds behind the interface). */
+export function softScene(src: string): string {
+  return src.replace('/assets/web/scenes/', '/assets/web/scenes-soft/')
+}
+
 /** The full-size original of a light copy (dev only: the build removes originals). */
 export function originalOf(src: string): string {
   return src.replace('/assets/web/', '/assets/').replace(/.jpg$/, '.png')
