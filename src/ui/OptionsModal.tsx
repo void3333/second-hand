@@ -1,6 +1,7 @@
 import { DETECTED_TIER, useSettings } from '../store/settings'
 import type { QualitySetting, Tier } from '../store/settings'
 import { Modal } from './Modals'
+import { AppModeOptions } from './AppModeOptions'
 
 const TIER_LABEL: Record<Tier, string> = { low: 'baixa', medium: 'média', high: 'alta' }
 
@@ -89,6 +90,7 @@ export function OptionsModal() {
         ))}
       </div>
       <p className="small">Abertura: marca registrada, VOID STUDIOS e avisos, a cada vez que o jogo carrega.</p>
+      <AppModeOptions />
       <div className="button-row">
         <button type="button" className="btn btn--primary" onClick={() => setOpen(false)}>
           Fechar

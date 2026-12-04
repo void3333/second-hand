@@ -6,6 +6,7 @@ import { BUILD, PRODUCT_ID, VERSION } from './buildInfo'
 import { useSettings } from '../store/settings'
 import { Picture } from './Picture'
 import { SceneBackdrop } from './SceneBackdrop'
+import { InstallButton } from './AppModeOptions'
 
 export function TitleScreen() {
   const hasSave = useGameStore((s) => s.hasSave)
@@ -40,6 +41,7 @@ export function TitleScreen() {
           <button type="button" className="btn" onClick={() => useSettings.getState().setOpen(true)}>
             Opções
           </button>
+          <InstallButton className="btn" />
         </nav>
         <p className="title__dates">1º de setembro a 31 de dezembro de 1999</p>
       </div>

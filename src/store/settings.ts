@@ -51,9 +51,11 @@ interface Persisted {
   readonly crt: boolean
   /** Console-style boot screens on every load. */
   readonly boot: boolean
+  /** Ask for full screen on every tap while outside it. */
+  readonly fullscreen: boolean
 }
 
-const DEFAULTS: Persisted = { music: 0.5, sfx: 0.7, quality: 'auto', autoTier: null, crt: true, boot: true }
+const DEFAULTS: Persisted = { music: 0.5, sfx: 0.7, quality: 'auto', autoTier: null, crt: true, boot: true, fullscreen: true }
 
 function load(): Persisted {
   try {
@@ -63,7 +65,7 @@ function load(): Persisted {
     const level = (v: unknown, d: number) => (typeof v === 'number' && v >= 0 && v <= 1 ? v : d)
     const quality = p.quality === 'low' || p.quality === 'medium' || p.quality === 'high' ? p.quality : 'auto'
     const autoTier = p.autoTier === 'low' || p.autoTier === 'medium' ? p.autoTier : null
-    return { music: level(p.music, DEFAULTS.music), sfx: level(p.sfx, DEFAULTS.sfx), quality, autoTier, crt: typeof p.crt === 'boolean' ? p.crt : DEFAULTS.crt, boot: typeof p.boot === 'boolean' ? p.boot : DEFAULTS.boot }
+    return { music: level(p.music, DEFAULTS.music), sfx: level(p.sfx, DEFAULTS.sfx), quality, autoTier, crt: typeof p.crt === 'boolean' ? p.crt : DEFAULTS.crt, boot: typeof p.boot === 'boolean' ? p.boot : DEFAULTS.boot, fullscreen: typeof p.fullscreen === 'boolean' ? p.fullscreen : DEFAULTS.fullscreen }
   } catch {
     return DEFAULTS
   }
@@ -77,6 +79,7 @@ export interface SettingsStore extends Persisted {
   setQuality: (q: QualitySetting) => void
   setCrt: (on: boolean) => void
   setBoot: (on: boolean) => void
+  setFullscreen: (on: boolean) => void
   /** The FPS watchdog calls this when the game runs slowly on "auto". */
   downgrade: () => void
   setOpen: (open: boolean) => void
@@ -110,6 +113,7 @@ export const useSettings = create<SettingsStore>()((set, get) => ({
   setOpen: (open) => set({ open }),
   setCrt: (crt) => set({ crt }),
   setBoot: (boot) => set({ boot }),
+  setFullscreen: (fullscreen) => set({ fullscreen }),
 }))
 
 /** The tier the device would get with no manual choice (for the options screen). */
@@ -122,7 +126,7 @@ function sync(s: SettingsStore): void {
   }
   try {
     if (typeof localStorage !== 'undefined') {
-      const out: Persisted = { music: s.music, sfx: s.sfx, quality: s.quality, autoTier: s.autoTier, crt: s.crt, boot: s.boot }
+      const out: Persisted = { music: s.music, sfx: s.sfx, quality: s.quality, autoTier: s.autoTier, crt: s.crt, boot: s.boot, fullscreen: s.fullscreen }
       localStorage.setItem(KEY, JSON.stringify(out))
     }
   } catch {

@@ -39,6 +39,7 @@ Pronto quando: nenhuma ação "muda"; vender e comprar dão prazer sozinhos; os 
 - [ ] T56 (Claude) **Resumo do dia com estrelas.** De 1 a 3 estrelas por lucro, vendas e capricho. A barra de posto enche na tela e o melhor negócio do dia vira destaque.
   Aceite: o resumo cabe sem rolagem; dá para pular.
 - [ ] T57 (Codex) e2e com Playwright: abertura (pular), novo jogo, comprar, arrastar, vender, próximo dia. Rodar em 1280×720 e 1024×768 com toque.
+- [x] T59 (Claude) Modo app e tela cheia: PWA instalável (manifesto, ícones, abre em tela cheia e deitado), botão "Instalar app" no título e em Opções, dica para iPad, tela cheia automática no primeiro toque (Opções > Tela).
 - [ ] T58 (Claude) Atualizar `docs/ui-style.md`: sem rolagem, caderno de loja, manipulação de itens, abertura e CRT.
 
 ## v0.3 "O Achado": revelação e coleção
