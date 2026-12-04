@@ -12,7 +12,7 @@ Formato: [ ] pendente, [x] feito. Cada tarefa: dono, arquivos-alvo, critério de
   Aceite: sem React; testes Vitest cobrindo compra, venda, reparo, estoque cheio e dinheiro insuficiente.
 - [x] T2 (GPT) `src/data/items.json`: 30 itens no esquema do GAME_DESIGN.md.
   Aceite: JSON válido, preços plausíveis em R$ de 1999, nomes genéricos sem marcas.
-- [ ] T3 (Codex) `scripts/slice-sheet`: recortar a folha de sprites e remover o magenta.
+- [x] T3 (Codex) `scripts/slice-sheet`: recortar a folha de sprites e remover o magenta.
   Aceite: gera PNGs com fundo transparente em `public/assets/items/`, sem borda rosa.
 
 ## Fase 2 — Jogo jogável (dias 3-9)
