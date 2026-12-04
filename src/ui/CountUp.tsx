@@ -5,11 +5,11 @@ import { useSettings } from '../store/settings'
  * Shows a number that rolls up/down to its new value and flashes green (gain) or red (loss).
  * On the low tier it just shows the value.
  */
-export function CountUp({ value, format }: { readonly value: number; readonly format: (n: number) => string }) {
+export function CountUp({ value, format, from: initial }: { readonly value: number; readonly format: (n: number) => string; readonly from?: number }) {
   const tier = useSettings((s) => s.tier)
-  const [shown, setShown] = useState(value)
+  const [shown, setShown] = useState(initial ?? value)
   const [flash, setFlash] = useState<'up' | 'down' | null>(null)
-  const from = useRef(value)
+  const from = useRef(initial ?? value)
 
   useEffect(() => {
     const start = from.current

@@ -1,8 +1,13 @@
-import { LAST_DAY, PREMISES } from '../sim'
+import { LAST_DAY, PREMISES, weatherOf } from '../sim'
+import { NIGHT_MINUTE, useAmbient } from '../store/ambient'
+import { DayLight, Rain } from './Ambient'
+import { useClock } from './useClock'
 import { useGameStore } from '../store/gameStore'
 import { assetUrl } from './format'
 import { CounterPanel } from './CounterPanel'
+import { DaySummaryModal } from './DaySummaryModal'
 import { Hud } from './Hud'
+import { ShopWindow } from './ShopWindow'
 import { NewsModal, NightModal, ShopModal } from './Modals'
 import { SidePanel } from './SidePanel'
 import { StockPanel } from './StockPanel'
@@ -40,13 +45,21 @@ function Playing() {
   const setModal = useGameStore((s) => s.setModal)
   const nextDay = useGameStore((s) => s.nextDay)
   const toTitle = useGameStore((s) => s.toTitle)
-  const scene = assetUrl('scenes', `${premises}-day`)
   const day = useGameStore((s) => s.game.day)
+  const isNight = useAmbient((s) => s.minutes >= NIGHT_MINUTE)
+  const scene = assetUrl('scenes', `${premises}-${isNight ? 'night' : 'day'}`)
+  const raining = weatherOf(day) === 'rain'
+  useClock()
 
   return (
     <main className="game" data-place={PREMISES[premises].id}>
-      <SceneBackdrop fixed src={scene} day={Math.min(1, (day - 1) / (LAST_DAY - 1))} />
+      <SceneBackdrop fixed src={scene} day={Math.min(1, (day - 1) / (LAST_DAY - 1))}>
+        <DayLight />
+        {raining && <div className="daylight daylight--rain" />}
+      </SceneBackdrop>
+      {raining && <Rain />}
       <Hud />
+      <ShopWindow />
       <div className="stage">
         <CounterPanel />
         <StockPanel />
@@ -75,6 +88,7 @@ function Playing() {
           </div>
         </div>
       </div>
+      {modal === 'summary' && <DaySummaryModal />}
       {modal === 'news' && <NewsModal />}
       {modal === 'shop' && <ShopModal />}
       {modal === 'night' && <NightModal />}

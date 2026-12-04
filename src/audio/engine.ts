@@ -29,6 +29,10 @@ export type Sfx =
   | 'type'
   | 'tick'
   | 'start'
+  | 'bell'
+  | 'star1'
+  | 'star2'
+  | 'star3'
 
 type Ctx = AudioContext
 
@@ -85,6 +89,7 @@ export function unlock(): void {
   }
   if (ctx.state === 'suspended') void ctx.resume()
   if (mode !== 'off') startMusicLoop()
+  applyRain()
 }
 
 function applyLevels(): void {
@@ -241,6 +246,17 @@ const EFFECTS: Record<Sfx, () => void> = {
     ;[523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone({ freq: f, type: 'triangle', dur: 0.22, vol: 0.14, delay: i * 0.13, bus: sfxBus }))
   },
   lose: () => [392, 349, 330, 262].forEach((f, i) => tone({ freq: f, type: 'triangle', dur: 0.4, vol: 0.13, delay: i * 0.28, bus: sfxBus })),
+  bell: () => {
+    tone({ freq: 1760, type: 'sine', dur: 0.9, vol: 0.09, bus: sfxBus })
+    tone({ freq: 2349, type: 'sine', dur: 0.8, vol: 0.06, delay: 0.02, bus: sfxBus })
+    tone({ freq: 3520, type: 'sine', dur: 0.4, vol: 0.03, delay: 0.02, bus: sfxBus })
+  },
+  star1: () => tone({ freq: 784, type: 'triangle', dur: 0.4, vol: 0.14, bus: sfxBus }),
+  star2: () => tone({ freq: 988, type: 'triangle', dur: 0.45, vol: 0.14, bus: sfxBus }),
+  star3: () => {
+    tone({ freq: 1175, type: 'triangle', dur: 0.6, vol: 0.14, bus: sfxBus })
+    tone({ freq: 1568, type: 'sine', dur: 0.7, vol: 0.08, delay: 0.05, bus: sfxBus })
+  },
   start: () => [330, 494, 659].forEach((f, i) => tone({ freq: f, dur: 0.12, vol: 0.1, delay: i * 0.08, bus: sfxBus })),
 }
 
@@ -402,6 +418,40 @@ export function setMusicMode(next: MusicMode): void {
     return
   }
   if (ctx) startMusicLoop()
+}
+
+let rainWanted = false
+let rainGain: GainNode | null = null
+let rainSrc: AudioBufferSourceNode | null = null
+
+function applyRain(): void {
+  if (!ctx || !noiseBuffer || !musicBus) return
+  if (rainWanted && !rainSrc) {
+    const src = ctx.createBufferSource()
+    src.buffer = noiseBuffer
+    src.loop = true
+    const hp = ctx.createBiquadFilter()
+    hp.type = 'highpass'
+    hp.frequency.value = 700
+    const lp = ctx.createBiquadFilter()
+    lp.type = 'lowpass'
+    lp.frequency.value = 5200
+    rainGain = ctx.createGain()
+    rainGain.gain.value = 0.0001
+    src.connect(hp)
+    hp.connect(lp)
+    lp.connect(rainGain)
+    rainGain.connect(musicBus)
+    src.start()
+    rainSrc = src
+  }
+  if (rainGain && ctx) rainGain.gain.setTargetAtTime(rainWanted ? 0.05 : 0.0001, ctx.currentTime, 1.2)
+}
+
+/** Soft rain bed under the music (volume follows the music slider). */
+export function setRain(on: boolean): void {
+  rainWanted = on
+  applyRain()
 }
 
 export function isReady(): boolean {

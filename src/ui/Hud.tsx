@@ -2,6 +2,8 @@ import { useState } from 'react'
 import {
   LAST_DAY,
   PREMISES,
+  WEATHER_LABEL,
+  weatherOf,
   PROSPER_NET_WORTH,
   activeEvent,
   dateOf,
@@ -14,6 +16,7 @@ import { itemById } from '../store/catalog'
 import { useGameStore } from '../store/gameStore'
 import { formatMoney } from './format'
 import { rankProgress } from '../sim'
+import { clockText, useAmbient } from '../store/ambient'
 import { CountUp } from './CountUp'
 import { Icon } from './Icon'
 
@@ -40,6 +43,8 @@ function useDayStart(day: number, money: number): number {
 
 export function Hud() {
   const game = useGameStore((s) => s.game)
+  const clock = useAmbient((s) => clockText(s.minutes))
+  const weather = weatherOf(game.day)
   const event = activeEvent(game)
   const rent = rentForWeek(game.premises, weekOf(game.day))
   const until = daysUntilPayday(game.day)
@@ -64,6 +69,9 @@ export function Hud() {
         <span className="hud__value">{dateOf(game.day)}</span>
         <span className="hud__sub">
           Dia {game.day} de {LAST_DAY}
+        </span>
+        <span className={`hud__sub hud__clock wx--${weather}`} title="Hora e tempo (só ambiente)">
+          <b>{clock}</b> · {WEATHER_LABEL[weather]}
         </span>
       </div>
       <div className="hud__block">

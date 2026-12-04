@@ -67,7 +67,33 @@ export interface LogEntry {
 }
 
 export type Screen = 'title' | 'intro' | 'playing' | 'ended'
-export type Modal = 'shop' | 'night' | 'news' | null
+export type Modal = 'shop' | 'night' | 'news' | 'summary' | null
+
+/** What the player did during a day, shown in the evening recap. */
+export interface DaySummary {
+  readonly day: number
+  readonly sold: number
+  readonly bought: number
+  readonly profit: number
+  /** Rent and other night expenses (negative or zero). */
+  readonly night: number
+  readonly stars: 0 | 1 | 2 | 3
+  readonly money: number
+}
+
+/** 0-3 stars for a day: sell something, earn a decent profit, earn a great one. */
+export function starsFor(sold: number, profit: number): 0 | 1 | 2 | 3 {
+  if (sold <= 0) return 0
+  if (profit >= 150) return 3
+  if (profit >= 50) return 2
+  return 1
+}
+
+interface DayMark {
+  readonly sold: number
+  readonly bought: number
+  readonly profit: number
+}
 
 export interface GameStore {
   readonly screen: Screen
@@ -84,6 +110,8 @@ export interface GameStore {
   /** The morning report. */
   readonly news: readonly string[]
   readonly modal: Modal
+  readonly summary: DaySummary | null
+  readonly dayMark: DayMark | null
   readonly nightDone: boolean
   readonly ending: EndingId | null
   readonly tutorialStep: number
@@ -112,6 +140,7 @@ export interface GameStore {
   scavenge: (spotId: string) => void
   buyout: () => void
   setModal: (modal: Modal) => void
+  closeSummary: () => void
   tutorialNext: () => void
   tutorialSkip: () => void
 }
@@ -255,17 +284,19 @@ export const useGameStore = create<GameStore>()((set, get) => {
   return {
     ...fresh(),
     screen: 'title',
+    summary: null,
+    dayMark: null,
     hasSave: saved !== null,
 
     newGame: () => {
       clearSave()
-      set({ ...fresh(), screen: 'playing', hasSave: false })
+      set({ ...fresh(), summary: null, dayMark: null, screen: 'playing', hasSave: false })
     },
 
     beginIntro: () => {
       emit({ type: 'start' })
       clearSave()
-      set({ ...fresh(), screen: 'intro', hasSave: false })
+      set({ ...fresh(), summary: null, dayMark: null, screen: 'intro', hasSave: false })
     },
 
     finishIntro: () => set({ screen: 'playing' }),
@@ -273,7 +304,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
     continueGame: () => {
       const s = loadSave()
       if (!s) return
-      set({ ...s, game: normalizeShelf(s.game, (id) => itemById(id)), screen: 'playing', hasSave: true })
+      set({ ...s, summary: null, dayMark: null, game: normalizeShelf(s.game, (id) => itemById(id)), screen: 'playing', hasSave: true })
     },
 
     toTitle: () => set({ screen: 'title', hasSave: loadSave() !== null, modal: null }),
@@ -462,7 +493,18 @@ export const useGameStore = create<GameStore>()((set, get) => {
         const notes = result.notes.map(noteText)
         return finish(result.state, result.ending, { log: addLog(log, ...notes) })
       }
-      emit({ type: 'newDay', day: result.state.day })
+      const mark = get().dayMark ?? { sold: game.stats.sold, bought: game.stats.bought, profit: game.stats.profit }
+      const sold = game.stats.sold - mark.sold
+      const profit = game.stats.profit - mark.profit
+      const summary: DaySummary = {
+        day: game.day,
+        sold,
+        bought: game.stats.bought - mark.bought,
+        profit,
+        night: result.state.money - game.money,
+        stars: starsFor(sold, profit),
+        money: result.state.money,
+      }
       const crowd = dayCrowd(result.state, false)
       const notes = result.notes.map(noteText)
       const day = crowd.game.day
@@ -479,7 +521,9 @@ export const useGameStore = create<GameStore>()((set, get) => {
         bids: {},
         nightDone: false,
         news: lines.length > 0 ? lines : ['Um dia tranquilo na vizinhança.'],
-        modal: 'news',
+        summary,
+        dayMark: { sold: goals.state.stats.sold, bought: goals.state.stats.bought, profit: goals.state.stats.profit },
+        modal: 'summary',
         log: addLog(log, `Amanheceu o dia ${day}.`, ...lines),
       })
     },
@@ -521,6 +565,12 @@ export const useGameStore = create<GameStore>()((set, get) => {
       finish({ ...game, money: game.money - BUYOUT_COST }, 'buyout')
     },
 
+    closeSummary: () => {
+      const { game, modal } = get()
+      if (modal !== 'summary') return
+      emit({ type: 'newDay', day: game.day })
+      set({ modal: 'news', summary: null })
+    },
     setModal: (modal) => set({ modal }),
 
     tutorialNext: () => put({ tutorialStep: get().tutorialStep + 1 }),

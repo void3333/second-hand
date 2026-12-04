@@ -70,10 +70,12 @@ interface Props {
   readonly day?: number
   /** Cover the whole window instead of the parent. */
   readonly fixed?: boolean
+  /** Drawn on top of the scene (light tint, etc.), still behind the interface. */
+  readonly children?: React.ReactNode
 }
 
 /** Draws the scene through a small WebGL shader on medium/high; a plain CSS image otherwise. */
-export function SceneBackdrop({ src, day = 0, fixed = false }: Props) {
+export function SceneBackdrop({ src, day = 0, fixed = false, children }: Props) {
   const tier = useSettings((s) => s.tier)
   const canvas = useRef<HTMLCanvasElement>(null)
   const dayRef = useRef(day)
@@ -192,6 +194,7 @@ export function SceneBackdrop({ src, day = 0, fixed = false }: Props) {
   return (
     <div className={`backdrop${fixed ? ' backdrop--fixed' : ''}`} style={{ backgroundImage: `url(${src})` }} aria-hidden="true">
       {useShader && <canvas ref={canvas} className="backdrop__canvas" />}
+      {children}
     </div>
   )
 }

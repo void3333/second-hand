@@ -97,6 +97,9 @@ describe('game store', () => {
   it('rolls a fresh crowd and a morning report each day', () => {
     store().nextDay()
     expect(store().game.day).toBe(2)
+    expect(store().modal).toBe('summary')
+    expect(store().summary?.day).toBe(1)
+    store().closeSummary()
     expect(store().modal).toBe('news')
     expect(store().news.length).toBeGreaterThan(0)
     expect(store().sellers.length).toBeGreaterThanOrEqual(2)

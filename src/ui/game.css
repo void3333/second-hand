@@ -242,7 +242,7 @@ body::after {
   height: 100%;
   min-width: 900px;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto auto 1fr auto;
   gap: 8px;
   padding: 8px;
   background-color: var(--desk);
@@ -1259,3 +1259,43 @@ html[data-quality='low'] .title__shade, html[data-quality='low'] .intro__vignett
 @keyframes day-fade { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes day-rise { 0% { transform: translateY(30px) scale(0.9); } 20% { transform: none; } 100% { transform: translateY(-8px); } }
 html[data-quality='low'] .daybanner { background: rgba(20, 16, 24, 0.5); }
+
+/* ---- janela da loja: o cenário aparece e a clientela espera no balcão ---- */
+.shopwin { position: relative; height: clamp(0px, calc(100vh - 900px), 150px); min-height: 0; overflow: hidden; pointer-events: none; }
+.shopwin__people { position: absolute; inset: 0 0 16px 0; display: flex; align-items: flex-end; justify-content: center; gap: clamp(8px, 2vw, 36px); }
+.shopwin__person { height: 100%; animation: walk-in 700ms cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+.shopwin__person--buyer { height: 88%; opacity: 0.95; }
+.shopwin__sprite { height: 100%; width: auto; display: block; image-rendering: pixelated; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.35)); animation: idle-bob 2.6s ease-in-out infinite; }
+.shopwin__person:nth-child(2n) .shopwin__sprite { animation-delay: 700ms; }
+.shopwin__counter { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: linear-gradient(#8a6a46, #5f4630); border-top: 3px solid #b8946a; box-shadow: 0 -4px 0 rgba(0, 0, 0, 0.25); }
+@keyframes walk-in { 0% { transform: translateX(120px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes idle-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@media (max-height: 940px) { .shopwin { display: none; } .game { grid-template-rows: auto 1fr auto; } }
+
+/* ---- resumo do dia ---- */
+.recap { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: min(420px, 80vw); }
+.recap__stars { display: flex; gap: 10px; }
+.recap__star { width: 52px; height: 52px; background: #a79f86; opacity: 0.45; clip-path: polygon(50% 0, 62% 36%, 100% 38%, 70% 60%, 80% 100%, 50% 76%, 20% 100%, 30% 60%, 0 38%, 38% 36%); }
+.recap__star--on { background: #f3c969; opacity: 1; animation: star-pop 600ms cubic-bezier(0.2, 1.8, 0.4, 1) both; filter: drop-shadow(0 0 8px rgba(255, 200, 90, 0.9)); }
+@keyframes star-pop { 0% { transform: scale(0) rotate(-120deg); } 100% { transform: none; } }
+.recap__line { margin: 0; font-size: 20px; text-align: center; }
+.recap__rows { width: 100%; margin: 0; display: grid; gap: 4px; }
+.recap__rows > div { display: flex; justify-content: space-between; padding: 3px 8px; background: rgba(0, 0, 0, 0.06); }
+.recap__rows dt, .recap__rows dd { margin: 0; }
+.recap__big { font-size: 24px; background: rgba(224, 168, 60, 0.2) !important; }
+.recap__rank { width: 100%; display: grid; gap: 4px; font-size: 16px; }
+.recap__bar { height: 12px; background: var(--well); border: 2px solid var(--card-edge); }
+.recap__bar i { display: block; height: 100%; background: #e0a83c; transition: width 900ms ease-out; }
+
+/* ---- hora e clima ---- */
+.hud__clock b { font-family: var(--font-mono); font-size: 18px; }
+.daylight { position: absolute; inset: 0; pointer-events: none; transition: background-color 1s linear; }
+.daylight--rain { background: rgba(70, 90, 115, 0.22); }
+.rain { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.rain i { position: absolute; inset: -40px; opacity: 0.35; background-image: repeating-linear-gradient(104deg, transparent 0 11px, rgba(190, 215, 235, 0.55) 11px 12px, transparent 12px 23px); background-size: 160px 160px; animation: rain-fall 0.55s linear infinite; }
+.rain__b { opacity: 0.22 !important; background-size: 97px 97px !important; animation-duration: 0.8s !important; }
+.rain--still { background: rgba(120, 150, 180, 0.08); }
+@keyframes rain-fall { from { transform: translate(0, -160px); } to { transform: translate(-37px, 0); } }
+
+.shopwin__flip { display: block; height: 100%; transform: scaleX(-1); }
+.shopwin__person > span { display: block; height: 100%; }

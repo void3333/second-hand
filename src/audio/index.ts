@@ -2,7 +2,8 @@ import { onGameEvent } from '../store/events'
 import type { GameEvent } from '../store/events'
 import { useGameStore } from '../store/gameStore'
 import { useSettings } from '../store/settings'
-import { play, setHidden, setLevels, setLite, setMusicMode, unlock } from './engine'
+import { weatherOf } from '../sim'
+import { play, setHidden, setLevels, setLite, setMusicMode, setRain, unlock } from './engine'
 import type { Sfx } from './engine'
 import type { MusicMode } from './music'
 
@@ -70,7 +71,12 @@ export function startAudio(): void {
   syncLevels()
   useSettings.subscribe(syncLevels)
 
-  setMusicMode(modeNow())
-  useGameStore.subscribe(() => setMusicMode(modeNow()))
+  const syncAudio = () => {
+    setMusicMode(modeNow())
+    const { screen, game } = useGameStore.getState()
+    setRain(screen === 'playing' && weatherOf(game.day) === 'rain')
+  }
+  syncAudio()
+  useGameStore.subscribe(syncAudio)
   document.addEventListener('visibilitychange', () => setHidden(document.hidden))
 }
