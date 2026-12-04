@@ -3,14 +3,14 @@
 Formato: [ ] pendente, [x] feito. Cada tarefa: dono, arquivos-alvo, critério de aceite.
 
 ## Fase 0 — Preparação (humano)
-- [ ] Criar projeto Vite react-ts em D:\DEV, instalar zustand e vitest, commit inicial. (humano)
-- [ ] Copiar AGENTS.md, CLAUDE.md, GAME_DESIGN.md, TASKS.md, STATE.md para a raiz. (humano)
+- [x] Criar projeto Vite react-ts em D:\DEV, instalar zustand e vitest, commit inicial. (humano)
+- [x] Copiar AGENTS.md, CLAUDE.md, GAME_DESIGN.md, TASKS.md, STATE.md para a raiz. (humano)
 - [ ] Candidatura ao Google H5 Games Ads (por candidatura, aprovação não garantida). (humano)
 
 ## Fase 1 — Núcleo (dias 1-2)
-- [ ] T1 (Claude) `src/sim/*`: estado do jogo (dinheiro, estoque, reputação, dia) e funções puras de compra/venda/reparo.
+- [x] T1 (Claude) `src/sim/*`: estado do jogo (dinheiro, estoque, reputação, dia) e funções puras de compra/venda/reparo.
   Aceite: sem React; testes Vitest cobrindo compra, venda, reparo, estoque cheio e dinheiro insuficiente.
-- [ ] T2 (GPT) `src/data/items.json`: 30 itens no esquema do GAME_DESIGN.md.
+- [x] T2 (GPT) `src/data/items.json`: 30 itens no esquema do GAME_DESIGN.md.
   Aceite: JSON válido, preços plausíveis em R$ de 1999, nomes genéricos sem marcas.
 - [ ] T3 (Codex) `scripts/slice-sheet`: recortar a folha de sprites e remover o magenta.
   Aceite: gera PNGs com fundo transparente em `public/assets/items/`, sem borda rosa.
