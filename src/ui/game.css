@@ -886,3 +886,95 @@ body::after {
 .shelf-detail__empty, .shelf-detail__hint { margin: 0; font-size: 12px; color: #5b5850; }
 .badge--combo { background: var(--caution-light); border-color: var(--amber); color: #5e4310; }
 .badge--window { background: #d8e3dd; border-color: var(--teal); color: #24403a; }
+
+/* ---- arte de UI (public/assets/ui-web) ---- */
+/* Molduras fatiadas em 9 partes: cantos chanfrados ficam nítidos, o centro estica. */
+.btn,
+.btn:hover:not(:disabled),
+.btn:active:not(:disabled),
+.btn:disabled {
+  background: transparent;
+  border: solid transparent;
+  border-width: 8px;
+  padding: 2px 8px;
+  image-rendering: pixelated;
+  color: var(--ink);
+  border-image: url(/assets/ui-web/btn-secondary-normal.png) 22 fill / 8px stretch;
+}
+.btn:hover:not(:disabled) { border-image-source: url(/assets/ui-web/btn-secondary-hover.png); }
+.btn:active:not(:disabled) { border-image-source: url(/assets/ui-web/btn-secondary-pressed.png); padding-top: 3px; padding-bottom: 1px; }
+.btn:disabled { border-image-source: url(/assets/ui-web/btn-secondary-disabled.png); color: #6d695d; }
+
+.btn--primary,
+.btn--primary:hover:not(:disabled),
+.btn--primary:active:not(:disabled),
+.btn--primary:disabled,
+.btn--good,
+.btn--good:hover:not(:disabled),
+.btn--good:active:not(:disabled),
+.btn--good:disabled {
+  color: #f1ede0;
+  text-shadow: 1px 1px 0 #101414;
+  border-image-source: url(/assets/ui-web/btn-primary-normal.png);
+}
+.btn--primary:hover:not(:disabled), .btn--good:hover:not(:disabled) { border-image-source: url(/assets/ui-web/btn-primary-hover.png); }
+.btn--primary:active:not(:disabled), .btn--good:active:not(:disabled) { border-image-source: url(/assets/ui-web/btn-primary-pressed.png); }
+.btn--primary:disabled, .btn--good:disabled { border-image-source: url(/assets/ui-web/btn-primary-disabled.png); color: #a9b4ae; text-shadow: none; }
+
+.btn--danger,
+.btn--danger:hover:not(:disabled),
+.btn--danger:active:not(:disabled),
+.btn--danger:disabled {
+  color: #f6e6df;
+  text-shadow: 1px 1px 0 #2a0f08;
+  border-image-source: url(/assets/ui-web/btn-danger-normal.png);
+}
+.btn--danger:hover:not(:disabled) { border-image-source: url(/assets/ui-web/btn-danger-hover.png); }
+.btn--danger:active:not(:disabled) { border-image-source: url(/assets/ui-web/btn-danger-pressed.png); }
+.btn--danger:disabled { border-image-source: url(/assets/ui-web/btn-danger-disabled.png); color: #c9aba2; text-shadow: none; }
+
+/* Janelas: só a moldura vem da arte; o miolo continua com a cor da interface. */
+.window {
+  border: 8px solid transparent;
+  border-image: url(/assets/ui-web/panel-window.png) 34 / 8px stretch;
+  background-clip: padding-box;
+  box-shadow: none;
+  image-rendering: pixelated;
+}
+
+/* Abas */
+.tab, .tab--on {
+  background: url(/assets/ui-web/tab-idle.png) center / 100% 100% no-repeat;
+  color: var(--ink);
+  border-right: 0;
+  padding: 6px 6px 4px;
+  image-rendering: pixelated;
+}
+.tab--on { background-image: url(/assets/ui-web/tab-active.png); font-weight: bold; }
+.tabs { gap: 2px; padding: 2px 2px 0; }
+
+/* Medidores */
+.meter {
+  height: 14px;
+  box-sizing: border-box;
+  padding: 3px 5px;
+  border: 0;
+  background: url(/assets/ui-web/meter-frame.png) 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.meter .meter__fill {
+  background: url(/assets/ui-web/meter-fill-teal.png) 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.meter .meter__fill.tone-bg--caution { background-image: url(/assets/ui-web/meter-fill-amber.png); }
+.meter .meter__fill.tone-bg--danger { background-image: url(/assets/ui-web/meter-fill-red.png); }
+
+/* Ícones e selos */
+.ico { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; object-fit: contain; image-rendering: pixelated; }
+.badge .ico { width: 14px; height: 14px; margin-right: 2px; vertical-align: -3px; }
+
+/* Cursores do jogo */
+html { cursor: url(/assets/ui-web/cursor-arrow.png) 2 2, auto; }
+button:not(:disabled), .tab { cursor: url(/assets/ui-web/cursor-hand.png) 10 2, pointer; }
+button:disabled { cursor: not-allowed; }
+.tab, .tab--on { font-size: 12px; white-space: nowrap; padding: 10px 0 8px; overflow: hidden; }

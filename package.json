@@ -14,6 +14,7 @@
     "art:build": "node art/build-catalog.mjs",
     "art:export": "node scripts/export-items.mjs",
     "slice:assets": "node scripts/slice-assets.mjs",
+    "ui:optimize": "node scripts/optimize-ui.mjs",
     "art:assets": "node art/build-assets.mjs"
   },
   "dependencies": {

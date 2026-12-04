@@ -13,6 +13,7 @@ import {
 import { itemById } from '../store/catalog'
 import { useGameStore } from '../store/gameStore'
 import { formatMoney } from './format'
+import { Icon } from './Icon'
 
 /** Color meaning used everywhere: good = green, caution = amber, danger = red, brand = teal. */
 export type Tone = 'good' | 'caution' | 'danger' | 'brand'
@@ -57,28 +58,28 @@ export function Hud() {
   return (
     <header className="hud window">
       <div className="hud__block">
-        <span className="hud__label">{PREMISES[game.premises].name}</span>
+        <span className="hud__label"><Icon name="icon-calendar" />{PREMISES[game.premises].name}</span>
         <span className="hud__value">{dateOf(game.day)}</span>
         <span className="hud__sub">
           Dia {game.day} de {LAST_DAY}
         </span>
       </div>
       <div className="hud__block">
-        <span className="hud__label">Dinheiro</span>
+        <span className="hud__label"><Icon name="icon-money" />Dinheiro</span>
         <span className={`hud__value tone--${moneyTone}`}>{formatMoney(game.money)}</span>
         <span className={`hud__sub ${delta > 0 ? 'tone--good' : delta < 0 ? 'tone--danger' : ''}`}>
           {delta === 0 ? 'hoje: R$ 0' : `hoje: ${delta > 0 ? '+' : '−'}${formatMoney(Math.abs(delta))}`}
         </span>
       </div>
       <div className={`hud__block hud__block--rent tone-frame--${rentTone}`}>
-        <span className="hud__label">Aluguel · {until === 0 ? 'vence hoje à noite' : `em ${until} dia(s)`}</span>
+        <span className="hud__label"><Icon name="icon-rent" />Aluguel · {until === 0 ? 'vence hoje à noite' : `em ${until} dia(s)`}</span>
         <span className="hud__value">{formatMoney(rent)}</span>
         <span className={`hud__sub tone--${rentTone}`}>
           {covered ? (rentTone === 'good' ? 'garantido ✓' : 'cobre, mas apertado') : `faltam ${formatMoney(rent - game.money)}`}
         </span>
       </div>
       <div className="hud__block">
-        <span className="hud__label">Reputação</span>
+        <span className="hud__label"><Icon name="icon-reputation" />Reputação</span>
         <span className="hud__value">{game.reputation}/100</span>
         <Meter value={game.reputation} tone={repTone} label="Reputação" />
         {nextPlace && (
@@ -88,13 +89,13 @@ export function Hud() {
         )}
       </div>
       <div className="hud__block">
-        <span className="hud__label">Atenção da polícia</span>
+        <span className="hud__label"><Icon name="icon-heat" />Atenção da polícia</span>
         <span className="hud__value">{game.heat}/100</span>
         <Meter value={game.heat} tone={heatTone} label="Atenção da polícia" />
         <span className={`hud__sub tone--${heatTone}`}>{heatText}</span>
       </div>
       <div className="hud__block">
-        <span className="hud__label">Meta do ano · patrimônio</span>
+        <span className="hud__label"><Icon name="icon-goals" />Meta do ano · patrimônio</span>
         <span className="hud__value hud__value--small">
           {formatMoney(worth)} <span className="small">/ {formatMoney(PROSPER_NET_WORTH)}</span>
         </span>
@@ -102,7 +103,7 @@ export function Hud() {
         <span className="hud__sub">caixa + estoque, em 31/12</span>
       </div>
       <div className="hud__block hud__block--wide">
-        <span className="hud__label">Notícia do dia</span>
+        <span className="hud__label"><Icon name="icon-news" />Notícia do dia</span>
         {event ? (
           <>
             <span className="hud__value hud__value--small">{event.name}</span>

@@ -4,6 +4,7 @@ import { bonusFor, findCombos, repairDays, scrapValue, shelfScore, shelfSize } f
 import { itemById } from '../store/catalog'
 import { repairCost, useGameStore } from '../store/gameStore'
 import { formatMoney, itemImageUrl } from './format'
+import { Icon } from './Icon'
 import { Picture } from './Picture'
 
 const FINDING_BADGE: Record<Finding, string> = {
@@ -35,10 +36,10 @@ function StockCard({ item, bonus, onRotate }: { readonly item: StockItem; readon
       <div className="badges">
         {bonus > 0 && <span className="badge badge--combo">combo +{Math.round(bonus * 100)}%</span>}
         {item.slot && item.slot.y === 0 && <span className="badge badge--window">na vitrine</span>}
-        {inRepair && <span className="badge badge--repair">em reparo · {item.repairDaysLeft} d</span>}
+        {inRepair && <span className="badge badge--repair"><Icon name="badge-repair" />em reparo · {item.repairDaysLeft} d</span>}
         {item.repaired && <span className="badge badge--done">reparado</span>}
         {finding && !item.repaired && (
-          <span className={`badge badge--${finding}`}>{FINDING_BADGE[finding]}</span>
+          <span className={`badge badge--${finding}`}>{finding !== 'nothing' && <Icon name={`badge-${finding}`} />}{FINDING_BADGE[finding]}</span>
         )}
       </div>
       <button type="button" className="btn btn--small" onClick={onRotate}>
