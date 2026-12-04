@@ -115,7 +115,7 @@ Meta de longo prazo: milhares de itens. O MVP continua com 30.
   - [ ] Ficha do item Sinistro em `art/catalog.json` (GPT/Codex: nome, preço, categoria), antes da integração no jogo.
 - [x] Overhaul da interface (Claude, 04/12): sem rolagem em nenhuma tela, arte "caderno de loja", palco escalado para telas grandes, versão só no título.
 - [x] Manipulação de itens na prateleira (Claude, 04/12): segurar e flutuar, fantasma de encaixe/troca/não cabe, girar com R/clique direito/rodinha/botão, Esc cancela, toque em tablet verificado.
-- [x] Abertura estilo console (Claude, 04/12): letrinhas de marca registrada, logo VOID STUDIOS com som, aviso de saúde e de gravação; toque avança, Esc pula; uma vez por aba.
+- [x] Abertura estilo console (Claude, 04/12): letrinhas de marca registrada, logo VOID STUDIOS com som, aviso de saúde e de gravação; toque avança, Esc pula; em todo carregamento (F5 inclusive).
 - [x] Filtro CRT no jogo todo (Claude, 04/12): leve no jogo, forte na abertura; liga/desliga em Opções > Tela.
 - [x] Tablet verificado com toque (1024×768, 1180×820, 1280×800, 1366×1024) e PC (1280×720 a 1920×1080); README com prints novos.
 - [ ] Arte do logo VOID STUDIOS (hoje em CSS) e ícone de cartão de memória da tela de gravação (GPT, `public/assets/ui/`).

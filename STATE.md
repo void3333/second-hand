@@ -63,7 +63,7 @@ Atualizado: 2026-12-04
 - Verificado sem overflow em 1024×768, 1280×720, 1366×768, 1920×1080. Falta: atualizar `docs/ui-style.md`.
 
 ## Abertura, CRT e publicação (04/12)
-- `ui/Boot.tsx` + `ui/bootGate.ts`: marca registrada → VOID STUDIOS (som `boot`) → aviso de saúde → gravação; música calada durante (`setBooting`). `?boot=0` pula.
+- `ui/Boot.tsx` + `ui/bootGate.ts`: marca registrada → VOID STUDIOS (som `boot`) → aviso de saúde → gravação; música calada durante (`setBooting`). Aparece em todo carregamento; `?boot=0` pula.
 - Filtro CRT (`settings.crt`, `html[data-crt]`): leve no jogo, forte na abertura; Opções > Tela.
 - Arte do Codex revisada: 755/1001 itens com arte, só `video-900.png` (Sinistro) sem uso até ter ficha no catálogo.
 - Tablet testado com toque; HUD e prateleira ajustados em 1024 e 4:3. README com prints em `docs/readme/`.

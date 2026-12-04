@@ -112,7 +112,7 @@ export function GameScreen() {
   const downgrade = useSettings((s) => s.downgrade)
   useEffect(() => watchFps(downgrade), [downgrade])
   const view = useUiScale()
-  const [boot, setBoot] = useState(() => useGameStore.getState().screen === 'title' && shouldBoot())
+  const [boot, setBoot] = useState(shouldBoot)
   const endBoot = useCallback(() => setBoot(false), [])
   return (
     <>

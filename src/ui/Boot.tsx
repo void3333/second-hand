@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import { play, setBooting } from '../audio'
-import { BOOT_KEY } from './bootGate'
 
 /**
  * Console-style boot, before the title: legal small print, the studio logo, the health warning
- * and the save notice. Tap/click/key goes to the next card, Esc skips all. Once per browser tab.
+ * and the save notice. Tap/click/key goes to the next card, Esc skips all. Every page load.
  */
 const STEPS = ['legal', 'studio', 'health', 'save'] as const
 type Step = (typeof STEPS)[number]
@@ -66,11 +65,6 @@ export function BootScreens({ onDone }: { readonly onDone: () => void }) {
 
   useEffect(() => {
     if (!step) {
-      try {
-        sessionStorage.setItem(BOOT_KEY, '1')
-      } catch {
-        // Storage blocked: the boot just shows again next time.
-      }
       onDone()
       return
     }
