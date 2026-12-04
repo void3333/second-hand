@@ -107,6 +107,9 @@ Meta de longo prazo: milhares de itens. O MVP continua com 30.
 - [ ] T18 (humano gera, Claude preparou o fluxo) Arte dos 971 itens novos em 195 lotes de 5, pelo painel `npm run art` (ver art/README.md).
   Aceite: `art/progress.json` com todos os lotes; cada lote fatiado e commitado; teste do catálogo verde. Meta da v0.2: 100 itens; o restante segue em paralelo, sem prazo.
   - [x] Meta da v0.2: pelo menos 100 itens com sprites fatiados e registrados no painel.
+  - [x] Acrescentar um fliperama épico e dois lendários bizarros com arte exportada para o jogo.
+  - [x] Ampliar o conjunto de lendários com o Projetor de Domingo ao Avesso e o Drive de Disquete de Cinco Lados. Acrescentar o Fone de Ouvido para Três Orelhas como épico.
+  - [ ] Integrar o único item Sinistro (`video-900.png`) com sorteio separado de 1 em 100.000 por oferta elegível e apresentação de raridade (Claude, `src/sim` e `src/ui`).
 - [ ] T24 (Claude) Mais tipos de cliente (6+) e de vendedor, com "dicas" de comportamento (pistas, não números).
 - [ ] T25 (Claude) Defeitos específicos por categoria (tela queimada, mofo, bateria viciada), cada um com pista própria na inspeção e custo de reparo diferente.
 - [ ] T26 (Claude) Ferramentas de avaliação desbloqueáveis (multímetro, lupa) que melhoram a chance de acertar na inspeção.

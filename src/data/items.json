@@ -7323,7 +7323,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.02,
     "image": "car-053.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-060",
@@ -7334,7 +7334,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.04,
     "image": "audio-060.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-060",
@@ -7345,7 +7345,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.05,
     "image": "video-060.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-060",
@@ -7356,7 +7356,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.12,
     "image": "games-060.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-060",
@@ -7367,7 +7367,7 @@
     "defectChance": 0.25,
     "fakeChance": 0.07,
     "image": "phones-060.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-060",
@@ -7378,7 +7378,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.07,
     "image": "computing-060.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-054",
@@ -7389,7 +7389,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.1,
     "image": "photo-054.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-054",
@@ -7400,7 +7400,7 @@
     "defectChance": 0.15,
     "fakeChance": 0.01,
     "image": "office-054.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-054",
@@ -7411,7 +7411,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.08,
     "image": "toys-054.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-054",
@@ -7422,7 +7422,7 @@
     "defectChance": 0.13,
     "fakeChance": 0.02,
     "image": "tools-054.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-054",
@@ -7433,7 +7433,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.01,
     "image": "home-054.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-054",
@@ -7444,7 +7444,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.1,
     "image": "music-054.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-054",
@@ -7455,7 +7455,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.03,
     "image": "car-054.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-061",
@@ -7466,7 +7466,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.08,
     "image": "audio-061.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-061",
@@ -7477,7 +7477,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.04,
     "image": "video-061.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-061",
@@ -7488,7 +7488,7 @@
     "defectChance": 0.27,
     "fakeChance": 0.26,
     "image": "games-061.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-061",
@@ -7499,7 +7499,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.06,
     "image": "phones-061.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-061",
@@ -7510,7 +7510,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.07,
     "image": "computing-061.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-055",
@@ -7521,7 +7521,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.09,
     "image": "photo-055.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-055",
@@ -7532,7 +7532,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.01,
     "image": "office-055.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-055",
@@ -7543,7 +7543,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.09,
     "image": "toys-055.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-055",
@@ -7554,7 +7554,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.02,
     "image": "tools-055.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-055",
@@ -7565,7 +7565,7 @@
     "defectChance": 0.15,
     "fakeChance": 0.01,
     "image": "home-055.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-055",
@@ -7576,7 +7576,7 @@
     "defectChance": 0.24,
     "fakeChance": 0.09,
     "image": "music-055.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-055",
@@ -7587,7 +7587,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.03,
     "image": "car-055.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-062",
@@ -7598,7 +7598,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.09,
     "image": "audio-062.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-062",
@@ -7609,7 +7609,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.04,
     "image": "video-062.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-062",
@@ -7620,7 +7620,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.08,
     "image": "games-062.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-062",
@@ -7631,7 +7631,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.05,
     "image": "phones-062.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-062",
@@ -7642,7 +7642,7 @@
     "defectChance": 0.25,
     "fakeChance": 0.06,
     "image": "computing-062.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-056",
@@ -7653,7 +7653,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.1,
     "image": "photo-056.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-056",
@@ -7664,7 +7664,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.01,
     "image": "office-056.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-056",
@@ -7675,7 +7675,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.09,
     "image": "toys-056.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-056",
@@ -7686,7 +7686,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.02,
     "image": "tools-056.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-056",
@@ -7697,7 +7697,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.01,
     "image": "home-056.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-056",
@@ -7708,7 +7708,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.08,
     "image": "music-056.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-056",
@@ -7719,7 +7719,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.03,
     "image": "car-056.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-063",
@@ -7730,7 +7730,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.04,
     "image": "audio-063.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-063",
@@ -7741,7 +7741,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.05,
     "image": "video-063.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-063",
@@ -7752,7 +7752,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.08,
     "image": "games-063.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-063",
@@ -7763,7 +7763,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.06,
     "image": "phones-063.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-063",
@@ -7774,7 +7774,7 @@
     "defectChance": 0.25,
     "fakeChance": 0.1,
     "image": "computing-063.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-057",
@@ -7785,7 +7785,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.09,
     "image": "photo-057.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-057",
@@ -7796,7 +7796,7 @@
     "defectChance": 0.13,
     "fakeChance": 0.01,
     "image": "office-057.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-057",
@@ -7807,7 +7807,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.09,
     "image": "toys-057.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-057",
@@ -7818,7 +7818,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.04,
     "image": "tools-057.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-057",
@@ -7829,7 +7829,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.02,
     "image": "home-057.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-057",
@@ -7840,7 +7840,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.03,
     "image": "music-057.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-057",
@@ -7851,7 +7851,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.03,
     "image": "car-057.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-064",
@@ -7862,7 +7862,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.04,
     "image": "audio-064.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-064",
@@ -7873,7 +7873,7 @@
     "defectChance": 0.24,
     "fakeChance": 0.04,
     "image": "video-064.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-064",
@@ -7884,7 +7884,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.12,
     "image": "games-064.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-064",
@@ -7895,7 +7895,7 @@
     "defectChance": 0.24,
     "fakeChance": 0.07,
     "image": "phones-064.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-064",
@@ -7906,7 +7906,7 @@
     "defectChance": 0.24,
     "fakeChance": 0.09,
     "image": "computing-064.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-058",
@@ -7917,7 +7917,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.09,
     "image": "photo-058.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-058",
@@ -7928,7 +7928,7 @@
     "defectChance": 0.14,
     "fakeChance": 0.01,
     "image": "office-058.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-058",
@@ -7939,7 +7939,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.09,
     "image": "toys-058.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-058",
@@ -7950,7 +7950,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.04,
     "image": "tools-058.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-058",
@@ -7961,7 +7961,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.03,
     "image": "home-058.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-058",
@@ -7972,7 +7972,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.05,
     "image": "music-058.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-058",
@@ -7983,7 +7983,7 @@
     "defectChance": 0.15,
     "fakeChance": 0.03,
     "image": "car-058.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-065",
@@ -7994,7 +7994,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.04,
     "image": "audio-065.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-065",
@@ -8005,7 +8005,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.05,
     "image": "video-065.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-065",
@@ -8016,7 +8016,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.1,
     "image": "games-065.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-065",
@@ -8027,7 +8027,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.05,
     "image": "phones-065.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-065",
@@ -8038,7 +8038,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.08,
     "image": "computing-065.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-059",
@@ -8049,7 +8049,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.08,
     "image": "photo-059.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-059",
@@ -8060,7 +8060,7 @@
     "defectChance": 0.15,
     "fakeChance": 0.01,
     "image": "office-059.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-059",
@@ -8071,7 +8071,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.08,
     "image": "toys-059.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-059",
@@ -8082,7 +8082,7 @@
     "defectChance": 0.15,
     "fakeChance": 0.05,
     "image": "tools-059.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-059",
@@ -8093,7 +8093,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.02,
     "image": "home-059.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-059",
@@ -8104,7 +8104,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.04,
     "image": "music-059.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-059",
@@ -8115,7 +8115,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.02,
     "image": "car-059.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-066",
@@ -8126,7 +8126,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.04,
     "image": "audio-066.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-066",
@@ -8137,7 +8137,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.04,
     "image": "video-066.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-066",
@@ -8148,7 +8148,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.1,
     "image": "games-066.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-066",
@@ -8159,7 +8159,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.07,
     "image": "phones-066.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-066",
@@ -8170,7 +8170,7 @@
     "defectChance": 0.27,
     "fakeChance": 0.09,
     "image": "computing-066.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-060",
@@ -8181,7 +8181,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.1,
     "image": "photo-060.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-060",
@@ -8192,7 +8192,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.01,
     "image": "office-060.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-060",
@@ -8203,7 +8203,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.08,
     "image": "toys-060.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-060",
@@ -8214,7 +8214,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.05,
     "image": "tools-060.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-060",
@@ -8225,7 +8225,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.02,
     "image": "home-060.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-060",
@@ -8236,7 +8236,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.04,
     "image": "music-060.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-060",
@@ -8247,7 +8247,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.02,
     "image": "car-060.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-067",
