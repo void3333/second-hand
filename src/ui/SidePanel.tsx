@@ -1,11 +1,19 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { Buyer, Order } from '../sim'
-import { GOALS } from '../sim'
+import { GOALS, bonusFor, buyerMood, findCombos } from '../sim'
 import { itemById } from '../store/catalog'
 import { useGameStore } from '../store/gameStore'
 import { BUYER_LABEL } from '../store/texts'
 import { assetUrl, formatMoney, itemImageUrl } from './format'
 import { Picture } from './Picture'
+import { PriceDial } from './PriceDial'
+
+const BUYER_LINES = {
+  insulted: 'Absurdo! Assim eu vou embora.',
+  cold: 'Tá caro demais pra mim.',
+  warm: 'Hmm... talvez, se fizer um descontinho.',
+  hot: 'Gostei! Parece que ele leva.',
+} as const
 
 function BuyerRow({ buyer }: { readonly buyer: Buyer }) {
   const unit = useGameStore((s) => s.game.stock.find((x) => x.uid === buyer.stockUid))
@@ -15,20 +23,25 @@ function BuyerRow({ buyer }: { readonly buyer: Buyer }) {
   const refuseBid = useGameStore((s) => s.refuseBid)
   const def = unit && itemById(unit.defId)
   // Suggested ask is the catalog price: the player does not know the buyer's max.
-  const [price, setPrice] = useState<string>(String(def?.basePrice ?? ''))
+  const stock = useGameStore((s) => s.game.stock)
+  const combos = useMemo(() => findCombos(stock, (id) => itemById(id)), [stock])
+  const [price, setPrice] = useState<number>(def?.basePrice ?? 1)
   if (!def || !unit) return null
-  const asked = Math.round(Number(price))
-  const profit = Number.isFinite(asked) && asked > 0 ? asked - unit.paid : null
+  const mood = buyerMood(buyer, price, bonusFor(combos, unit.uid))
+  const face = mood === 'hot' ? 'happy' : mood === 'warm' ? 'neutral' : 'angry'
+  const profit = price - unit.paid
+  const table = def.basePrice
+  const pct = (x: number) => Math.round(table * x)
 
   return (
     <form
       className="buyer"
       onSubmit={(e) => {
         e.preventDefault()
-        askBuyer(buyer.id, Math.round(Number(price)))
+        askBuyer(buyer.id, price)
       }}
     >
-      <Picture className="portrait portrait--small" src={assetUrl('characters', `${buyer.type}-a-neutral`)} alt={buyer.type} category="cliente" />
+      <Picture className="portrait portrait--small" src={assetUrl('characters', `${buyer.type}-a-${face}`)} alt={buyer.type} category="cliente" />
       <div className="buyer__main">
         <p className="buyer__text">{BUYER_LABEL[buyer.type]}</p>
         <p className="buyer__want">
@@ -50,26 +63,29 @@ function BuyerRow({ buyer }: { readonly buyer: Buyer }) {
             </button>
           </p>
         )}
+        <PriceDial
+          label="Seu preço em reais"
+          value={price}
+          min={Math.max(1, pct(0.5))}
+          max={Math.max(2, pct(1.7))}
+          onChange={setPrice}
+          mood={mood}
+          lines={BUYER_LINES}
+          presets={[
+            { label: 'Barato', value: pct(0.9) },
+            { label: 'Tabela', value: pct(1) },
+            { label: 'Esperto', value: pct(1.2) },
+            { label: 'Ousado', value: pct(1.45) },
+          ]}
+        />
         <div className="button-row">
-          <input
-            className="input"
-            type="number"
-            min={1}
-            step={1}
-            inputMode="numeric"
-            aria-label="Seu preço em reais"
-            value={price}
-            onChange={(e) => setPrice(e.target.value)}
-          />
           <button type="submit" className="btn btn--good">
-            {bid !== undefined ? 'Pedir mais' : 'Vender'}
+            {bid !== undefined ? 'Pedir mais' : `Vender por ${formatMoney(price)}`}
           </button>
         </div>
-        {profit !== null && (
-          <p className={`small ${profit >= 0 ? 'tone--good' : 'tone--danger'}`}>
-            {profit >= 0 ? `lucro se vender: +${formatMoney(profit)}` : `prejuízo se vender: −${formatMoney(-profit)}`}
-          </p>
-        )}
+        <p className={`small ${profit >= 0 ? 'tone--good' : 'tone--danger'}`}>
+          {profit >= 0 ? `lucro se vender: +${formatMoney(profit)}` : `prejuízo se vender: −${formatMoney(-profit)}`}
+        </p>
       </div>
     </form>
   )

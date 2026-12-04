@@ -15,7 +15,7 @@ export const TUTORIAL: readonly TutorialStep[] = [
   },
   {
     id: 'buy',
-    text: 'Tem um vendedor no balcão. Veja o preço pedido e use "Negociar": ofereça menos. Ele tem um piso escondido, então não adianta abusar. Compre um aparelho.',
+    text: 'Tem um vendedor no balcão. Veja o preço pedido e arraste a régua para oferecer menos: o rosto dele reage, mas é só um palpite e pode errar. Depois clique em "Negociar". Ele tem um piso escondido, então não adianta abusar. Compre um aparelho.',
     done: (g) => g.stats.bought >= 1,
   },
   {

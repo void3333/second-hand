@@ -1143,3 +1143,64 @@ html, body, button, input { font-variant-ligatures: none; font-feature-settings:
 
 /* Abas na mesma cor da barra de título. */
 .tabs { background: linear-gradient(to bottom, #4a766b, #2f5248); border-bottom: 2px solid #15231f; padding: 6px 8px 0; gap: 4px; flex: none; }
+
+/* ---- régua de pechincha ---- */
+.haggle { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 6px; width: 100%; }
+.haggle__face { animation: face-pop 220ms steps(4) both; }
+.haggle--insulted .haggle__face { animation: face-shake 380ms steps(8) both; }
+.haggle__go { width: 100%; font-size: 17px; }
+@keyframes face-pop { from { transform: scale(0.88); } to { transform: scale(1); } }
+@keyframes face-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+
+.dial { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+.dial__bubble {
+  position: relative; margin: 0 0 8px; padding: 5px 10px; min-height: 2.6em; width: 100%; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; line-height: 1.2;
+  background: #f1ead0; color: var(--ink); border: 2px solid var(--ink);
+}
+.dial__bubble::after { content: ''; position: absolute; left: 50%; bottom: -8px; margin-left: -6px; width: 10px; height: 10px; background: inherit; border: 2px solid var(--ink); border-top: 0; border-left: 0; transform: rotate(45deg); }
+.dial__bubble--hot { background: #d6ebd8; border-color: var(--good); }
+.dial__bubble--warm { background: #f3e6b8; }
+.dial__bubble--cold { background: #efd9cf; }
+.dial__bubble--insulted { background: #e9b9ab; border-color: var(--danger); font-weight: bold; }
+.dial__price { font: 34px/1 var(--font-mono); letter-spacing: 0.04em; color: var(--ink); text-shadow: 1px 1px 0 var(--bevel-hi); }
+
+.dial__range { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; margin: 2px 0; background: transparent; cursor: pointer; touch-action: none; }
+.dial__range::-webkit-slider-runnable-track {
+  height: 14px; border: 2px solid var(--ink);
+  background: linear-gradient(to right, #a8432b var(--danger, 0%), #3b4a46 var(--danger, 0%));
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+.dial__range::-moz-range-track { height: 10px; border: 2px solid var(--ink); background: linear-gradient(to right, #a8432b var(--danger, 0%), #3b4a46 var(--danger, 0%)); }
+.dial__range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 30px; height: 32px; margin-top: -11px; border: 0;
+  background: url(/assets/ui-web/price-tag-a.png) center / contain no-repeat; image-rendering: pixelated;
+}
+.dial__range::-moz-range-thumb { width: 30px; height: 32px; border: 0; background: url(/assets/ui-web/price-tag-a.png) center / contain no-repeat; }
+.dial__range:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.dial__scale { display: flex; justify-content: space-between; width: 100%; font: 15px var(--font-mono); color: #5b5850; }
+.dial__presets { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.dial__mood { display: flex; align-items: center; gap: 8px; }
+.dial__segs { display: flex; gap: 3px; }
+.dial__segs i { width: 14px; height: 10px; background: #8d8670; border: 2px solid var(--ink); }
+.dial__mood--insulted .dial__segs i.on { background: var(--danger); }
+.dial__mood--cold .dial__segs i.on { background: #d98f4a; }
+.dial__mood--warm .dial__segs i.on { background: var(--amber); }
+.dial__mood--hot .dial__segs i.on { background: #5bbd7b; }
+@media (prefers-reduced-motion: reduce) { .haggle__face { animation: none !important; } }
+
+/* compactação do balcão e da régua */
+.counter__item { display: flex; gap: 8px; align-items: center; }
+.counter__info { min-width: 0; }
+.counter__info .counter__name { margin: 0 0 3px; font-size: 15px; }
+.counter__info .counter__seller { margin: 0; }
+.counter__info .chips { margin: 0; justify-content: flex-start; }
+.counter__price { margin: 4px 0 0; font-size: 18px; }
+.sprite--medium { width: 76px; height: 76px; flex: none; }
+.sprite--medium.placeholder { width: 76px; height: 76px; font-size: 10px; }
+.dial__top { display: flex; align-items: center; gap: 8px; width: 100%; }
+.dial__top .dial__bubble { flex: 1; margin: 0; width: auto; min-height: 3.2em; }
+.dial__top .dial__bubble::after { left: -7px; bottom: auto; top: 50%; margin: -5px 0 0; transform: rotate(135deg); }
+.haggle { gap: 2px; }
+.dial__price { font-size: 30px; }
+.dial__mood .small { font-size: 11px; }

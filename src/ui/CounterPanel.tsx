@@ -1,9 +1,63 @@
 import { useState } from 'react'
-import { MAX_ROUNDS } from '../sim'
+import type { Negotiation, SellerOffer } from '../sim'
+import { INSULT_RATIO, MAX_ROUNDS, sellerMood } from '../sim'
 import { useGameStore } from '../store/gameStore'
 import { SELLER_LABEL } from '../store/texts'
 import { CATEGORY_LABEL, RARITY_LABEL, assetUrl, dealOf, formatMoney, itemImageUrl } from './format'
 import { Picture } from './Picture'
+import { PriceDial } from './PriceDial'
+
+const SELLER_LINES = {
+  insulted: 'Tá de brincadeira?!',
+  cold: 'Muito baixo... assim não rola.',
+  warm: 'Hmm... você está chegando perto.',
+  hot: 'Parece que ele topa esse valor.',
+} as const
+
+/** Haggling controls: a slider with presets and the seller's face reacting to the offer. */
+function Haggle({ seller, negotiation }: { readonly seller: SellerOffer; readonly negotiation: Negotiation }) {
+  const counter = useGameStore((s) => s.counter)
+  const floor = Math.max(1, Math.ceil(negotiation.ask * 0.4))
+  const start = Math.max(floor, Math.round(negotiation.ask * 0.8))
+  const [price, setPrice] = useState(start)
+  const mood = sellerMood(negotiation, price)
+  const face = mood === 'hot' ? 'happy' : mood === 'warm' ? 'neutral' : 'angry'
+  const pct = (p: number) => Math.round(negotiation.ask * p)
+  const faceEl = (
+    <Picture
+      key={mood}
+      className="portrait portrait--small haggle__face"
+      src={assetUrl('characters', `seller-${seller.seller}-a-${face}`)}
+      alt={SELLER_LABEL[seller.seller]}
+      category="vendedor"
+    />
+  )
+
+  return (
+    <div className={`haggle haggle--${mood}`}>
+      <PriceDial
+        lead={faceEl}
+        label="Sua proposta em reais"
+        value={price}
+        min={floor}
+        max={Math.max(floor + 1, negotiation.ask)}
+        onChange={setPrice}
+        dangerBelow={Math.ceil(negotiation.ask * INSULT_RATIO)}
+        mood={mood}
+        lines={SELLER_LINES}
+        presets={[
+          { label: '−10%', value: pct(0.9) },
+          { label: '−20%', value: pct(0.8) },
+          { label: '−30%', value: pct(0.7) },
+          { label: '−40%', value: pct(0.6) },
+        ]}
+      />
+      <button type="button" className="btn btn--primary haggle__go" onClick={() => counter(price)}>
+        Negociar por {formatMoney(price)}
+      </button>
+    </div>
+  )
+}
 
 export function CounterPanel() {
   const seller = useGameStore((s) => s.sellers[0])
@@ -11,10 +65,6 @@ export function CounterPanel() {
   const negotiation = useGameStore((s) => s.negotiation)
   const accept = useGameStore((s) => s.acceptOffer)
   const decline = useGameStore((s) => s.declineOffer)
-  const counter = useGameStore((s) => s.counter)
-  const [text, setText] = useState('')
-  const proposal = Number(text.replace(',', '.'))
-  const canCounter = Number.isFinite(proposal) && proposal > 0
 
   return (
     <section className="window counter" aria-label="Balcão">
@@ -23,70 +73,41 @@ export function CounterPanel() {
       </div>
       {seller && negotiation ? (
         <div className="counter__body">
-          <div className="counter__who">
-            <Picture
-              className="portrait"
-              src={assetUrl('characters', `seller-${seller.seller}-a-neutral`)}
-              alt={SELLER_LABEL[seller.seller]}
-              category="vendedor"
-            />
-            <p className={`counter__seller seller--${seller.seller}`}>{SELLER_LABEL[seller.seller]}</p>
+          <div className="counter__item">
+            <Picture className="sprite--medium" src={itemImageUrl(seller.def.image)} alt={seller.def.name} category={seller.def.category} />
+            <div className="counter__info">
+              <p className={`counter__seller seller--${seller.seller}`}>{SELLER_LABEL[seller.seller]}</p>
+              <p className="counter__name">{seller.def.name}</p>
+              <p className="chips">
+                <span className="chip">{CATEGORY_LABEL[seller.def.category]}</span>
+                <span className={`chip rarity--${seller.def.rarity}`}>{RARITY_LABEL[seller.def.rarity]}</span>
+              </p>
+            </div>
           </div>
-          <Picture className="sprite--large" src={itemImageUrl(seller.def.image)} alt={seller.def.name} category={seller.def.category} />
-          <p className="counter__name">{seller.def.name}</p>
-          <p className="chips">
-            <span className="chip">{CATEGORY_LABEL[seller.def.category]}</span>
-            <span className={`chip rarity--${seller.def.rarity}`}>{RARITY_LABEL[seller.def.rarity]}</span>
-            <span className="chip chip--dim">tabela {formatMoney(seller.def.basePrice)}</span>
-          </p>
           {seller.clue && <p className="clue">Você nota: {seller.clue}</p>}
-          <p className="counter__text">Pede por</p>
           <p className="counter__price">
-            {formatMoney(negotiation.ask)}{' '}
+            Pede {formatMoney(negotiation.ask)}{' '}
             <span className={`deal tone-bg--${dealOf(negotiation.ask, seller.def.basePrice).tone}`}>
               {dealOf(negotiation.ask, seller.def.basePrice).text}
             </span>
           </p>
           <p className="small">
-            Revenda estimada: {formatMoney(seller.def.basePrice)} ·{' '}
+            Tabela {formatMoney(seller.def.basePrice)} ·{' '}
             <span className={seller.def.basePrice - negotiation.ask > 0 ? 'tone--good' : 'tone--danger'}>
               margem {seller.def.basePrice - negotiation.ask >= 0 ? '+' : '−'}
               {formatMoney(Math.abs(seller.def.basePrice - negotiation.ask))}
-            </span>
+            </span>{' '}
+            · <span title="Rodadas de negociação que ele aguenta">paciência {'●'.repeat(Math.max(0, MAX_ROUNDS - 1 - negotiation.round))}{'○'.repeat(Math.min(MAX_ROUNDS - 1, negotiation.round))}</span>
           </p>
-          <p className="patience" title="Rodadas de negociação que ele aguenta">
-            Paciência: {'●'.repeat(Math.max(0, MAX_ROUNDS - 1 - negotiation.round))}
-            {'○'.repeat(Math.min(MAX_ROUNDS - 1, negotiation.round))}
-          </p>
+          <Haggle key={`${seller.def.id}-${negotiation.ask}-${negotiation.round}`} seller={seller} negotiation={negotiation} />
           <div className="button-row">
             <button type="button" className="btn btn--good" onClick={accept}>
-              Aceitar
+              Aceitar {formatMoney(negotiation.ask)}
             </button>
             <button type="button" className="btn" onClick={decline}>
               Recusar
             </button>
           </div>
-          <form
-            className="button-row"
-            onSubmit={(e) => {
-              e.preventDefault()
-              if (!canCounter) return
-              counter(proposal)
-              setText('')
-            }}
-          >
-            <input
-              className="input"
-              inputMode="decimal"
-              aria-label="Sua contraproposta em reais"
-              placeholder="Sua proposta"
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-            />
-            <button type="submit" className="btn" disabled={!canCounter}>
-              Negociar
-            </button>
-          </form>
         </div>
       ) : (
         <p className="empty-note">Ninguém no balcão. Os próximos vendedores chegam amanhã de manhã.</p>
