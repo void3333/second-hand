@@ -20,6 +20,7 @@ import { FxLayer } from './FxLayer'
 import { RankToast } from './RankToast'
 import { Intro } from './Intro'
 import { SceneBackdrop } from './SceneBackdrop'
+import { NovelDialog } from './NovelDialog'
 import { OptionsModal } from './OptionsModal'
 import { EndingScreen, TitleScreen } from './Screens'
 import { Tutorial } from './Tutorial'
@@ -108,6 +109,7 @@ export function GameScreen() {
       <OptionsModal />
       <FxLayer />
       <DayBanner />
+      <NovelDialog />
       <RankToast />
     </>
   )

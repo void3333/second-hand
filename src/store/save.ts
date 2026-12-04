@@ -18,6 +18,8 @@ export interface SaveData {
   readonly ending: null
   readonly tutorialStep: number
   readonly tutorialOn: boolean
+  /** Story progress (optional: old saves do not have it). */
+  readonly story?: { readonly seen: readonly string[]; readonly flags: readonly string[]; readonly affinity?: Readonly<Record<string, number>> }
 }
 
 interface Envelope {
@@ -83,6 +85,8 @@ export interface SessionData {
   readonly modal: 'shop' | 'night' | 'news' | 'summary' | null
   readonly summary: unknown
   readonly dayMark: unknown
+  /** Scene being played (so F5 does not skip a conversation). */
+  readonly dialog: unknown
   readonly introIndex: number
   readonly ending: string | null
   /** Final state of a finished run (so the ending screen can be shown again). */
@@ -114,6 +118,7 @@ export function loadSession(): SessionData | null {
       modal: typeof d.modal === 'string' && MODALS.includes(d.modal) ? d.modal : null,
       summary: d.summary ?? null,
       dayMark: d.dayMark ?? null,
+      dialog: d.dialog ?? null,
       introIndex: typeof d.introIndex === 'number' && d.introIndex >= 0 ? Math.floor(d.introIndex) : 0,
       ending: typeof d.ending === 'string' ? d.ending : null,
       endGame: d.endGame && typeof d.endGame === 'object' ? (d.endGame as GameState) : null,
@@ -129,7 +134,7 @@ export function loadSession(): SessionData | null {
  * ended needs the final state) falls back to the title when that data is missing.
  */
 export function resolveResume(session: SessionData | null, save: SaveData | null, introLength: number): SessionData & { screen: ResumeScreen } {
-  const title: SessionData = { screen: 'title', modal: null, summary: null, dayMark: null, introIndex: 0, ending: null, endGame: null, minutes: null }
+  const title: SessionData = { screen: 'title', modal: null, summary: null, dayMark: null, dialog: null, introIndex: 0, ending: null, endGame: null, minutes: null }
   if (!session) return title
   if (session.screen === 'playing') {
     if (!save) return title

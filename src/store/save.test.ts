@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { resolveResume } from './save'
 import type { SaveData, SessionData } from './save'
 
-const base: SessionData = { screen: 'title', modal: null, summary: null, dayMark: null, introIndex: 0, ending: null, endGame: null, minutes: null }
+const base: SessionData = { screen: 'title', modal: null, summary: null, dayMark: null, dialog: null, introIndex: 0, ending: null, endGame: null, minutes: null }
 const save = { game: { day: 1 } } as unknown as SaveData
 
 describe('resolveResume', () => {

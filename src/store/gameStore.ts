@@ -35,6 +35,7 @@ import {
   BUYOUT_COST,
   ENDINGS,
   rankIndex,
+  weatherOf,
 } from '../sim'
 import type {
   Buyer,
@@ -48,10 +49,13 @@ import type {
   SellerOffer,
 } from '../sim'
 import { ITEMS, itemById } from './catalog'
-import { emit } from './events'
+import { emit, onGameEvent } from './events'
 import { clearSave, loadSave, loadSession, resolveResume, writeSave, writeSession } from './save'
 import { INTRO } from './intro'
 import { useAmbient } from './ambient'
+import { SCENES } from '../story/scenes'
+import { advance as advanceScene, choose as chooseOption, pickScene, startDialog } from '../story/engine'
+import type { Dialog, Effect, Scene, StoryCtx } from '../story/engine'
 import { ERROR_TEXT, FINDING_TEXT, money, nameOf, noteText } from './texts'
 import { TUTORIAL } from './tutorial'
 
@@ -91,6 +95,16 @@ export function starsFor(sold: number, profit: number): 0 | 1 | 2 | 3 {
   return 1
 }
 
+/** What the player has lived in the story: scenes seen, choices made (flags) and how each person feels. */
+export interface StoryState {
+  readonly seen: readonly string[]
+  readonly flags: readonly string[]
+  /** 0..100 per character id; grows with chats and good choices. */
+  readonly affinity: Readonly<Record<string, number>>
+}
+
+const NO_STORY: StoryState = { seen: [], flags: [], affinity: {} }
+
 interface DayMark {
   readonly sold: number
   readonly bought: number
@@ -115,6 +129,9 @@ export interface GameStore {
   readonly summary: DaySummary | null
   /** Current slide of the opening (kept so a reload does not restart it). */
   readonly introIndex: number
+  readonly story: StoryState
+  /** The conversation on screen, if any. */
+  readonly dialog: Dialog | null
   readonly dayMark: DayMark | null
   readonly nightDone: boolean
   readonly ending: EndingId | null
@@ -145,6 +162,10 @@ export interface GameStore {
   buyout: () => void
   setModal: (modal: Modal) => void
   closeSummary: () => void
+  checkStory: () => void
+  advanceDialog: () => void
+  chooseDialog: (index: number) => void
+  skipDialog: () => void
   setIntroIndex: (index: number) => void
   tutorialNext: () => void
   tutorialSkip: () => void
@@ -201,10 +222,46 @@ function fresh(): Pick<
   }
 }
 
+let storyTimer: ReturnType<typeof setTimeout> | null = null
+/** Looks for a story scene to play a moment from now (lets sounds/animations finish first). */
+function scheduleStoryCheck(ms: number): void {
+  if (storyTimer) clearTimeout(storyTimer)
+  storyTimer = setTimeout(() => useGameStore.getState().checkStory(), ms)
+}
+
 /** Sales in a row without losing a customer (cosmetic: sound and sparkles). */
 let saleStreak = 0
 
 export const useGameStore = create<GameStore>()((set, get) => {
+  function sceneOf(id: string): Scene | undefined {
+    return SCENES.find((sc) => sc.id === id)
+  }
+
+  function storyCtx(s: GameStore): StoryCtx {
+    return { game: s.game, flags: new Set(s.story.flags), weather: weatherOf(s.game.day), rank: rankIndex(s.game) }
+  }
+
+  /** Money, reputation and heat changes caused by a story choice (small and clamped). */
+  function applyEffect(game: GameState, effect?: Effect): GameState {
+    if (!effect) return game
+    return {
+      ...game,
+      money: Math.max(0, game.money + (effect.money ?? 0)),
+      reputation: Math.min(100, Math.max(0, game.reputation + (effect.reputation ?? 0))),
+      heat: Math.min(100, Math.max(0, game.heat + (effect.heat ?? 0))),
+    }
+  }
+
+  /** Marks a scene as seen, applies its closing flags/effect and closes the conversation. */
+  function finishScene(scene: Scene, skipped: boolean): void {
+    void skipped
+    const s = get()
+    const flags = [...new Set([...s.story.flags, ...(scene.flags ?? [])])]
+    const seen = s.story.seen.includes(scene.id) ? s.story.seen : [...s.story.seen, scene.id]
+    set({ story: { ...s.story, seen, flags }, game: applyEffect(s.game, scene.effect), dialog: null })
+    scheduleStoryCheck(1500)
+  }
+
   /** Sets state, then advances the tutorial while its current step is satisfied. */
   function put(partial: Partial<GameStore>): void {
     set(partial)
@@ -306,19 +363,21 @@ export const useGameStore = create<GameStore>()((set, get) => {
     summary: resume.modal === 'summary' ? (resume.summary as DaySummary | null) : null,
     dayMark: (resume.dayMark as DayMark | null) ?? null,
     introIndex: resume.introIndex,
+    story: saved?.story ? { affinity: {}, ...saved.story } : NO_STORY,
+    dialog: resume.screen === 'playing' ? ((resume.dialog as Dialog | null) ?? null) : null,
     hasSave: saved !== null,
     setIntroIndex: (introIndex) => set({ introIndex }),
 
     newGame: () => {
       clearSave()
-      set({ ...fresh(), summary: null, dayMark: null, screen: 'playing', hasSave: false })
+      set({ ...fresh(), summary: null, dayMark: null, story: NO_STORY, dialog: null, screen: 'playing', hasSave: false })
     },
 
     beginIntro: () => {
       emit({ type: 'start' })
       saleStreak = 0
       clearSave()
-      set({ ...fresh(), summary: null, dayMark: null, introIndex: 0, screen: 'intro', hasSave: false })
+      set({ ...fresh(), summary: null, dayMark: null, introIndex: 0, story: NO_STORY, dialog: null, screen: 'intro', hasSave: false })
     },
 
     finishIntro: () => set({ screen: 'playing' }),
@@ -326,7 +385,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
     continueGame: () => {
       const s = loadSave()
       if (!s) return
-      set({ ...s, summary: null, dayMark: null, game: normalizeShelf(s.game, (id) => itemById(id)), screen: 'playing', hasSave: true })
+      set({ ...s, story: s.story ? { affinity: {}, ...s.story } : NO_STORY, dialog: null, summary: null, dayMark: null, game: normalizeShelf(s.game, (id) => itemById(id)), screen: 'playing', hasSave: true })
     },
 
     toTitle: () => set({ screen: 'title', hasSave: loadSave() !== null, modal: null }),
@@ -594,7 +653,48 @@ export const useGameStore = create<GameStore>()((set, get) => {
       emit({ type: 'newDay', day: game.day })
       set({ modal: 'news', summary: null })
     },
-    setModal: (modal) => set({ modal }),
+    checkStory: () => {
+      const s = get()
+      if (s.screen !== 'playing' || s.modal || s.dialog || s.game.day < 2) return
+      const scene = pickScene(SCENES, storyCtx(s), new Set(s.story.seen))
+      if (!scene) return
+      const dialog = startDialog(scene, storyCtx(s))
+      if (dialog) set({ dialog })
+    },
+
+    advanceDialog: () => {
+      const s = get()
+      const scene = s.dialog ? sceneOf(s.dialog.sceneId) : undefined
+      if (!s.dialog || !scene) return set({ dialog: null })
+      const next = advanceScene(scene, s.dialog, storyCtx(s))
+      if (next) set({ dialog: next })
+      else finishScene(scene, false)
+    },
+
+    chooseDialog: (index) => {
+      const s = get()
+      const scene = s.dialog ? sceneOf(s.dialog.sceneId) : undefined
+      if (!s.dialog || !scene) return
+      const picked = chooseOption(scene, s.dialog, index, storyCtx(s))
+      if (!picked) return
+      const { choice, dialog } = picked
+      const flags = choice.flag && !s.story.flags.includes(choice.flag) ? [...s.story.flags, choice.flag] : s.story.flags
+      set({ story: { ...s.story, flags }, game: applyEffect(s.game, choice.effect), dialog })
+      if (!dialog) finishScene(scene, false)
+    },
+
+    skipDialog: () => {
+      const s = get()
+      const scene = s.dialog ? sceneOf(s.dialog.sceneId) : undefined
+      if (scene) finishScene(scene, true)
+      else set({ dialog: null })
+    },
+
+    setModal: (modal) => {
+      const was = get().modal
+      set({ modal })
+      if (was === 'news' && modal === null) scheduleStoryCheck(500)
+    },
 
     tutorialNext: () => put({ tutorialStep: get().tutorialStep + 1 }),
     tutorialSkip: () => set({ tutorialOn: false }),
@@ -610,6 +710,7 @@ function saveSession(): void {
     modal: s.modal,
     summary: s.summary,
     dayMark: s.dayMark,
+    dialog: s.dialog,
     introIndex: s.introIndex,
     ending: s.ending,
     endGame: s.screen === 'ended' ? s.game : null,
@@ -626,6 +727,12 @@ if (typeof window !== 'undefined') {
   window.addEventListener('pagehide', saveSession)
   document.addEventListener('visibilitychange', () => document.hidden && saveSession())
 }
+
+// Story: look for a scene after milestones, and once after loading a game that was open.
+onGameEvent((e) => {
+  if (e.type === 'rankup' || e.type === 'goal' || e.type === 'newDay') scheduleStoryCheck(e.type === 'newDay' ? 2500 : 1800)
+})
+if (typeof window !== 'undefined' && useGameStore.getState().screen === 'playing') scheduleStoryCheck(1500)
 
 // Autosave while playing.
 useGameStore.subscribe((s) => {
@@ -644,6 +751,7 @@ useGameStore.subscribe((s) => {
     ending: null,
     tutorialStep: s.tutorialStep,
     tutorialOn: s.tutorialOn,
+    story: s.story,
   })
 })
 
