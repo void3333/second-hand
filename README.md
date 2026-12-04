@@ -28,7 +28,7 @@
 ```
 
 <p align="center">
-  <a href="https://void3333.github.io/second-hand/"><b>[ ▶ JOGAR NO NAVEGADOR ]</b></a>
+  <a href="https://second-hand-game.github.io/"><b>[ ▶ JOGAR NO NAVEGADOR ]</b></a>
   &nbsp;·&nbsp;
   <a href="GAME_DESIGN.md">[ DESIGN ]</a>
   &nbsp;·&nbsp;

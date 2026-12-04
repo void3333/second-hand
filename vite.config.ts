@@ -35,9 +35,10 @@ function pruneOriginals(): Plugin {
 }
 
 // https://vite.dev/config/
-// No build o jogo é servido em https://void3333.github.io/second-hand/ (GitHub Pages).
+// O jogo é servido na raiz de https://second-hand-game.github.io/ (GitHub Pages da organização).
+// Para outro caminho (ex.: o site antigo void3333.github.io/second-hand/): PAGES_BASE=/second-hand/ npm run build
 export default defineConfig(({ command, isPreview }) => ({
-  base: command === 'build' || isPreview ? '/second-hand/' : '/',
+  base: command === 'build' || isPreview ? (process.env.PAGES_BASE ?? '/') : '/',
   plugins: [react(), pruneOriginals()],
   build: { target: ['es2019', 'safari13'] },
   define: {
