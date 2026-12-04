@@ -68,3 +68,7 @@ Atualizado: 2026-12-04
 - Arte do Codex revisada: 755/1001 itens com arte, só `video-900.png` (Sinistro) sem uso até ter ficha no catálogo.
 - Tablet testado com toque; HUD e prateleira ajustados em 1024 e 4:3. README com prints em `docs/readme/`.
 - Site oficial: https://second-hand-game.github.io/ (repo `second-hand-game/second-hand-game.github.io`, branch main = `dist`). `base` agora é `/`; o site antigo `void3333.github.io/second-hand` continua no ar no build 39 (para ele: `PAGES_BASE=/second-hand/ npm run build`).
+
+## Plano de overhaul (04/12)
+- `docs/PLANO.md`: o que aprendemos com How to Fish, TCG Card Shop Simulator, Minecraft e Balatro; diagnóstico; 7 pilares; ética; versões v0.2 a v0.6; métricas.
+- TASKS.md renovado por versão (v0.2 "Sentir" em andamento: T50-T58). Histórico resumido no fim; tarefas antigas em "Backlog antigo".
