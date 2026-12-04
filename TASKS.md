@@ -58,6 +58,11 @@ Tarefas pequenas (cabem em uma sessão). Tarefa grande vira subtarefas antes de 
   Aceite: bot joga 12 partidas até o fim sem erro; telas renderizam; lint, tsc e testes verdes. Falta: mais finais de derrota e eventos de meio de jogo (balanceamento T8c feito).
 - [ ] T-arte (Claude) Painel de arte com abas (itens, cenários, camadas, personagens, UI, props, texturas, efeitos): 97 lotes / 264 assets além dos itens, fatiador `scripts/slice-assets.mjs` (modos keyed, frames, layer, opaque).
   Aceite: `npm run art`; art/assets.json; testes do fatiador e do catálogo.
+  - [x] Amostra do marco 7: rua à noite, bancada de reparo e balcão (lotes `scenes-08`, `scenes-10` e `scenes-11`).
+  - [x] Continuação do marco 7: banca de jornal, loja do Tigrão e camada da parede da garagem (lotes `scenes-12`, `scenes-16` e `layers-01`).
+  - [x] Camadas restantes da garagem: piso, balcão e prateleiras (lotes `layers-02`, `layers-03` e `layers-04`), conferidas juntas em uma prévia.
+  - [x] Camadas da lojinha: parede, piso, balcão e prateleiras (lotes `layers-05` a `layers-08`), conferidas juntas em uma prévia.
+  - [x] Produção de arte do marco 7 concluída (54/54 lotes): camadas da galeria, personagens, props, texturas e efeitos registrados no painel.
 
 ## Fase 3 — Publicação (dia 10)
 - [ ] T9 (Codex) Build e deploy estático (GitHub Pages ou Cloudflare Pages).
@@ -101,6 +106,7 @@ Meta de longo prazo: milhares de itens. O MVP continua com 30.
 ## Fase 7 — v0.2 "Mais variedade" (catálogo e clientes)
 - [ ] T18 (humano gera, Claude preparou o fluxo) Arte dos 971 itens novos em 195 lotes de 5, pelo painel `npm run art` (ver art/README.md).
   Aceite: `art/progress.json` com todos os lotes; cada lote fatiado e commitado; teste do catálogo verde. Meta da v0.2: 100 itens; o restante segue em paralelo, sem prazo.
+  - [x] Meta da v0.2: pelo menos 100 itens com sprites fatiados e registrados no painel.
 - [ ] T24 (Claude) Mais tipos de cliente (6+) e de vendedor, com "dicas" de comportamento (pistas, não números).
 - [ ] T25 (Claude) Defeitos específicos por categoria (tela queimada, mofo, bateria viciada), cada um com pista própria na inspeção e custo de reparo diferente.
 - [ ] T26 (Claude) Ferramentas de avaliação desbloqueáveis (multímetro, lupa) que melhoram a chance de acertar na inspeção.
@@ -145,3 +151,12 @@ Meta de longo prazo: milhares de itens. O MVP continua com 30.
 
 ## Estacionamento de ideias (NÃO ler antes do dia 20)
 Ideias novas vão para IDEIAS.md.
+
+## Notas para o painel de arte (placeholders a substituir)
+- Ícones de perícia: `skill-haggle`, `skill-appraisal`, `skill-repair`, `skill-scavenge` (hoje: letra inicial; marcado `PLACEHOLDER-ART` em `SkillsPanel.tsx`).
+- Ícones de perk (um por perk em `src/sim/skills.ts`) e selo de "nível subiu".
+- Retratos: expressões `worried`/`surprised` para Marta, Moura e Tigrão (hoje caem em neutral); moldura redonda `portrait-frame` da aba Pessoas.
+- Arte da régua de pechincha (marcador do vendedor, ponteiro, selos ✓/✕) e tíquete do negócio.
+- Raridade: 5 níveis (comum, incomum, raro, épico, lendário). Auras/brilhos são CSS; moldura de carta por nível pode virar arte.
+- Metadados dos itens (`year`, `origin`, `tags`) hoje derivados em `src/ui/rarity.ts`; preencher no `art/catalog.json` (dono: GPT).
+- Eventos de vida dos NPCs (`src/story/lives.ts`): imagens de cena para resfriado, feira, blitz.

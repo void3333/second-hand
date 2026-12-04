@@ -7,7 +7,7 @@ import type { Dialog, Scene, StoryCtx } from './engine'
 import { SCENES } from './scenes'
 
 function ctxFor(game: GameState, flags: string[] = []): StoryCtx {
-  return { game, flags: new Set(flags), weather: weatherOf(game.day), rank: 0 }
+  return { game, flags: new Set(flags), weather: weatherOf(game.day), rank: 0, affinity: {} }
 }
 const at = (day: number, patch: Partial<GameState> = {}): GameState => ({ ...createInitialState(1), day, ...patch })
 

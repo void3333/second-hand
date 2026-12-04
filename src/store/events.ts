@@ -15,6 +15,7 @@ export type GameEvent =
   | { readonly type: 'repair' }
   | { readonly type: 'scrap' }
   | { readonly type: 'rankup'; readonly rank: number }
+  | { readonly type: 'skillup'; readonly skill: string; readonly level: number; readonly perks: readonly string[] }
   | { readonly type: 'ending'; readonly win: boolean }
   | { readonly type: 'start' }
 

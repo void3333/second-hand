@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Finding, StockItem } from '../sim'
-import { bonusFor, findCombos, repairDays, scrapValue, shelfScore, shelfSize } from '../sim'
+import { bonusFor, findCombos, repairCostFor, repairDays, repairDaysFor, scrapValue, shelfScore, shelfSize } from '../sim'
 import { itemById } from '../store/catalog'
 import { repairCost, useGameStore } from '../store/gameStore'
-import { formatMoney, itemImageUrl } from './format'
+import { formatMoney } from './format'
 import { play } from '../audio/engine'
 import { Icon } from './Icon'
-import { Picture } from './Picture'
+import { ItemArt, ItemMeta, RarityTag } from './ItemArt'
 
 const FINDING_BADGE: Record<Finding, string> = {
   defect: 'suspeito: defeito',
@@ -32,14 +32,17 @@ function StockCard({ item, bonus, onRotate }: { readonly item: StockItem; readon
   const repair = useGameStore((s) => s.repair)
   const scrap = useGameStore((s) => s.scrap)
   const finding = useGameStore((s) => s.findings[item.uid])
-  const days = useGameStore((s) => repairDays(s.game))
+  const days = useGameStore((s) => repairDaysFor(s.game, repairDays(s.game)))
+  const cost = useGameStore((s) => (def ? repairCostFor(s.game, repairCost(def)) : 0))
   if (!def) return null
   const inRepair = item.repairDaysLeft > 0
 
   return (
-    <article className={`card rarity-edge--${def.rarity}${finding && finding !== 'nothing' && !item.repaired ? ` card--${finding}` : ''}`}>
-      <Picture src={itemImageUrl(def.image)} alt={def.name} category={def.category} />
+    <article className={`card rar--${def.rarity} rarity-edge--${def.rarity}${finding && finding !== 'nothing' && !item.repaired ? ` card--${finding}` : ''}`}>
+      <ItemArt def={def} />
       <h3 className="card__name">{def.name}</h3>
+      <RarityTag rarity={def.rarity} />
+      <ItemMeta def={def} />
       <p className="card__paid">
         Pago {item.paid === 0 ? 'nada (achado)' : formatMoney(item.paid)} · tabela {formatMoney(def.basePrice)}
       </p>
@@ -62,7 +65,7 @@ function StockCard({ item, bonus, onRotate }: { readonly item: StockItem; readon
       )}
       {finding === 'defect' && !inRepair && !item.repaired && (
         <button type="button" className="btn btn--small" onClick={() => repair(item.uid)}>
-          Reparar ({formatMoney(repairCost(def))}, {days} d)
+          Reparar ({formatMoney(cost)}, {days} d)
         </button>
       )}
       {(finding === 'fake' || finding === 'stolen') && !inRepair && (
@@ -206,7 +209,7 @@ export function StockPanel() {
               return (
                 <div
                   key={item.uid}
-                  className={`shelf-item rarity-edge--${def.rarity}${bonus > 0 ? ' shelf-item--combo' : ''}${current?.uid === item.uid ? ' shelf-item--selected' : ''}${dragging ? ' shelf-item--drag' : ''}${item.repairDaysLeft > 0 ? ' shelf-item--repair' : ''}`}
+                  className={`shelf-item rar--${def.rarity} rarity-edge--${def.rarity}${bonus > 0 ? ' shelf-item--combo' : ''}${current?.uid === item.uid ? ' shelf-item--selected' : ''}${dragging ? ' shelf-item--drag' : ''}${item.repairDaysLeft > 0 ? ' shelf-item--repair' : ''}`}
                   style={{
                     left: item.slot.x * CELL,
                     top: item.slot.y * CELL,
@@ -220,7 +223,7 @@ export function StockPanel() {
                   onPointerUp={() => onUp(item)}
                   onPointerCancel={() => setDragNow(null)}
                 >
-                  <Picture src={itemImageUrl(def.image)} alt={def.name} category={def.category} />
+                  <ItemArt def={def} />
                   {bonus > 0 && <span className="shelf-item__combo">+{Math.round(bonus * 100)}%</span>}
                 </div>
               )

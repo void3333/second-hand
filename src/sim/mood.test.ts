@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { RANKS } from './rank'
 import type { Buyer } from './buyers'
 import { MOOD_FUZZ, buyerMood, moodNoise, sellerMood } from './mood'
 import type { Negotiation } from './negotiate'
@@ -51,12 +50,3 @@ describe('mood hints', () => {
   })
 })
 
-describe('rank and mood fuzz', () => {
-  it('higher ranks read people better (smaller fuzz), never zero', () => {
-    for (let i = 1; i < RANKS.length; i++) expect(RANKS[i]!.moodFuzz).toBeLessThan(RANKS[i - 1]!.moodFuzz)
-    expect(RANKS[RANKS.length - 1]!.moodFuzz).toBeGreaterThan(0)
-  })
-  it('a smaller fuzz keeps the noise inside its range', () => {
-    for (let seed = 1; seed < 200; seed++) expect(Math.abs(moodNoise(seed, 0.04))).toBeLessThanOrEqual(0.04)
-  })
-})

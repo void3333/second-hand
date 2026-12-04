@@ -4,6 +4,7 @@ import { useGameStore } from '../store/gameStore'
 import { CHARACTERS, portraitFile } from '../story/characters'
 import { currentOf, lineText } from '../story/engine'
 import type { StoryCtx } from '../story/engine'
+import { CHATS } from '../story/lives'
 import { SCENES } from '../story/scenes'
 import { assetUrl } from './format'
 import { Picture } from './Picture'
@@ -24,8 +25,9 @@ export function NovelDialog() {
   const choose = useGameStore((s) => s.chooseDialog)
   const skip = useGameStore((s) => s.skipDialog)
 
-  const scene = dialog ? SCENES.find((s) => s.id === dialog.sceneId) : undefined
-  const ctx: StoryCtx = { game, flags: new Set(flagsList), weather: weatherOf(game.day), rank: rankIndex(game) }
+  const scene = dialog ? (SCENES.find((s) => s.id === dialog.sceneId) ?? CHATS.find((s) => s.id === dialog.sceneId)) : undefined
+  const affinity = useGameStore((s) => s.story.affinity)
+  const ctx: StoryCtx = { game, flags: new Set(flagsList), weather: weatherOf(game.day), rank: rankIndex(game), affinity }
   const cur = scene && dialog ? currentOf(scene, dialog) : null
   const line = cur?.kind === 'line' ? cur.line : null
   const text = line ? lineText(line, ctx) : ''

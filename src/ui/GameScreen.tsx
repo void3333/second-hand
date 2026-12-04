@@ -18,6 +18,7 @@ import { useSettings } from '../store/settings'
 import { DayBanner } from './DayBanner'
 import { FxLayer } from './FxLayer'
 import { RankToast } from './RankToast'
+import { SkillToast } from './SkillToast'
 import { Intro } from './Intro'
 import { SceneBackdrop } from './SceneBackdrop'
 import { NovelDialog } from './NovelDialog'
@@ -111,6 +112,7 @@ export function GameScreen() {
       <DayBanner />
       <NovelDialog />
       <RankToast />
+      <SkillToast />
     </>
   )
 }

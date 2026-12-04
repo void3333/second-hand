@@ -32,9 +32,9 @@ describe('negotiation', () => {
 
   it('lowers the ask toward the counter but never below the reserve', () => {
     const r = counterOffer(neg, 60)
-    expect(r).toEqual({ kind: 'countered', negotiation: { ask: 80, reserve: 80, round: 1 } })
+    expect(r).toEqual({ kind: 'countered', negotiation: { ask: 80, reserve: 80, round: 1, tries: [{ price: 60, mood: 'cold' }] } })
     const r2 = counterOffer({ ask: 100, reserve: 70, round: 0 }, 60)
-    expect(r2).toEqual({ kind: 'countered', negotiation: { ask: 80, reserve: 70, round: 1 } })
+    expect(r2).toEqual({ kind: 'countered', negotiation: { ask: 80, reserve: 70, round: 1, tries: [{ price: 60, mood: 'cold' }] } })
   })
 
   it('walks after too many rounds', () => {

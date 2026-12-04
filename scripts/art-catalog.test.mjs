@@ -28,7 +28,7 @@ describe('art/catalog.json', () => {
       expect(i.id).toMatch(/^[a-z]+-\d{3}$/)
       expect(CATEGORIES).toContain(i.category)
       expect(i.id.startsWith(`${i.category}-`)).toBe(true)
-      expect(['common', 'uncommon', 'rare']).toContain(i.rarity)
+      expect(['common', 'uncommon', 'rare', 'epic', 'legendary']).toContain(i.rarity)
       expect(i.basePrice).toBeGreaterThan(0)
       expect(i.defectChance).toBeGreaterThanOrEqual(0)
       expect(i.defectChance).toBeLessThanOrEqual(1)

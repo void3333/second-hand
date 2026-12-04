@@ -24,6 +24,7 @@ function sfxFor(e: GameEvent): Sfx | null {
     case 'repair': return 'repair'
     case 'scrap': return 'scrap'
     case 'rankup': return 'rankup'
+    case 'skillup': return 'goal'
     case 'ending': return e.win ? 'win' : 'lose'
     case 'start': return 'start'
   }

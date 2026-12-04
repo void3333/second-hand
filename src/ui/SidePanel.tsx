@@ -1,12 +1,16 @@
 import { useMemo, useState } from 'react'
 import type { Buyer, Order } from '../sim'
-import { GOALS, bonusFor, buyerMood, findCombos, moodFuzzFor } from '../sim'
+import { GOALS, bonusFor, buyerMood, findCombos, hasPerk, moodFuzzFor } from '../sim'
 import { itemById } from '../store/catalog'
 import { useGameStore } from '../store/gameStore'
 import { BUYER_LABEL } from '../store/texts'
-import { assetUrl, formatMoney, itemImageUrl } from './format'
+import { assetUrl, formatMoney } from './format'
+import { DealTicket } from './DealTicket'
+import { ItemArt } from './ItemArt'
 import { Picture } from './Picture'
+import { PeoplePanel } from './PeoplePanel'
 import { PriceDial } from './PriceDial'
+import { SkillsPanel } from './SkillsPanel'
 
 const BUYER_LINES = {
   insulted: 'Absurdo! Assim eu vou embora.',
@@ -29,7 +33,6 @@ function BuyerRow({ buyer }: { readonly buyer: Buyer }) {
   if (!def || !unit) return null
   const mood = buyerMood(buyer, price, bonusFor(combos, unit.uid), moodFuzzFor(useGameStore.getState().game))
   const face = mood === 'hot' ? 'happy' : mood === 'warm' ? 'neutral' : 'angry'
-  const profit = price - unit.paid
   const table = def.basePrice
   const pct = (x: number) => Math.round(table * x)
 
@@ -47,7 +50,7 @@ function BuyerRow({ buyer }: { readonly buyer: Buyer }) {
         <p className="buyer__want">
           Quer: <b>{def.name}</b> <span className="small">(pago {unit.paid === 0 ? 'achado' : formatMoney(unit.paid)})</span>
         </p>
-        <Picture className="sprite--tiny" src={itemImageUrl(def.image)} alt={def.name} category={def.category} />
+        <ItemArt className="sprite--tiny" def={def} />
         {bid !== undefined && (
           <p className="buyer__bid">
             Ele oferece <b>{formatMoney(bid)}</b>{' '}
@@ -71,6 +74,9 @@ function BuyerRow({ buyer }: { readonly buyer: Buyer }) {
           onChange={setPrice}
           mood={mood}
           lines={BUYER_LINES}
+          reveal={hasPerk(useGameStore.getState().game, 'haggle-read')}
+          minLabel={formatMoney(Math.max(1, pct(0.5)))}
+          maxLabel={formatMoney(Math.max(2, pct(1.7)))}
           presets={[
             { label: 'Barato', value: pct(0.9) },
             { label: 'Tabela', value: pct(1) },
@@ -83,9 +89,7 @@ function BuyerRow({ buyer }: { readonly buyer: Buyer }) {
             {bid !== undefined ? 'Pedir mais' : `Vender por ${formatMoney(price)}`}
           </button>
         </div>
-        <p className={`small ${profit >= 0 ? 'tone--good' : 'tone--danger'}`}>
-          {profit >= 0 ? `lucro se vender: +${formatMoney(profit)}` : `prejuízo se vender: −${formatMoney(-profit)}`}
-        </p>
+        <DealTicket mode="sell" cost={unit.paid} worth={def.basePrice} gets={price} />
       </div>
     </form>
   )
@@ -115,7 +119,7 @@ function OrderRow({ order }: { readonly order: Order }) {
 
   return (
     <div className="order">
-      <Picture className="sprite--tiny" src={itemImageUrl(def.image)} alt={def.name} category={def.category} />
+      <ItemArt className="sprite--tiny" def={def} />
       <div className="order__main">
         <p>
           <b>{def.name}</b> por <b>{formatMoney(order.price)}</b>
@@ -171,7 +175,7 @@ function Goals() {
   )
 }
 
-type Tab = 'customers' | 'orders' | 'goals'
+type Tab = 'customers' | 'orders' | 'goals' | 'skills' | 'people'
 
 export function SidePanel() {
   const [tab, setTab] = useState<Tab>('customers')
@@ -190,11 +194,19 @@ export function SidePanel() {
         <button type="button" role="tab" aria-selected={tab === 'goals'} className={tab === 'goals' ? 'tab tab--on' : 'tab'} onClick={() => setTab('goals')}>
           Metas
         </button>
+        <button type="button" role="tab" aria-selected={tab === 'skills'} className={tab === 'skills' ? 'tab tab--on' : 'tab'} onClick={() => setTab('skills')}>
+          Perícias
+        </button>
+        <button type="button" role="tab" aria-selected={tab === 'people'} className={tab === 'people' ? 'tab tab--on' : 'tab'} onClick={() => setTab('people')}>
+          Pessoas
+        </button>
       </div>
       <div className="side__body">
         {tab === 'customers' && <Customers />}
         {tab === 'orders' && <Orders />}
         {tab === 'goals' && <Goals />}
+        {tab === 'skills' && <SkillsPanel />}
+        {tab === 'people' && <PeoplePanel />}
       </div>
     </section>
   )

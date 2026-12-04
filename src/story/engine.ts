@@ -14,6 +14,8 @@ export interface StoryCtx {
   readonly weather: Weather
   /** Career rank index (see sim/rank.ts). */
   readonly rank: number
+  /** How much each person likes you (0-100). */
+  readonly affinity: Readonly<Record<string, number>>
 }
 
 export interface Effect {
@@ -53,6 +55,8 @@ export interface Scene {
   /** Flags set when the scene ends, and an effect applied at the end. */
   readonly flags?: readonly string[]
   readonly effect?: Effect
+  /** Affinity gained when the scene ends. */
+  readonly affinity?: { readonly who: CharId; readonly amount: number }
 }
 
 /** Where the player is inside a scene (serializable, so a reload resumes it). */

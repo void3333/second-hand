@@ -5,7 +5,7 @@ const CATEGORIES = [
   'audio', 'video', 'games', 'phones', 'computing', 'photo',
   'office', 'toys', 'tools', 'home', 'music', 'car',
 ]
-const RARITIES = ['common', 'uncommon', 'rare']
+const RARITIES = ['common', 'uncommon', 'rare', 'epic', 'legendary']
 const KEYS = ['id', 'name', 'category', 'basePrice', 'rarity', 'defectChance', 'fakeChance', 'image', 'hasArt']
 const BRANDS = [
   'sony', 'nintendo', 'sega', 'nokia', 'motorola', 'panasonic', 'philips', 'samsung',

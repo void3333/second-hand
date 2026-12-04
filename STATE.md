@@ -13,7 +13,7 @@ Atualizado: 2026-12-04
 - T4c feito: negociação de compra (`src/sim/negotiate.ts`): contraproposta, reserva oculta do vendedor (70-90% do pedido), até 3 rodadas; abaixo de 50% do pedido ele vai embora. Estado `negotiation` na store; campo + botão Negociar no OfferPanel.
 - Pendências humanas: candidatura H5 Games Ads; escolher provedor Pix.
 - Alpha jogável (122 dias, 3 lugares, roubados, fiscalização, eventos, metas, 6 finais, tutorial, save). Regras em GAME_DESIGN.md ("Estrutura do jogo — alpha"). Jogo em http://localhost:5173.
-- Arte: painel `npm run art` (porta 5174) com itens + 97 lotes de assets; fatiadores `npm run slice` (itens) e `npm run slice:assets`. Catálogo de 1001 itens em art/catalog.json -> `npm run art:export` gera src/data/items.json. Lotes 1-7 prontos.
+- Arte: painel `npm run art` (porta 5174), cat?logo de 1001 itens em `art/catalog.json` e progresso em `art/progress.json`. Os sprites passaram da meta de 100 itens da v0.2; a fila do marco 8 continua.
 - Marco 7 de arte: 54/54 lotes gerados e registrados no painel. A última rodada fechou 41 lotes (galeria, personagens, props, texturas e efeitos). A galeria foi conferida montada e as 12 texturas foram conferidas em mosaico. Falta ligar as camadas, os props e as texturas ao jogo para o teste do marco.
 - Decisão do dia: NÃO commitar durante o expediente; commit único no fim. Jogo é para tablet e PC (paisagem), não celular.
 - Balanceamento feito com bots (src/store/balance.test.ts, `BALANCE=1`): esperto ~50%, arriscado ~20%, poupador ~10%, novato 0%. Novo: ferro-velho (descartar falso/roubado). Preços de lugares, melhorias e finais ajustados (ver GAME_DESIGN).
@@ -35,3 +35,10 @@ Atualizado: 2026-12-04
 - Hora (08:00 → noite, só ambiente) e clima por dia (`sim/weather.ts`): luz por hora, cenário noturno às 19h, chuva visual + som. Falta: dopamina de sequência de vendas, perks de posto.
 - Sessão persistente (`save.ts`): F5/fechar a aba mantém tela, janela aberta, slide da intro, resumo do dia e hora. Menu na intro.
 - Sequência de vendas (som sobe de tom, "sequência xN!", confete a cada 5); posto agora dá benefício: palpites de humor menos borrados (±12% → ±4%); aviso "Novo posto!".
+
+## Fundação: perícias, pechincha, vidas, raridade
+- Perícias (`sim/skills.ts`): Pechincha/Avaliação/Conserto/Garimpo com XP e perks; aba Perícias + toast.
+- Pechincha: régua com marcas das ofertas, humor só com perk "Olhar atento" (nv 2); paciência extra por perk; tíquete de lucro.
+- Vidas (`story/lives.ts`): rotinas por dia da semana, eventos, afinidade, conversas; aba Pessoas e visitantes na vitrine.
+- Raridade em 5 níveis (épico/lendário em `art/catalog.json`), auras e brilho estilo Balatro, som no balcão.
+- Falta: ícones/arte (ver TASKS.md), barks na vitrine, balance bots.

@@ -8,71 +8,122 @@ export interface Preset {
   readonly value: number
 }
 
+/** An offer already tried and how it was received (drawn as a mark on the bar). */
+export interface Mark {
+  readonly value: number
+  readonly mood: Mood
+}
+
 interface Props {
   readonly value: number
   readonly min: number
   readonly max: number
   readonly onChange: (value: number) => void
-  readonly presets: readonly Preset[]
+  /** Optional quick picks (used when selling: Barato / Tabela / ...). */
+  readonly presets?: readonly Preset[]
+  /** Current reading of the other side. Only shown live when `reveal` is true. */
   readonly mood: Mood
   readonly lines: Readonly<Record<Mood, string>>
+  /** Live mood while dragging: a perk (Pechincha "Olhar atento"). Without it you learn only by offering. */
+  readonly reveal: boolean
+  /** What the other side said to the last offer (shown while the reading is hidden). */
+  readonly lastMood?: Mood
+  readonly marks?: readonly Mark[]
   /** Values below this are the "insult" zone (drawn in red on the track). */
   readonly dangerBelow?: number
   readonly label: string
+  readonly minLabel: string
+  readonly maxLabel: string
   /** Shown beside the speech bubble (the face that reacts). */
   readonly lead?: ReactNode
 }
 
 const LEVEL: Record<Mood, number> = { insulted: 0, cold: 1, warm: 2, hot: 3 }
+const MARK_GLYPH: Record<Mood, string> = { insulted: '✕', cold: '✕', warm: '◐', hot: '✓' }
 
-/** Price slider with presets and a mood reading. The reading is a hint and can be wrong. */
-export function PriceDial({ value, min, max, onChange, presets, mood, lines, dangerBelow, label, lead }: Props) {
+/**
+ * Offer bar (KCD-style): drag to set your offer, then confirm it. The reaction comes after you
+ * offer; only a skilled haggler reads it live. Past offers stay on the bar as marks.
+ */
+export function PriceDial({ value, min, max, onChange, presets, mood, lines, reveal, lastMood, marks = [], dangerBelow, label, minLabel, maxLabel, lead }: Props) {
   const span = Math.max(1, max - min)
-  const danger = dangerBelow === undefined ? 0 : Math.max(0, Math.min(100, ((dangerBelow - min) / span) * 100))
+  const pos = (v: number) => Math.max(0, Math.min(100, ((v - min) / span) * 100))
+  const danger = dangerBelow === undefined ? 0 : pos(dangerBelow)
+  const shown: Mood | null = reveal ? mood : (lastMood ?? null)
+  const text = shown ? lines[shown] : 'Quanto você oferece?'
+  const step = (d: number) => {
+    play('tick')
+    onChange(Math.max(min, Math.min(max, value + d)))
+  }
   return (
     <div className="dial">
       <div className="dial__top">
         {lead}
-        <p className={`dial__bubble dial__bubble--${mood}`} role="status" aria-live="polite">
-          {lines[mood]}
+        <p className={`dial__bubble dial__bubble--${shown ?? 'idle'}`} role="status" aria-live="polite">
+          {text}
         </p>
       </div>
-      <div className="dial__price" aria-hidden="true">
-        {formatMoney(value)}
+      <div className="dial__priceRow">
+        <button type="button" className="btn btn--small dial__step" onClick={() => step(-1)} aria-label="Menos 1 real">
+          −
+        </button>
+        <div className="dial__price" aria-hidden="true">
+          {formatMoney(value)}
+        </div>
+        <button type="button" className="btn btn--small dial__step" onClick={() => step(1)} aria-label="Mais 1 real">
+          +
+        </button>
       </div>
-      <input
-        className="dial__range"
-        type="range"
-        min={min}
-        max={max}
-        step={1}
-        value={value}
-        aria-label={label}
-        style={{ ['--danger' as string]: `${danger}%` }}
-        onChange={(e) => {
-          play('tick')
-          onChange(Number(e.target.value))
-        }}
-      />
-      <div className="dial__scale">
-        <span>{formatMoney(min)}</span>
-        <span>{formatMoney(max)}</span>
-      </div>
-      <div className="dial__presets">
-        {presets.map((p) => (
-          <button key={p.label} type="button" className="btn btn--small" onClick={() => onChange(Math.max(min, Math.min(max, p.value)))}>
-            {p.label}
-          </button>
-        ))}
-      </div>
-      <div className={`dial__mood dial__mood--${mood}`} title="Leitura de humor: é um palpite e pode errar.">
-        <span className="dial__segs" aria-hidden="true">
-          {[0, 1, 2, 3].map((i) => (
-            <i key={i} className={i <= LEVEL[mood] ? 'on' : ''} />
+      <div className="dial__track">
+        <input
+          className="dial__range"
+          type="range"
+          min={min}
+          max={max}
+          step={1}
+          value={value}
+          aria-label={label}
+          style={{ ['--danger' as string]: `${danger}%` }}
+          onChange={(e) => {
+            play('tick')
+            onChange(Number(e.target.value))
+          }}
+        />
+        <div className="dial__marks" aria-hidden="true">
+          {marks.map((m, i) => (
+            <span key={`${m.value}-${i}`} className={`dial__mark dial__mark--${m.mood}`} style={{ left: `${pos(m.value)}%` }} title={`Você ofereceu ${formatMoney(m.value)}`}>
+              {MARK_GLYPH[m.mood]}
+            </span>
           ))}
-        </span>
-        <span className="small">palpite do humor (pode errar)</span>
+        </div>
       </div>
+      <div className="dial__scale">
+        <span>{minLabel}</span>
+        <span>{maxLabel}</span>
+      </div>
+      {presets && presets.length > 0 && (
+        <div className="dial__presets">
+          {presets.map((p) => (
+            <button key={p.label} type="button" className="btn btn--small" onClick={() => onChange(Math.max(min, Math.min(max, p.value)))}>
+              {p.label}
+            </button>
+          ))}
+        </div>
+      )}
+      {reveal ? (
+        <div className={`dial__mood dial__mood--${mood}`} title="Leitura de humor: é um palpite e pode errar.">
+          <span className="dial__segs" aria-hidden="true">
+            {[0, 1, 2, 3].map((i) => (
+              <i key={i} className={i <= LEVEL[mood] ? 'on' : ''} />
+            ))}
+          </span>
+          <span className="small">leitura de humor (pode errar)</span>
+        </div>
+      ) : (
+        <p className="dial__locked small" title="Suba a perícia Pechincha para ler o humor enquanto arrasta">
+          Humor escondido: faça uma oferta para ver a reação.
+        </p>
+      )}
     </div>
   )
 }

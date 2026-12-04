@@ -147,7 +147,7 @@
     "name": "Filmadora de 8 mm",
     "category": "video",
     "basePrice": 780,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.4,
     "fakeChance": 0.25,
     "image": "video-06.png",
@@ -257,7 +257,7 @@
     "name": "Celular dobrável digital",
     "category": "phones",
     "basePrice": 750,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.29,
     "fakeChance": 0.32,
     "image": "phones-06.png",
@@ -323,7 +323,7 @@
     "name": "Notebook com tela LCD monocromática",
     "category": "computing",
     "basePrice": 900,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.45,
     "fakeChance": 0.28,
     "image": "computing-06.png",
@@ -448,7 +448,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.09,
     "image": "music-001.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-001",
@@ -459,7 +459,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.03,
     "image": "car-001.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-008",
@@ -470,7 +470,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.04,
     "image": "audio-008.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-008",
@@ -481,7 +481,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.05,
     "image": "video-008.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-008",
@@ -492,7 +492,7 @@
     "defectChance": 0.27,
     "fakeChance": 0.19,
     "image": "games-008.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-008",
@@ -503,7 +503,7 @@
     "defectChance": 0.24,
     "fakeChance": 0.14,
     "image": "phones-008.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-008",
@@ -514,7 +514,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.03,
     "image": "computing-008.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-002",
@@ -525,7 +525,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.04,
     "image": "photo-002.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-002",
@@ -536,7 +536,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.01,
     "image": "office-002.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-002",
@@ -547,7 +547,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.09,
     "image": "toys-002.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-002",
@@ -558,7 +558,7 @@
     "defectChance": 0.14,
     "fakeChance": 0.02,
     "image": "tools-002.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-002",
@@ -569,7 +569,7 @@
     "defectChance": 0.15,
     "fakeChance": 0.01,
     "image": "home-002.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-002",
@@ -580,7 +580,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.07,
     "image": "music-002.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-002",
@@ -591,7 +591,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.03,
     "image": "car-002.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-009",
@@ -602,7 +602,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.03,
     "image": "audio-009.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-009",
@@ -613,7 +613,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.04,
     "image": "video-009.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-009",
@@ -624,7 +624,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.23,
     "image": "games-009.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-009",
@@ -635,7 +635,7 @@
     "defectChance": 0.26,
     "fakeChance": 0.16,
     "image": "phones-009.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-009",
@@ -646,7 +646,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.03,
     "image": "computing-009.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-003",
@@ -657,7 +657,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.05,
     "image": "photo-003.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-003",
@@ -668,7 +668,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.01,
     "image": "office-003.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-003",
@@ -679,7 +679,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.07,
     "image": "toys-003.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-003",
@@ -690,7 +690,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.02,
     "image": "tools-003.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-003",
@@ -701,7 +701,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.01,
     "image": "home-003.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-003",
@@ -712,7 +712,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.09,
     "image": "music-003.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-003",
@@ -723,7 +723,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.02,
     "image": "car-003.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-010",
@@ -734,7 +734,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.03,
     "image": "audio-010.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-010",
@@ -745,7 +745,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.04,
     "image": "video-010.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-010",
@@ -756,7 +756,7 @@
     "defectChance": 0.26,
     "fakeChance": 0.19,
     "image": "games-010.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-010",
@@ -767,7 +767,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.14,
     "image": "phones-010.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-010",
@@ -778,7 +778,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.03,
     "image": "computing-010.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-004",
@@ -789,7 +789,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.04,
     "image": "photo-004.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-004",
@@ -800,7 +800,7 @@
     "defectChance": 0.14,
     "fakeChance": 0.01,
     "image": "office-004.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-004",
@@ -811,7 +811,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.07,
     "image": "toys-004.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-004",
@@ -822,7 +822,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.05,
     "image": "tools-004.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-004",
@@ -833,7 +833,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.01,
     "image": "home-004.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-004",
@@ -844,7 +844,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.1,
     "image": "music-004.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-004",
@@ -855,7 +855,7 @@
     "defectChance": 0.15,
     "fakeChance": 0.04,
     "image": "car-004.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-011",
@@ -866,7 +866,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.04,
     "image": "audio-011.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-011",
@@ -877,7 +877,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.02,
     "image": "video-011.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-011",
@@ -888,7 +888,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.09,
     "image": "games-011.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-011",
@@ -899,7 +899,7 @@
     "defectChance": 0.27,
     "fakeChance": 0.11,
     "image": "phones-011.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-011",
@@ -910,7 +910,7 @@
     "defectChance": 0.24,
     "fakeChance": 0.06,
     "image": "computing-011.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-005",
@@ -921,7 +921,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.04,
     "image": "photo-005.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-005",
@@ -932,7 +932,7 @@
     "defectChance": 0.13,
     "fakeChance": 0.01,
     "image": "office-005.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-005",
@@ -943,7 +943,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.09,
     "image": "toys-005.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-005",
@@ -954,7 +954,7 @@
     "defectChance": 0.13,
     "fakeChance": 0.02,
     "image": "tools-005.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-005",
@@ -965,7 +965,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.01,
     "image": "home-005.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-005",
@@ -976,7 +976,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.1,
     "image": "music-005.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-005",
@@ -987,7 +987,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.06,
     "image": "car-005.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-012",
@@ -998,7 +998,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.03,
     "image": "audio-012.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-012",
@@ -1009,7 +1009,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.02,
     "image": "video-012.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-012",
@@ -1020,7 +1020,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.09,
     "image": "games-012.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-012",
@@ -1031,7 +1031,7 @@
     "defectChance": 0.25,
     "fakeChance": 0.11,
     "image": "phones-012.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-012",
@@ -1042,7 +1042,7 @@
     "defectChance": 0.26,
     "fakeChance": 0.07,
     "image": "computing-012.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-006",
@@ -1053,7 +1053,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.05,
     "image": "photo-006.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-006",
@@ -1064,7 +1064,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.01,
     "image": "office-006.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-006",
@@ -1075,7 +1075,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.09,
     "image": "toys-006.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-006",
@@ -1086,7 +1086,7 @@
     "defectChance": 0.14,
     "fakeChance": 0.02,
     "image": "tools-006.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-006",
@@ -1097,7 +1097,7 @@
     "defectChance": 0.15,
     "fakeChance": 0.01,
     "image": "home-006.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-006",
@@ -1108,7 +1108,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.11,
     "image": "music-006.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-006",
@@ -1119,7 +1119,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.08,
     "image": "car-006.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-013",
@@ -1130,7 +1130,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.04,
     "image": "audio-013.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-013",
@@ -1141,7 +1141,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.02,
     "image": "video-013.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-013",
@@ -1152,7 +1152,7 @@
     "defectChance": 0.25,
     "fakeChance": 0.12,
     "image": "games-013.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-013",
@@ -1163,7 +1163,7 @@
     "defectChance": 0.24,
     "fakeChance": 0.13,
     "image": "phones-013.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-013",
@@ -1174,7 +1174,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.07,
     "image": "computing-013.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-007",
@@ -1185,7 +1185,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.04,
     "image": "photo-007.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-007",
@@ -1196,7 +1196,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.01,
     "image": "office-007.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-007",
@@ -1207,7 +1207,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.08,
     "image": "toys-007.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-007",
@@ -1218,7 +1218,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.02,
     "image": "tools-007.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-007",
@@ -1229,18 +1229,18 @@
     "defectChance": 0.17,
     "fakeChance": 0.01,
     "image": "home-007.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-007",
     "name": "Teclado sintetizador com 76 teclas",
     "category": "music",
     "basePrice": 725,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.24,
     "fakeChance": 0.14,
     "image": "music-007.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-007",
@@ -1251,7 +1251,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.07,
     "image": "car-007.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-014",
@@ -1262,7 +1262,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.03,
     "image": "audio-014.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-014",
@@ -1273,7 +1273,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.02,
     "image": "video-014.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-014",
@@ -1284,7 +1284,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.09,
     "image": "games-014.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-014",
@@ -1295,7 +1295,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.12,
     "image": "phones-014.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-014",
@@ -1306,7 +1306,7 @@
     "defectChance": 0.25,
     "fakeChance": 0.09,
     "image": "computing-014.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-008",
@@ -1317,7 +1317,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.08,
     "image": "photo-008.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-008",
@@ -1328,7 +1328,7 @@
     "defectChance": 0.15,
     "fakeChance": 0.01,
     "image": "office-008.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-008",
@@ -1339,7 +1339,7 @@
     "defectChance": 0.25,
     "fakeChance": 0.18,
     "image": "toys-008.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-008",
@@ -1350,7 +1350,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.02,
     "image": "tools-008.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-008",
@@ -1361,18 +1361,18 @@
     "defectChance": 0.19,
     "fakeChance": 0.01,
     "image": "home-008.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-008",
     "name": "Teclado sintetizador modular",
     "category": "music",
     "basePrice": 925,
-    "rarity": "rare",
+    "rarity": "legendary",
     "defectChance": 0.26,
     "fakeChance": 0.13,
     "image": "music-008.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-008",
@@ -1383,7 +1383,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.07,
     "image": "car-008.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-015",
@@ -1394,7 +1394,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.1,
     "image": "audio-015.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-015",
@@ -1405,7 +1405,7 @@
     "defectChance": 0.24,
     "fakeChance": 0.04,
     "image": "video-015.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-015",
@@ -1416,7 +1416,7 @@
     "defectChance": 0.25,
     "fakeChance": 0.2,
     "image": "games-015.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-015",
@@ -1427,7 +1427,7 @@
     "defectChance": 0.27,
     "fakeChance": 0.11,
     "image": "phones-015.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-015",
@@ -1438,7 +1438,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.03,
     "image": "computing-015.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-009",
@@ -1449,7 +1449,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.09,
     "image": "photo-009.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-009",
@@ -1460,7 +1460,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.02,
     "image": "office-009.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-009",
@@ -1471,7 +1471,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.18,
     "image": "toys-009.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-009",
@@ -1482,7 +1482,7 @@
     "defectChance": 0.15,
     "fakeChance": 0.04,
     "image": "tools-009.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-009",
@@ -1493,7 +1493,7 @@
     "defectChance": 0.14,
     "fakeChance": 0.01,
     "image": "home-009.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-009",
@@ -1504,7 +1504,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.13,
     "image": "music-009.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-009",
@@ -1515,7 +1515,7 @@
     "defectChance": 0.14,
     "fakeChance": 0.03,
     "image": "car-009.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-016",
@@ -1526,7 +1526,7 @@
     "defectChance": 0.24,
     "fakeChance": 0.07,
     "image": "audio-016.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-016",
@@ -1537,7 +1537,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.04,
     "image": "video-016.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-016",
@@ -1548,7 +1548,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.23,
     "image": "games-016.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-016",
@@ -1559,7 +1559,7 @@
     "defectChance": 0.26,
     "fakeChance": 0.12,
     "image": "phones-016.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-016",
@@ -1570,7 +1570,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.03,
     "image": "computing-016.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-010",
@@ -1581,7 +1581,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.1,
     "image": "photo-010.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-010",
@@ -1592,7 +1592,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.03,
     "image": "office-010.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-010",
@@ -1603,7 +1603,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.19,
     "image": "toys-010.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-010",
@@ -1614,7 +1614,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.06,
     "image": "tools-010.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-010",
@@ -1625,18 +1625,18 @@
     "defectChance": 0.22,
     "fakeChance": 0.02,
     "image": "home-010.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-010",
     "name": "Piano digital com pedais",
     "category": "music",
     "basePrice": 725,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.22,
     "fakeChance": 0.12,
     "image": "music-010.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-010",
@@ -1647,7 +1647,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.04,
     "image": "car-010.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-017",
@@ -1658,7 +1658,7 @@
     "defectChance": 0.26,
     "fakeChance": 0.07,
     "image": "audio-017.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-017",
@@ -1669,7 +1669,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.04,
     "image": "video-017.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-017",
@@ -1680,7 +1680,7 @@
     "defectChance": 0.28,
     "fakeChance": 0.23,
     "image": "games-017.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-017",
@@ -1691,7 +1691,7 @@
     "defectChance": 0.24,
     "fakeChance": 0.14,
     "image": "phones-017.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-017",
@@ -1702,7 +1702,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.03,
     "image": "computing-017.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-011",
@@ -1713,7 +1713,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.08,
     "image": "photo-011.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-011",
@@ -1724,7 +1724,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.02,
     "image": "office-011.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-011",
@@ -1735,7 +1735,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.15,
     "image": "toys-011.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-011",
@@ -1746,7 +1746,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.05,
     "image": "tools-011.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-011",
@@ -1757,18 +1757,18 @@
     "defectChance": 0.17,
     "fakeChance": 0.01,
     "image": "home-011.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-011",
     "name": "Piano digital com banco",
     "category": "music",
     "basePrice": 775,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.2,
     "fakeChance": 0.1,
     "image": "music-011.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-011",
@@ -1779,7 +1779,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.03,
     "image": "car-011.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-018",
@@ -1790,18 +1790,18 @@
     "defectChance": 0.21,
     "fakeChance": 0.09,
     "image": "audio-018.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-018",
     "name": "TV com videocassete de 29 polegadas",
     "category": "video",
     "basePrice": 750,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.2,
     "fakeChance": 0.06,
     "image": "video-018.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-018",
@@ -1812,7 +1812,7 @@
     "defectChance": 0.25,
     "fakeChance": 0.21,
     "image": "games-018.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-018",
@@ -1823,7 +1823,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.11,
     "image": "phones-018.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-018",
@@ -1834,7 +1834,7 @@
     "defectChance": 0.25,
     "fakeChance": 0.06,
     "image": "computing-018.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-012",
@@ -1845,7 +1845,7 @@
     "defectChance": 0.24,
     "fakeChance": 0.1,
     "image": "photo-012.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-012",
@@ -1856,7 +1856,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.02,
     "image": "office-012.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-012",
@@ -1867,7 +1867,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.19,
     "image": "toys-012.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-012",
@@ -1878,7 +1878,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.04,
     "image": "tools-012.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-012",
@@ -1889,7 +1889,7 @@
     "defectChance": 0.15,
     "fakeChance": 0.01,
     "image": "home-012.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-012",
@@ -1900,7 +1900,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.1,
     "image": "music-012.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-012",
@@ -1911,7 +1911,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.03,
     "image": "car-012.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-019",
@@ -1922,7 +1922,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.08,
     "image": "audio-019.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-019",
@@ -1933,7 +1933,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.02,
     "image": "video-019.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-019",
@@ -1944,7 +1944,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.09,
     "image": "games-019.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-019",
@@ -1955,7 +1955,7 @@
     "defectChance": 0.27,
     "fakeChance": 0.11,
     "image": "phones-019.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-019",
@@ -1966,7 +1966,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.03,
     "image": "computing-019.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-013",
@@ -1977,7 +1977,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.11,
     "image": "photo-013.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-013",
@@ -1988,7 +1988,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.02,
     "image": "office-013.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-013",
@@ -1999,7 +1999,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.07,
     "image": "toys-013.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-013",
@@ -2010,7 +2010,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.05,
     "image": "tools-013.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-013",
@@ -2021,7 +2021,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.03,
     "image": "home-013.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-013",
@@ -2032,7 +2032,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.07,
     "image": "music-013.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-013",
@@ -2043,7 +2043,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.06,
     "image": "car-013.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-020",
@@ -2054,7 +2054,7 @@
     "defectChance": 0.24,
     "fakeChance": 0.07,
     "image": "audio-020.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-020",
@@ -2065,7 +2065,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.02,
     "image": "video-020.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-020",
@@ -2076,7 +2076,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.11,
     "image": "games-020.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-020",
@@ -2087,7 +2087,7 @@
     "defectChance": 0.26,
     "fakeChance": 0.14,
     "image": "phones-020.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-020",
@@ -2098,7 +2098,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.03,
     "image": "computing-020.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-014",
@@ -2109,7 +2109,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.08,
     "image": "photo-014.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-014",
@@ -2120,7 +2120,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.02,
     "image": "office-014.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-014",
@@ -2131,7 +2131,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.07,
     "image": "toys-014.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-014",
@@ -2142,7 +2142,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.06,
     "image": "tools-014.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-014",
@@ -2153,7 +2153,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.04,
     "image": "home-014.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-014",
@@ -2164,7 +2164,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.1,
     "image": "music-014.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-014",
@@ -2175,7 +2175,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.06,
     "image": "car-014.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-021",
@@ -2186,7 +2186,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.1,
     "image": "audio-021.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-021",
@@ -2197,7 +2197,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.02,
     "image": "video-021.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-021",
@@ -2208,7 +2208,7 @@
     "defectChance": 0.24,
     "fakeChance": 0.08,
     "image": "games-021.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-021",
@@ -2219,7 +2219,7 @@
     "defectChance": 0.27,
     "fakeChance": 0.15,
     "image": "phones-021.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-021",
@@ -2230,7 +2230,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.03,
     "image": "computing-021.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-015",
@@ -2241,7 +2241,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.09,
     "image": "photo-015.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-015",
@@ -2252,7 +2252,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.02,
     "image": "office-015.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-015",
@@ -2263,7 +2263,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.09,
     "image": "toys-015.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-015",
@@ -2274,18 +2274,18 @@
     "defectChance": 0.2,
     "fakeChance": 0.06,
     "image": "tools-015.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-015",
     "name": "Ar-condicionado de janela com controle remoto",
     "category": "home",
     "basePrice": 725,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.22,
     "fakeChance": 0.03,
     "image": "home-015.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-015",
@@ -2296,7 +2296,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.08,
     "image": "music-015.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-015",
@@ -2307,7 +2307,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.08,
     "image": "car-015.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-022",
@@ -2318,7 +2318,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.12,
     "image": "audio-022.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-022",
@@ -2329,7 +2329,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.02,
     "image": "video-022.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-022",
@@ -2340,7 +2340,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.11,
     "image": "games-022.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-022",
@@ -2351,7 +2351,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.14,
     "image": "phones-022.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-022",
@@ -2362,7 +2362,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.03,
     "image": "computing-022.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-016",
@@ -2373,7 +2373,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.09,
     "image": "photo-016.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-016",
@@ -2384,7 +2384,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.02,
     "image": "office-016.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-016",
@@ -2395,29 +2395,29 @@
     "defectChance": 0.18,
     "fakeChance": 0.07,
     "image": "toys-016.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-016",
     "name": "Osciloscópio digital",
     "category": "tools",
     "basePrice": 875,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.18,
     "fakeChance": 0.06,
     "image": "tools-016.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-016",
     "name": "Ar-condicionado de janela de 12000 BTU",
     "category": "home",
     "basePrice": 825,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.2,
     "fakeChance": 0.03,
     "image": "home-016.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-016",
@@ -2428,7 +2428,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.1,
     "image": "music-016.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-016",
@@ -2439,7 +2439,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.06,
     "image": "car-016.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-023",
@@ -2450,7 +2450,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.04,
     "image": "audio-023.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-023",
@@ -2461,7 +2461,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.05,
     "image": "video-023.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-023",
@@ -2472,7 +2472,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.08,
     "image": "games-023.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-023",
@@ -2483,7 +2483,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.05,
     "image": "phones-023.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-023",
@@ -2494,7 +2494,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.03,
     "image": "computing-023.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-017",
@@ -2505,7 +2505,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.14,
     "image": "photo-017.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-017",
@@ -2516,7 +2516,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.03,
     "image": "office-017.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-017",
@@ -2527,7 +2527,7 @@
     "defectChance": 0.25,
     "fakeChance": 0.2,
     "image": "toys-017.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-017",
@@ -2538,7 +2538,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.04,
     "image": "tools-017.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-017",
@@ -2549,7 +2549,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.02,
     "image": "home-017.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-017",
@@ -2560,7 +2560,7 @@
     "defectChance": 0.24,
     "fakeChance": 0.09,
     "image": "music-017.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-017",
@@ -2571,7 +2571,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.08,
     "image": "car-017.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-024",
@@ -2582,7 +2582,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.04,
     "image": "audio-024.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-024",
@@ -2593,7 +2593,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.05,
     "image": "video-024.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-024",
@@ -2604,7 +2604,7 @@
     "defectChance": 0.25,
     "fakeChance": 0.1,
     "image": "games-024.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-024",
@@ -2615,7 +2615,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.07,
     "image": "phones-024.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-024",
@@ -2626,18 +2626,18 @@
     "defectChance": 0.21,
     "fakeChance": 0.02,
     "image": "computing-024.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-018",
     "name": "Câmera de médio formato com visor de prisma",
     "category": "photo",
     "basePrice": 850,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.22,
     "fakeChance": 0.13,
     "image": "photo-018.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-018",
@@ -2648,7 +2648,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.02,
     "image": "office-018.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-018",
@@ -2659,7 +2659,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.16,
     "image": "toys-018.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-018",
@@ -2670,7 +2670,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.04,
     "image": "tools-018.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-018",
@@ -2681,7 +2681,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.02,
     "image": "home-018.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-018",
@@ -2692,7 +2692,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.1,
     "image": "music-018.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-018",
@@ -2703,7 +2703,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.05,
     "image": "car-018.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-025",
@@ -2714,7 +2714,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.08,
     "image": "audio-025.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-025",
@@ -2725,7 +2725,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.04,
     "image": "video-025.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-025",
@@ -2736,7 +2736,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.09,
     "image": "games-025.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-025",
@@ -2747,7 +2747,7 @@
     "defectChance": 0.25,
     "fakeChance": 0.06,
     "image": "phones-025.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-025",
@@ -2758,18 +2758,18 @@
     "defectChance": 0.2,
     "fakeChance": 0.03,
     "image": "computing-025.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-019",
     "name": "Câmera de médio formato com lente grande-angular",
     "category": "photo",
     "basePrice": 900,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.23,
     "fakeChance": 0.12,
     "image": "photo-019.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-019",
@@ -2780,7 +2780,7 @@
     "defectChance": 0.15,
     "fakeChance": 0.02,
     "image": "office-019.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-019",
@@ -2791,7 +2791,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.2,
     "image": "toys-019.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-019",
@@ -2802,7 +2802,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.05,
     "image": "tools-019.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-019",
@@ -2813,7 +2813,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.02,
     "image": "home-019.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-019",
@@ -2824,7 +2824,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.1,
     "image": "music-019.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-019",
@@ -2835,7 +2835,7 @@
     "defectChance": 0.24,
     "fakeChance": 0.1,
     "image": "car-019.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-026",
@@ -2846,7 +2846,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.03,
     "image": "audio-026.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-026",
@@ -2857,7 +2857,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.05,
     "image": "video-026.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-026",
@@ -2868,7 +2868,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.09,
     "image": "games-026.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-026",
@@ -2879,7 +2879,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.12,
     "image": "phones-026.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-026",
@@ -2890,18 +2890,18 @@
     "defectChance": 0.18,
     "fakeChance": 0.03,
     "image": "computing-026.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-020",
     "name": "Câmera de médio formato com chassi extra",
     "category": "photo",
     "basePrice": 850,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.25,
     "fakeChance": 0.12,
     "image": "photo-020.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-020",
@@ -2912,7 +2912,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.03,
     "image": "office-020.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-020",
@@ -2923,7 +2923,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.2,
     "image": "toys-020.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-020",
@@ -2934,7 +2934,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.04,
     "image": "tools-020.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-020",
@@ -2945,7 +2945,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.02,
     "image": "home-020.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-020",
@@ -2956,7 +2956,7 @@
     "defectChance": 0.24,
     "fakeChance": 0.09,
     "image": "music-020.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-020",
@@ -2967,7 +2967,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.07,
     "image": "car-020.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-027",
@@ -2978,7 +2978,7 @@
     "defectChance": 0.26,
     "fakeChance": 0.07,
     "image": "audio-027.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-027",
@@ -2989,7 +2989,7 @@
     "defectChance": 0.26,
     "fakeChance": 0.05,
     "image": "video-027.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-027",
@@ -3000,7 +3000,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.11,
     "image": "games-027.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-027",
@@ -3011,7 +3011,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.06,
     "image": "phones-027.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-027",
@@ -3022,7 +3022,7 @@
     "defectChance": 0.26,
     "fakeChance": 0.07,
     "image": "computing-027.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-021",
@@ -3033,7 +3033,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.14,
     "image": "photo-021.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-021",
@@ -3044,7 +3044,7 @@
     "defectChance": 0.19,
     "fakeChance": 0.03,
     "image": "office-021.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-021",
@@ -3055,7 +3055,7 @@
     "defectChance": 0.25,
     "fakeChance": 0.19,
     "image": "toys-021.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-021",
@@ -3066,7 +3066,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.05,
     "image": "tools-021.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-021",
@@ -3077,7 +3077,7 @@
     "defectChance": 0.15,
     "fakeChance": 0.01,
     "image": "home-021.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-021",
@@ -3088,7 +3088,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.04,
     "image": "music-021.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-021",
@@ -3099,7 +3099,7 @@
     "defectChance": 0.16,
     "fakeChance": 0.03,
     "image": "car-021.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-028",
@@ -3110,7 +3110,7 @@
     "defectChance": 0.25,
     "fakeChance": 0.08,
     "image": "audio-028.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-028",
@@ -3121,7 +3121,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.07,
     "image": "video-028.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-028",
@@ -3132,7 +3132,7 @@
     "defectChance": 0.25,
     "fakeChance": 0.11,
     "image": "games-028.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-028",
@@ -3143,7 +3143,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.07,
     "image": "phones-028.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-028",
@@ -3154,7 +3154,7 @@
     "defectChance": 0.23,
     "fakeChance": 0.09,
     "image": "computing-028.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-022",
@@ -3165,7 +3165,7 @@
     "defectChance": 0.22,
     "fakeChance": 0.12,
     "image": "photo-022.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-022",
@@ -3176,7 +3176,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.03,
     "image": "office-022.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "toys-022",
@@ -3187,7 +3187,7 @@
     "defectChance": 0.21,
     "fakeChance": 0.15,
     "image": "toys-022.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "tools-022",
@@ -3198,7 +3198,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.04,
     "image": "tools-022.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "home-022",
@@ -3209,7 +3209,7 @@
     "defectChance": 0.17,
     "fakeChance": 0.01,
     "image": "home-022.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "music-022",
@@ -3220,7 +3220,7 @@
     "defectChance": 0.18,
     "fakeChance": 0.04,
     "image": "music-022.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "car-022",
@@ -3231,7 +3231,7 @@
     "defectChance": 0.14,
     "fakeChance": 0.03,
     "image": "car-022.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "audio-029",
@@ -3242,18 +3242,18 @@
     "defectChance": 0.25,
     "fakeChance": 0.1,
     "image": "audio-029.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "video-029",
     "name": "Reprodutor de disco a laser de dupla face",
     "category": "video",
     "basePrice": 725,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.23,
     "fakeChance": 0.06,
     "image": "video-029.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "games-029",
@@ -3264,7 +3264,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.1,
     "image": "games-029.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "phones-029",
@@ -3275,7 +3275,7 @@
     "defectChance": 0.24,
     "fakeChance": 0.05,
     "image": "phones-029.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "computing-029",
@@ -3286,7 +3286,7 @@
     "defectChance": 0.26,
     "fakeChance": 0.07,
     "image": "computing-029.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "photo-023",
@@ -3297,7 +3297,7 @@
     "defectChance": 0.2,
     "fakeChance": 0.1,
     "image": "photo-023.png",
-    "hasArt": false
+    "hasArt": true
   },
   {
     "id": "office-023",
@@ -3425,7 +3425,7 @@
     "name": "Câmera digital primitiva giratória",
     "category": "photo",
     "basePrice": 775,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.24,
     "fakeChance": 0.13,
     "image": "photo-024.png",
@@ -5856,7 +5856,7 @@
     "name": "Bateria eletrônica com pedais",
     "category": "music",
     "basePrice": 750,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.26,
     "fakeChance": 0.14,
     "image": "music-042.png",
@@ -6120,7 +6120,7 @@
     "name": "Bateria eletrônica com banco",
     "category": "music",
     "basePrice": 700,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.23,
     "fakeChance": 0.1,
     "image": "music-044.png",
@@ -6164,7 +6164,7 @@
     "name": "Fliperama de pé",
     "category": "games",
     "basePrice": 900,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.3,
     "fakeChance": 0.27,
     "image": "games-051.png",
@@ -6296,7 +6296,7 @@
     "name": "Fliperama de pé de dois jogadores",
     "category": "games",
     "basePrice": 1175,
-    "rarity": "rare",
+    "rarity": "legendary",
     "defectChance": 0.28,
     "fakeChance": 0.32,
     "image": "games-052.png",
@@ -6428,7 +6428,7 @@
     "name": "Fliperama de pé de luta",
     "category": "games",
     "basePrice": 1000,
-    "rarity": "rare",
+    "rarity": "legendary",
     "defectChance": 0.27,
     "fakeChance": 0.26,
     "image": "games-053.png",
@@ -8452,7 +8452,7 @@
     "name": "Projetor de apresentação de alta luminosidade",
     "category": "office",
     "basePrice": 975,
-    "rarity": "rare",
+    "rarity": "legendary",
     "defectChance": 0.18,
     "fakeChance": 0.03,
     "image": "office-062.png",
@@ -8716,7 +8716,7 @@
     "name": "Projetor de apresentação com controle",
     "category": "office",
     "basePrice": 850,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.21,
     "fakeChance": 0.04,
     "image": "office-064.png",
@@ -9827,7 +9827,7 @@
     "name": "TV de projeção com som surround",
     "category": "video",
     "basePrice": 900,
-    "rarity": "rare",
+    "rarity": "epic",
     "defectChance": 0.21,
     "fakeChance": 0.05,
     "image": "video-080.png",
@@ -9893,7 +9893,7 @@
     "name": "TV de projeção de 50 polegadas",
     "category": "video",
     "basePrice": 1050,
-    "rarity": "rare",
+    "rarity": "legendary",
     "defectChance": 0.23,
     "fakeChance": 0.05,
     "image": "video-081.png",
@@ -10982,7 +10982,7 @@
     "name": "Notebook com tela colorida",
     "category": "computing",
     "basePrice": 1100,
-    "rarity": "rare",
+    "rarity": "legendary",
     "defectChance": 0.24,
     "fakeChance": 0.1,
     "image": "computing-111.png",
@@ -10993,7 +10993,7 @@
     "name": "Notebook com tela colorida com leitor de CD",
     "category": "computing",
     "basePrice": 1425,
-    "rarity": "rare",
+    "rarity": "legendary",
     "defectChance": 0.22,
     "fakeChance": 0.09,
     "image": "computing-112.png",
@@ -11004,7 +11004,7 @@
     "name": "Notebook com tela colorida com bateria extra",
     "category": "computing",
     "basePrice": 1200,
-    "rarity": "rare",
+    "rarity": "legendary",
     "defectChance": 0.27,
     "fakeChance": 0.09,
     "image": "computing-113.png",

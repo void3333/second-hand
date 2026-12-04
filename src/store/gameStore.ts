@@ -36,6 +36,14 @@ import {
   ENDINGS,
   rankIndex,
   weatherOf,
+  addSkillXp,
+  type SkillId,
+  maxRoundsFor,
+  moodFuzzFor,
+  repairCostFor,
+  repairDaysFor,
+  sellerMood,
+  MAX_ROUNDS,
 } from '../sim'
 import type {
   Buyer,
@@ -54,6 +62,7 @@ import { clearSave, loadSave, loadSession, resolveResume, writeSave, writeSessio
 import { INTRO } from './intro'
 import { useAmbient } from './ambient'
 import { SCENES } from '../story/scenes'
+import { CHATS, lifeNotes, type NpcId } from '../story/lives'
 import { advance as advanceScene, choose as chooseOption, pickScene, startDialog } from '../story/engine'
 import type { Dialog, Effect, Scene, StoryCtx } from '../story/engine'
 import { ERROR_TEXT, FINDING_TEXT, money, nameOf, noteText } from './texts'
@@ -101,9 +110,11 @@ export interface StoryState {
   readonly flags: readonly string[]
   /** 0..100 per character id; grows with chats and good choices. */
   readonly affinity: Readonly<Record<string, number>>
+  /** Last day you chatted with each person (one chat per person per day). */
+  readonly chats: Readonly<Record<string, number>>
 }
 
-const NO_STORY: StoryState = { seen: [], flags: [], affinity: {} }
+const NO_STORY: StoryState = { seen: [], flags: [], affinity: {}, chats: {} }
 
 interface DayMark {
   readonly sold: number
@@ -163,6 +174,7 @@ export interface GameStore {
   setModal: (modal: Modal) => void
   closeSummary: () => void
   checkStory: () => void
+  talkTo: (npc: NpcId) => void
   advanceDialog: () => void
   chooseDialog: (index: number) => void
   skipDialog: () => void
@@ -234,11 +246,18 @@ let saleStreak = 0
 
 export const useGameStore = create<GameStore>()((set, get) => {
   function sceneOf(id: string): Scene | undefined {
-    return SCENES.find((sc) => sc.id === id)
+    return SCENES.find((sc) => sc.id === id) ?? CHATS.find((sc) => sc.id === id)
   }
 
   function storyCtx(s: GameStore): StoryCtx {
-    return { game: s.game, flags: new Set(s.story.flags), weather: weatherOf(s.game.day), rank: rankIndex(s.game) }
+    return { game: s.game, flags: new Set(s.story.flags), weather: weatherOf(s.game.day), rank: rankIndex(s.game), affinity: s.story.affinity }
+  }
+
+  /** Adds skill experience and announces a level-up (with the perks it unlocks). */
+  function gain(game: GameState, skill: SkillId, amount: number): GameState {
+    const r = addSkillXp(game, skill, amount)
+    if (r.leveledTo !== null) emit({ type: 'skillup', skill, level: r.leveledTo, perks: r.unlocked.map((p) => p.name) })
+    return r.state
   }
 
   /** Money, reputation and heat changes caused by a story choice (small and clamped). */
@@ -258,7 +277,10 @@ export const useGameStore = create<GameStore>()((set, get) => {
     const s = get()
     const flags = [...new Set([...s.story.flags, ...(scene.flags ?? [])])]
     const seen = s.story.seen.includes(scene.id) ? s.story.seen : [...s.story.seen, scene.id]
-    set({ story: { ...s.story, seen, flags }, game: applyEffect(s.game, scene.effect), dialog: null })
+    const affinity = scene.affinity
+      ? { ...s.story.affinity, [scene.affinity.who]: Math.min(100, (s.story.affinity[scene.affinity.who] ?? 0) + scene.affinity.amount) }
+      : s.story.affinity
+    set({ story: { ...s.story, seen, flags, affinity }, game: applyEffect(s.game, scene.effect), dialog: null })
     scheduleStoryCheck(1500)
   }
 
@@ -336,7 +358,8 @@ export const useGameStore = create<GameStore>()((set, get) => {
       emit({ type: 'sale', price, profit: price - paid, streak: saleStreak })
       if (rankIndex(sold) > rankIndex(game)) emit({ type: 'rankup', rank: rankIndex(sold) })
       const gone = new Set(buyers.filter((b) => b.stockUid === uid).map((b) => b.id))
-      settle(sold, {
+      const skilled = gain(sold, 'haggle', 3 + (price >= buyer.maxPrice * (1 + bonus) * 0.95 ? 3 : 0))
+      settle(skilled, {
         buyers: buyers.filter((b) => !gone.has(b.id)),
         bids: Object.fromEntries(Object.entries(bids).filter(([id]) => !gone.has(id))),
         findings: Object.fromEntries(Object.entries(findings).filter(([k]) => k !== uid)),
@@ -363,7 +386,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
     summary: resume.modal === 'summary' ? (resume.summary as DaySummary | null) : null,
     dayMark: (resume.dayMark as DayMark | null) ?? null,
     introIndex: resume.introIndex,
-    story: saved?.story ? { affinity: {}, ...saved.story } : NO_STORY,
+    story: saved?.story ? { affinity: {}, chats: {}, ...saved.story } : NO_STORY,
     dialog: resume.screen === 'playing' ? ((resume.dialog as Dialog | null) ?? null) : null,
     hasSave: saved !== null,
     setIntroIndex: (introIndex) => set({ introIndex }),
@@ -385,7 +408,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
     continueGame: () => {
       const s = loadSave()
       if (!s) return
-      set({ ...s, story: s.story ? { affinity: {}, ...s.story } : NO_STORY, dialog: null, summary: null, dayMark: null, game: normalizeShelf(s.game, (id) => itemById(id)), screen: 'playing', hasSave: true })
+      set({ ...s, story: s.story ? { affinity: {}, chats: {}, ...s.story } : NO_STORY, dialog: null, summary: null, dayMark: null, game: normalizeShelf(s.game, (id) => itemById(id)), screen: 'playing', hasSave: true })
     },
 
     toTitle: () => set({ screen: 'title', hasSave: loadSave() !== null, modal: null }),
@@ -399,12 +422,16 @@ export const useGameStore = create<GameStore>()((set, get) => {
       const { negotiation, sellers, game, log } = get()
       const offer = sellers[0]
       if (!offer || !negotiation) return
-      const outcome = counterOffer(negotiation, price)
+      const mood = sellerMood(negotiation, price, moodFuzzFor(game))
+      const outcome = counterOffer(negotiation, price, { maxRounds: maxRoundsFor(game, MAX_ROUNDS), mood })
       if (outcome.kind === 'accepted') {
+        const saved = Math.max(0, negotiation.ask - outcome.price) / Math.max(1, negotiation.ask)
+        set({ game: gain(game, 'haggle', 4 + Math.round(saved * 20)) })
         completePurchase(outcome.price, 'Fechou! Você comprou ')
       } else if (outcome.kind === 'countered') {
         emit({ type: 'haggle', outcome: 'counter' })
         set({
+          game: gain(game, 'haggle', 2),
           negotiation: outcome.negotiation,
           log: addLog(log, `Você propôs ${money(price)}. O vendedor baixou para ${money(outcome.negotiation.ask)}.`),
         })
@@ -498,11 +525,11 @@ export const useGameStore = create<GameStore>()((set, get) => {
       const item = game.stock.find((s) => s.uid === uid)
       const def = item && itemById(item.defId)
       if (!item || !def) return set({ log: addLog(log, ERROR_TEXT.ITEM_NOT_FOUND) })
-      const cost = repairCost(def)
-      const days = repairDays(game)
+      const cost = repairCostFor(game, repairCost(def))
+      const days = repairDaysFor(game, repairDays(game))
       apply(startRepair(game, uid, cost, days), (next) => {
         emit({ type: 'repair' })
-        settle(next, { log: addLog(log, `Reparo de ${def.name} iniciado: ${money(cost)}, ${days} dia(s).`) })
+        settle(gain(next, 'repair', 12), { log: addLog(log, `Reparo de ${def.name} iniciado: ${money(cost)}, ${days} dia(s).`) })
       })
     },
 
@@ -555,11 +582,15 @@ export const useGameStore = create<GameStore>()((set, get) => {
       }
       emit({ type: 'inspect', bad: result.finding !== 'nothing' })
       settle(
-        {
-          ...game,
-          rngState: result.rngState,
-          stats: { ...game.stats, inspections: game.stats.inspections + 1 },
-        },
+        gain(
+          {
+            ...game,
+            rngState: result.rngState,
+            stats: { ...game.stats, inspections: game.stats.inspections + 1 },
+          },
+          'appraisal',
+          result.finding !== 'nothing' ? 8 : 5,
+        ),
         {
           findings: { ...findings, [uid]: result.finding },
           log: addLog(log, `${nameOf(game.stock.find((s) => s.uid === uid)?.defId ?? '')}: ${FINDING_TEXT[result.finding]}`),
@@ -592,7 +623,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
       const day = crowd.game.day
       const goals = completeGoals(crowd.game)
       const goalLogs = goals.done.map((g) => `Meta cumprida: ${g.name}!`)
-      const lines = [...notes, ...goalLogs.filter((g) => !notes.includes(g))]
+      const lines = [...notes, ...goalLogs.filter((g) => !notes.includes(g)), ...lifeNotes(day)]
       const stillAlive = checkEnding(goals.state, (id) => itemById(id))
       if (stillAlive) return finish(goals.state, stillAlive, { log })
       put({
@@ -638,7 +669,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
           : outcome.kind === 'junk'
             ? 'Só achou sucata que não serve para nada.'
             : `Você se machucou no garimpo e gastou ${money(outcome.cost)} no farmacêutico.`
-      settle(result.state, { nightDone: true, log: addLog(log, text) })
+      settle(gain(result.state, 'scavenge', 6), { nightDone: true, log: addLog(log, text) })
     },
 
     buyout: () => {
@@ -660,6 +691,23 @@ export const useGameStore = create<GameStore>()((set, get) => {
       if (!scene) return
       const dialog = startDialog(scene, storyCtx(s))
       if (dialog) set({ dialog })
+    },
+
+    talkTo: (npc) => {
+      const s = get()
+      if (s.screen !== 'playing' || s.modal || s.dialog) return
+      if ((s.story.chats[npc] ?? 0) === s.game.day) return
+      const ctx = storyCtx(s)
+      const seen = new Set(s.story.seen)
+      const chat = CHATS.find((c) => c.chat === npc && !seen.has(c.id) && c.when(ctx))
+      const chats = { ...s.story.chats, [npc]: s.game.day }
+      if (chat) {
+        const dialog = startDialog(chat, ctx)
+        set({ story: { ...s.story, chats }, dialog })
+      } else {
+        // Nothing new to say: a short hello still warms things up a little.
+        set({ story: { ...s.story, chats, affinity: { ...s.story.affinity, [npc]: Math.min(100, (s.story.affinity[npc] ?? 0) + 1) } } })
+      }
     },
 
     advanceDialog: () => {

@@ -44,6 +44,8 @@ export const RARITY_LABEL: Record<string, string> = {
   common: 'comum',
   uncommon: 'incomum',
   rare: 'raro',
+  epic: 'épico',
+  legendary: 'lendário',
 }
 
 /** How good the asking price is against the catalog price (green = buy, red = too expensive). */

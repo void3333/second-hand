@@ -10,6 +10,8 @@ const RARITY_WEIGHT: Record<Rarity, number> = {
   common: 6,
   uncommon: 3,
   rare: 1,
+  epic: 0.4,
+  legendary: 0.15,
 }
 
 /** A seller offering one unit of `def` for `askingPrice`. */

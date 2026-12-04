@@ -5,7 +5,11 @@ export const CATEGORIES = [
 
 export type Category = (typeof CATEGORIES)[number]
 
-export type Rarity = 'common' | 'uncommon' | 'rare'
+/** Five tiers, like loot games: common, uncommon, rare, epic, legendary. */
+export type Rarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary'
+
+/** Rare and above (gated by reputation, wanted by collectors). */
+export const RARE_TIERS: readonly Rarity[] = ['rare', 'epic', 'legendary']
 
 /** Item definition (comes from src/data/items.json). */
 export interface ItemDef {
@@ -21,6 +25,10 @@ export interface ItemDef {
   readonly image: string
   /** The sprite file exists (set by npm run art:export). */
   readonly hasArt?: boolean
+  /** Optional metadata (collector's info). Missing values are derived in the UI until the data is filled in. */
+  readonly year?: number
+  readonly tags?: readonly string[]
+  readonly origin?: string
 }
 
 /** A rectangle on the shelf grid (already rotated: w/h are the cells it covers). */
@@ -96,6 +104,8 @@ export interface GameState {
   readonly orders: readonly Order[]
   /** The landlord forgave one short payment already. */
   readonly graceUsed: boolean
+  /** Experience per skill (see skills.ts). Missing in old saves = zero. */
+  readonly skills?: Readonly<Partial<Record<'haggle' | 'appraisal' | 'repair' | 'scavenge', number>>>
 }
 
 export type SimError =

@@ -16,6 +16,8 @@ export interface Negotiation {
   readonly reserve: number
   /** Counter-offers already made. */
   readonly round: number
+  /** Offers already tried this negotiation and how the seller reacted (shown as marks on the bar). */
+  readonly tries?: readonly { readonly price: number; readonly mood: string }[]
 }
 
 export type CounterOutcome =
@@ -38,12 +40,12 @@ export function openNegotiation(
  * walks if it is insulting or the rounds run out; otherwise the seller lowers
  * the ask to the midpoint (never below the reserve).
  */
-export function counterOffer(neg: Negotiation, price: number): CounterOutcome {
+export function counterOffer(neg: Negotiation, price: number, opts: { maxRounds?: number; mood?: string } = {}): CounterOutcome {
   if (!Number.isFinite(price) || price <= 0) return { kind: 'walked' }
   if (price >= neg.reserve) return { kind: 'accepted', price: Math.min(price, neg.ask) }
   if (price < neg.ask * INSULT_RATIO) return { kind: 'walked' }
   const round = neg.round + 1
-  if (round >= MAX_ROUNDS) return { kind: 'walked' }
+  if (round >= (opts.maxRounds ?? MAX_ROUNDS)) return { kind: 'walked' }
   const ask = Math.min(neg.ask, Math.max(neg.reserve, Math.round((neg.ask + price) / 2)))
-  return { kind: 'countered', negotiation: { ask, reserve: neg.reserve, round } }
+  return { kind: 'countered', negotiation: { ask, reserve: neg.reserve, round, tries: [...(neg.tries ?? []), { price, mood: opts.mood ?? 'cold' }] } }
 }

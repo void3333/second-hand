@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { useGameStore } from '../store/gameStore'
 import { play } from '../audio/engine'
+import { visitorsToday } from '../story/lives'
+import { CHARACTERS, portraitFile } from '../story/characters'
 import { assetUrl } from './format'
 import { Picture } from './Picture'
 
@@ -19,6 +21,10 @@ export function ShopWindow() {
   const sellers = useGameStore((s) => s.sellers)
   const buyers = useGameStore((s) => s.buyers)
   const seen = useRef<string>('')
+  const day = useGameStore((s) => s.game.day)
+  const talkTo = useGameStore((s) => s.talkTo)
+  const chatted = useGameStore((s) => s.story.chats)
+  const visitors = visitorsToday(day)
 
   const figures: Figure[] = [
     ...sellers.slice(0, 3).map((s) => ({ id: `s-${s.def.id}-${s.askingPrice}-${s.seller}`, image: `seller-${s.seller}-a-neutral`, role: 'seller' as const })),
@@ -42,6 +48,14 @@ export function ShopWindow() {
               <Picture className="shopwin__sprite" src={assetUrl('characters', f.image)} alt="" />
             </span>
           </div>
+        ))}
+      </div>
+      <div className="shopwin__visitors">
+        {visitors.map((id) => (
+          <button key={id} type="button" className="shopwin__person shopwin__visitor" onClick={() => talkTo(id)} title={`Conversar com ${CHARACTERS[id].name}`} data-nosfx={(chatted[id] ?? 0) === day ? true : undefined}>
+            <span className="shopwin__tag" style={{ background: CHARACTERS[id].color }}>{CHARACTERS[id].name}{(chatted[id] ?? 0) === day ? '' : ' ●'}</span>
+            <Picture className="shopwin__sprite" src={assetUrl('characters', portraitFile(id, 'neutral'))} alt={CHARACTERS[id].name} />
+          </button>
         ))}
       </div>
       <div className="shopwin__counter" />

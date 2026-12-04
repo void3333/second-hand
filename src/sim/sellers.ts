@@ -2,6 +2,7 @@ import { makeOffer } from './offers'
 import type { Offer } from './offers'
 import { nextRandom } from './rng'
 import { askMultiplier, defectAdd, fakeMultiplier, priceMultiplier } from './events'
+import { RARE_TIERS } from './types'
 import type { Category, GameState, ItemDef } from './types'
 import type { BuyOptions } from './actions'
 
@@ -59,7 +60,7 @@ export function categoriesFor(premises: string): readonly Category[] {
 export function availablePool(state: GameState, items: readonly ItemDef[]): readonly ItemDef[] {
   const allowed = CATEGORIES_BY_PREMISES[state.premises] ?? []
   const pool = items.filter(
-    (i) => allowed.includes(i.category) && (state.reputation >= RARE_MIN_REPUTATION || i.rarity !== 'rare'),
+    (i) => allowed.includes(i.category) && (state.reputation >= RARE_MIN_REPUTATION || !RARE_TIERS.includes(i.rarity)),
   )
   return pool.length > 0 ? pool : items
 }
