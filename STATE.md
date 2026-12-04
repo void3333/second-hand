@@ -13,8 +13,8 @@ Atualizado: 2026-12-04
 - T4c feito: negociação de compra (`src/sim/negotiate.ts`): contraproposta, reserva oculta do vendedor (70-90% do pedido), até 3 rodadas; abaixo de 50% do pedido ele vai embora. Estado `negotiation` na store; campo + botão Negociar no OfferPanel.
 - Pendências humanas: candidatura H5 Games Ads; escolher provedor Pix.
 - Alpha jogável (122 dias, 3 lugares, roubados, fiscalização, eventos, metas, 6 finais, tutorial, save). Regras em GAME_DESIGN.md ("Estrutura do jogo — alpha"). Jogo em http://localhost:5173.
-- Arte: painel `npm run art` (porta 5174), cat?logo de 1001 itens em `art/catalog.json` e progresso em `art/progress.json`. Os sprites passaram da meta de 100 itens da v0.2; a fila do marco 8 continua.
-- Dire??o dos itens a partir do lote 74: comum fosco e simples, incomum com painel colorido e constru??o intermedi?ria, raro com silhueta modular, material premium, foco visual de alto contraste e brilho localizado em alguns casos.
+- Arte dos itens: 670 sprites exportados ao catálogo jogável. A direção usa contraste crescente de silhueta, construção e materiais nos cinco níveis, com mais cor e protótipos estranhos nas raridades altas. O catálogo tem 10 lendários, seis com arte.
+- Sinistro em arte: Videocassete que Rebobina Amanhã (`video-900.png`). Texto sugerido “Carimbado amanhã. Garantia até ontem.” O sorteio separado de 1 em 100.000 por oferta elegível e a apresentação da raridade ficam pendentes em `src/sim` e `src/ui`.
 - Marco 7 de arte: 54/54 lotes gerados e registrados no painel. A última rodada fechou 41 lotes (galeria, personagens, props, texturas e efeitos). A galeria foi conferida montada e as 12 texturas foram conferidas em mosaico. Falta ligar as camadas, os props e as texturas ao jogo para o teste do marco.
 - Decisão do dia: NÃO commitar durante o expediente; commit único no fim. Jogo é para tablet e PC (paisagem), não celular.
 - Balanceamento feito com bots (src/store/balance.test.ts, `BALANCE=1`): esperto ~50%, arriscado ~20%, poupador ~10%, novato 0%. Novo: ferro-velho (descartar falso/roubado). Preços de lugares, melhorias e finais ajustados (ver GAME_DESIGN).
@@ -53,3 +53,11 @@ Atualizado: 2026-12-04
 - Camada final em `game.css` + guia `docs/ui-style.md`: tokens, texto ≥ 14 px, foco visível, sombras duras, sem glow/aura.
 - Raridade por estrutura (faixa, filete, cantoneiras, pips) em `ItemArt`/`RarityTag`; selo em caixa normal (corrige "OOMUM").
 - Layout: lateral mais larga, abas com contador, barra de ações compacta, tíquete de lucro compacto.
+
+## Sem rolagem, "caderno de loja" e manipulação de itens
+- Nada rola: listas paginadas (`Pager`/`usePage`), seletores em chips, log com 3 linhas; versão só no título.
+- Arte v4: cartões de papel com fita, abas de pasta, HUD em cupom picotado; faixa da vitrine removida (visitas na aba Pessoas).
+- Palco escalado (`ui/uiScale.ts`): UI desenhada em 1280×760 e ampliada em telas grandes (nunca reduz).
+- Prateleira: item segurado flutua sob o cursor, fantasma verde/âmbar/vermelho, troca de lugar (`planDrop`/`dropItem` em `sim/shelf.ts`), girar com R/clique direito/rodinha, Esc cancela, setas movem o selecionado.
+- Corrigido: moldura de raridade quebrava o posicionamento dos itens (sobrepunham). Ficha do item agora fica abaixo da grade.
+- Verificado sem overflow em 1024×768, 1280×720, 1366×768, 1920×1080. Falta: atualizar `docs/ui-style.md`.

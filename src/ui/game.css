@@ -1614,3 +1614,356 @@ html[data-quality='low'] .rtag.rar--legendary::after { display: none; }
 .daybanner__sun { box-shadow: 0 0 0 4px #e0a83c, 0 0 0 8px rgba(224, 168, 60, 0.35); }
 .recap__star--on { filter: none; }
 .rankup { box-shadow: 0 0 0 3px #101414, 0 8px 0 rgba(0, 0, 0, 0.35); }
+
+/* =====================================================================
+   SEM ROLAGEM (v3): tudo cabe na tela. Listas longas viram páginas.
+   ===================================================================== */
+html, body, #root { height: 100%; overflow: hidden; }
+.game { height: 100vh; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 6px; padding: 6px; }
+.stage { min-height: 0; }
+.stage > .window, .bottom > .window { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.counter__body, .side__body { flex: 1 1 auto; min-height: 0; overflow: hidden !important; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; }
+.shelf-detail { overflow: hidden !important; }
+.shelf-scroll { overflow: hidden !important; flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; align-items: flex-start; justify-content: flex-start; }
+.shelf-body { flex: 1 1 auto; min-height: 0; display: flex; gap: 8px; }
+.stock { display: flex; flex-direction: column; }
+
+/* HUD baixo: três linhas por bloco */
+.hud { grid-template-columns: repeat(6, minmax(100px, auto)) minmax(160px, 1fr); gap: 2px 18px; padding: 4px 12px 5px; }
+.hud__block { gap: 1px; min-width: 0; }
+.hud__value { font-size: 22px; line-height: 1.05; }
+.hud__block .meter { margin: 5px 0 3px; }
+.hud__label b { color: var(--ink); }
+.hud__news { line-height: 1.2; }
+
+/* barra inferior: 2 linhas */
+.bottom { grid-template-columns: minmax(280px, 1fr) minmax(360px, 460px); gap: 6px; }
+.log__list { margin: 0; padding: 4px 10px 6px 26px; }
+.log__list li { line-height: 1.3; }
+.actions { grid-template-columns: 1fr 1fr 1.5fr; grid-template-rows: auto auto; align-content: stretch; }
+.actions > .btn { min-height: 38px; font-size: 15px; }
+.actions > .btn--big { grid-column: 3; grid-row: 1; min-height: 38px; font-size: 17px; }
+.actions__row { grid-column: 1 / -1; grid-row: 2; }
+.actions__row .btn { min-height: 32px; }
+
+/* balcão compacto */
+.counter__item { display: flex; gap: 8px; align-items: flex-start; }
+.counter__item .sprite--medium { width: 64px; height: 64px; }
+.counter__info .counter__name { margin: 0 0 4px; font-size: 16px; font-weight: bold; line-height: 1.2; }
+.counter__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; }
+.counter__tags .counter__seller { font-size: 14px; margin: 0; }
+.counter__price { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; font-size: 15px; }
+.counter__price b { font: 22px/1 var(--font-mono); }
+.counter__price .deal { margin: 0; font-size: 14px; }
+.counter__table { color: var(--ink-mute); font-size: 14px; }
+.counter__patience { margin-left: auto; color: var(--warn); letter-spacing: 1px; }
+.counter .clue { margin: 0; font-size: 14px; }
+.haggle { display: flex; flex-direction: column; gap: 6px; }
+.haggle__go { width: 100%; min-height: 38px; }
+.counter__close { display: flex; gap: 6px; margin: 0; }
+.counter__close .btn { flex: 1; min-height: 34px; }
+
+/* régua compacta (balcão e clientes) */
+.dial { gap: 3px; }
+.dial__top { gap: 6px; }
+.dial__top .portrait--small, .haggle__face { width: 44px; height: 44px; flex: none; }
+.dial__top .dial__bubble { min-height: 0; padding: 4px 8px; font-size: 15px; }
+.dial__priceRow { gap: 10px; }
+.dial__price { font-size: 26px; }
+.dial__step { min-width: 34px; min-height: 30px; }
+.dial__scale { font-size: 14px; }
+.dial__presets { flex-wrap: nowrap; width: 100%; }
+.dial__presets .btn { flex: 1; min-width: 0; padding-left: 2px; padding-right: 2px; }
+.dial__mood { margin: 0; }
+
+/* tíquete de uma linha */
+.ticket--compact { margin: 0; padding: 5px 10px; gap: 4px; }
+.ticket__line { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.ticket__line span { font: 17px var(--font-mono); color: var(--ink-soft); }
+.ticket__line b { font: 22px/1 var(--font-mono); white-space: nowrap; }
+.ticket--good .ticket__line b { color: var(--good); }
+.ticket--caution .ticket__line b { color: var(--warn); }
+.ticket--danger .ticket__line b { color: var(--bad); }
+.ticket__line .countup { font: inherit; }
+
+/* clientes */
+.buyer { display: flex; flex-direction: column; gap: 6px; padding: 0; border: 0; background: none; }
+.buyer__head { display: grid; grid-template-columns: 48px 1fr auto; gap: 8px; align-items: center; }
+.buyer__head .portrait--small { width: 48px; height: 48px; }
+.buyer__who p { margin: 0; }
+.buyer__text { font-size: 14px; color: var(--ink-mute); }
+.buyer__want { font-size: 15px; line-height: 1.2; }
+.buyer__main { display: flex; flex-direction: column; gap: 6px; }
+.buyer__main .button-row { margin: 0; }
+.buyer__main .button-row .btn { width: 100%; min-height: 36px; }
+.buyer__bid { margin: 0; }
+
+/* paginação */
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pager__text { font-size: 14px; color: var(--ink-mute); }
+.pager__btn { min-width: 40px; min-height: 30px; }
+.side__body > .pager:last-child { margin-top: auto; }
+.goals { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.goal { display: grid; gap: 1px; padding: 4px 8px; background: var(--paper-hi); border: 1px solid var(--card-edge); }
+.goal--done { background: #e3ecd9; border-color: var(--good); }
+.order { padding: 6px; }
+
+/* fichas de escolha (perícias, pessoas) */
+.chooser { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.chooser__chip { display: grid; justify-items: center; gap: 2px; padding: 5px 2px 6px; min-width: 0; background: var(--paper-hi); border: 2px solid var(--card-edge); box-shadow: var(--drop); color: var(--ink); cursor: pointer; }
+.chooser__chip--on { background: #f3e9c7; border-color: var(--warn-bright); box-shadow: inset 0 -4px 0 var(--warn-bright), var(--drop); }
+.chooser__name { font-size: 14px; font-weight: bold; max-width: 100%; overflow-wrap: anywhere; text-align: center; line-height: 1.1; }
+.chooser__sub { font-size: 14px; color: var(--ink-mute); }
+.chooser__sub--here { color: var(--good); font-weight: bold; }
+.chooser__bar { width: 80%; height: 6px; background: var(--well); }
+.chooser__bar i { display: block; height: 100%; background: var(--warn-bright); }
+.chooser__face { width: 44px; height: 52px; object-fit: cover; object-position: top; border: 2px solid var(--card-edge); background: var(--well); }
+.chooser .skill__icon { width: 32px; height: 32px; font-size: 18px; }
+.skills, .people { display: flex; flex-direction: column; gap: 8px; padding: 0; }
+.skill { display: block; padding: 8px 10px; }
+.skill__head { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 6px; }
+.skill__perks { gap: 5px; font-size: 15px; }
+.perk { grid-template-columns: 24px 1fr; line-height: 1.25; }
+.perk small { display: inline; }
+.person { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; grid-template-columns: none; }
+.person__aff { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
+.person__bar { margin: 0; }
+.person__bio { margin: 0; font-size: 15px; line-height: 1.3; }
+.person .btn { align-self: flex-start; }
+
+/* cartão do estoque compacto */
+.shelf-detail .card { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; }
+.shelf-detail .card .rframe .sprite, .shelf-detail .card .rframe .placeholder { width: 64px; height: 64px; }
+.shelf-detail .card__name { margin: 0; font-size: 15px; text-align: center; }
+.shelf-detail .card__paid, .shelf-detail .imeta { margin: 0; text-align: center; justify-content: center; }
+.card__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.card__actions .btn { min-height: 30px; }
+.shelf-detail .badges { margin: 0; justify-content: center; }
+
+/* modais sem rolagem; a Loja é larga e as melhorias ficam em 2 colunas */
+.modal__body { overflow: hidden !important; }
+.modal--wide { width: min(1120px, 100%); }
+.modal--wide .modal__body p { margin: 0 0 6px; }
+.modal--wide h3 { margin: 6px 0 4px; }
+.modal--wide .upgrades { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.upgrade { padding: 4px 8px; background: var(--paper-hi); border-color: var(--card-edge); }
+.upgrade .btn { flex: none; min-width: 84px; }
+.upgrade--owned { opacity: 0.7; }
+
+/* log cresce com mensagens longas, sem rolar */
+.log__list { max-height: none !important; overflow: hidden !important; }
+
+/* rótulos de botão em uma linha */
+.actions .btn, .counter__close .btn, .haggle__go { white-space: nowrap; padding-left: 6px; padding-right: 6px; }
+.counter__close .btn--good { flex: 1.3; }
+.bottom > .log { overflow: visible; }
+.bottom > .log .log__list { flex: none; }
+
+/* ações: altura fixa, encostadas embaixo */
+.actions { align-content: end; grid-template-rows: none; grid-auto-rows: auto; }
+
+/* telas estreitas (tablet 1024): HUD em 2 linhas, colunas laterais mais finas, prateleira maior */
+@media (max-width: 1180px) {
+  .hud { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px 14px; }
+  .hud__block--wide { grid-column: span 2; }
+  .hud__block--rent { padding-left: 6px; }
+  .stage { grid-template-columns: 236px minmax(0, 1fr) 300px; }
+  .shelf-detail { flex-basis: 150px; min-width: 140px; max-width: 160px; }
+  .shelf-detail .card__name { font-size: 14px; }
+  .tab, .tab--on { padding: 9px 3px 7px; }
+  .chooser__face { width: 38px; height: 46px; }
+  .dial__presets .btn { font-size: 14px; }
+  .bottom { grid-template-columns: minmax(260px, 1fr) minmax(320px, 420px); }
+}
+/* cada faixa na sua linha, mesmo quando a vitrine some (senão o palco cai numa linha que não encolhe) */
+.game > .hud { grid-row: 1; }
+.game > .shopwin { grid-row: 2; }
+.game > .stage { grid-row: 3; }
+.game > .bottom { grid-row: 4; }
+@media (max-height: 940px) { .game { grid-template-rows: auto 0 minmax(0, 1fr) auto; } }
+@media (max-width: 1180px) {
+  .hud { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px 12px; }
+  .hud__block--wide { display: none; }
+  .stage { grid-template-columns: 280px minmax(0, 1fr) 320px; }
+  .tabs { padding: 6px 4px 0; gap: 2px; }
+  .tab, .tab--on { padding: 9px 2px 7px; }
+  .counter__item .sprite--medium { width: 56px; height: 56px; }
+}
+@media (max-width: 1180px) {
+  .tabs { flex-wrap: wrap; row-gap: 3px; }
+  .tab, .tab--on { flex: 1 1 30%; }
+}
+
+/* =====================================================================
+   DIREÇÃO DE ARTE "CADERNO DE LOJA" (v4): menos painel, mais papel.
+   Cartões de papel presos com fita, HUD em tira de recibo, cenário
+   respirando entre os blocos. Mantém as regras: sem rolagem, sem glow.
+   ===================================================================== */
+.game { gap: 10px; padding: 10px 12px; }
+.stage, .bottom { gap: 12px; }
+
+/* cartões de papel */
+.stage > .window, .bottom > .log {
+  overflow: visible;
+  clip-path: none;
+  border: 2px solid #2b2720;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #e4d9bb;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.35) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 72% 64%, rgba(120, 95, 50, 0.08) 0 1px, transparent 1.5px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.25), rgba(0, 0, 0, 0.03));
+  background-size: 7px 7px, 11px 11px, 100% 100%;
+  box-shadow: 0 5px 0 rgba(20, 16, 10, 0.4), inset 0 0 0 2px rgba(255, 250, 235, 0.45);
+}
+/* título = fita adesiva colada torta, metade para fora do papel */
+.stage > .window > .titlebar, .bottom > .log > .titlebar {
+  align-self: flex-start;
+  width: auto;
+  max-width: calc(100% - 28px);
+  height: 26px;
+  margin: -13px 0 -4px 14px;
+  padding: 0 16px;
+  color: #2b2720;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.02em;
+  text-shadow: none;
+  white-space: nowrap;
+  background: var(--tape, #ecd68a);
+  border: 0;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+  transform: rotate(-1.6deg);
+  clip-path: polygon(0 8%, 4px 0, 8px 12%, 12px 0, calc(100% - 12px) 0, calc(100% - 8px) 10%, calc(100% - 4px) 0, 100% 10%, 100% 90%, calc(100% - 4px) 100%, calc(100% - 8px) 88%, calc(100% - 12px) 100%, 12px 100%, 8px 90%, 4px 100%, 0 92%);
+  position: relative;
+  z-index: 2;
+}
+.counter { --tape: #ecd68a; }
+.stock { --tape: #b9d3c6; }
+.side { --tape: #e9c0b0; }
+.bottom > .log { --tape: #cfd7a2; }
+.stock > .titlebar { transform: rotate(1.2deg); }
+.side > .titlebar { transform: rotate(-0.8deg); }
+/* raridade no balcão: uma faixa colorida debaixo da fita */
+.counter--uncommon > .titlebar, .counter--rare > .titlebar, .counter--epic > .titlebar, .counter--legendary > .titlebar { box-shadow: inset 0 -4px 0 var(--rar-line), 0 2px 0 rgba(0, 0, 0, 0.18); }
+
+/* abas de fichário */
+.side > .tabs { background: none; border-bottom: 2px solid #2b2720; padding: 8px 8px 0; gap: 3px; margin-top: 2px; }
+.side .tab, .side .tab--on {
+  background: #d3c59c;
+  border: 2px solid #2b2720;
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  color: var(--ink-soft);
+  image-rendering: auto;
+  padding: 6px 4px 5px;
+  margin-bottom: -2px;
+}
+.side .tab--on { background: #e4d9bb; color: var(--ink); font-weight: bold; padding-bottom: 7px; }
+.side .tab:hover:not(.tab--on) { background: #ddd0a8; }
+
+/* barra da nota/arrumar e prateleira dentro do cartão */
+.stock .shelf-bar { background: none; border-bottom: 1px dashed #8a7f62; }
+.shelf { border: 3px solid #2b2720; border-radius: 2px; box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.3); }
+
+/* HUD em tira de recibo, picotada embaixo */
+.hud.window {
+  overflow: visible;
+  clip-path: none;
+  border: 0;
+  border-image: none;
+  border-radius: 2px 2px 0 0;
+  background: #efe6cc;
+  box-shadow: 0 5px 0 rgba(20, 16, 10, 0.35);
+  padding-bottom: 9px;
+  -webkit-mask: radial-gradient(circle 4px at 6px 100%, transparent 98%, #000) -6px 0 / 12px 100% repeat-x;
+  mask: radial-gradient(circle 4px at 6px 100%, transparent 98%, #000) -6px 0 / 12px 100% repeat-x;
+}
+.hud__block + .hud__block { border-left: 1px dashed rgba(90, 80, 60, 0.5); padding-left: 12px; }
+.hud__block--rent { border-left: 4px solid var(--good) !important; }
+.hud__block--rent.tone-frame--caution { border-left-color: var(--warn-bright) !important; }
+.hud__block--rent.tone-frame--danger { border-left-color: var(--bad) !important; }
+
+/* mensagens: uma lista de caderno */
+.bottom > .log .log__list { list-style: none; padding: 6px 12px 6px 14px; }
+.bottom > .log .log__list li { border-bottom: 1px dashed rgba(90, 80, 60, 0.35); padding: 1px 0; }
+.bottom > .log .log__list li::before { content: '› '; color: var(--warn); }
+.bottom > .log .log__list li:last-child { border-bottom: 0; }
+
+/* telas baixas: o log mostra só as 2 últimas */
+@media (max-height: 800px) { .bottom > .log .log__list li:nth-child(n + 3) { display: none; } }
+
+/* =====================================================================
+   MANIPULAÇÃO DE ITENS (v2): item na mão, pegada de encaixe, troca.
+   ===================================================================== */
+.shelf { position: relative; touch-action: none; }
+.shelf-item { cursor: grab; transition: transform 120ms ease-out, box-shadow 120ms ease-out, opacity 120ms; }
+.shelf-item:hover:not(.shelf-item--lifted) { transform: translateY(-2px); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35); z-index: 2; }
+.shelf--holding .shelf-item { cursor: grabbing; }
+.shelf--holding .shelf-item:hover:not(.shelf-item--lifted) { transform: none; box-shadow: none; }
+/* o item que está na mão deixa só uma sombra no lugar */
+.shelf-item--lifted { opacity: 0.18; filter: grayscale(1); }
+.shelf__origin { position: absolute; box-sizing: border-box; border: 2px dashed rgba(240, 220, 170, 0.75); background: rgba(0, 0, 0, 0.18); pointer-events: none; }
+/* pegada de encaixe com prévia do item dentro */
+.shelf__ghost { position: absolute; box-sizing: border-box; display: grid; place-items: center; pointer-events: none; z-index: 3; border: 3px solid; transition: left 70ms steps(2), top 70ms steps(2); }
+.shelf__ghost > img, .shelf__ghost > .placeholder { width: 100%; height: 100%; object-fit: contain; opacity: 0.45; }
+.shelf__ghost--ok { background: rgba(91, 189, 123, 0.32); border-color: #7fe0a0; }
+.shelf__ghost--swap { background: rgba(240, 184, 64, 0.32); border-color: #f0b840; }
+.shelf__ghost--bad { background: rgba(214, 90, 60, 0.32); border-color: #ff9a80; }
+.shelf__ghost--swapto { z-index: 2; background: rgba(240, 184, 64, 0.18); border: 2px dashed #f0b840; }
+.shelf-item--swapping { opacity: 0.7; outline: 2px dashed #f0b840; outline-offset: -4px; }
+/* o item na mão: flutua acima de tudo, inclinado, com sombra dura */
+.shelf-float {
+  position: fixed; z-index: 90; box-sizing: border-box; pointer-events: none;
+  display: grid; place-items: center; padding: 3px;
+  background: var(--well-tile); border: 2px solid #f1e3b0;
+  transform-origin: var(--gx) var(--gy);
+  transform: scale(1.08) rotate(-3deg);
+  box-shadow: 6px 10px 0 rgba(0, 0, 0, 0.35);
+  animation: float-lift 140ms cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.shelf-float > img, .shelf-float > .placeholder { width: 100%; height: 100%; object-fit: contain; }
+.shelf-float--bad { border-color: #ff9a80; }
+.shelf-float--swap { border-color: #f0b840; }
+@keyframes float-lift { from { transform: scale(1) rotate(0); box-shadow: 0 0 0 rgba(0, 0, 0, 0); } }
+/* encaixe: voa até a casa e assenta com um quique */
+.shelf-item--land { z-index: 4; animation: item-land 260ms cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+@keyframes item-land { from { transform: translate(var(--fx), var(--fy)) scale(1.08) rotate(-3deg); } 70% { transform: translate(0, 0) scale(0.97); } to { transform: none; } }
+/* não coube: volta para casa e treme */
+.shelf-item--bounce { z-index: 4; animation: item-back 380ms cubic-bezier(0.3, 1.2, 0.4, 1) both; }
+@keyframes item-back { 0% { transform: translate(var(--fx), var(--fy)) scale(1.08); } 55% { transform: none; } 70% { transform: translateX(-4px); } 85% { transform: translateX(4px); } 100% { transform: none; } }
+/* dica enquanto segura */
+.shelf-hint { position: fixed; left: 50%; bottom: 18px; z-index: 91; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 6px 8px 6px 16px; font-size: 15px; color: #f1ead4; background: #26231d; border: 2px solid #f1e3b0; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4); }
+.shelf-hint span:first-child { font-weight: bold; color: #f0b840; }
+.shelf-hint__rotate { min-height: 36px; min-width: 86px; }
+html[data-quality='low'] .shelf-float, html[data-quality='low'] .shelf-item--land { animation: none; }
+html[data-quality='low'] .shelf-item--bounce { animation: none; }
+
+/* acabamento: sem faixa de vitrine solta (as visitas ficam na aba Pessoas) e sem "pop" que reinicia nos itens */
+.game > .shopwin { display: none !important; }
+.game { grid-template-rows: auto 0 minmax(0, 1fr) auto !important; }
+.shelf-item { animation: none; }
+
+/* palco escalado: a UI é desenhada numa base e ampliada para telas grandes */
+.viewport { position: fixed; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
+.game { height: 100% !important; }
+.viewport > .title, .viewport > .intro, .viewport > .ending { position: absolute; inset: 0; }
+/* a área da prateleira mede o espaço disponível, nunca o próprio conteúdo (senão cresce e corta) */
+.shelf-body { flex: 1 1 0 !important; min-height: 0; }
+.shelf-scroll { flex: 1 1 0 !important; min-width: 0 !important; min-height: 0; position: relative; }
+.shelf-scroll > .shelf { position: absolute; left: 0; top: 0; }
+/* a moldura de raridade não pode tirar o posicionamento absoluto dos itens da prateleira */
+.shelf-item.rframe { position: absolute; display: flex; }
+
+/* prateleira em cima, ficha do item embaixo em faixa horizontal: a grade usa a largura toda */
+.shelf-body { flex-direction: column !important; gap: 8px; }
+.shelf-body > .shelf-detail { flex: none; width: 100% !important; max-width: none !important; min-width: 0; }
+.shelf-detail > .card { width: 100% !important; max-width: none !important; display: grid; grid-template-columns: auto 1fr auto; column-gap: 12px; row-gap: 2px; align-items: center; justify-items: start; text-align: left; padding: 8px 10px; }
+.shelf-detail > .card > .rframe { grid-column: 1; grid-row: 1 / span 5; width: 72px !important; height: 72px !important; }
+.shelf-detail > .card > :not(.rframe):not(.card__actions) { grid-column: 2; margin: 0; }
+.shelf-detail > .card > .card__actions { grid-column: 3; grid-row: 1 / span 5; display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.shelf-detail > .card .badges { justify-content: flex-start; }
+.shelf-detail > .card .card__name { text-align: left; }
+.shelf-hint, .shelf-hint * { white-space: nowrap; }
+@media (max-width: 1180px) { .shelf-hint { gap: 10px !important; padding-inline: 10px !important; } .shelf-hint__keys { display: none !important; } }

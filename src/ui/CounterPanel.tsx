@@ -7,7 +7,7 @@ import { useGameStore } from '../store/gameStore'
 import { SELLER_LABEL } from '../store/texts'
 import { CATEGORY_LABEL, assetUrl, dealOf, formatMoney } from './format'
 import { DealTicket } from './DealTicket'
-import { ItemArt, ItemMeta, RarityTag } from './ItemArt'
+import { ItemArt, RarityTag } from './ItemArt'
 import { Picture } from './Picture'
 import { PriceDial } from './PriceDial'
 
@@ -60,7 +60,7 @@ function Haggle({ seller, negotiation }: { readonly seller: SellerOffer; readonl
         minLabel={`${formatMoney(floor)} (mínimo)`}
         maxLabel={`${formatMoney(negotiation.ask)} (pedido dele)`}
       />
-      <DealTicket mode="buy" cost={price} worth={seller.def.basePrice} gets={seller.def.basePrice} />
+      <DealTicket compact mode="buy" cost={price} worth={seller.def.basePrice} gets={seller.def.basePrice} />
       <button type="button" className="btn btn--primary haggle__go" onClick={() => counter(price)}>
         Fazer oferta · {formatMoney(price)}
       </button>
@@ -94,34 +94,27 @@ export function CounterPanel() {
           <div className="counter__item">
             <ItemArt className="sprite--medium" def={seller.def} />
             <div className="counter__info">
-              <p className={`counter__seller seller--${seller.seller}`}>{SELLER_LABEL[seller.seller]}</p>
-              <p className="counter__name">{seller.def.name}</p>
-              <p className="chips">
-                <span className="chip">{CATEGORY_LABEL[seller.def.category]}</span>
+              <p className="counter__name" title={`${seller.def.name} · ${CATEGORY_LABEL[seller.def.category]}`}>{seller.def.name}</p>
+              <p className="counter__tags">
                 <RarityTag rarity={seller.def.rarity} />
+                <span className={`counter__seller seller--${seller.seller}`}>{SELLER_LABEL[seller.seller]}</span>
               </p>
-              <ItemMeta def={seller.def} />
             </div>
           </div>
-          {seller.clue && <p className="clue">Você nota: {seller.clue}</p>}
           <p className="counter__price">
-            Pede {formatMoney(negotiation.ask)}{' '}
-            <span className={`deal tone-bg--${dealOf(negotiation.ask, seller.def.basePrice).tone}`}>
-              {dealOf(negotiation.ask, seller.def.basePrice).text}
+            Pede <b>{formatMoney(negotiation.ask)}</b>
+            <span className={`deal tone-bg--${dealOf(negotiation.ask, seller.def.basePrice).tone}`}>{dealOf(negotiation.ask, seller.def.basePrice).text}</span>
+            <span className="counter__table">tabela {formatMoney(seller.def.basePrice)}</span>
+            <span className="counter__patience" title="Quantas ofertas ele ainda aguenta antes de ir embora">
+              {'●'.repeat(Math.max(0, maxRoundsFor(useGameStore.getState().game, MAX_ROUNDS) - 1 - negotiation.round))}
+              {'○'.repeat(Math.min(maxRoundsFor(useGameStore.getState().game, MAX_ROUNDS) - 1, negotiation.round))}
             </span>
           </p>
-          <p className="small">
-            Tabela {formatMoney(seller.def.basePrice)} ·{' '}
-            <span className={seller.def.basePrice - negotiation.ask > 0 ? 'tone--good' : 'tone--danger'}>
-              margem {seller.def.basePrice - negotiation.ask >= 0 ? '+' : '−'}
-              {formatMoney(Math.abs(seller.def.basePrice - negotiation.ask))}
-            </span>{' '}
-            · <span title="Quantas ofertas ele ainda aguenta antes de ir embora">paciência {'●'.repeat(Math.max(0, maxRoundsFor(useGameStore.getState().game, MAX_ROUNDS) - 1 - negotiation.round))}{'○'.repeat(Math.min(maxRoundsFor(useGameStore.getState().game, MAX_ROUNDS) - 1, negotiation.round))}</span>
-          </p>
+          {seller.clue && <p className="clue">Você nota: {seller.clue}</p>}
           <Haggle key={`${seller.def.id}-${negotiation.ask}-${negotiation.round}`} seller={seller} negotiation={negotiation} />
-          <div className="button-row">
+          <div className="button-row counter__close">
             <button type="button" className="btn btn--good" onClick={accept}>
-              Fechar no preço dele · {formatMoney(negotiation.ask)}
+              Aceitar {formatMoney(negotiation.ask)}
             </button>
             <button type="button" className="btn" onClick={decline}>
               Recusar

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { buyItem } from './actions'
 import { generateBuyers } from './buyers'
-import { autoArrange, fits, footprintOf, moveItem, normalizeShelf, shelfSize, spotFor } from './shelf'
+import { autoArrange, dropItem, fits, footprintOf, moveItem, normalizeShelf, planDrop, shelfSize, spotFor } from './shelf'
 import { createInitialState } from './state'
 import { bonusFor, comboBonus, findCombos, shelfScore } from './synergy'
 import type { GameState, ItemDef } from './types'
@@ -147,5 +147,43 @@ describe('combos and window', () => {
       else if (uid) backPicks++
     }
     expect(frontPicks).toBeGreaterThan(backPicks * 1.4)
+  })
+})
+
+describe('drop: move or swap', () => {
+  function place(state: GameState, uid: string, x: number, y: number, w: number, h: number): GameState {
+    return { ...state, stock: state.stock.map((s) => (s.uid === uid ? { ...s, slot: { x, y, w, h } } : s)) }
+  }
+  function two(): { s: GameState; a: string; b: string } {
+    let s = createInitialState(7)
+    s = buy(buy(s, game), game)
+    const [a, b] = s.stock.map((u) => u.uid) as [string, string]
+    s = place(place(s, a, 0, 0, 1, 1), b, 2, 0, 1, 1)
+    return { s, a, b }
+  }
+
+  it('moves to a free spot', () => {
+    const { s, a } = two()
+    expect(planDrop(s, a, { x: 1, y: 0, w: 1, h: 1 }).kind).toBe('move')
+    const r = dropItem(s, a, 1, 0, false)
+    expect(r.ok && r.state.stock.find((u) => u.uid === a)?.slot).toEqual({ x: 1, y: 0, w: 1, h: 1 })
+  })
+
+  it('swaps two units when dropped on one that fits back', () => {
+    const { s, a, b } = two()
+    const plan = planDrop(s, a, { x: 2, y: 0, w: 1, h: 1 })
+    expect(plan.kind).toBe('swap')
+    const r = dropItem(s, a, 2, 0, false)
+    if (!r.ok) throw new Error('expected ok')
+    expect(r.state.stock.find((u) => u.uid === a)?.slot).toEqual({ x: 2, y: 0, w: 1, h: 1 })
+    expect(r.state.stock.find((u) => u.uid === b)?.slot).toEqual({ x: 0, y: 0, w: 1, h: 1 })
+  })
+
+  it('is blocked outside the shelf or over two units', () => {
+    const { s, a } = two()
+    expect(planDrop(s, a, { x: -1, y: 0, w: 1, h: 1 }).kind).toBe('blocked')
+    const size = shelfSize(s.capacity)
+    expect(planDrop(s, a, { x: size.cols, y: 0, w: 1, h: 1 }).kind).toBe('blocked')
+    expect(dropItem(s, a, 0.5, 0, false).ok).toBe(false)
   })
 })

@@ -26,6 +26,7 @@ import { NovelDialog } from './NovelDialog'
 import { OptionsModal } from './OptionsModal'
 import { EndingScreen, TitleScreen } from './Screens'
 import { Tutorial } from './Tutorial'
+import { useUiScale } from './uiScale'
 import './game.css'
 
 function LogPanel() {
@@ -34,7 +35,7 @@ function LogPanel() {
     <section className="window log" aria-label="Mensagens" aria-live="polite">
       <div className="titlebar">Mensagens</div>
       <ul className="log__list">
-        {log.slice(0, 5).map((entry) => (
+        {log.slice(0, 3).map((entry) => (
           <li key={entry.id}>{entry.text}</li>
         ))}
       </ul>
@@ -78,7 +79,7 @@ function Playing() {
             Loja
           </button>
           <button type="button" className="btn" onClick={() => setModal('night')} disabled={nightDone}>
-            {nightDone ? 'Garimpo feito' : 'Garimpar à noite'}
+            {nightDone ? 'Garimpo feito' : 'Garimpar'}
           </button>
           <button type="button" className="btn btn--primary btn--big" onClick={nextDay}>
             Próximo dia
@@ -108,17 +109,20 @@ export function GameScreen() {
   const screen = useGameStore((s) => s.screen)
   const downgrade = useSettings((s) => s.downgrade)
   useEffect(() => watchFps(downgrade), [downgrade])
+  const view = useUiScale()
   return (
     <>
+      <div className="viewport" style={{ width: view.w, height: view.h, transform: view.z === 1 ? undefined : `scale(${view.z})` }}>
       {screen === 'title' ? <TitleScreen /> : screen === 'intro' ? <Intro /> : screen === 'ended' ? <EndingScreen /> : <Playing />}
-      <BuildStamp />
+      {screen === 'title' && <BuildStamp />}
       <OptionsModal />
-      <FxLayer />
       <SaveIndicator />
       <DayBanner />
       <NovelDialog />
       <RankToast />
       <SkillToast />
+      </div>
+      <FxLayer />
     </>
   )
 }

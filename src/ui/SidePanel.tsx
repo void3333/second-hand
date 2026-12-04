@@ -8,6 +8,8 @@ import { assetUrl, formatMoney } from './format'
 import { DealTicket } from './DealTicket'
 import { ItemArt } from './ItemArt'
 import { Picture } from './Picture'
+import { PagerBar } from './Pager'
+import { usePage } from './usePage'
 import { PeoplePanel } from './PeoplePanel'
 import { PriceDial } from './PriceDial'
 import { SkillsPanel } from './SkillsPanel'
@@ -44,13 +46,17 @@ function BuyerRow({ buyer }: { readonly buyer: Buyer }) {
         askBuyer(buyer.id, price)
       }}
     >
-      <Picture className="portrait portrait--small" src={assetUrl('characters', `${buyer.type}-a-${face}`)} alt={buyer.type} category="cliente" />
-      <div className="buyer__main">
-        <p className="buyer__text">{BUYER_LABEL[buyer.type]}</p>
-        <p className="buyer__want">
-          Quer: <b>{def.name}</b> <span className="small">(pago {unit.paid === 0 ? 'achado' : formatMoney(unit.paid)})</span>
-        </p>
+      <div className="buyer__head">
+        <Picture className="portrait portrait--small" src={assetUrl('characters', `${buyer.type}-a-${face}`)} alt={buyer.type} category="cliente" />
+        <div className="buyer__who">
+          <p className="buyer__text">{BUYER_LABEL[buyer.type]}</p>
+          <p className="buyer__want">
+            Quer <b>{def.name}</b>
+          </p>
+        </div>
         <ItemArt className="sprite--tiny" def={def} />
+      </div>
+      <div className="buyer__main">
         {bid !== undefined && (
           <p className="buyer__bid">
             Ele oferece <b>{formatMoney(bid)}</b>{' '}
@@ -89,7 +95,7 @@ function BuyerRow({ buyer }: { readonly buyer: Buyer }) {
             {bid !== undefined ? 'Pedir mais' : `Vender por ${formatMoney(price)}`}
           </button>
         </div>
-        <DealTicket mode="sell" cost={unit.paid} worth={def.basePrice} gets={price} />
+        <DealTicket compact mode="sell" cost={unit.paid} worth={def.basePrice} gets={price} />
       </div>
     </form>
   )
@@ -100,9 +106,15 @@ function Customers() {
   if (buyers.length === 0) {
     return <p className="empty-note">Nenhum cliente agora. Eles chegam de manhã, se houver estoque.</p>
   }
+  return <CustomersPaged buyers={buyers} />
+}
+
+function CustomersPaged({ buyers }: { readonly buyers: readonly Buyer[] }) {
+  const { page, pages, setPage, slice } = usePage(buyers.length, 1)
   return (
     <>
-      {buyers.map((b) => (
+      <PagerBar page={page} pages={pages} onPage={setPage} label="Cliente" />
+      {slice(buyers).map((b) => (
         <BuyerRow key={b.id} buyer={b} />
       ))}
     </>
@@ -144,21 +156,30 @@ function OrderRow({ order }: { readonly order: Order }) {
 function Orders() {
   const orders = useGameStore((s) => s.game.orders)
   if (orders.length === 0) return <p className="empty-note">Sem encomendas. Clientes deixam pedidos de vez em quando.</p>
+  return <OrdersPaged orders={orders} />
+}
+
+function OrdersPaged({ orders }: { readonly orders: readonly Order[] }) {
+  const { page, pages, setPage, slice } = usePage(orders.length, 3)
   return (
     <>
       <p className="small">Entregue o modelo certo, em bom estado, antes do prazo. Falso ou com defeito: o cliente recusa e a reputação cai.</p>
-      {orders.map((o) => (
+      {slice(orders).map((o) => (
         <OrderRow key={o.id} order={o} />
       ))}
+      <PagerBar page={page} pages={pages} onPage={setPage} label="Página" />
     </>
   )
 }
 
 function Goals() {
   const done = useGameStore((s) => s.game.goalsDone)
+  const { page, pages, setPage, slice } = usePage(GOALS.length, 5)
   return (
+    <>
+    <p className="small">Metas cumpridas: {done.length} de {GOALS.length}</p>
     <ul className="goals">
-      {GOALS.map((g) => {
+      {slice(GOALS).map((g) => {
         const ok = done.includes(g.id)
         return (
           <li key={g.id} className={ok ? 'goal goal--done' : 'goal'}>
@@ -172,6 +193,8 @@ function Goals() {
         )
       })}
     </ul>
+    <PagerBar page={page} pages={pages} onPage={setPage} label="Página" />
+    </>
   )
 }
 

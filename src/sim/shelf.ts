@@ -178,3 +178,50 @@ export function autoArrange(state: GameState, defById: (id: string) => ItemDef |
   }
   return { ...state, stock: state.stock.map((s) => ({ ...s, slot: slots.get(s.uid) })) }
 }
+
+/** What dropping `uid` at `slot` would do: move, swap with one other unit, or nothing (blocked). */
+export type DropPlan =
+  | { readonly kind: 'move'; readonly slot: Slot }
+  | { readonly kind: 'swap'; readonly slot: Slot; readonly otherUid: string; readonly otherSlot: Slot }
+  | { readonly kind: 'blocked' }
+
+/**
+ * Plans a drop. When the target covers exactly one other unit, that unit goes to where the dragged
+ * one was (anchored at its old top-left, as is or rotated), if everything still fits.
+ */
+export function planDrop(state: GameState, uid: string, slot: Slot): DropPlan {
+  const item = state.stock.find((s) => s.uid === uid)
+  if (!item?.slot) return { kind: 'blocked' }
+  const size = shelfSize(state.capacity)
+  const others = state.stock.filter((s) => s.uid !== uid && s.slot)
+  if (fits(size, placedSlots(others), slot)) return { kind: 'move', slot }
+  if (slot.x < 0 || slot.y < 0 || slot.x + slot.w > size.cols || slot.y + slot.h > size.rows) return { kind: 'blocked' }
+  const hit = others.filter((s) => s.slot && overlaps(s.slot, slot))
+  if (hit.length !== 1) return { kind: 'blocked' }
+  const other = hit[0] as StockItem & { slot: Slot }
+  const rest = placedSlots(others, other.uid)
+  const old = item.slot
+  const shapes = other.slot.w === other.slot.h ? [{ w: other.slot.w, h: other.slot.h }] : [{ w: other.slot.w, h: other.slot.h }, { w: other.slot.h, h: other.slot.w }]
+  for (const shape of shapes) {
+    const otherSlot = { x: old.x, y: old.y, ...shape }
+    if (fits(size, [...rest, slot], otherSlot)) return { kind: 'swap', slot, otherUid: other.uid, otherSlot }
+  }
+  return { kind: 'blocked' }
+}
+
+/** Applies a drop plan (move or swap). */
+export function dropItem(state: GameState, uid: string, x: number, y: number, rotate: boolean): Result {
+  const item = state.stock.find((s) => s.uid === uid)
+  if (!item?.slot) return { ok: false, error: 'ITEM_NOT_FOUND' }
+  if (!Number.isInteger(x) || !Number.isInteger(y)) return { ok: false, error: 'NO_SPACE' }
+  const slot: Slot = rotate ? { x, y, w: item.slot.h, h: item.slot.w } : { x, y, w: item.slot.w, h: item.slot.h }
+  const plan = planDrop(state, uid, slot)
+  if (plan.kind === 'blocked') return { ok: false, error: 'NO_SPACE' }
+  return {
+    ok: true,
+    state: {
+      ...state,
+      stock: state.stock.map((s) => (s.uid === uid ? { ...s, slot: plan.slot } : plan.kind === 'swap' && s.uid === plan.otherUid ? { ...s, slot: plan.otherSlot } : s)),
+    },
+  }
+}

@@ -62,16 +62,17 @@ export function Hud() {
   const goal = Math.round((worth / PROSPER_NET_WORTH) * 100)
   const nextPlace = game.premises === 'garage' ? PREMISES.shop : game.premises === 'shop' ? PREMISES.gallery : null
 
+  const rank = rankProgress(game)
+  const nextText = nextPlace ? `${nextPlace.name.split(' ')[0]} pede ${nextPlace.minReputation} de reputação e ${formatMoney(nextPlace.cost)}` : undefined
+
+  // Three lines per block at most (label, value, one detail): the HUD must stay short so every panel fits.
   return (
     <header className="hud window">
-      <div className="hud__block">
+      <div className="hud__block" title={`Dia ${game.day} de ${LAST_DAY}`}>
         <span className="hud__label"><Icon name="icon-calendar" />{PREMISES[game.premises].name}</span>
         <span className="hud__value">{dateOf(game.day)}</span>
-        <span className="hud__sub">
-          Dia {game.day} de {LAST_DAY}
-        </span>
         <span className={`hud__sub hud__clock wx--${weather}`} title="Hora e tempo (só ambiente)">
-          <b>{clock}</b> · {WEATHER_LABEL[weather]}
+          <b>{clock}</b> · {WEATHER_LABEL[weather]} · dia {game.day}
         </span>
       </div>
       <div className="hud__block">
@@ -82,49 +83,32 @@ export function Hud() {
         </span>
       </div>
       <div className={`hud__block hud__block--rent tone-frame--${rentTone}`}>
-        <span className="hud__label"><Icon name="icon-rent" />Aluguel · {until === 0 ? 'vence hoje à noite' : `em ${until} dia(s)`}</span>
+        <span className="hud__label"><Icon name="icon-rent" />Aluguel · {until === 0 ? 'hoje à noite' : `em ${until}d`}</span>
         <span className="hud__value">{formatMoney(rent)}</span>
         <span className={`hud__sub tone--${rentTone}`}>
           {covered ? (rentTone === 'good' ? 'garantido ✓' : 'cobre, mas apertado') : `faltam ${formatMoney(rent - game.money)}`}
         </span>
       </div>
-      <div className="hud__block">
-        <span className="hud__label"><Icon name="icon-reputation" />Reputação</span>
-        <span className="hud__value">{game.reputation}/100</span>
+      <div className="hud__block" title={nextText}>
+        <span className="hud__label"><Icon name="icon-reputation" />Reputação · {game.reputation}/100</span>
         <Meter value={game.reputation} tone={repTone} label="Reputação" />
         <span className="hud__sub" title="Posto na carreira: vendas, lucro, metas e reputação">
-          {rankProgress(game).rank.name} {Math.round(rankProgress(game).progress * 100)}%
+          {rank.rank.name} {Math.round(rank.progress * 100)}%
         </span>
-        {nextPlace && (
-          <span className="hud__sub">
-            {nextPlace.name.split(' ')[0]} pede {nextPlace.minReputation} e {formatMoney(nextPlace.cost)}
-          </span>
-        )}
       </div>
       <div className="hud__block">
-        <span className="hud__label"><Icon name="icon-heat" />Atenção da polícia</span>
-        <span className="hud__value">{game.heat}/100</span>
+        <span className="hud__label"><Icon name="icon-heat" />Polícia · {game.heat}/100</span>
         <Meter value={game.heat} tone={heatTone} label="Atenção da polícia" />
         <span className={`hud__sub tone--${heatTone}`}>{heatText}</span>
       </div>
-      <div className="hud__block">
-        <span className="hud__label"><Icon name="icon-goals" />Meta do ano · patrimônio</span>
-        <span className="hud__value hud__value--small">
-          {formatMoney(worth)} <span className="small">/ {formatMoney(PROSPER_NET_WORTH)}</span>
-        </span>
+      <div className="hud__block" title="Patrimônio = caixa + estoque, em 31/12">
+        <span className="hud__label"><Icon name="icon-goals" />Meta · {formatMoney(PROSPER_NET_WORTH)}</span>
         <Meter value={goal} tone={goal >= 100 ? 'good' : 'brand'} label="Meta de patrimônio" />
-        <span className="hud__sub">caixa + estoque, em 31/12</span>
+        <span className="hud__sub">patrimônio {formatMoney(worth)}</span>
       </div>
-      <div className="hud__block hud__block--wide">
-        <span className="hud__label"><Icon name="icon-news" />Notícia do dia</span>
-        {event ? (
-          <>
-            <span className="hud__value hud__value--small">{event.name}</span>
-            <span className="hud__sub">{event.text}</span>
-          </>
-        ) : (
-          <span className="hud__sub">Nada de especial no bairro.</span>
-        )}
+      <div className="hud__block hud__block--wide" title={event ? `${event.name}: ${event.text}` : undefined}>
+        <span className="hud__label"><Icon name="icon-news" />Notícia · <b>{event ? event.name : 'bairro tranquilo'}</b></span>
+        <span className="hud__sub hud__news">{event ? event.text : 'Nada de especial hoje.'}</span>
       </div>
     </header>
   )

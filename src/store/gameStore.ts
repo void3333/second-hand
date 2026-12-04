@@ -18,7 +18,7 @@ import {
   generateBuyers,
   inspectItem,
   makeSellerQueue,
-  moveItem,
+  dropItem,
   moveTo,
   normalizeShelf,
   openNegotiation,
@@ -559,11 +559,9 @@ export const useGameStore = create<GameStore>()((set, get) => {
     },
 
     moveStock: (uid, x, y, rotate) => {
-      const result = moveItem(get().game, uid, x, y, rotate)
-      if (!result.ok) {
-        set({ log: addLog(get().log, ERROR_TEXT[result.error]) })
-        return false
-      }
+      // Move or swap (dropping on one unit trades places). A blocked drop is shown on the shelf, not logged.
+      const result = dropItem(get().game, uid, x, y, rotate)
+      if (!result.ok) return false
       const before = Math.max(0, ...findCombos(get().game.stock, (id) => itemById(id)).map((c) => c.uids.length))
       const after = Math.max(0, ...findCombos(result.state.stock, (id) => itemById(id)).map((c) => c.uids.length))
       emit({ type: 'shelfMove' })

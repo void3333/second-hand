@@ -59,7 +59,12 @@ export function PriceDial({ value, min, max, onChange, presets, mood, lines, rev
     <div className="dial">
       <div className="dial__top">
         {lead}
-        <p className={`dial__bubble dial__bubble--${shown ?? 'idle'}`} role="status" aria-live="polite">
+        <p
+          className={`dial__bubble dial__bubble--${shown ?? 'idle'}`}
+          role="status"
+          aria-live="polite"
+          title={reveal ? undefined : 'Humor escondido: faça uma oferta para ver a reação (a perícia Pechincha nível 2 mostra ao vivo).'}
+        >
           {text}
         </p>
       </div>
@@ -119,11 +124,7 @@ export function PriceDial({ value, min, max, onChange, presets, mood, lines, rev
           </span>
           <span className="small">leitura de humor (pode errar)</span>
         </div>
-      ) : (
-        <p className="dial__locked small" title="Suba a perícia Pechincha para ler o humor enquanto arrasta">
-          Humor escondido: faça uma oferta para ver a reação.
-        </p>
-      )}
+      ) : null}
     </div>
   )
 }

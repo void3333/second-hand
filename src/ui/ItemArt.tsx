@@ -48,13 +48,13 @@ export function RarityTag({ rarity }: { readonly rarity: Rarity }) {
 }
 
 /** Year, origin and tags (collector's card). */
-export function ItemMeta({ def }: { readonly def: ItemDef }) {
+export function ItemMeta({ def, short = false }: { readonly def: ItemDef; readonly short?: boolean }) {
   const meta = itemMeta(def)
   return (
-    <p className="imeta" title={meta.derived ? 'Metadados provisórios (derivados do item)' : undefined}>
+    <p className="imeta" title={meta.tags.map((t) => `#${t}`).join(' ') || undefined}>
       <span>{meta.year}</span>
       <span>{meta.origin}</span>
-      {meta.tags.map((t) => (
+      {!short && meta.tags.map((t) => (
         <span key={t} className="imeta__tag">
           #{t}
         </span>

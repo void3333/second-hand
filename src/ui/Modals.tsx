@@ -9,10 +9,10 @@ import {
 import { useGameStore } from '../store/gameStore'
 import { formatMoney } from './format'
 
-export function Modal({ title, onClose, children }: { title: string; onClose?: () => void; children: React.ReactNode }) {
+export function Modal({ title, onClose, children, wide = false }: { title: string; onClose?: () => void; children: React.ReactNode; wide?: boolean }) {
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-label={title}>
-      <div className="window modal">
+      <div className={wide ? "window modal modal--wide" : "window modal"}>
         <div className="titlebar">
           {title}
           {onClose && (
@@ -58,7 +58,7 @@ export function ShopModal() {
   const nextPlace = next ? PREMISES[next] : null
 
   return (
-    <Modal title="Loja: lugar e melhorias" onClose={() => setModal(null)}>
+    <Modal wide title="Loja: lugar e melhorias" onClose={() => setModal(null)}>
       <h3>Lugar</h3>
       <p>
         Agora: <b>{PREMISES[game.premises].name}</b> (estoque {PREMISES[game.premises].capacity}, aluguel base {formatMoney(PREMISES[game.premises].rent)}/semana)
