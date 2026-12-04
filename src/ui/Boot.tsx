@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { play, setBooting } from '../audio'
+import { useSettings } from '../store/settings'
 
 /**
  * Console-style boot, before the title: legal small print, the studio logo, the health warning
@@ -57,6 +58,7 @@ export function BootScreens({ onDone }: { readonly onDone: () => void }) {
   const [i, setI] = useState(0)
   const next = useCallback(() => setI((n) => n + 1), [])
   const step = STEPS[i]
+  const setBoot = useSettings((s) => s.setBoot)
 
   useEffect(() => {
     setBooting(true)
@@ -89,7 +91,20 @@ export function BootScreens({ onDone }: { readonly onDone: () => void }) {
       <div key={step} className={`boot__screen boot--${step}`}>
         <Card step={step} />
       </div>
-      <p className="boot__skip">toque para avançar · Esc pula tudo</p>
+      <p className="boot__skip">
+        toque para avançar · Esc pula tudo ·{' '}
+        <button
+          type="button"
+          className="boot__never"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={() => {
+            setBoot(false)
+            setI(STEPS.length)
+          }}
+        >
+          não mostrar mais
+        </button>
+      </p>
     </div>
   )
 }

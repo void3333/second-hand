@@ -2023,3 +2023,5 @@ html[data-crt='on'] .boot { animation: crt-on 520ms ease-out both; }
 @media (prefers-reduced-motion: reduce) {
   .boot, .boot__screen, .void__ring, .void__ring i, .void__name, .void__sub, .void__presents, .boot__card-icon { animation: none !important; }
 }
+.boot__never { font: inherit; color: #a9a28d; background: none; border: 0; border-bottom: 1px dashed #6c675a; padding: 0 2px; cursor: pointer; }
+.boot__never:hover, .boot__never:focus-visible { color: #e8c15a; border-color: #e8c15a; }

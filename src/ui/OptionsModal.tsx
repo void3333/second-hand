@@ -43,6 +43,8 @@ export function OptionsModal() {
   const setQuality = useSettings((s) => s.setQuality)
   const crt = useSettings((s) => s.crt)
   const setCrt = useSettings((s) => s.setCrt)
+  const boot = useSettings((s) => s.boot)
+  const setBoot = useSettings((s) => s.setBoot)
   if (!open) return null
 
   return (
@@ -79,6 +81,14 @@ export function OptionsModal() {
         ))}
       </div>
       <p className="small">Filtro CRT: linhas de varredura e cantos escuros de TV de tubo.</p>
+      <div className="opt__choices" role="radiogroup" aria-label="Abertura">
+        {([true, false] as const).map((on) => (
+          <button key={String(on)} type="button" role="radio" aria-checked={boot === on} className={`btn btn--small${boot === on ? ' btn--primary' : ''}`} onClick={() => setBoot(on)}>
+            {on ? 'Mostrar abertura' : 'Pular abertura'}
+          </button>
+        ))}
+      </div>
+      <p className="small">Abertura: marca registrada, VOID STUDIOS e avisos, a cada vez que o jogo carrega.</p>
       <div className="button-row">
         <button type="button" className="btn btn--primary" onClick={() => setOpen(false)}>
           Fechar
