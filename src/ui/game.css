@@ -752,7 +752,6 @@ body::after {
 .card { border-top-width: 4px; }
 .rarity-edge--common { border-top-color: var(--common); }
 .rarity-edge--uncommon { border-top-color: var(--uncommon); }
-.rarity-edge--rare { border-top-color: var(--rare); box-shadow: 0 0 0 1px #c9a22766 inset; }
 
 /* Achados da inspeção. */
 .badge--nothing { background: var(--good-light); border-color: var(--good); color: #24492f; }
@@ -1414,103 +1413,6 @@ html[data-quality='low'] .daybanner { background: rgba(20, 16, 24, 0.5); }
 .shopwin__visitors { position: absolute; right: 2vw; bottom: 16px; top: 18px; display: flex; align-items: flex-end; gap: 14px; }
 .shopwin__visitor { position: relative; background: none; border: 0; padding: 0; height: 100%; }
 
-/* ---- raridade (5 níveis: comum, incomum, raro, épico, lendário) ---- */
-.rar--common { --rar: #a8a99a; --rar-soft: rgba(168, 169, 154, 0); }
-.rar--uncommon { --rar: #4fae6e; --rar-soft: rgba(79, 174, 110, 0.38); }
-.rar--rare { --rar: #4a90d9; --rar-soft: rgba(74, 144, 217, 0.5); }
-.rar--epic { --rar: #a65be0; --rar-soft: rgba(166, 91, 224, 0.58); }
-.rar--legendary { --rar: #f0a52a; --rar-soft: rgba(240, 165, 42, 0.7); }
-
-.itemart { position: relative; display: inline-grid; place-items: center; isolation: isolate; }
-.itemart > img, .itemart > .placeholder { position: relative; z-index: 1; }
-.itemart__aura { position: absolute; inset: -14%; z-index: 0; border-radius: 50%; background: radial-gradient(circle, var(--rar-soft) 0%, transparent 68%); pointer-events: none; }
-.rar--common > .itemart__aura { display: none; }
-.rar--epic > .itemart__aura { animation: aura-pulse 2.6s ease-in-out infinite; }
-.rar--legendary > .itemart__aura { inset: -22%; border-radius: 0; background: conic-gradient(from 0deg, transparent 0 8%, rgba(255, 214, 120, 0.55) 10%, transparent 14% 33%, rgba(255, 214, 120, 0.5) 36%, transparent 40% 58%, rgba(255, 214, 120, 0.55) 61%, transparent 65% 83%, rgba(255, 214, 120, 0.5) 86%, transparent 90%), radial-gradient(circle, var(--rar-soft) 0%, transparent 66%); -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 70%); mask-image: radial-gradient(circle, #000 25%, transparent 70%); animation: aura-spin 9s linear infinite; }
-@keyframes aura-pulse { 0%, 100% { transform: scale(0.92); opacity: 0.75; } 50% { transform: scale(1.08); opacity: 1; } }
-@keyframes aura-spin { to { transform: rotate(360deg); } }
-
-.rtag { display: inline-flex; align-items: center; gap: 6px; padding: 1px 8px 1px 6px; font-size: 13px; font-weight: bold; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; background: var(--rar); border: 2px solid rgba(16, 20, 20, 0.85); text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.55); }
-.rar--common.rtag { color: #26231d; text-shadow: none; }
-.rtag__pips { display: inline-flex; gap: 2px; }
-.rtag__pips i { width: 6px; height: 9px; background: rgba(0, 0, 0, 0.3); transform: skewX(-12deg); }
-.rtag__pips i.on { background: #fff; }
-.rar--common.rtag .rtag__pips i.on { background: #26231d; }
-
-.imeta { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 2px 0; font: 14px var(--font-mono); color: #5b5850; }
-.imeta span:first-child { color: #26231d; }
-.imeta__tag { color: #4a6a8a; }
-
-/* moldura da prateleira e do cartão com a cor da raridade */
-.shelf-item.rar--uncommon, .shelf-item.rar--rare, .shelf-item.rar--epic, .shelf-item.rar--legendary { box-shadow: inset 0 -5px 0 var(--rar); }
-.shelf-item.rar--epic, .shelf-item.rar--legendary { background-image: radial-gradient(circle at 50% 60%, var(--rar-soft), transparent 70%); }
-.card.rar--uncommon, .card.rar--rare, .card.rar--epic, .card.rar--legendary { border-top: 4px solid var(--rar); }
-.rarity--epic { border-color: #a65be0; color: #7b3fb0; font-weight: bold; }
-.rarity--legendary { border-color: #f0a52a; background: #fbe3a8; color: #8a5a10; font-weight: bold; }
-
-/* ---- tíquete do negócio (preço, lucro) ---- */
-.ticket { position: relative; display: grid; gap: 6px; margin: 6px 0; padding: 10px 14px 8px; background: #f6efd9 repeating-linear-gradient(0deg, transparent 0 21px, rgba(120, 100, 60, 0.07) 21px 22px); border: 2px solid #8a7a55; border-style: solid dashed solid dashed; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22); color: #3a3426; }
-.ticket::before, .ticket::after { content: ''; position: absolute; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--well, #2a2f2c); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5); }
-.ticket::before { left: -8px; }
-.ticket::after { right: -8px; }
-.ticket__cols { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 8px; text-align: center; }
-.ticket__cols span { display: grid; gap: 1px; }
-.ticket__cols small { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #7a6f55; }
-.ticket__cols b { font: 22px/1.1 var(--font-mono); }
-.ticket__profit b { font-size: 28px; }
-.ticket--good .ticket__profit b { color: #2f7a4d; text-shadow: 0 0 10px rgba(91, 189, 123, 0.5); }
-.ticket--caution .ticket__profit b { color: #9a6a12; }
-.ticket--danger .ticket__profit b { color: #a8432b; }
-.ticket__bar { display: flex; height: 12px; background: rgba(0, 0, 0, 0.12); border: 2px solid #5d5338; overflow: hidden; }
-.ticket__bar i { display: block; height: 100%; transition: width 420ms cubic-bezier(0.2, 1.2, 0.4, 1); }
-.ticket__cost { background: #8d8670; }
-.ticket__gain { background: linear-gradient(90deg, #5bbd7b, #9be0a8); animation: ticket-glow 2.4s ease-in-out infinite; }
-.ticket__loss { background: #d0613f; }
-@keyframes ticket-glow { 50% { filter: brightness(1.25); } }
-.ticket__verdict { margin: 0; text-align: center; font-style: italic; font-size: 15px; color: #6d6247; }
-html[data-quality='low'] .ticket__gain { animation: none; }
-
-/* ---- raridade estilo Balatro: cada nível tem outro "jeito" ---- */
-.itemart { perspective: 500px; }
-.itemart__card { position: relative; z-index: 1; display: inline-grid; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 160ms ease-out; transform-style: preserve-3d; }
-.itemart__card > img, .itemart__card > .placeholder { position: relative; }
-.itemart__shine { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 200ms; mix-blend-mode: color-dodge; -webkit-mask-image: linear-gradient(#000, #000); }
-.itemart > .itemart__aura { z-index: 0; }
-/* incomum: respira de leve */
-.rar--uncommon > .itemart__card { animation: card-breathe 4s ease-in-out infinite; }
-.rar--uncommon:hover > .itemart__card { filter: drop-shadow(0 0 6px var(--rar)); }
-/* raro: flutua e reflete um brilho que segue o ponteiro */
-.rar--rare > .itemart__card { animation: card-bob 3.4s ease-in-out infinite; filter: drop-shadow(0 0 5px var(--rar-soft)); }
-.rar--rare > .itemart__card .itemart__shine { opacity: 0.55; background: linear-gradient(105deg, transparent calc(var(--mx, 30%) - 18%), rgba(190, 225, 255, 0.75) var(--mx, 30%), transparent calc(var(--mx, 30%) + 18%)); }
-/* épico: holográfico, cores deslizando */
-.rar--epic > .itemart__card { animation: card-bob 3s ease-in-out infinite; filter: drop-shadow(0 0 9px var(--rar)); }
-.rar--epic > .itemart__card .itemart__shine { opacity: 0.6; background: linear-gradient(115deg, rgba(255, 90, 200, 0.55), rgba(90, 200, 255, 0.55), rgba(180, 255, 120, 0.5), rgba(255, 90, 200, 0.55)); background-size: 260% 100%; animation: holo 3.6s linear infinite; }
-/* lendário: policromático, balanço e faíscas */
-.rar--legendary > .itemart__card { animation: card-sway 2.8s ease-in-out infinite; filter: drop-shadow(0 0 12px var(--rar)); }
-.rar--legendary > .itemart__card .itemart__shine { opacity: 0.75; background: linear-gradient(120deg, #ff5a5a, #ffd95a, #6aff8a, #5ad6ff, #b06aff, #ff5a5a); background-size: 300% 100%; animation: holo 2.4s linear infinite; }
-.itemart__sparks i { position: absolute; z-index: 2; width: 8px; height: 8px; background: #fff7c8; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: spark 2.2s ease-in-out infinite; opacity: 0; }
-.itemart__sparks i:nth-child(1) { left: 8%; top: 14%; }
-.itemart__sparks i:nth-child(2) { right: 6%; top: 40%; animation-delay: 0.7s; }
-.itemart__sparks i:nth-child(3) { left: 30%; bottom: 8%; animation-delay: 1.4s; }
-@keyframes card-breathe { 50% { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.025); } }
-@keyframes card-bob { 50% { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); } }
-@keyframes card-sway { 25% { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px) rotate(-1.5deg); } 75% { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px) rotate(1.5deg); } }
-@keyframes holo { to { background-position: 260% 0; } }
-@keyframes spark { 0%, 100% { opacity: 0; transform: scale(0.3) rotate(0); } 40% { opacity: 1; transform: scale(1.2) rotate(40deg); } 70% { opacity: 0; } }
-/* os cartões da lista (estoque, prateleira) ficam parados: só o balcão e hover animam */
-.shelf-item .itemart__card, .card .itemart__card, .buyer .itemart__card, .order .itemart__card { animation: none; }
-.shelf-item:hover .itemart__card, .card:hover .itemart__card { animation: card-bob 2.4s ease-in-out infinite; }
-html[data-quality='low'] .itemart__card, html[data-quality='low'] .itemart__shine, html[data-quality='low'] .itemart__sparks i { animation: none !important; }
-html[data-quality='low'] .itemart__sparks { display: none; }
-/* "pop" ao aparecer no balcão, mais forte quanto mais raro */
-.counter__item .rar--rare, .counter__item .rar--epic, .counter__item .rar--legendary { animation: reveal-pop 520ms cubic-bezier(0.2, 1.7, 0.4, 1) both; }
-.counter__item .rar--legendary { animation-duration: 800ms; }
-@keyframes reveal-pop { 0% { transform: scale(0.4) rotate(-8deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
-.counter--epic, .counter--legendary { position: relative; }
-.counter--epic { box-shadow: 0 0 0 3px #101414, 0 0 22px rgba(166, 91, 224, 0.55); }
-.counter--legendary { box-shadow: 0 0 0 3px #101414, 0 0 30px rgba(240, 165, 42, 0.75); animation: legend-flash 1.4s ease-out 1; }
-@keyframes legend-flash { 0% { filter: brightness(1.8); } 100% { filter: none; } }
-
 /* ---- aviso de salvar/carregar ---- */
 .saveind { position: fixed; left: 16px; bottom: 14px; z-index: 70; display: flex; align-items: center; gap: 8px; padding: 6px 14px; font-size: 16px; color: #3a3426; background: var(--paper); border: 2px solid #8a7a55; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3); animation: saveind-in 2400ms ease both; pointer-events: none; }
 .saveind--auto { opacity: 0.8; font-size: 13px; padding: 3px 10px; animation-duration: 1400ms; }
@@ -1519,3 +1421,196 @@ html[data-quality='low'] .itemart__sparks { display: none; }
 .saveind--manual .saveind__dot { background: #5bbd7b; animation: none; }
 @keyframes saveind-in { 0% { transform: translateY(14px); opacity: 0; } 12%, 80% { transform: none; opacity: 1; } 100% { opacity: 0; } }
 @keyframes saveind-pulse { to { transform: scale(0.6); opacity: 0.6; } }
+
+/* =====================================================================
+   OVERHAUL VISUAL (v2) — ver docs/ui-style.md
+   Camada final: vence as regras antigas pela ordem. Cor com função,
+   sombras duras (sem blur), raridade por estrutura, texto ≥ 14 px.
+   ===================================================================== */
+:root {
+  /* neutros quentes */
+  --ink: #26231d;
+  --ink-soft: #4d473a;
+  --ink-mute: #6a6250;
+  --paper: #ddd5bc;
+  --paper-hi: #ebe4cf;
+  --card: #cdc5a9;
+  --card-edge: #8a7f62;
+  --well: #26302e;
+  --well-tile: #3e4a47;
+  /* semântica (só para isso) */
+  --brand: #3d6158;
+  --brand-dark: #284440;
+  --good: #2f7a4a;
+  --good-bright: #5bbd7b;
+  --warn: #9a6a12;
+  --warn-bright: #e0a83c;
+  --bad: #a8432b;
+  --bad-bright: #e0795c;
+  /* raridade: --rar-line para linhas no escuro, --rar-tag para o fundo do selo */
+  --r1-line: #a39a80; --r1-tag: #e3dcc6;
+  --r2-line: #5bbd7b; --r2-tag: #2f7a4a;
+  --r3-line: #5a9be6; --r3-tag: #2f62a8;
+  --r4-line: #b07be8; --r4-tag: #7a3fb8;
+  --r5-line: #f0b840; --r5-tag: #e3a52c;
+  /* sombra dura padrão */
+  --drop: 0 3px 0 rgba(0, 0, 0, 0.32);
+  --focus: #f0b840;
+}
+
+/* ---- tipografia: nada abaixo de 14 px ---- */
+html, body { font-size: 16px; }
+.small, .btn--small, .hud__sub, .chip, .badge, .imeta, .deal, .dial__scale, .perk small,
+.shelf-detail__empty, .shelf-detail__hint, .card__paid, .person__where, .person__bio, .skills__intro, .dial__locked { font-size: 14px; }
+.hud__label { font-size: 13px; text-transform: none; letter-spacing: 0.02em; color: var(--ink-mute); }
+.hud__sub { line-height: 1.25; }
+.small { color: var(--ink-soft); }
+
+/* ---- foco visível em tudo que é interativo ---- */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+button:focus:not(:focus-visible) { outline: none; }
+
+/* ---- layout: lateral mais larga, barra de ações compacta ---- */
+.stage { grid-template-columns: minmax(280px, 1fr) minmax(380px, 1.45fr) minmax(330px, 1.1fr); }
+.bottom { grid-template-columns: minmax(280px, 1.4fr) auto minmax(300px, 1fr); }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: end; }
+.actions > .btn { min-height: 40px; font-size: 15px; }
+.actions > .btn--big { grid-column: 1 / -1; min-height: 46px; font-size: 18px; }
+.actions__row { grid-column: 1 / -1; }
+.actions__row .btn { min-height: 34px; }
+.counter__body, .side__body { overflow-y: auto; overscroll-behavior: contain; }
+
+/* ---- abas: dividem a largura, nunca cortam ---- */
+.tabs { display: flex; }
+.tab, .tab--on { flex: 1 1 0; min-width: 0; font-size: 14px; padding: 9px 2px 7px; text-overflow: clip; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+.tab__count { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; font: 15px/1 var(--font-mono); color: #fff; background: var(--bad); border: 1px solid var(--ink); }
+
+/* ---- sem brilho borrado em lugar nenhum ---- */
+.ticket__profit b, .dial__price, .hud__value { text-shadow: none; }
+
+/* ---- raridade por estrutura ---- */
+.rar--common { --rar-line: var(--r1-line); --rar-tag: var(--r1-tag); --rar-tag-ink: var(--ink); }
+.rar--uncommon { --rar-line: var(--r2-line); --rar-tag: var(--r2-tag); --rar-tag-ink: #fff; }
+.rar--rare { --rar-line: var(--r3-line); --rar-tag: var(--r3-tag); --rar-tag-ink: #fff; }
+.rar--epic { --rar-line: var(--r4-line); --rar-tag: var(--r4-tag); --rar-tag-ink: #fff; }
+.rar--legendary { --rar-line: var(--r5-line); --rar-tag: var(--r5-tag); --rar-tag-ink: var(--ink); }
+
+/* moldura: comum = nada; incomum = faixa; raro = faixa + filete; épico/lendário = + cantoneiras */
+.rframe { position: relative; display: inline-grid; place-items: center; }
+.rframe.rar--uncommon, .rframe.rar--rare, .rframe.rar--epic, .rframe.rar--legendary { border-bottom: 4px solid var(--rar-line) !important; }
+.rframe.rar--rare, .rframe.rar--epic, .rframe.rar--legendary { box-shadow: inset 0 0 0 2px var(--rar-line); }
+.rframe.rar--legendary { box-shadow: inset 0 0 0 2px var(--rar-line), inset 0 0 0 4px var(--well), inset 0 0 0 5px var(--rar-line); }
+.rframe.rar--epic::before, .rframe.rar--legendary::before {
+  content: ''; position: absolute; inset: 3px; pointer-events: none;
+  --c: var(--rar-line); --s: 10px; --w: 3px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--s) var(--w) no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / var(--w) var(--s) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--s) var(--w) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--w) var(--s) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--s) var(--w) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--w) var(--s) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--s) var(--w) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--w) var(--s) no-repeat;
+}
+.rframe.rar--legendary::before { --s: 14px; inset: 6px; }
+/* moldura em volta de uma figura avulsa (balcão, clientes, pedidos) */
+span.rframe { padding: 4px; background: var(--well-tile); border: 2px solid var(--well); }
+span.rframe.rar--common { background: var(--card); border-color: var(--card-edge); }
+/* pips no canto */
+.rpips { position: absolute; left: 4px; bottom: 3px; display: flex; gap: 2px; pointer-events: none; }
+.rpips i { width: 5px; height: 5px; background: var(--rar-line); box-shadow: 0 0 0 1px var(--well); }
+.shelf-item .rpips { left: 5px; bottom: 4px; }
+.shelf-item__combo { font-size: 13px; }
+
+/* cartão de detalhe: faixa no topo da cor da raridade */
+.rcard { border-top: 6px solid var(--rar-line) !important; }
+.rcard.rar--common { border-top-color: var(--card-edge) !important; }
+
+/* selo */
+.rtag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px 2px 6px; font-size: 14px; font-weight: bold; letter-spacing: 0.02em; text-transform: none; color: var(--rar-tag-ink); background: var(--rar-tag); border: 2px solid var(--ink); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3); text-shadow: none; white-space: nowrap; }
+.rtag__pips { display: inline-flex; gap: 2px; }
+.rtag__pips i { width: 6px; height: 10px; background: transparent; border: 1px solid currentColor; opacity: 0.55; }
+.rtag__pips i.on { background: currentColor; opacity: 1; }
+/* lendário: única animação permitida — um friso duro que passa pelo selo */
+.rtag.rar--legendary { position: relative; overflow: hidden; }
+.rtag.rar--legendary::after { content: ''; position: absolute; top: 0; bottom: 0; left: -20%; width: 6px; background: rgba(255, 255, 255, 0.7); animation: rtag-sweep 4s steps(16) infinite; }
+@keyframes rtag-sweep { 0%, 70% { left: -20%; } 100% { left: 120%; } }
+html[data-quality='low'] .rtag.rar--legendary::after { display: none; }
+@media (prefers-reduced-motion: reduce) { .rtag.rar--legendary::after { display: none; } }
+
+/* balcão: fundo da janela com a faixa da raridade, sem brilho */
+.counter--uncommon .titlebar, .counter--rare .titlebar, .counter--epic .titlebar, .counter--legendary .titlebar { box-shadow: inset 0 -4px 0 var(--rar-line); }
+.counter--uncommon { --rar-line: var(--r2-line); }
+.counter--rare { --rar-line: var(--r3-line); }
+.counter--epic { --rar-line: var(--r4-line); }
+.counter--legendary { --rar-line: var(--r5-line); }
+.counter--epic, .counter--legendary { box-shadow: none; animation: none; filter: none; }
+.counter__item .rframe { animation: none; }
+.counter__item .sprite--medium { width: 84px; height: 84px; }
+
+/* metadados */
+.imeta { gap: 2px 10px; font-family: var(--font); color: var(--ink-mute); }
+.imeta span:first-child { font-family: var(--font-mono); font-size: 16px; color: var(--ink); }
+.imeta__tag { color: var(--brand); }
+
+/* ---- tíquete compacto ---- */
+.ticket { gap: 5px; margin: 6px 0; padding: 8px 12px 6px; background: var(--paper-hi); border: 2px dashed var(--card-edge); box-shadow: var(--drop); color: var(--ink); }
+.ticket::before, .ticket::after { display: none; }
+.ticket__row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; }
+.ticket__nums { display: grid; gap: 2px; margin: 0; }
+.ticket__nums div { display: flex; justify-content: space-between; gap: 8px; }
+.ticket__nums dt { font-size: 14px; color: var(--ink-mute); }
+.ticket__nums dd { margin: 0; font: 18px/1.1 var(--font-mono); }
+.ticket__profit { display: grid; justify-items: end; padding-left: 10px; border-left: 2px dotted var(--card-edge); }
+.ticket__profit span { font-size: 14px; color: var(--ink-mute); }
+.ticket__profit b { font: 28px/1 var(--font-mono); white-space: nowrap; }
+.ticket--good .ticket__profit b { color: var(--good); }
+.ticket--caution .ticket__profit b { color: var(--warn); }
+.ticket--danger .ticket__profit b { color: var(--bad); }
+.ticket__bar { height: 10px; border: 2px solid var(--ink-soft); background: rgba(0, 0, 0, 0.1); }
+.ticket__cost { background: #9c9378; }
+.ticket__gain { background: var(--good-bright); animation: none; }
+.ticket__loss { background: var(--bad-bright); }
+.ticket__verdict { font-size: 14px; color: var(--ink-soft); }
+
+/* ---- balão da régua: cores sólidas, texto escuro ---- */
+.dial__bubble { color: var(--ink); }
+.dial__bubble--hot { background: #cfe7d5; border-color: var(--good); }
+.dial__bubble--warm { background: #f1e2b8; border-color: var(--warn); }
+.dial__bubble--cold { background: #efd9cf; border-color: var(--bad); }
+.dial__bubble--insulted { background: #e9b9ab; border-color: var(--bad); }
+.dial__mark { text-shadow: none; -webkit-text-stroke: 0; color: var(--ink); background: var(--paper-hi); border: 2px solid var(--ink); width: 18px; height: 18px; display: grid; place-items: center; font-size: 13px; top: -14px; }
+.dial__mark--cold, .dial__mark--insulted { background: var(--bad-bright); }
+.dial__mark--warm { background: var(--warn-bright); }
+.dial__mark--hot { background: var(--good-bright); }
+
+/* ---- cartões, perícias, pessoas: superfícies consistentes ---- */
+.skill, .person { background: var(--paper-hi); border-color: var(--card-edge); box-shadow: var(--drop); }
+.person--here { border-color: var(--good); background: #e3ecd9; }
+.skill__icon { background: var(--brand-dark); border: 2px solid var(--ink); color: #f1e3b0; }
+.skill__lvl { color: var(--warn); }
+.skill__bar i { background: var(--warn-bright); }
+.perk { opacity: 1; color: var(--ink-mute); }
+.perk--on { color: var(--ink); }
+.perk--planned { opacity: 0.65; }
+.skilltoast, .saveind { box-shadow: 0 0 0 2px var(--ink), var(--drop); }
+
+/* ---- ajustes do overhaul (rodada 2) ---- */
+.stage { grid-template-columns: minmax(260px, 0.9fr) minmax(380px, 1.3fr) minmax(360px, 1.1fr); }
+.bottom { grid-template-columns: minmax(280px, 1fr) minmax(340px, 440px); }
+.bottom > .log { grid-column: 1; grid-row: 1; }
+.bottom > .actions { grid-column: 2; grid-row: 1; }
+.bottom > .tutorial { grid-column: 1 / -1; grid-row: 2; }
+.imeta { display: flex; flex-wrap: wrap; align-items: baseline; margin: 2px 0; }
+.ticket__profit b .countup { font: inherit; }
+.ticket__profit b { font-size: 30px; }
+.shelf-detail { flex-basis: 220px; min-width: 210px; max-width: 250px; }
+.card__name { font-size: 16px; line-height: 1.2; }
+.stage { grid-template-columns: minmax(250px, 300px) 1fr minmax(340px, 390px); }
+.shelf-detail { flex-basis: 190px; min-width: 180px; max-width: 210px; }
+.tab, .tab--on { flex: 1 1 auto; padding: 9px 6px 7px; }
+/* sem halos: sol do banner, estrela do resumo e aviso de posto com sombra dura */
+.daybanner__sun { box-shadow: 0 0 0 4px #e0a83c, 0 0 0 8px rgba(224, 168, 60, 0.35); }
+.recap__star--on { filter: none; }
+.rankup { box-shadow: 0 0 0 3px #101414, 0 8px 0 rgba(0, 0, 0, 0.35); }

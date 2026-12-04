@@ -14,6 +14,7 @@ Atualizado: 2026-12-04
 - Pendências humanas: candidatura H5 Games Ads; escolher provedor Pix.
 - Alpha jogável (122 dias, 3 lugares, roubados, fiscalização, eventos, metas, 6 finais, tutorial, save). Regras em GAME_DESIGN.md ("Estrutura do jogo — alpha"). Jogo em http://localhost:5173.
 - Arte: painel `npm run art` (porta 5174), cat?logo de 1001 itens em `art/catalog.json` e progresso em `art/progress.json`. Os sprites passaram da meta de 100 itens da v0.2; a fila do marco 8 continua.
+- Dire??o dos itens a partir do lote 74: comum fosco e simples, incomum com painel colorido e constru??o intermedi?ria, raro com silhueta modular, material premium, foco visual de alto contraste e brilho localizado em alguns casos.
 - Marco 7 de arte: 54/54 lotes gerados e registrados no painel. A última rodada fechou 41 lotes (galeria, personagens, props, texturas e efeitos). A galeria foi conferida montada e as 12 texturas foram conferidas em mosaico. Falta ligar as camadas, os props e as texturas ao jogo para o teste do marco.
 - Decisão do dia: NÃO commitar durante o expediente; commit único no fim. Jogo é para tablet e PC (paisagem), não celular.
 - Balanceamento feito com bots (src/store/balance.test.ts, `BALANCE=1`): esperto ~50%, arriscado ~20%, poupador ~10%, novato 0%. Novo: ferro-velho (descartar falso/roubado). Preços de lugares, melhorias e finais ajustados (ver GAME_DESIGN).
@@ -47,3 +48,8 @@ Atualizado: 2026-12-04
 - `audio/music.ts`: 12 cenas (title, intro, calm, rain, night, tense, novel, summary, shop, scavenge, win, lose), cada uma com acordes, BPM e bateria próprios; `modeNow()` em `audio/index.ts` escolhe pela tela/modal/diálogo/calor/hora/chuva.
 - Troca de cena faz dip+swell; menu/opções abafam a música (low-pass) com sons pause/resume.
 - Novos sons: abrir/fechar loja, salvar (manual/auto), carregar, noite cai. Botão Salvar + aviso `SaveIndicator`.
+
+## Overhaul visual v2
+- Camada final em `game.css` + guia `docs/ui-style.md`: tokens, texto ≥ 14 px, foco visível, sombras duras, sem glow/aura.
+- Raridade por estrutura (faixa, filete, cantoneiras, pips) em `ItemArt`/`RarityTag`; selo em caixa normal (corrige "OOMUM").
+- Layout: lateral mais larga, abas com contador, barra de ações compacta, tíquete de lucro compacto.

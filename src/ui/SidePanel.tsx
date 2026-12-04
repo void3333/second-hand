@@ -186,10 +186,10 @@ export function SidePanel() {
     <section className="window side" aria-label="Clientes, encomendas e metas">
       <div className="tabs" role="tablist">
         <button type="button" role="tab" aria-selected={tab === 'customers'} className={tab === 'customers' ? 'tab tab--on' : 'tab'} onClick={() => setTab('customers')}>
-          Clientes ({buyers})
+          Clientes{buyers > 0 && <span className="tab__count">{buyers}</span>}
         </button>
         <button type="button" role="tab" aria-selected={tab === 'orders'} className={tab === 'orders' ? 'tab tab--on' : 'tab'} onClick={() => setTab('orders')}>
-          Encomendas ({orders})
+          Pedidos{orders > 0 && <span className="tab__count">{orders}</span>}
         </button>
         <button type="button" role="tab" aria-selected={tab === 'goals'} className={tab === 'goals' ? 'tab tab--on' : 'tab'} onClick={() => setTab('goals')}>
           Metas

@@ -18,7 +18,7 @@ function verdict(margin: number, mode: 'buy' | 'sell'): { text: string; tone: 'g
   return { text: mode === 'buy' ? 'Achado! Esse a gente guarda com carinho.' : 'Que venda bonita! A casa agradece.', tone: 'good' }
 }
 
-/** Receipt-style summary: cost, worth, expected profit and a margin bar that fills as the deal gets sweeter. */
+/** Receipt-style summary: the two prices on the left, the profit big on the right, a margin bar under them. */
 export function DealTicket({ cost, worth, gets, mode }: Props) {
   const profit = gets - cost
   const margin = profit / Math.max(1, cost)
@@ -29,22 +29,24 @@ export function DealTicket({ cost, worth, gets, mode }: Props) {
   const v = verdict(margin, mode)
   return (
     <div className={`ticket ticket--${v.tone}`} aria-live="polite">
-      <div className="ticket__cols">
-        <span>
-          <small>{mode === 'buy' ? 'Você paga' : 'Você pagou'}</small>
-          <b>{formatMoney(cost)}</b>
-        </span>
-        <span>
-          <small>{mode === 'buy' ? 'Vale (tabela)' : 'Você vende por'}</small>
-          <b>{formatMoney(mode === 'buy' ? worth : gets)}</b>
-        </span>
-        <span className="ticket__profit">
-          <small>{profit >= 0 ? 'Lucro' : 'Prejuízo'}</small>
+      <div className="ticket__row">
+        <dl className="ticket__nums">
+          <div>
+            <dt>{mode === 'buy' ? 'Você paga' : 'Você pagou'}</dt>
+            <dd>{formatMoney(cost)}</dd>
+          </div>
+          <div>
+            <dt>{mode === 'buy' ? 'Vale na tabela' : 'Você vende por'}</dt>
+            <dd>{formatMoney(mode === 'buy' ? worth : gets)}</dd>
+          </div>
+        </dl>
+        <div className="ticket__profit">
+          <span>{profit >= 0 ? 'Lucro' : 'Prejuízo'}</span>
           <b>
             {profit >= 0 ? '+' : '−'}
             <CountUp value={Math.abs(profit)} format={formatMoney} />
           </b>
-        </span>
+        </div>
       </div>
       <div className="ticket__bar" role="img" aria-label={`Margem de ${Math.round(margin * 100)}%`}>
         <i className="ticket__cost" style={{ width: `${costPct}%` }} />

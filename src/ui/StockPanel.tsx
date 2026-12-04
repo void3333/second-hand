@@ -6,7 +6,7 @@ import { repairCost, useGameStore } from '../store/gameStore'
 import { formatMoney } from './format'
 import { play } from '../audio/engine'
 import { Icon } from './Icon'
-import { ItemArt, ItemMeta, RarityTag } from './ItemArt'
+import { ItemArt, ItemMeta, RarityPips, RarityTag } from './ItemArt'
 
 const FINDING_BADGE: Record<Finding, string> = {
   defect: 'suspeito: defeito',
@@ -38,7 +38,7 @@ function StockCard({ item, bonus, onRotate }: { readonly item: StockItem; readon
   const inRepair = item.repairDaysLeft > 0
 
   return (
-    <article className={`card rar--${def.rarity} rarity-edge--${def.rarity}${finding && finding !== 'nothing' && !item.repaired ? ` card--${finding}` : ''}`}>
+    <article className={`card rcard rar--${def.rarity}${finding && finding !== 'nothing' && !item.repaired ? ` card--${finding}` : ''}`}>
       <ItemArt def={def} />
       <h3 className="card__name">{def.name}</h3>
       <RarityTag rarity={def.rarity} />
@@ -209,7 +209,7 @@ export function StockPanel() {
               return (
                 <div
                   key={item.uid}
-                  className={`shelf-item rar--${def.rarity} rarity-edge--${def.rarity}${bonus > 0 ? ' shelf-item--combo' : ''}${current?.uid === item.uid ? ' shelf-item--selected' : ''}${dragging ? ' shelf-item--drag' : ''}${item.repairDaysLeft > 0 ? ' shelf-item--repair' : ''}`}
+                  className={`shelf-item rframe rar--${def.rarity}${bonus > 0 ? ' shelf-item--combo' : ''}${current?.uid === item.uid ? ' shelf-item--selected' : ''}${dragging ? ' shelf-item--drag' : ''}${item.repairDaysLeft > 0 ? ' shelf-item--repair' : ''}`}
                   style={{
                     left: item.slot.x * CELL,
                     top: item.slot.y * CELL,
@@ -223,7 +223,8 @@ export function StockPanel() {
                   onPointerUp={() => onUp(item)}
                   onPointerCancel={() => setDragNow(null)}
                 >
-                  <ItemArt def={def} />
+                  <ItemArt def={def} framed={false} />
+                  <RarityPips rarity={def.rarity} />
                   {bonus > 0 && <span className="shelf-item__combo">+{Math.round(bonus * 100)}%</span>}
                 </div>
               )

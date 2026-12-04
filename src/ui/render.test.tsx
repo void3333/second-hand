@@ -42,7 +42,7 @@ describe('screens render without crashing', () => {
     const out = html()
     expect(out).toContain('Balcão')
     expect(out).toContain('Estoque (0/6)')
-    expect(out).toContain('Clientes (0)')
+    expect(out).toContain('Clientes')
     expect(out).toContain('Tio Zé')
     expect(out).toContain('Próximo dia')
   })
