@@ -1,5 +1,7 @@
 export * from './types'
 export * from './state'
+export * from './shelf'
+export * from './synergy'
 export * from './actions'
 export * from './offers'
 export * from './inspect'

@@ -1,5 +1,6 @@
 import { priceMultiplier } from './events'
 import { nextRandom } from './rng'
+import { pickWeight } from './synergy'
 import type { GameState, ItemDef, StockItem } from './types'
 
 export type BuyerType = 'haggler' | 'collector' | 'hurried'
@@ -44,6 +45,17 @@ export interface BuyersResult {
   readonly buyers: readonly Buyer[]
   /** Put back in GameState.rngState. */
   readonly rngState: number
+}
+
+/** Units in the window (front row) are likelier to catch a customer's eye. */
+function pickWeighted(list: readonly StockItem[], roll: number): StockItem | undefined {
+  const total = list.reduce((sum, u) => sum + pickWeight(u), 0)
+  let acc = 0
+  for (const u of list) {
+    acc += pickWeight(u)
+    if (roll * total < acc) return u
+  }
+  return list[list.length - 1]
 }
 
 function isRare(def: ItemDef | undefined): boolean {
@@ -91,7 +103,7 @@ export function generateBuyers(
     const type = pickType(typeRoll, pool, defById)
     const rules = BUYER_TYPES[type]
     const candidates = pool.filter((u) => !rules.onlyRare || isRare(defById(u.defId)))
-    const picked = candidates[Math.floor(pickRoll * candidates.length)]
+    const picked = pickWeighted(candidates, pickRoll)
     const def = picked && defById(picked.defId)
     if (!picked || !def) continue
     pool.splice(pool.indexOf(picked), 1)

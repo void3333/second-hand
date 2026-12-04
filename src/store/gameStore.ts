@@ -1,6 +1,8 @@
 import { create } from 'zustand'
 import {
   answerAsk,
+  autoArrange,
+  bonusFor,
   buyItem,
   categoriesFor,
   buyOptionsFor,
@@ -12,16 +14,20 @@ import {
   createInitialState,
   deliverOrder,
   endDay,
+  findCombos,
   generateBuyers,
   inspectItem,
   makeSellerQueue,
+  moveItem,
   moveTo,
+  normalizeShelf,
   openNegotiation,
   repairDays,
   scavenge,
   sellItem,
   scrapItem,
   scrapValue,
+  shelfScore,
   startRepair,
   traffic,
   upgradeById,
@@ -92,6 +98,8 @@ export interface GameStore {
   deliver: (orderId: string, uid: string) => void
   repair: (uid: string) => void
   scrap: (uid: string) => void
+  moveStock: (uid: string, x: number, y: number, rotate: boolean) => boolean
+  arrange: () => void
   inspect: (uid: string) => void
   nextDay: () => void
   buyUpgrade: (id: string) => void
@@ -213,7 +221,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
     })
   }
 
-  function sellUnit(buyerId: string, price: number): void {
+  function sellUnit(buyerId: string, price: number, bonus = 0): void {
     const { game, buyers, bids, findings, log } = get()
     const buyer = buyers.find((b) => b.id === buyerId)
     if (!buyer) return
@@ -225,7 +233,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
         buyers: buyers.filter((b) => !gone.has(b.id)),
         bids: Object.fromEntries(Object.entries(bids).filter(([id]) => !gone.has(id))),
         findings: Object.fromEntries(Object.entries(findings).filter(([k]) => k !== uid)),
-        log: addLog(log, `Você vendeu ${name} por ${money(price)}.`),
+        log: addLog(log, `Você vendeu ${name} por ${money(price)}${bonus > 0 ? ` (combo de prateleira +${Math.round(bonus * 100)}%)` : ''}.`),
       })
     })
   }
@@ -245,7 +253,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
     continueGame: () => {
       const s = loadSave()
       if (!s) return
-      set({ ...s, screen: 'playing', hasSave: true })
+      set({ ...s, game: normalizeShelf(s.game, (id) => itemById(id)), screen: 'playing', hasSave: true })
     },
 
     toTitle: () => set({ screen: 'title', hasSave: loadSave() !== null, modal: null }),
@@ -295,12 +303,15 @@ export const useGameStore = create<GameStore>()((set, get) => {
       const { buyers, bids, log } = get()
       const buyer = buyers.find((b) => b.id === buyerId)
       if (!buyer) return
-      const outcome = answerAsk(buyer, price)
+      // Shelf combos make the customer willing to pay more (his stored max stays the base value).
+      const bonus = bonusFor(findCombos(get().game.stock, (id) => itemById(id)), buyer.stockUid)
+      const outcome = answerAsk({ ...buyer, maxPrice: Math.round(buyer.maxPrice * (1 + bonus)) }, price)
       if (outcome.kind === 'buy') {
-        sellUnit(buyerId, outcome.price)
+        sellUnit(buyerId, outcome.price, bonus)
       } else if (outcome.kind === 'counter') {
+        const kept = { ...outcome.buyer, maxPrice: buyer.maxPrice }
         set({
-          buyers: buyers.map((b) => (b.id === buyerId ? outcome.buyer : b)),
+          buyers: buyers.map((b) => (b.id === buyerId ? kept : b)),
           bids: { ...bids, [buyerId]: outcome.bid },
           log: addLog(log, `O cliente achou caro e ofereceu ${money(outcome.bid)}.`),
         })
@@ -373,6 +384,24 @@ export const useGameStore = create<GameStore>()((set, get) => {
       })
     },
 
+    moveStock: (uid, x, y, rotate) => {
+      const result = moveItem(get().game, uid, x, y, rotate)
+      if (!result.ok) {
+        set({ log: addLog(get().log, ERROR_TEXT[result.error]) })
+        return false
+      }
+      set({ game: result.state })
+      return true
+    },
+
+    arrange: () => {
+      const { game, log } = get()
+      const next = autoArrange(game, (id) => itemById(id))
+      if (next === game) return set({ log: addLog(log, 'Não deu para reorganizar a prateleira.') })
+      const score = shelfScore(next, (id) => itemById(id)).score
+      set({ game: next, log: addLog(log, `Prateleira arrumada por categoria. Nota de arrumação: ${score}.`) })
+    },
+
     inspect: (uid) => {
       const { game, findings, log } = get()
       if (findings[uid]) return set({ log: addLog(log, 'Este item já foi avaliado.') })
@@ -423,14 +452,14 @@ export const useGameStore = create<GameStore>()((set, get) => {
     buyUpgrade: (id) => {
       const { game, log } = get()
       apply(buyUpgrade(game, id), (next) =>
-        settle(next, { log: addLog(log, `Melhoria comprada: ${upgradeById(id)?.name ?? id}.`) }),
+        settle(normalizeShelf(next, (d) => itemById(d)), { log: addLog(log, `Melhoria comprada: ${upgradeById(id)?.name ?? id}.`) }),
       )
     },
 
     moveTo: (id) => {
       const { game, log } = get()
       apply(moveTo(game, id), (next) =>
-        settle(next, { log: addLog(log, `Você se mudou para: ${PREMISES[id].name}!`) }),
+        settle(normalizeShelf(next, (d) => itemById(d)), { log: addLog(log, `Você se mudou para: ${PREMISES[id].name}!`) }),
       )
     },
 

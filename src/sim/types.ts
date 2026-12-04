@@ -23,6 +23,14 @@ export interface ItemDef {
   readonly hasArt?: boolean
 }
 
+/** A rectangle on the shelf grid (already rotated: w/h are the cells it covers). */
+export interface Slot {
+  readonly x: number
+  readonly y: number
+  readonly w: number
+  readonly h: number
+}
+
 /** One physical unit in the shop's stock. */
 export interface StockItem {
   readonly uid: string
@@ -35,6 +43,8 @@ export interface StockItem {
   readonly repaired: boolean
   /** > 0 while a repair is in progress. */
   readonly repairDaysLeft: number
+  /** Where it sits on the shelf grid (see shelf.ts). Missing in old saves: normalizeShelf places it. */
+  readonly slot?: Slot
 }
 
 export type PremisesId = 'garage' | 'shop' | 'gallery'
@@ -100,6 +110,7 @@ export type SimError =
   | 'ALREADY_OWNED'
   | 'ORDER_NOT_FOUND'
   | 'WRONG_ITEM'
+  | 'NO_SPACE'
 
 export type Result =
   | { readonly ok: true; readonly state: GameState }

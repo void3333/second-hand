@@ -6,7 +6,8 @@ export const ERROR_TEXT: Record<SimError, string> = {
   INVALID_PRICE: 'Preço inválido.',
   INVALID_REPAIR: 'Reparo inválido.',
   INSUFFICIENT_FUNDS: 'Dinheiro insuficiente.',
-  STOCK_FULL: 'Estoque cheio.',
+  STOCK_FULL: 'Estoque cheio (sem vaga ou sem espaço na prateleira).',
+  NO_SPACE: 'Não cabe aí.',
   ITEM_NOT_FOUND: 'Item não encontrado.',
   // Deliberately vague: must not reveal whether the unit is defective.
   NOT_REPAIRABLE: 'Não foi possível consertar este item.',
