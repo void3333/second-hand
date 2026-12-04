@@ -14,3 +14,10 @@ body,
   height: 100%;
   overflow: hidden;
 }
+
+/* Toque: sem o flash azul do navegador nem seleção/menu de texto ao segurar o dedo (é jogo, não página) */
+html { -webkit-tap-highlight-color: transparent; }
+* { -webkit-tap-highlight-color: transparent; }
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+input, textarea, [contenteditable='true'] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+img { -webkit-user-drag: none; user-drag: none; }
