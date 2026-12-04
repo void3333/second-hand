@@ -14,7 +14,16 @@ const FINDING_BADGE: Record<Finding, string> = {
   nothing: 'sem sinais',
 }
 
-const CELL = 64
+/** Cell size follows the screen: small on tablets, bigger on a full-HD monitor. */
+function useCell(): number {
+  const [width, setWidth] = useState(() => (typeof window === 'undefined' ? 1280 : window.innerWidth))
+  useEffect(() => {
+    const onResize = () => setWidth(window.innerWidth)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+  return width >= 1800 ? 96 : width >= 1500 ? 80 : 64
+}
 
 function StockCard({ item, bonus, onRotate }: { readonly item: StockItem; readonly bonus: number; readonly onRotate: () => void }) {
   const def = itemById(item.defId)
@@ -79,6 +88,7 @@ export function StockPanel() {
   const moveStock = useGameStore((s) => s.moveStock)
   const arrange = useGameStore((s) => s.arrange)
   const size = shelfSize(capacity)
+  const CELL = useCell()
   const [selected, setSelected] = useState<string | null>(null)
   const [drag, setDrag] = useState<Drag | null>(null)
   const origin = useRef({ x: 0, y: 0 })
@@ -172,10 +182,10 @@ export function StockPanel() {
         <div className="shelf-scroll">
           <div
             className="shelf"
-            style={{ width: size.cols * CELL, height: size.rows * CELL }}
+            style={{ width: size.cols * CELL, height: size.rows * CELL, backgroundSize: `${CELL}px ${CELL}px` }}
             aria-label="Prateleira"
           >
-            <span className="shelf__window" style={{ width: size.cols * CELL }}>
+            <span className="shelf__window" style={{ width: size.cols * CELL, height: CELL }}>
               VITRINE
             </span>
             {ghost && (

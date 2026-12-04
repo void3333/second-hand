@@ -1,10 +1,23 @@
 @font-face { font-family: 'Pixelify Sans'; src: url(/assets/fonts/pixelify-sans.ttf) format('truetype'); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: 'VT323'; src: url(/assets/fonts/vt323.ttf) format('truetype'); font-weight: 400; font-display: swap; }
-/* Second Hand — visual PS1/1999, feito para tela cheia em PC e tablet (paisagem). */
+/* Fonte do jogo: letras em Pixelify Sans; dígitos, símbolos de dinheiro e o "Z" em VT323.
+   Na Pixelify o "5" é desenhado como "S" e o "Z" parece "2" (testado em 12 a 24 px), e dinheiro
+   tem que ser lido sem dúvida. A face declarada por último vence, então a VT323 (com unicode-range) vem depois. */
+@font-face { font-family: 'SH Pixel'; src: url(/assets/fonts/pixelify-sans.ttf) format('truetype'); font-weight: 400 700; font-display: swap; }
+@font-face {
+  font-family: 'SH Pixel';
+  src: url(/assets/fonts/vt323.ttf) format('truetype');
+  /* Mesmo descritor de peso da face acima: senão o Chrome as separa em grupos e ignora esta. */
+  font-weight: 400 700;
+  unicode-range: U+0024-0025, U+002B-002F, U+0030-003A, U+005A, U+007A;
+  size-adjust: 120%;
+  font-display: swap;
+}
+
 :root {
   --desk: #3b4a46;
   --face: #c9c3b0;
-  --face-light: #e6e1d2;
+  --face-light: #d8d1b8;
   --face-dark: #8a8577;
   --ink: #302f2c;
   --title: #454340;
@@ -13,7 +26,7 @@
   --dust: #a69c85;
   --warn: #b5532f;
   --amber: #c99a2e;
-  --font: 'Pixelify Sans', 'MS Sans Serif', Tahoma, sans-serif;
+  --font: 'SH Pixel', 'Pixelify Sans', 'MS Sans Serif', Tahoma, sans-serif;
   --font-mono: 'VT323', 'Courier New', monospace;
 }
 
@@ -983,25 +996,6 @@ button:not(:disabled), .tab { cursor: url(/assets/ui-web/cursor-hand.png) 10 2, 
 button:disabled { cursor: not-allowed; }
 .tab, .tab--on { font-size: 12px; white-space: nowrap; padding: 10px 0 8px; overflow: hidden; }
 
-/* ---- janelas com barra de título da própria arte ---- */
-.window:has(> .titlebar) {
-  border-width: 28px 8px 8px 8px;
-  border-image: url(/assets/ui-web/panel-window.png) 46 14 14 14 / 28px 8px 8px 8px stretch;
-}
-.window > .titlebar {
-  display: flex;
-  align-items: center;
-  height: 28px;
-  margin: -28px -8px 0;
-  padding: 0 14px;
-  background: transparent;
-  color: #e9f1ec;
-  font-size: 16px;
-  letter-spacing: 0.04em;
-  text-shadow: 1px 1px 0 #0b1715;
-  z-index: 1;
-}
-.titlebar__close { right: 12px; top: 4px; }
 .stage .window { background: rgba(214, 208, 188, 0.96); }
 .stage .stock { background: rgba(214, 208, 188, 0.94); }
 .bottom .log { background: rgba(214, 208, 188, 0.96); }
@@ -1066,3 +1060,86 @@ html, body, button, input { font-variant-ligatures: none; font-feature-settings:
 .stage .window, .stage .stock, .bottom .log { background-color: rgba(214, 208, 188, 0.985); }
 .title__tag { padding: 4px 14px; background: rgba(8, 10, 14, 0.55); }
 .card__name { font-size: 15px; }
+
+/* =====================================================================
+   Janelas v2 — estratégia
+   1. A janela é um recipiente: moldura em border-image, cantos chanfrados por
+      clip-path (o fundo nunca passa da moldura) e overflow escondido.
+   2. A barra de título é um filho comum (altura fixa, sem margem negativa).
+   3. Três níveis de superfície: papel (janela), cartão (um tom abaixo do
+      papel, com borda) e poço (escuro, para prateleira/listas). Nada é mais
+      claro que o papel, então não há "quadrado branco".
+   ===================================================================== */
+:root {
+  --paper: #d6cfb6;
+  --card: #c6bfa4;
+  --card-edge: #8d8670;
+  --well: #2c3634;
+  --well-tile: #4c5a56;
+  --bevel-hi: rgba(255, 255, 255, 0.22);
+  --bevel-lo: rgba(0, 0, 0, 0.35);
+  --chamfer: 6px;
+}
+
+.window {
+  overflow: hidden;
+  border: 8px solid transparent;
+  border-image: url(/assets/ui-web/panel-window.png) 34 / 8px stretch;
+  background-color: var(--paper);
+  background-clip: padding-box;
+  clip-path: polygon(
+    var(--chamfer) 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% calc(100% - var(--chamfer)),
+    calc(100% - var(--chamfer)) 100%, var(--chamfer) 100%, 0 calc(100% - var(--chamfer)), 0 var(--chamfer)
+  );
+}
+.window > .titlebar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  margin: 0;
+  padding: 0 12px;
+  color: #eef5f1;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  text-shadow: 1px 1px 0 #0b1715;
+  background: linear-gradient(to bottom, #4a766b 0%, #3a6157 55%, #2f5248 100%);
+  border-bottom: 2px solid #15231f;
+  box-shadow: inset 0 1px 0 var(--bevel-hi);
+}
+.titlebar__close { right: 10px; top: 4px; }
+.stage .window, .stage .stock, .bottom .log { background-color: var(--paper); }
+.tutorial.window { background-color: #efe2b6; }
+
+/* Cartões e fichas: um tom abaixo do papel, com borda — nunca mais claros. */
+.card {
+  background: var(--card);
+  border: 2px solid var(--card-edge);
+  border-top-width: 4px;
+  box-shadow: inset 1px 1px 0 var(--bevel-hi), inset -1px -1px 0 var(--bevel-lo);
+}
+.card--empty { background: transparent; box-shadow: none; }
+.shelf-detail .card { background: var(--card); }
+.shelf-bar { background: var(--card); border-bottom: 2px solid var(--card-edge); }
+.badge { background: var(--paper); }
+
+/* Prateleira: poço escuro; as peças aparecem como ladrilhos. */
+.shelf {
+  background-color: var(--well);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  border: 3px solid;
+  border-color: #141b19 #5f6e69 #5f6e69 #141b19;
+}
+.shelf__window { background: rgba(201, 154, 46, 0.16); border-bottom: 2px dashed rgba(224, 168, 60, 0.75); color: rgba(240, 196, 100, 0.9); }
+.shelf-item {
+  background: var(--well-tile);
+  border-color: rgba(255, 255, 255, 0.28) rgba(0, 0, 0, 0.5) rgba(0, 0, 0, 0.5) rgba(255, 255, 255, 0.28);
+}
+.shelf-item--selected { outline: 2px solid #e0a83c; outline-offset: -2px; }
+.shelf__ghost--ok { background: rgba(90, 190, 120, 0.4); border-color: #7fe0a0; }
+.shelf__ghost--bad { background: rgba(214, 90, 60, 0.4); border-color: #ff9a80; }
+
+/* Abas na mesma cor da barra de título. */
+.tabs { background: linear-gradient(to bottom, #4a766b, #2f5248); border-bottom: 2px solid #15231f; padding: 6px 8px 0; gap: 4px; flex: none; }
