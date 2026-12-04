@@ -1,0 +1,302 @@
+[
+  {
+    "id": "audio-01",
+    "name": "Toca-fitas portátil",
+    "category": "audio",
+    "basePrice": 35,
+    "rarity": "common",
+    "defectChance": 0.22,
+    "fakeChance": 0.03,
+    "image": "audio-01.png"
+  },
+  {
+    "id": "video-01",
+    "name": "Monitor CRT 14 polegadas",
+    "category": "video",
+    "basePrice": 150,
+    "rarity": "common",
+    "defectChance": 0.18,
+    "fakeChance": 0.01,
+    "image": "video-01.png"
+  },
+  {
+    "id": "games-01",
+    "name": "Console torre de 32 bits",
+    "category": "games",
+    "basePrice": 320,
+    "rarity": "uncommon",
+    "defectChance": 0.25,
+    "fakeChance": 0.22,
+    "image": "games-01.png"
+  },
+  {
+    "id": "phones-01",
+    "name": "Celular tijolo com antena",
+    "category": "phones",
+    "basePrice": 180,
+    "rarity": "common",
+    "defectChance": 0.23,
+    "fakeChance": 0.08,
+    "image": "phones-01.png"
+  },
+  {
+    "id": "audio-02",
+    "name": "CD player portátil",
+    "category": "audio",
+    "basePrice": 110,
+    "rarity": "uncommon",
+    "defectChance": 0.28,
+    "fakeChance": 0.15,
+    "image": "audio-02.png"
+  },
+  {
+    "id": "audio-03",
+    "name": "Rádio portátil AM/FM",
+    "category": "audio",
+    "basePrice": 25,
+    "rarity": "common",
+    "defectChance": 0.12,
+    "fakeChance": 0.02,
+    "image": "audio-03.png"
+  },
+  {
+    "id": "audio-04",
+    "name": "Fone de ouvido estéreo",
+    "category": "audio",
+    "basePrice": 15,
+    "rarity": "common",
+    "defectChance": 0.10,
+    "fakeChance": 0.07,
+    "image": "audio-04.png"
+  },
+  {
+    "id": "audio-05",
+    "name": "Rádio gravador com CD",
+    "category": "audio",
+    "basePrice": 185,
+    "rarity": "uncommon",
+    "defectChance": 0.27,
+    "fakeChance": 0.12,
+    "image": "audio-05.png"
+  },
+  {
+    "id": "audio-06",
+    "name": "Sistema de som modular",
+    "category": "audio",
+    "basePrice": 460,
+    "rarity": "rare",
+    "defectChance": 0.32,
+    "fakeChance": 0.19,
+    "image": "audio-06.png"
+  },
+  {
+    "id": "video-02",
+    "name": "Televisor CRT 14 polegadas",
+    "category": "video",
+    "basePrice": 180,
+    "rarity": "common",
+    "defectChance": 0.20,
+    "fakeChance": 0.02,
+    "image": "video-02.png"
+  },
+  {
+    "id": "video-03",
+    "name": "Videocassete VHS",
+    "category": "video",
+    "basePrice": 160,
+    "rarity": "common",
+    "defectChance": 0.34,
+    "fakeChance": 0.05,
+    "image": "video-03.png"
+  },
+  {
+    "id": "video-04",
+    "name": "Televisor CRT 20 polegadas",
+    "category": "video",
+    "basePrice": 340,
+    "rarity": "uncommon",
+    "defectChance": 0.24,
+    "fakeChance": 0.04,
+    "image": "video-04.png"
+  },
+  {
+    "id": "video-05",
+    "name": "Filmadora VHS compacta",
+    "category": "video",
+    "basePrice": 420,
+    "rarity": "uncommon",
+    "defectChance": 0.36,
+    "fakeChance": 0.13,
+    "image": "video-05.png"
+  },
+  {
+    "id": "video-06",
+    "name": "Filmadora de 8 mm",
+    "category": "video",
+    "basePrice": 780,
+    "rarity": "rare",
+    "defectChance": 0.40,
+    "fakeChance": 0.25,
+    "image": "video-06.png"
+  },
+  {
+    "id": "games-02",
+    "name": "Console de cartucho 8 bits",
+    "category": "games",
+    "basePrice": 65,
+    "rarity": "common",
+    "defectChance": 0.18,
+    "fakeChance": 0.15,
+    "image": "games-02.png"
+  },
+  {
+    "id": "games-03",
+    "name": "Console de cartucho 16 bits",
+    "category": "games",
+    "basePrice": 140,
+    "rarity": "common",
+    "defectChance": 0.21,
+    "fakeChance": 0.20,
+    "image": "games-03.png"
+  },
+  {
+    "id": "games-04",
+    "name": "Controle de videogame com fio",
+    "category": "games",
+    "basePrice": 25,
+    "rarity": "common",
+    "defectChance": 0.16,
+    "fakeChance": 0.18,
+    "image": "games-04.png"
+  },
+  {
+    "id": "games-05",
+    "name": "Videogame portátil monocromático",
+    "category": "games",
+    "basePrice": 190,
+    "rarity": "uncommon",
+    "defectChance": 0.22,
+    "fakeChance": 0.24,
+    "image": "games-05.png"
+  },
+  {
+    "id": "games-06",
+    "name": "Console de cartucho 64 bits",
+    "category": "games",
+    "basePrice": 520,
+    "rarity": "rare",
+    "defectChance": 0.26,
+    "fakeChance": 0.35,
+    "image": "games-06.png"
+  },
+  {
+    "id": "phones-02",
+    "name": "Telefone fixo com fio",
+    "category": "phones",
+    "basePrice": 25,
+    "rarity": "common",
+    "defectChance": 0.08,
+    "fakeChance": 0.01,
+    "image": "phones-02.png"
+  },
+  {
+    "id": "phones-03",
+    "name": "Bip de mensagens",
+    "category": "phones",
+    "basePrice": 60,
+    "rarity": "common",
+    "defectChance": 0.14,
+    "fakeChance": 0.04,
+    "image": "phones-03.png"
+  },
+  {
+    "id": "phones-04",
+    "name": "Telefone residencial sem fio",
+    "category": "phones",
+    "basePrice": 195,
+    "rarity": "uncommon",
+    "defectChance": 0.23,
+    "fakeChance": 0.09,
+    "image": "phones-04.png"
+  },
+  {
+    "id": "phones-05",
+    "name": "Celular digital compacto",
+    "category": "phones",
+    "basePrice": 350,
+    "rarity": "uncommon",
+    "defectChance": 0.19,
+    "fakeChance": 0.23,
+    "image": "phones-05.png"
+  },
+  {
+    "id": "phones-06",
+    "name": "Celular dobrável digital",
+    "category": "phones",
+    "basePrice": 750,
+    "rarity": "rare",
+    "defectChance": 0.29,
+    "fakeChance": 0.32,
+    "image": "phones-06.png"
+  },
+  {
+    "id": "computing-01",
+    "name": "Mouse de esfera com fio",
+    "category": "computing",
+    "basePrice": 15,
+    "rarity": "common",
+    "defectChance": 0.15,
+    "fakeChance": 0.03,
+    "image": "computing-01.png"
+  },
+  {
+    "id": "computing-02",
+    "name": "Teclado de computador",
+    "category": "computing",
+    "basePrice": 30,
+    "rarity": "common",
+    "defectChance": 0.10,
+    "fakeChance": 0.02,
+    "image": "computing-02.png"
+  },
+  {
+    "id": "computing-03",
+    "name": "Modem discado externo 56K",
+    "category": "computing",
+    "basePrice": 85,
+    "rarity": "common",
+    "defectChance": 0.17,
+    "fakeChance": 0.06,
+    "image": "computing-03.png"
+  },
+  {
+    "id": "computing-04",
+    "name": "Impressora jato de tinta",
+    "category": "computing",
+    "basePrice": 210,
+    "rarity": "uncommon",
+    "defectChance": 0.38,
+    "fakeChance": 0.09,
+    "image": "computing-04.png"
+  },
+  {
+    "id": "computing-05",
+    "name": "Computador torre de 133 MHz",
+    "category": "computing",
+    "basePrice": 550,
+    "rarity": "uncommon",
+    "defectChance": 0.30,
+    "fakeChance": 0.15,
+    "image": "computing-05.png"
+  },
+  {
+    "id": "computing-06",
+    "name": "Notebook com tela LCD monocromática",
+    "category": "computing",
+    "basePrice": 900,
+    "rarity": "rare",
+    "defectChance": 0.45,
+    "fakeChance": 0.28,
+    "image": "computing-06.png"
+  }
+]
