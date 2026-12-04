@@ -1,4 +1,4 @@
-import { BEATS_PER_BAR, BPM, midiToHz, planBar } from './music'
+import { BEATS_PER_BAR, bpmOf, midiToHz, planBar } from './music'
 import type { MusicMode } from './music'
 
 /**
@@ -33,6 +33,16 @@ export type Sfx =
   | 'star1'
   | 'star2'
   | 'star3'
+  | 'open'
+  | 'close'
+  | 'save'
+  | 'autosave'
+  | 'load'
+  | 'pause'
+  | 'resume'
+  | 'night'
+  | 'page'
+  | 'swell'
 
 type Ctx = AudioContext
 
@@ -40,6 +50,8 @@ let ctx: Ctx | null = null
 let master: GainNode | null = null
 let sfxBus: GainNode | null = null
 let musicBus: GainNode | null = null
+let musicLP: BiquadFilterNode | null = null
+let muffled = false
 let noiseBuffer: AudioBuffer | null = null
 let sfxLevel = 0.7
 let musicLevel = 0.5
@@ -79,8 +91,12 @@ export function unlock(): void {
     comp.connect(ctx.destination)
     sfxBus = ctx.createGain()
     musicBus = ctx.createGain()
+    musicLP = ctx.createBiquadFilter()
+    musicLP.type = 'lowpass'
+    musicLP.frequency.value = 18000
     sfxBus.connect(master)
-    musicBus.connect(master)
+    musicBus.connect(musicLP)
+    musicLP.connect(master)
     applyLevels()
     // One second of white noise, reused by every noisy effect.
     noiseBuffer = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate)
@@ -96,7 +112,15 @@ function applyLevels(): void {
   if (!ctx || !sfxBus || !musicBus) return
   const t = ctx.currentTime
   sfxBus.gain.setTargetAtTime(sfxLevel, t, 0.03)
-  musicBus.gain.setTargetAtTime(musicLevel * 0.9, t, 0.1)
+  musicBus.gain.setTargetAtTime(musicLevel * 0.9 * (muffled ? 0.6 : 1), t, 0.1)
+  musicLP?.frequency.setTargetAtTime(muffled ? 650 : 18000, t, 0.15)
+}
+
+/** Pause/menu: the music goes behind a wall (muffled and quieter) until you come back. */
+export function setMuffled(on: boolean): void {
+  if (on === muffled) return
+  muffled = on
+  applyLevels()
 }
 
 export function setLevels(music: number, sfx: number): void {
@@ -260,6 +284,46 @@ const EFFECTS: Record<Sfx, () => void> = {
     tone({ freq: 1175, type: 'triangle', dur: 0.6, vol: 0.14, bus: sfxBus })
     tone({ freq: 1568, type: 'sine', dur: 0.7, vol: 0.08, delay: 0.05, bus: sfxBus })
   },
+  // Shop opens: door bell, then a warm major chord rising.
+  open: () => {
+    tone({ freq: 2093, type: 'sine', dur: 0.8, vol: 0.08, bus: sfxBus })
+    tone({ freq: 2793, type: 'sine', dur: 0.7, vol: 0.05, delay: 0.03, bus: sfxBus })
+    ;[262, 330, 392, 523].forEach((f, i) => tone({ freq: f, type: 'triangle', dur: 0.7, vol: 0.09, delay: 0.25 + i * 0.1, attack: 0.03, bus: sfxBus }))
+  },
+  // Shop closes: key in the lock, then a soft falling lullaby.
+  close: () => {
+    noise(0.04, 0.16, 'bandpass', 2600)
+    noise(0.05, 0.16, 'bandpass', 1800, 0.12)
+    ;[523, 440, 392, 330].forEach((f, i) => tone({ freq: f, type: 'sine', dur: 0.8, vol: 0.1, delay: 0.3 + i * 0.16, attack: 0.03, bus: sfxBus }))
+  },
+  // Manual save: two warm notes and a sparkle.
+  save: () => {
+    tone({ freq: 659, type: 'triangle', dur: 0.2, vol: 0.12, bus: sfxBus })
+    tone({ freq: 880, type: 'triangle', dur: 0.4, vol: 0.12, delay: 0.1, bus: sfxBus })
+    tone({ freq: 1760, type: 'sine', dur: 0.5, vol: 0.05, delay: 0.2, bus: sfxBus })
+  },
+  // Autosave: barely there, like a pencil tap.
+  autosave: () => tone({ freq: 1568, type: 'sine', dur: 0.12, vol: 0.035, bus: sfxBus }),
+  // Load: cassette-like whir that settles into a chord.
+  load: () => {
+    noise(0.35, 0.07, 'bandpass', 500, 0, 2400)
+    ;[392, 494, 587].forEach((f, i) => tone({ freq: f, type: 'triangle', dur: 0.5, vol: 0.08, delay: 0.3 + i * 0.07, attack: 0.04, bus: sfxBus }))
+  },
+  pause: () => {
+    tone({ freq: 523, endFreq: 262, type: 'sine', dur: 0.28, vol: 0.09, bus: sfxBus })
+    noise(0.22, 0.05, 'lowpass', 2000, 0, 300)
+  },
+  resume: () => {
+    tone({ freq: 262, endFreq: 523, type: 'sine', dur: 0.22, vol: 0.09, bus: sfxBus })
+    noise(0.18, 0.04, 'lowpass', 300, 0, 2400)
+  },
+  // Night falls: a tiny music-box phrase.
+  night: () => [784, 659, 587, 523, 659].forEach((f, i) => tone({ freq: f, type: 'sine', dur: 0.9, vol: 0.07, delay: i * 0.22, attack: 0.005, bus: sfxBus })),
+  page: () => noise(0.14, 0.07, 'bandpass', 1500, 0, 3500),
+  swell: () => {
+    noise(0.7, 0.04, 'lowpass', 400, 0, 3000)
+    tone({ freq: 392, type: 'sine', dur: 0.7, vol: 0.05, attack: 0.3, bus: sfxBus })
+  },
   start: () => [330, 494, 659].forEach((f, i) => tone({ freq: f, dur: 0.12, vol: 0.1, delay: i * 0.08, bus: sfxBus })),
 }
 
@@ -395,7 +459,7 @@ function crackle(t: number, secs: number): void {
 
 function scheduleMusic(): void {
   if (!ctx || mode === 'off' || ctx.state !== 'running') return
-  const secPerBeat = 60 / BPM[mode]
+  const secPerBeat = 60 / bpmOf(mode)
   if (nextBarTime < ctx.currentTime) nextBarTime = ctx.currentTime + 0.1
   while (nextBarTime < ctx.currentTime + LOOKAHEAD_S) {
     for (const n of planBar(mode, barIndex, !lite)) {
@@ -416,7 +480,16 @@ function startMusicLoop(): void {
 /** Switches the music (takes effect from the next bar). 'off' stops scheduling. */
 export function setMusicMode(next: MusicMode): void {
   if (next === mode) return
+  const wasOff = mode === 'off'
   mode = next
+  if (ctx && musicBus && !wasOff && next !== 'off') {
+    // Scene change: dip the music and let the new one swell in.
+    const t = ctx.currentTime
+    musicBus.gain.cancelScheduledValues(t)
+    musicBus.gain.setTargetAtTime(musicLevel * 0.9 * 0.25, t, 0.08)
+    musicBus.gain.setTargetAtTime(musicLevel * 0.9 * (muffled ? 0.6 : 1), t + 0.5, 0.5)
+    nextBarTime = Math.max(nextBarTime, t + 0.4)
+  }
   if (next === 'off') {
     if (timer) clearInterval(timer)
     timer = null

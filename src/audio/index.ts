@@ -2,8 +2,9 @@ import { onGameEvent } from '../store/events'
 import type { GameEvent } from '../store/events'
 import { useGameStore } from '../store/gameStore'
 import { useSettings } from '../store/settings'
-import { weatherOf } from '../sim'
-import { play, setHidden, setLevels, setLite, setMusicMode, setRain, unlock } from './engine'
+import { ENDINGS, weatherOf } from '../sim'
+import { NIGHT_MINUTE, useAmbient } from '../store/ambient'
+import { play, setHidden, setLevels, setLite, setMuffled, setMusicMode, setRain, unlock } from './engine'
 import type { Sfx } from './engine'
 import type { MusicMode } from './music'
 
@@ -16,7 +17,10 @@ function sfxFor(e: GameEvent): Sfx | null {
     case 'sale': return null // handled in startAudio (pitch rises with the streak)
     case 'error': return 'error'
     case 'goal': return 'goal'
-    case 'newDay': return 'day'
+    case 'newDay': return 'open'
+    case 'shop': return e.open ? 'open' : 'close'
+    case 'save': return e.manual ? 'save' : 'autosave'
+    case 'load': return 'load'
     case 'haggle': return e.outcome === 'walked' ? 'walked' : 'counter'
     case 'shelfMove': return 'snap'
     case 'combo': return 'combo'
@@ -30,12 +34,22 @@ function sfxFor(e: GameEvent): Sfx | null {
   }
 }
 
-/** Title/intro get the soft loop; in the shop it is calm, and tense when the police or the rent press. */
-function modeNow(): MusicMode {
-  const { screen, game } = useGameStore.getState()
-  if (screen === 'title' || screen === 'intro') return 'title'
-  if (screen === 'ended') return 'off'
-  return game.heat >= 60 ? 'tense' : 'calm'
+/**
+ * Which music scene fits this moment. Priority: story and reports first, then the danger,
+ * then the time of day and weather of the shop.
+ */
+export function modeNow(): MusicMode {
+  const { screen, game, modal, dialog, ending } = useGameStore.getState()
+  if (screen === 'title') return 'title'
+  if (screen === 'intro') return 'intro'
+  if (screen === 'ended') return ending ? (ENDINGS[ending].win ? 'win' : 'lose') : 'off'
+  if (dialog) return 'novel'
+  if (modal === 'summary' || modal === 'news') return 'summary'
+  if (modal === 'shop') return 'shop'
+  if (modal === 'night') return 'scavenge'
+  if (game.heat >= 60) return 'tense'
+  if (useAmbient.getState().minutes >= NIGHT_MINUTE) return 'night'
+  return weatherOf(game.day) === 'rain' ? 'rain' : 'calm'
 }
 
 /** Semitones above normal for sale #1, #2, #3...: a major scale going up, so a streak sounds like a melody. */
@@ -86,5 +100,23 @@ export function startAudio(): void {
   }
   syncAudio()
   useGameStore.subscribe(syncAudio)
+  // The hour changes only the scene when night falls, so the cheap check runs on the clock too.
+  let wasNight = useAmbient.getState().minutes >= NIGHT_MINUTE
+  useAmbient.subscribe((a) => {
+    const night = a.minutes >= NIGHT_MINUTE
+    if (night === wasNight) return
+    wasNight = night
+    syncAudio()
+    if (night && useGameStore.getState().screen === 'playing') play('night')
+  })
+  // Options/pause: music goes behind a wall, with a soft whoosh each way.
+  let paused = useSettings.getState().open
+  setMuffled(paused)
+  useSettings.subscribe((st) => {
+    if (st.open === paused) return
+    paused = st.open
+    setMuffled(paused)
+    play(paused ? 'pause' : 'resume')
+  })
   document.addEventListener('visibilitychange', () => setHidden(document.hidden))
 }

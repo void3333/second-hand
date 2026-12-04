@@ -2,7 +2,24 @@
  * Cozy generative music: a slow lo-fi loop with seventh chords, soft electric piano, a round bass,
  * a gentle kick and brushes, plus vinyl crackle (engine.ts). planBar is pure so it can be tested.
  */
-export type MusicMode = 'off' | 'title' | 'calm' | 'tense'
+/**
+ * Music scenes: every situation of the game has its own chords, tempo and instruments,
+ * so the soundtrack follows what you are doing (like mission music in big open-world games).
+ */
+export type MusicMode =
+  | 'off'
+  | 'title' // main menu
+  | 'intro' // the opening story
+  | 'calm' // the shop during the day
+  | 'rain' // rainy day
+  | 'night' // after 19:00
+  | 'tense' // police on your tail
+  | 'novel' // dialogue scenes
+  | 'summary' // end of day report
+  | 'shop' // buying upgrades
+  | 'scavenge' // night scavenging
+  | 'win'
+  | 'lose'
 
 export interface Note {
   readonly kind: 'pad' | 'bass' | 'keys' | 'kick' | 'brush'
@@ -16,8 +33,6 @@ export interface Note {
 
 export const BEATS_PER_BAR = 4
 
-export const BPM: Readonly<Record<Exclude<MusicMode, 'off'>, number>> = { title: 62, calm: 72, tense: 84 }
-
 interface Chord {
   readonly root: number
   /** Chord tones above the root, in semitones. */
@@ -27,28 +42,41 @@ interface Chord {
 const MAJ7 = [0, 4, 7, 11]
 const MIN7 = [0, 3, 7, 10]
 const DOM7 = [0, 4, 7, 10]
+const SIX = [0, 4, 7, 9]
 
-/** Calm: Fmaj7 - Em7 - Dm7 - Cmaj7 (warm and open). */
-const CALM: readonly Chord[] = [
-  { root: 53, tones: MAJ7 },
-  { root: 52, tones: MIN7 },
-  { root: 50, tones: MIN7 },
-  { root: 48, tones: MAJ7 },
-]
-/** Title: Cmaj7 - Am7 - Fmaj7 - G6, slower and dreamier. */
-const TITLE: readonly Chord[] = [
-  { root: 48, tones: MAJ7 },
-  { root: 57, tones: MIN7 },
-  { root: 53, tones: MAJ7 },
-  { root: 55, tones: [0, 4, 7, 9] },
-]
-/** Tense: still soft, but leans on minor and a dominant: Am7 - Dm7 - E7 - Am7. */
-const TENSE: readonly Chord[] = [
-  { root: 57, tones: MIN7 },
-  { root: 50, tones: MIN7 },
-  { root: 52, tones: DOM7 },
-  { root: 57, tones: MIN7 },
-]
+const c = (root: number, tones: readonly number[]): Chord => ({ root, tones })
+
+interface Scene {
+  readonly bpm: number
+  readonly chords: readonly Chord[]
+  readonly drums: 'none' | 'brush' | 'soft' | 'groove'
+  /** Chance (0-1) that a melody slot stays silent. */
+  readonly rest: number
+  readonly slots: readonly number[]
+  /** Semitones added to melody octaves (24 = bell-like music box). */
+  readonly high: boolean
+  /** Soft stab on the downbeat. */
+  readonly stab: boolean
+}
+
+const SCENES: Readonly<Record<Exclude<MusicMode, 'off'>, Scene>> = {
+  title: { bpm: 62, chords: [c(48, MAJ7), c(57, MIN7), c(53, MAJ7), c(55, SIX)], drums: 'none', rest: 0.25, slots: [1.67, 3], high: false, stab: false },
+  intro: { bpm: 58, chords: [c(53, MAJ7), c(57, MIN7), c(50, MIN7), c(55, SIX)], drums: 'none', rest: 0.45, slots: [1.67, 3.33], high: true, stab: false },
+  calm: { bpm: 72, chords: [c(53, MAJ7), c(52, MIN7), c(50, MIN7), c(48, MAJ7)], drums: 'soft', rest: 0.32, slots: [1.33, 2, 2.67, 3.33], high: false, stab: true },
+  rain: { bpm: 64, chords: [c(50, MIN7), c(46, MAJ7), c(53, MAJ7), c(48, SIX)], drums: 'brush', rest: 0.4, slots: [1.33, 2.67, 3.33], high: false, stab: true },
+  night: { bpm: 54, chords: [c(48, MAJ7), c(52, MIN7), c(57, MIN7), c(53, MAJ7)], drums: 'none', rest: 0.5, slots: [1, 2.33, 3.33], high: true, stab: false },
+  tense: { bpm: 84, chords: [c(57, MIN7), c(50, MIN7), c(52, DOM7), c(57, MIN7)], drums: 'groove', rest: 0.32, slots: [1.33, 2, 2.67, 3.33], high: false, stab: true },
+  novel: { bpm: 60, chords: [c(53, MAJ7), c(55, SIX), c(52, MIN7), c(57, MIN7)], drums: 'none', rest: 0.4, slots: [1, 2.5, 3.33], high: false, stab: false },
+  summary: { bpm: 76, chords: [c(48, MAJ7), c(53, MAJ7), c(57, MIN7), c(55, SIX)], drums: 'soft', rest: 0.2, slots: [1, 1.67, 2.33, 3, 3.5], high: true, stab: true },
+  shop: { bpm: 80, chords: [c(50, MIN7), c(55, DOM7), c(48, MAJ7), c(57, MIN7)], drums: 'brush', rest: 0.28, slots: [1.33, 2, 2.67, 3.33], high: false, stab: true },
+  scavenge: { bpm: 68, chords: [c(57, MIN7), c(52, MIN7), c(50, MIN7), c(52, DOM7)], drums: 'brush', rest: 0.55, slots: [1.67, 3.33], high: false, stab: false },
+  win: { bpm: 88, chords: [c(48, MAJ7), c(53, MAJ7), c(55, SIX), c(48, MAJ7)], drums: 'groove', rest: 0.12, slots: [0.67, 1.33, 2, 2.67, 3.33], high: true, stab: true },
+  lose: { bpm: 50, chords: [c(57, MIN7), c(53, MAJ7), c(50, MIN7), c(52, DOM7)], drums: 'none', rest: 0.5, slots: [1.67, 3], high: false, stab: false },
+}
+
+export function bpmOf(mode: Exclude<MusicMode, 'off'>): number {
+  return SCENES[mode].bpm
+}
 
 export function midiToHz(midi: number): number {
   return 440 * 2 ** ((midi - 69) / 12)
@@ -63,42 +91,43 @@ function hash(a: number, b: number): number {
 
 /** Notes of one bar. `bar` counts up forever; the progression repeats every 4 bars. */
 export function planBar(mode: Exclude<MusicMode, 'off'>, bar: number, rich = true): Note[] {
-  const chords = mode === 'tense' ? TENSE : mode === 'title' ? TITLE : CALM
-  const chord = chords[((bar % 4) + 4) % 4]
+  const sc = SCENES[mode]
+  const chord = sc.chords[((bar % 4) + 4) % 4]
   if (!chord) return []
   const notes: Note[] = []
+  const calmer = sc.drums === 'none'
 
   // Pad: the whole chord, one octave up, slow swell.
   for (const t of chord.tones) {
     notes.push({ kind: 'pad', beat: 0, beats: BEATS_PER_BAR, midi: chord.root + 12 + t, vol: 0.03 })
   }
-  // Round bass: root on 1, fifth on the "and" of 3.
-  notes.push({ kind: 'bass', beat: 0, beats: 2.2, midi: chord.root - 12, vol: 0.12 })
-  notes.push({ kind: 'bass', beat: 2.67, beats: 1.2, midi: chord.root - 5, vol: 0.08 })
+  // Round bass: root on 1, fifth on the "and" of 3 (only the root in the slow scenes).
+  notes.push({ kind: 'bass', beat: 0, beats: calmer ? 3.6 : 2.2, midi: chord.root - 12, vol: calmer ? 0.1 : 0.12 })
+  if (!calmer) notes.push({ kind: 'bass', beat: 2.67, beats: 1.2, midi: chord.root - 5, vol: 0.08 })
   if (!rich) return notes
 
-  // Electric piano: a soft stab on the downbeat, then a few melody notes from the chord tones.
   const tones = chord.tones
-  if (mode !== 'title') {
-    for (const t of tones.slice(1)) {
-      notes.push({ kind: 'keys', beat: 0.02, beats: 1.4, midi: chord.root + 12 + t, vol: 0.03 })
-    }
+  if (sc.stab) {
+    for (const t of tones.slice(1)) notes.push({ kind: 'keys', beat: 0.02, beats: 1.4, midi: chord.root + 12 + t, vol: 0.03 })
   }
-  const slots = mode === 'title' ? [1.67, 3] : [1.33, 2, 2.67, 3.33]
-  slots.forEach((beat, i) => {
-    const roll = hash(bar, i)
-    if (roll < (mode === 'title' ? 0.25 : 0.32)) return // rest: let it breathe
+  sc.slots.forEach((beat, i) => {
+    if (hash(bar, i) < sc.rest) return // rest: let it breathe
     const tone = tones[Math.floor(hash(bar, i + 11) * tones.length)] ?? 0
-    const octave = hash(bar, i + 23) < 0.5 ? 24 : 12
+    const octave = sc.high ? (hash(bar, i + 23) < 0.7 ? 24 : 12) : hash(bar, i + 23) < 0.5 ? 24 : 12
     notes.push({ kind: 'keys', beat, beats: 1.1, midi: chord.root + octave + tone, vol: 0.042 })
   })
 
-  if (mode !== 'title') {
-    notes.push({ kind: 'kick', beat: 0, beats: 0.3, midi: 0, vol: 0.16 })
-    notes.push({ kind: 'kick', beat: 2.67, beats: 0.3, midi: 0, vol: 0.1 })
+  if (sc.drums !== 'none') {
+    if (sc.drums !== 'brush') {
+      notes.push({ kind: 'kick', beat: 0, beats: 0.3, midi: 0, vol: sc.drums === 'groove' ? 0.18 : 0.16 })
+      notes.push({ kind: 'kick', beat: 2.67, beats: 0.3, midi: 0, vol: 0.1 })
+    }
     notes.push({ kind: 'brush', beat: 1, beats: 0.2, midi: 0, vol: 0.028 })
     notes.push({ kind: 'brush', beat: 3, beats: 0.2, midi: 0, vol: 0.028 })
-    if (mode === 'tense') notes.push({ kind: 'brush', beat: 2, beats: 0.2, midi: 0, vol: 0.02 })
+    if (sc.drums === 'groove') {
+      notes.push({ kind: 'brush', beat: 2, beats: 0.2, midi: 0, vol: 0.022 })
+      notes.push({ kind: 'brush', beat: 3.5, beats: 0.2, midi: 0, vol: 0.016 })
+    }
   }
   return notes
 }

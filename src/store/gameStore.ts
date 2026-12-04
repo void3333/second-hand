@@ -153,6 +153,7 @@ export interface GameStore {
   beginIntro: () => void
   finishIntro: () => void
   continueGame: () => void
+  saveNow: () => void
   toTitle: () => void
   acceptOffer: () => void
   counter: (price: number) => void
@@ -405,7 +406,14 @@ export const useGameStore = create<GameStore>()((set, get) => {
 
     finishIntro: () => set({ screen: 'playing' }),
 
+    saveNow: () => {
+      const s = get()
+      if (s.screen !== 'playing') return
+      persistGame(s)
+      emit({ type: 'save', manual: true })
+    },
     continueGame: () => {
+      emit({ type: 'load' })
       const s = loadSave()
       if (!s) return
       set({ ...s, story: s.story ? { affinity: {}, chats: {}, ...s.story } : NO_STORY, dialog: null, summary: null, dayMark: null, game: normalizeShelf(s.game, (id) => itemById(id)), screen: 'playing', hasSave: true })
@@ -601,6 +609,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
     nextDay: () => {
       const { game, log, ending } = get()
       if (ending) return
+      emit({ type: 'shop', open: false })
       const result = endDay(game, (id) => itemById(id), ITEMS)
       if (result.ending) {
         const notes = result.notes.map(noteText)
@@ -782,9 +791,8 @@ onGameEvent((e) => {
 })
 if (typeof window !== 'undefined' && useGameStore.getState().screen === 'playing') scheduleStoryCheck(1500)
 
-// Autosave while playing.
-useGameStore.subscribe((s) => {
-  if (s.screen !== 'playing') return
+/** Writes the whole game to storage (autosave and the manual Save button share it). */
+function persistGame(s: GameStore): void {
   writeSave({
     game: s.game,
     sellers: s.sellers,
@@ -801,5 +809,17 @@ useGameStore.subscribe((s) => {
     tutorialOn: s.tutorialOn,
     story: s.story,
   })
+}
+
+// Autosave while playing; a quiet "saved" cue at most every 25 seconds.
+let lastAutoCue = 0
+useGameStore.subscribe((s) => {
+  if (s.screen !== 'playing') return
+  persistGame(s)
+  const now = Date.now()
+  if (now - lastAutoCue > 25000) {
+    if (lastAutoCue !== 0) emit({ type: 'save', manual: false })
+    lastAutoCue = now
+  }
 })
 

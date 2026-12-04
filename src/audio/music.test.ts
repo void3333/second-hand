@@ -15,7 +15,7 @@ describe('music plan', () => {
   })
 
   it('every note stays inside its bar and has sane volume', () => {
-    for (const mode of ['title', 'calm', 'tense'] as const) {
+    for (const mode of ['title', 'intro', 'calm', 'rain', 'night', 'tense', 'novel', 'summary', 'shop', 'scavenge', 'win', 'lose'] as const) {
       for (let bar = 0; bar < 16; bar++) {
         for (const n of planBar(mode, bar)) {
           expect(n.beat).toBeGreaterThanOrEqual(0)
@@ -36,5 +36,18 @@ describe('music plan', () => {
   it('tense mode uses a different chord set', () => {
     const roots = (mode: 'calm' | 'tense') => [0, 1, 2, 3].map((b) => planBar(mode, b).find((n) => n.kind === 'bass')?.midi)
     expect(roots('tense')).not.toEqual(roots('calm'))
+  })
+})
+
+describe('music scenes', () => {
+  it('every scene has its own tempo or chords and slow scenes have no drums', async () => {
+    const { bpmOf } = await import('./music')
+    const scenes = ['title', 'intro', 'calm', 'rain', 'night', 'tense', 'novel', 'summary', 'shop', 'scavenge', 'win', 'lose'] as const
+    const sig = new Set(scenes.map((m) => `${bpmOf(m)}:${[0, 1, 2, 3].map((b) => planBar(m, b).find((n) => n.kind === 'pad')?.midi).join(',')}`))
+    expect(sig.size).toBe(scenes.length)
+    for (const m of ['night', 'novel', 'lose', 'intro'] as const) {
+      expect(planBar(m, 0).some((n) => n.kind === 'kick')).toBe(false)
+    }
+    expect(planBar('win', 0).some((n) => n.kind === 'kick')).toBe(true)
   })
 })

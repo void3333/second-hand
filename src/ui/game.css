@@ -1510,3 +1510,12 @@ html[data-quality='low'] .itemart__sparks { display: none; }
 .counter--epic { box-shadow: 0 0 0 3px #101414, 0 0 22px rgba(166, 91, 224, 0.55); }
 .counter--legendary { box-shadow: 0 0 0 3px #101414, 0 0 30px rgba(240, 165, 42, 0.75); animation: legend-flash 1.4s ease-out 1; }
 @keyframes legend-flash { 0% { filter: brightness(1.8); } 100% { filter: none; } }
+
+/* ---- aviso de salvar/carregar ---- */
+.saveind { position: fixed; left: 16px; bottom: 14px; z-index: 70; display: flex; align-items: center; gap: 8px; padding: 6px 14px; font-size: 16px; color: #3a3426; background: var(--paper); border: 2px solid #8a7a55; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3); animation: saveind-in 2400ms ease both; pointer-events: none; }
+.saveind--auto { opacity: 0.8; font-size: 13px; padding: 3px 10px; animation-duration: 1400ms; }
+.saveind--manual { border-color: #5bbd7b; }
+.saveind__dot { width: 10px; height: 10px; border-radius: 50%; background: #e0a83c; animation: saveind-pulse 700ms ease-in-out infinite alternate; }
+.saveind--manual .saveind__dot { background: #5bbd7b; animation: none; }
+@keyframes saveind-in { 0% { transform: translateY(14px); opacity: 0; } 12%, 80% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes saveind-pulse { to { transform: scale(0.6); opacity: 0.6; } }

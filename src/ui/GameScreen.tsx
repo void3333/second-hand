@@ -18,6 +18,7 @@ import { useSettings } from '../store/settings'
 import { DayBanner } from './DayBanner'
 import { FxLayer } from './FxLayer'
 import { RankToast } from './RankToast'
+import { SaveIndicator } from './SaveIndicator'
 import { SkillToast } from './SkillToast'
 import { Intro } from './Intro'
 import { SceneBackdrop } from './SceneBackdrop'
@@ -48,6 +49,7 @@ function Playing() {
   const setModal = useGameStore((s) => s.setModal)
   const nextDay = useGameStore((s) => s.nextDay)
   const toTitle = useGameStore((s) => s.toTitle)
+  const saveNow = useGameStore((s) => s.saveNow)
   const day = useGameStore((s) => s.game.day)
   const isNight = useAmbient((s) => s.minutes >= NIGHT_MINUTE)
   const scene = assetUrl('scenes', `${premises}-${isNight ? 'night' : 'day'}`)
@@ -82,6 +84,9 @@ function Playing() {
             Próximo dia
           </button>
           <div className="actions__row">
+            <button type="button" className="btn btn--small" onClick={saveNow}>
+              Salvar
+            </button>
             <button type="button" className="btn btn--small" onClick={toTitle}>
               Menu
             </button>
@@ -109,6 +114,7 @@ export function GameScreen() {
       <BuildStamp />
       <OptionsModal />
       <FxLayer />
+      <SaveIndicator />
       <DayBanner />
       <NovelDialog />
       <RankToast />

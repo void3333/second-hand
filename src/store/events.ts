@@ -18,6 +18,9 @@ export type GameEvent =
   | { readonly type: 'skillup'; readonly skill: string; readonly level: number; readonly perks: readonly string[] }
   | { readonly type: 'ending'; readonly win: boolean }
   | { readonly type: 'start' }
+  | { readonly type: 'shop'; readonly open: boolean }
+  | { readonly type: 'save'; readonly manual: boolean }
+  | { readonly type: 'load' }
 
 type Listener = (event: GameEvent) => void
 

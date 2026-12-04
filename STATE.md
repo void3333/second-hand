@@ -42,3 +42,8 @@ Atualizado: 2026-12-04
 - Vidas (`story/lives.ts`): rotinas por dia da semana, eventos, afinidade, conversas; aba Pessoas e visitantes na vitrine.
 - Raridade em 5 níveis (épico/lendário em `art/catalog.json`), auras e brilho estilo Balatro, som no balcão.
 - Falta: ícones/arte (ver TASKS.md), barks na vitrine, balance bots.
+
+## Música adaptativa por situação
+- `audio/music.ts`: 12 cenas (title, intro, calm, rain, night, tense, novel, summary, shop, scavenge, win, lose), cada uma com acordes, BPM e bateria próprios; `modeNow()` em `audio/index.ts` escolhe pela tela/modal/diálogo/calor/hora/chuva.
+- Troca de cena faz dip+swell; menu/opções abafam a música (low-pass) com sons pause/resume.
+- Novos sons: abrir/fechar loja, salvar (manual/auto), carregar, noite cai. Botão Salvar + aviso `SaveIndicator`.
