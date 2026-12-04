@@ -129,14 +129,17 @@ interface ToneOpts {
   readonly lowpass?: number
 }
 
+/** Multiplies every effect pitch while a sound is being built (see play). */
+let pitchMul = 1
+
 function tone(o: ToneOpts): void {
   if (!ctx || !o.bus || activeVoices >= (lite ? 14 : MAX_VOICES)) return
   const t0 = ctx.currentTime + (o.delay ?? 0)
   const osc = ctx.createOscillator()
   const gain = ctx.createGain()
   osc.type = o.type ?? 'square'
-  osc.frequency.setValueAtTime(o.freq, t0)
-  if (o.endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(1, o.endFreq), t0 + o.dur)
+  osc.frequency.setValueAtTime(o.freq * pitchMul, t0)
+  if (o.endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(1, o.endFreq * pitchMul), t0 + o.dur)
   const attack = Math.min(o.attack ?? 0.004, o.dur / 2)
   gain.gain.setValueAtTime(0.0001, t0)
   gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, o.vol), t0 + attack)
@@ -263,13 +266,15 @@ const EFFECTS: Record<Sfx, () => void> = {
 /** Same sound at most this often (ms): stops floods from fast clicking or dragging. */
 const MIN_GAP: Partial<Record<Sfx, number>> = { click: 40, tick: 45, type: 28, snap: 60, pickup: 60, coin: 60 }
 
-export function play(name: Sfx): void {
+export function play(name: Sfx, semitones = 0): void {
   if (!ctx || ctx.state !== 'running' || sfxLevel <= 0) return
   const now = performance.now()
   const gap = MIN_GAP[name] ?? 0
   if (gap > 0 && now - (lastPlayed.get(name) ?? -1e9) < gap) return
   lastPlayed.set(name, now)
+  pitchMul = 2 ** (semitones / 12)
   EFFECTS[name]()
+  pitchMul = 1
 }
 
 // ---- música ----

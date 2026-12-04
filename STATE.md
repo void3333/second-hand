@@ -34,3 +34,4 @@ Atualizado: 2026-12-04
 - Resumo do fim do dia (estrelas, contagem, posto) antes do jornal; janela da loja com clientes no balcão e sino (`ShopWindow`).
 - Hora (08:00 → noite, só ambiente) e clima por dia (`sim/weather.ts`): luz por hora, cenário noturno às 19h, chuva visual + som. Falta: dopamina de sequência de vendas, perks de posto.
 - Sessão persistente (`save.ts`): F5/fechar a aba mantém tela, janela aberta, slide da intro, resumo do dia e hora. Menu na intro.
+- Sequência de vendas (som sobe de tom, "sequência xN!", confete a cada 5); posto agora dá benefício: palpites de humor menos borrados (±12% → ±4%); aviso "Novo posto!".

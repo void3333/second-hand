@@ -105,6 +105,8 @@ export function FxLayer() {
       switch (e.type) {
         case 'sale': {
           text(x, y - 20, signedMoney(e.profit), e.profit >= 0 ? '#7fe0a0' : '#ff9a80')
+          if (e.streak >= 2) text(x, y - 52, `sequência x${e.streak}!`, '#f3c969')
+          if (e.streak >= 5 && e.streak % 5 === 0) confetti(x, y, 30)
           if (e.profit > 0) {
             loadCoins()
             const n = burstCount(Math.min(14, 5 + Math.round(e.profit / 20)), tier())

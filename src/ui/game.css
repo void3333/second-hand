@@ -1300,3 +1300,9 @@ html[data-quality='low'] .daybanner { background: rgba(20, 16, 24, 0.5); }
 .shopwin__person > span { display: block; height: 100%; }
 
 .intro__skip { display: flex; gap: 6px; }
+
+/* ---- promoção de posto ---- */
+.rankup { position: fixed; left: 50%; top: 18%; z-index: 66; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 30px; max-width: min(520px, 90vw); text-align: center; background: var(--paper); border: 3px solid #e0a83c; box-shadow: 0 0 0 3px #101414, 0 8px 0 rgba(0, 0, 0, 0.35), 0 0 36px rgba(255, 200, 90, 0.5); pointer-events: none; animation: rank-in 4800ms cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.rankup small { font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #a8432b; }
+.rankup b { font-size: 30px; }
+@keyframes rank-in { 0% { transform: translate(-50%, -30px) scale(0.7); opacity: 0; } 8% { transform: translate(-50%, 0) scale(1.06); opacity: 1; } 12% { transform: translate(-50%, 0) scale(1); } 88% { transform: translate(-50%, 0); opacity: 1; } 100% { transform: translate(-50%, -12px); opacity: 0; } }

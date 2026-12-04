@@ -201,6 +201,9 @@ function fresh(): Pick<
   }
 }
 
+/** Sales in a row without losing a customer (cosmetic: sound and sparkles). */
+let saleStreak = 0
+
 export const useGameStore = create<GameStore>()((set, get) => {
   /** Sets state, then advances the tutorial while its current step is satisfied. */
   function put(partial: Partial<GameStore>): void {
@@ -272,7 +275,8 @@ export const useGameStore = create<GameStore>()((set, get) => {
     const name = nameOf(game.stock.find((s) => s.uid === uid)?.defId ?? '')
     const paid = game.stock.find((s) => s.uid === uid)?.paid ?? 0
     apply(sellItem(game, uid, price), (sold) => {
-      emit({ type: 'sale', price, profit: price - paid })
+      saleStreak += 1
+      emit({ type: 'sale', price, profit: price - paid, streak: saleStreak })
       if (rankIndex(sold) > rankIndex(game)) emit({ type: 'rankup', rank: rankIndex(sold) })
       const gone = new Set(buyers.filter((b) => b.stockUid === uid).map((b) => b.id))
       settle(sold, {
@@ -312,6 +316,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
 
     beginIntro: () => {
       emit({ type: 'start' })
+      saleStreak = 0
       clearSave()
       set({ ...fresh(), summary: null, dayMark: null, introIndex: 0, screen: 'intro', hasSave: false })
     },
@@ -388,6 +393,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
         })
       } else {
         emit({ type: 'haggle', outcome: 'walked' })
+        saleStreak = 0
         set({
           buyers: buyers.filter((b) => b.id !== buyerId),
           bids: Object.fromEntries(Object.entries(bids).filter(([id]) => id !== buyerId)),

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Negotiation, SellerOffer } from '../sim'
-import { INSULT_RATIO, MAX_ROUNDS, sellerMood } from '../sim'
+import { INSULT_RATIO, MAX_ROUNDS, moodFuzzFor, sellerMood } from '../sim'
 import { useGameStore } from '../store/gameStore'
 import { SELLER_LABEL } from '../store/texts'
 import { CATEGORY_LABEL, RARITY_LABEL, assetUrl, dealOf, formatMoney, itemImageUrl } from './format'
@@ -20,7 +20,7 @@ function Haggle({ seller, negotiation }: { readonly seller: SellerOffer; readonl
   const floor = Math.max(1, Math.ceil(negotiation.ask * 0.4))
   const start = Math.max(floor, Math.round(negotiation.ask * 0.8))
   const [price, setPrice] = useState(start)
-  const mood = sellerMood(negotiation, price)
+  const mood = sellerMood(negotiation, price, moodFuzzFor(useGameStore.getState().game))
   const face = mood === 'hot' ? 'happy' : mood === 'warm' ? 'neutral' : 'angry'
   const pct = (p: number) => Math.round(negotiation.ask * p)
   const faceEl = (

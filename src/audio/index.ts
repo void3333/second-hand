@@ -13,7 +13,7 @@ export type { Sfx }
 function sfxFor(e: GameEvent): Sfx | null {
   switch (e.type) {
     case 'buy': return 'buy'
-    case 'sale': return 'cash'
+    case 'sale': return null // handled in startAudio (pitch rises with the streak)
     case 'error': return 'error'
     case 'goal': return 'goal'
     case 'newDay': return 'day'
@@ -37,6 +37,9 @@ function modeNow(): MusicMode {
   return game.heat >= 60 ? 'tense' : 'calm'
 }
 
+/** Semitones above normal for sale #1, #2, #3...: a major scale going up, so a streak sounds like a melody. */
+const STREAK_STEPS = [0, 2, 4, 5, 7, 9, 11, 12]
+
 let started = false
 
 /** Wires events -> sounds, store/settings -> music and levels, and the first tap -> audio unlock. */
@@ -59,6 +62,10 @@ export function startAudio(): void {
   )
 
   onGameEvent((e) => {
+    if (e.type === 'sale') {
+      play('cash', STREAK_STEPS[Math.min(STREAK_STEPS.length, Math.max(1, e.streak)) - 1] ?? 0)
+      return
+    }
     const s = sfxFor(e)
     if (s) play(s)
   })

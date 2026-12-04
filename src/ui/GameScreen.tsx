@@ -17,6 +17,7 @@ import { watchFps } from '../store/perf'
 import { useSettings } from '../store/settings'
 import { DayBanner } from './DayBanner'
 import { FxLayer } from './FxLayer'
+import { RankToast } from './RankToast'
 import { Intro } from './Intro'
 import { SceneBackdrop } from './SceneBackdrop'
 import { OptionsModal } from './OptionsModal'
@@ -107,6 +108,7 @@ export function GameScreen() {
       <OptionsModal />
       <FxLayer />
       <DayBanner />
+      <RankToast />
     </>
   )
 }

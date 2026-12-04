@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { onGameEvent } from './events'
 import { LAST_DAY } from '../sim'
 import { useGameStore } from './gameStore'
 
@@ -49,6 +50,16 @@ function playOneDay(): void {
 }
 
 describe('game store', () => {
+  it('announces sales with a streak that counts up', () => {
+    const streaks: number[] = []
+    const off = onGameEvent((e) => e.type === 'sale' && streaks.push(e.streak))
+    for (let d = 0; d < 6; d++) playOneDay()
+    off()
+    expect(streaks.length).toBeGreaterThan(0)
+    expect(streaks[0]).toBe(1)
+    expect(streaks.every((n) => n >= 1)).toBe(true)
+  })
+
   it('starts on day 1 with a gentle queue and the tutorial on', () => {
     const s = store()
     expect(s.screen).toBe('playing')

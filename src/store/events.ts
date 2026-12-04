@@ -4,7 +4,7 @@
  */
 export type GameEvent =
   | { readonly type: 'buy'; readonly price: number }
-  | { readonly type: 'sale'; readonly price: number; readonly profit: number }
+  | { readonly type: 'sale'; readonly price: number; readonly profit: number; readonly streak: number }
   | { readonly type: 'error' }
   | { readonly type: 'goal' }
   | { readonly type: 'newDay'; readonly day: number }

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { Buyer, Order } from '../sim'
-import { GOALS, bonusFor, buyerMood, findCombos } from '../sim'
+import { GOALS, bonusFor, buyerMood, findCombos, moodFuzzFor } from '../sim'
 import { itemById } from '../store/catalog'
 import { useGameStore } from '../store/gameStore'
 import { BUYER_LABEL } from '../store/texts'
@@ -27,7 +27,7 @@ function BuyerRow({ buyer }: { readonly buyer: Buyer }) {
   const combos = useMemo(() => findCombos(stock, (id) => itemById(id)), [stock])
   const [price, setPrice] = useState<number>(def?.basePrice ?? 1)
   if (!def || !unit) return null
-  const mood = buyerMood(buyer, price, bonusFor(combos, unit.uid))
+  const mood = buyerMood(buyer, price, bonusFor(combos, unit.uid), moodFuzzFor(useGameStore.getState().game))
   const face = mood === 'hot' ? 'happy' : mood === 'warm' ? 'neutral' : 'angry'
   const profit = price - unit.paid
   const table = def.basePrice
