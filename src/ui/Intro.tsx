@@ -66,7 +66,7 @@ export function Intro() {
   return (
     <main className="intro" aria-label="Introdução">
       <div key={`bg${index}`} className="intro__scene">
-        <SceneBackdrop src={assetUrl('scenes', slide.scene)} />
+        <SceneBackdrop blur={3} src={assetUrl('scenes', slide.scene)} />
       </div>
       <div className="intro__vignette" />
       <button type="button" className="btn btn--small intro__skip" onClick={finish}>
