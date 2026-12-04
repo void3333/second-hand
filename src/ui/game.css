@@ -1967,3 +1967,59 @@ html[data-quality='low'] .shelf-item--bounce { animation: none; }
 .shelf-detail > .card .card__name { text-align: left; }
 .shelf-hint, .shelf-hint * { white-space: nowrap; }
 @media (max-width: 1180px) { .shelf-hint { gap: 10px !important; padding-inline: 10px !important; } .shelf-hint__keys { display: none !important; } }
+
+/* grade centralizada na área livre (sem vão entre grade e ficha em telas 4:3) */
+.shelf-scroll { display: flex !important; align-items: center !important; justify-content: center !important; }
+.shelf-scroll > .shelf { position: relative !important; left: auto; top: auto; flex: none; }
+/* HUD em tablet: rótulos numa linha só */
+@media (max-width: 1180px) { .hud__label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; } .hud__sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+@media (max-width: 1180px) { .hud { grid-template-columns: 1fr 0.78fr 0.98fr 1.4fr 0.88fr 1fr !important; } }
+
+/* ============ ABERTURA (estilo console) ============ */
+.boot { position: absolute; inset: 0; z-index: 200; background: #050607; color: #e9e4d6; display: grid; place-items: center; cursor: pointer; user-select: none; overflow: hidden; }
+.boot__screen { width: min(860px, 86%); display: grid; place-items: center; animation: boot-fade 4400ms ease both; }
+.boot--health, .boot--legal { animation-duration: 6000ms; }
+.boot__card { display: grid; gap: 10px; justify-items: center; text-align: center; }
+.boot__legal { font-family: 'VT323', monospace; font-size: 17px; line-height: 1.25; letter-spacing: 0.02em; color: #cfc9b8; max-width: 640px; gap: 8px; }
+.boot__legal p { margin: 0; }
+.boot__tm { font-size: 22px; color: #fff; letter-spacing: 0.25em; margin-bottom: 6px !important; }
+.boot__studio { gap: 4px; }
+.void__ring { width: 120px; height: 120px; border-radius: 50%; border: 10px solid #f2eee2; position: relative; margin-bottom: 18px; animation: void-ring 1400ms cubic-bezier(0.2, 1.3, 0.4, 1) both; box-shadow: inset 0 0 0 4px #050607, inset 0 0 0 7px #3d6b62; }
+.void__ring i { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #d8a640; animation: void-dot 2200ms ease-in 600ms both; }
+.void__name { margin: 0; font-family: 'Pixelify Sans', 'VT323', monospace; font-size: 64px; letter-spacing: 0.32em; padding-left: 0.32em; color: #f2eee2; animation: void-type 900ms steps(4) 300ms both; }
+.void__sub { margin: 0; font-family: 'VT323', monospace; font-size: 22px; letter-spacing: 0.3em; color: #8fb3aa; animation: boot-fade-in 700ms ease 900ms both; }
+.void__presents { margin: 14px 0 0; font-family: 'VT323', monospace; font-size: 18px; color: #c4bda8; animation: boot-fade-in 700ms ease 1800ms both; }
+.boot__warn { max-width: 640px; font-size: 17px; line-height: 1.45; gap: 12px; }
+.boot__warn p { margin: 0; }
+.boot__head { font-family: 'Pixelify Sans', 'VT323', monospace; font-size: 22px; letter-spacing: 0.12em; color: #e8c15a; margin-bottom: 4px !important; }
+.boot__card-icon { width: 44px; height: 52px; background: linear-gradient(#2c4a44, #2c4a44) 8px 6px / 28px 14px no-repeat, linear-gradient(#e9e4d6, #e9e4d6) 6px 30px / 32px 16px no-repeat, #6f8f87; clip-path: polygon(0 0, 78% 0, 100% 16%, 100% 100%, 0 100%); animation: save-blink 900ms steps(2) infinite; }
+.boot__skip { position: absolute; bottom: 18px; left: 0; right: 0; margin: 0; text-align: center; font-family: 'VT323', monospace; font-size: 15px; color: #6c675a; }
+@keyframes boot-fade { 0% { opacity: 0; } 12% { opacity: 1; } 86% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes boot-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes void-ring { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes void-dot { 0% { transform: scale(1); opacity: 1; } 70% { transform: scale(0.2); opacity: 1; } 100% { transform: scale(0); opacity: 0; } }
+@keyframes void-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes save-blink { 50% { opacity: 0.35; } }
+
+/* ============ FILTRO CRT (Opções > Tela) ============ */
+/* No jogo: leve, para não atrapalhar a leitura. Nada pisca. */
+html[data-crt='on'] body::after {
+  content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, 0.28) 100%);
+}
+html[data-crt='on'] body::before {
+  content: ''; position: fixed; inset: 0; z-index: 9998; pointer-events: none; mix-blend-mode: multiply; opacity: 0.18;
+  background: repeating-linear-gradient(to right, rgba(255, 60, 60, 0.5) 0 1px, rgba(60, 255, 120, 0.5) 1px 2px, rgba(70, 110, 255, 0.5) 2px 3px);
+}
+html[data-crt='on'][data-quality='low'] body::before { display: none; }
+/* Na abertura: tubo inteiro (linhas fortes, borda curva, cores borradas, ligar da TV). */
+html[data-crt='on'] .boot { box-shadow: inset 0 0 120px 40px rgba(0, 0, 0, 0.9); border-radius: 18px / 14px; }
+html[data-crt='on'] .boot::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.32) 0 2px, transparent 2px 4px); }
+html[data-crt='on'] .boot__card { text-shadow: 1.5px 0 rgba(255, 40, 60, 0.55), -1.5px 0 rgba(40, 220, 255, 0.5), 0 0 6px rgba(255, 255, 240, 0.25); }
+html[data-crt='on'] .boot { animation: crt-on 520ms ease-out both; }
+@keyframes crt-on { 0% { clip-path: inset(49.6% 0 49.6% 0); filter: brightness(4); } 45% { clip-path: inset(49.6% 0 49.6% 0); filter: brightness(3); } 100% { clip-path: inset(0 0 0 0); filter: brightness(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .boot, .boot__screen, .void__ring, .void__ring i, .void__name, .void__sub, .void__presents, .boot__card-icon { animation: none !important; }
+}

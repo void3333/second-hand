@@ -9,6 +9,7 @@ import type { Sfx } from './engine'
 import type { MusicMode } from './music'
 
 export { play, unlock }
+export { setBooting }
 export type { Sfx }
 
 function sfxFor(e: GameEvent): Sfx | null {
@@ -38,7 +39,16 @@ function sfxFor(e: GameEvent): Sfx | null {
  * Which music scene fits this moment. Priority: story and reports first, then the danger,
  * then the time of day and weather of the shop.
  */
+let booting = false
+
+/** The boot screens play in silence (just their own sounds), then the title music starts. */
+function setBooting(on: boolean): void {
+  booting = on
+  setMusicMode(modeNow())
+}
+
 export function modeNow(): MusicMode {
+  if (booting) return 'off'
   const { screen, game, modal, dialog, ending } = useGameStore.getState()
   if (screen === 'title') return 'title'
   if (screen === 'intro') return 'intro'

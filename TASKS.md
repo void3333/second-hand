@@ -109,7 +109,17 @@ Meta de longo prazo: milhares de itens. O MVP continua com 30.
   - [x] Meta da v0.2: pelo menos 100 itens com sprites fatiados e registrados no painel.
   - [x] Acrescentar um fliperama épico e dois lendários bizarros com arte exportada para o jogo.
   - [x] Ampliar o conjunto de lendários com o Projetor de Domingo ao Avesso e o Drive de Disquete de Cinco Lados. Acrescentar o Fone de Ouvido para Três Orelhas como épico.
+  - [ ] Última leva de arte após o lote 150, em espera até pedido explícito do dono. Gerar apenas itens incomuns, épicos e lendários para o meio e o fim do jogo; priorizar silhuetas elaboradas, cores fortes e alguns protótipos bizarros. Preservar o lote 154 já concluído.
   - [ ] Integrar o único item Sinistro (`video-900.png`) com sorteio separado de 1 em 100.000 por oferta elegível e apresentação de raridade (Claude, `src/sim` e `src/ui`).
+  - [x] Revisão da arte até o lote 150+ (Claude, 04/12): 755 de 1001 itens com arte, sem arquivo vazio ou duplicado; toda imagem usada, exceto `video-900.png` (Sinistro).
+  - [ ] Ficha do item Sinistro em `art/catalog.json` (GPT/Codex: nome, preço, categoria), antes da integração no jogo.
+- [x] Overhaul da interface (Claude, 04/12): sem rolagem em nenhuma tela, arte "caderno de loja", palco escalado para telas grandes, versão só no título.
+- [x] Manipulação de itens na prateleira (Claude, 04/12): segurar e flutuar, fantasma de encaixe/troca/não cabe, girar com R/clique direito/rodinha/botão, Esc cancela, toque em tablet verificado.
+- [x] Abertura estilo console (Claude, 04/12): letrinhas de marca registrada, logo VOID STUDIOS com som, aviso de saúde e de gravação; toque avança, Esc pula; uma vez por aba.
+- [x] Filtro CRT no jogo todo (Claude, 04/12): leve no jogo, forte na abertura; liga/desliga em Opções > Tela.
+- [x] Tablet verificado com toque (1024×768, 1180×820, 1280×800, 1366×1024) e PC (1280×720 a 1920×1080); README com prints novos.
+- [ ] Arte do logo VOID STUDIOS (hoje em CSS) e ícone de cartão de memória da tela de gravação (GPT, `public/assets/ui/`).
+- [ ] Atualizar `docs/ui-style.md` com sem rolagem, caderno de loja e manipulação de itens (Claude).
 - [ ] T24 (Claude) Mais tipos de cliente (6+) e de vendedor, com "dicas" de comportamento (pistas, não números).
 - [ ] T25 (Claude) Defeitos específicos por categoria (tela queimada, mofo, bateria viciada), cada um com pista própria na inspeção e custo de reparo diferente.
 - [ ] T26 (Claude) Ferramentas de avaliação desbloqueáveis (multímetro, lupa) que melhoram a chance de acertar na inspeção.
@@ -160,6 +170,6 @@ Ideias novas vão para IDEIAS.md.
 - Ícones de perk (um por perk em `src/sim/skills.ts`) e selo de "nível subiu".
 - Retratos: expressões `worried`/`surprised` para Marta, Moura e Tigrão (hoje caem em neutral); moldura redonda `portrait-frame` da aba Pessoas.
 - Arte da régua de pechincha (marcador do vendedor, ponteiro, selos ✓/✕) e tíquete do negócio.
-- Raridade: 5 níveis (comum, incomum, raro, épico, lendário). Auras/brilhos são CSS; moldura de carta por nível pode virar arte.
+- Raridade: 5 níveis (comum, incomum, raro, épico, lendário), mostrada por estrutura (faixa, filete, cantoneiras, pips), sem brilho; moldura por nível pode virar arte.
 - Metadados dos itens (`year`, `origin`, `tags`) hoje derivados em `src/ui/rarity.ts`; preencher no `art/catalog.json` (dono: GPT).
 - Eventos de vida dos NPCs (`src/story/lives.ts`): imagens de cena para resfriado, feira, blitz.

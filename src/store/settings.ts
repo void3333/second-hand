@@ -47,9 +47,11 @@ interface Persisted {
   readonly quality: QualitySetting
   /** Set when the FPS watchdog had to lower the tier while on "auto". */
   readonly autoTier: Tier | null
+  /** CRT tube filter (scanlines, vignette) over the whole game. */
+  readonly crt: boolean
 }
 
-const DEFAULTS: Persisted = { music: 0.5, sfx: 0.7, quality: 'auto', autoTier: null }
+const DEFAULTS: Persisted = { music: 0.5, sfx: 0.7, quality: 'auto', autoTier: null, crt: true }
 
 function load(): Persisted {
   try {
@@ -59,7 +61,7 @@ function load(): Persisted {
     const level = (v: unknown, d: number) => (typeof v === 'number' && v >= 0 && v <= 1 ? v : d)
     const quality = p.quality === 'low' || p.quality === 'medium' || p.quality === 'high' ? p.quality : 'auto'
     const autoTier = p.autoTier === 'low' || p.autoTier === 'medium' ? p.autoTier : null
-    return { music: level(p.music, DEFAULTS.music), sfx: level(p.sfx, DEFAULTS.sfx), quality, autoTier }
+    return { music: level(p.music, DEFAULTS.music), sfx: level(p.sfx, DEFAULTS.sfx), quality, autoTier, crt: typeof p.crt === 'boolean' ? p.crt : DEFAULTS.crt }
   } catch {
     return DEFAULTS
   }
@@ -71,6 +73,7 @@ export interface SettingsStore extends Persisted {
   setMusic: (v: number) => void
   setSfx: (v: number) => void
   setQuality: (q: QualitySetting) => void
+  setCrt: (on: boolean) => void
   /** The FPS watchdog calls this when the game runs slowly on "auto". */
   downgrade: () => void
   setOpen: (open: boolean) => void
@@ -102,16 +105,20 @@ export const useSettings = create<SettingsStore>()((set, get) => ({
     set({ autoTier: lower, tier: lower })
   },
   setOpen: (open) => set({ open }),
+  setCrt: (crt) => set({ crt }),
 }))
 
 /** The tier the device would get with no manual choice (for the options screen). */
 export const DETECTED_TIER: Tier = detected
 
 function sync(s: SettingsStore): void {
-  if (typeof document !== 'undefined') document.documentElement.dataset.quality = s.tier
+  if (typeof document !== 'undefined') {
+    document.documentElement.dataset.quality = s.tier
+    document.documentElement.dataset.crt = s.crt ? 'on' : 'off'
+  }
   try {
     if (typeof localStorage !== 'undefined') {
-      const out: Persisted = { music: s.music, sfx: s.sfx, quality: s.quality, autoTier: s.autoTier }
+      const out: Persisted = { music: s.music, sfx: s.sfx, quality: s.quality, autoTier: s.autoTier, crt: s.crt }
       localStorage.setItem(KEY, JSON.stringify(out))
     }
   } catch {

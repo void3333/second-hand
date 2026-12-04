@@ -13,7 +13,7 @@ Atualizado: 2026-12-04
 - T4c feito: negociação de compra (`src/sim/negotiate.ts`): contraproposta, reserva oculta do vendedor (70-90% do pedido), até 3 rodadas; abaixo de 50% do pedido ele vai embora. Estado `negotiation` na store; campo + botão Negociar no OfferPanel.
 - Pendências humanas: candidatura H5 Games Ads; escolher provedor Pix.
 - Alpha jogável (122 dias, 3 lugares, roubados, fiscalização, eventos, metas, 6 finais, tutorial, save). Regras em GAME_DESIGN.md ("Estrutura do jogo — alpha"). Jogo em http://localhost:5173.
-- Arte dos itens: 670 sprites exportados ao catálogo jogável. A direção usa contraste crescente de silhueta, construção e materiais nos cinco níveis, com mais cor e protótipos estranhos nas raridades altas. O catálogo tem 10 lendários, seis com arte.
+- Arte dos itens: fila regular pausada após o lote 150, com 755 sprites exportados ao catálogo jogável, incluindo o lote 154 já concluído. Retomar somente a pedido do dono. A última leva terá apenas itens incomuns, épicos e lendários para o meio e o fim do jogo, com mais cor, complexidade e alguns protótipos bizarros.
 - Sinistro em arte: Videocassete que Rebobina Amanhã (`video-900.png`). Texto sugerido “Carimbado amanhã. Garantia até ontem.” O sorteio separado de 1 em 100.000 por oferta elegível e a apresentação da raridade ficam pendentes em `src/sim` e `src/ui`.
 - Marco 7 de arte: 54/54 lotes gerados e registrados no painel. A última rodada fechou 41 lotes (galeria, personagens, props, texturas e efeitos). A galeria foi conferida montada e as 12 texturas foram conferidas em mosaico. Falta ligar as camadas, os props e as texturas ao jogo para o teste do marco.
 - Decisão do dia: NÃO commitar durante o expediente; commit único no fim. Jogo é para tablet e PC (paisagem), não celular.
@@ -61,3 +61,9 @@ Atualizado: 2026-12-04
 - Prateleira: item segurado flutua sob o cursor, fantasma verde/âmbar/vermelho, troca de lugar (`planDrop`/`dropItem` em `sim/shelf.ts`), girar com R/clique direito/rodinha, Esc cancela, setas movem o selecionado.
 - Corrigido: moldura de raridade quebrava o posicionamento dos itens (sobrepunham). Ficha do item agora fica abaixo da grade.
 - Verificado sem overflow em 1024×768, 1280×720, 1366×768, 1920×1080. Falta: atualizar `docs/ui-style.md`.
+
+## Abertura, CRT e publicação (04/12)
+- `ui/Boot.tsx` + `ui/bootGate.ts`: marca registrada → VOID STUDIOS (som `boot`) → aviso de saúde → gravação; música calada durante (`setBooting`). `?boot=0` pula.
+- Filtro CRT (`settings.crt`, `html[data-crt]`): leve no jogo, forte na abertura; Opções > Tela.
+- Arte do Codex revisada: 755/1001 itens com arte, só `video-900.png` (Sinistro) sem uso até ter ficha no catálogo.
+- Tablet testado com toque; HUD e prateleira ajustados em 1024 e 4:3. README com prints em `docs/readme/`.

@@ -43,6 +43,7 @@ export type Sfx =
   | 'night'
   | 'page'
   | 'swell'
+  | 'boot'
 
 type Ctx = AudioContext
 
@@ -323,6 +324,13 @@ const EFFECTS: Record<Sfx, () => void> = {
   swell: () => {
     noise(0.7, 0.04, 'lowpass', 400, 0, 3000)
     tone({ freq: 392, type: 'sine', dur: 0.7, vol: 0.05, attack: 0.3, bus: sfxBus })
+  },
+  /** Studio logo: a low drop into a slow, shimmering chord (console boot cliché, original notes). */
+  boot: () => {
+    tone({ freq: 220, endFreq: 55, type: 'sine', dur: 1.6, vol: 0.12, attack: 0.02, bus: sfxBus })
+    noise(1.8, 0.03, 'lowpass', 2400, 0.1, 300)
+    ;[196, 294, 370, 440, 587].forEach((f, i) => tone({ freq: f, type: i % 2 ? 'triangle' : 'sine', dur: 2.6 - i * 0.2, vol: 0.05, attack: 0.5, delay: 0.35 + i * 0.12, bus: sfxBus }))
+    tone({ freq: 1175, type: 'sine', dur: 1.2, vol: 0.025, attack: 0.3, delay: 1.1, bus: sfxBus })
   },
   start: () => [330, 494, 659].forEach((f, i) => tone({ freq: f, dur: 0.12, vol: 0.1, delay: i * 0.08, bus: sfxBus })),
 }

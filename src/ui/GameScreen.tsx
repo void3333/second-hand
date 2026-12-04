@@ -12,7 +12,9 @@ import { NewsModal, NightModal, ShopModal } from './Modals'
 import { SidePanel } from './SidePanel'
 import { StockPanel } from './StockPanel'
 import { BuildStamp } from './BuildStamp'
-import { useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import { BootScreens } from './Boot'
+import { shouldBoot } from './bootGate'
 import { watchFps } from '../store/perf'
 import { useSettings } from '../store/settings'
 import { DayBanner } from './DayBanner'
@@ -110,11 +112,13 @@ export function GameScreen() {
   const downgrade = useSettings((s) => s.downgrade)
   useEffect(() => watchFps(downgrade), [downgrade])
   const view = useUiScale()
+  const [boot, setBoot] = useState(() => useGameStore.getState().screen === 'title' && shouldBoot())
+  const endBoot = useCallback(() => setBoot(false), [])
   return (
     <>
       <div className="viewport" style={{ width: view.w, height: view.h, transform: view.z === 1 ? undefined : `scale(${view.z})` }}>
-      {screen === 'title' ? <TitleScreen /> : screen === 'intro' ? <Intro /> : screen === 'ended' ? <EndingScreen /> : <Playing />}
-      {screen === 'title' && <BuildStamp />}
+      {boot ? <BootScreens onDone={endBoot} /> : screen === 'title' ? <TitleScreen /> : screen === 'intro' ? <Intro /> : screen === 'ended' ? <EndingScreen /> : <Playing />}
+      {screen === 'title' && !boot && <BuildStamp />}
       <OptionsModal />
       <SaveIndicator />
       <DayBanner />

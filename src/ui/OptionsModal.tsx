@@ -41,6 +41,8 @@ export function OptionsModal() {
   const setMusic = useSettings((s) => s.setMusic)
   const setSfx = useSettings((s) => s.setSfx)
   const setQuality = useSettings((s) => s.setQuality)
+  const crt = useSettings((s) => s.crt)
+  const setCrt = useSettings((s) => s.setCrt)
   if (!open) return null
 
   return (
@@ -68,6 +70,15 @@ export function OptionsModal() {
         {QUALITY_OPTIONS.find((o) => o.value === quality)?.hint} Agora: <b>{TIER_LABEL[tier]}</b>
         {quality === 'auto' ? ` (aparelho: ${TIER_LABEL[DETECTED_TIER]})` : ''}.
       </p>
+      <h3>Tela</h3>
+      <div className="opt__choices" role="radiogroup" aria-label="Filtro CRT">
+        {([true, false] as const).map((on) => (
+          <button key={String(on)} type="button" role="radio" aria-checked={crt === on} className={`btn btn--small${crt === on ? ' btn--primary' : ''}`} onClick={() => setCrt(on)}>
+            {on ? 'Ligado' : 'Desligado'}
+          </button>
+        ))}
+      </div>
+      <p className="small">Filtro CRT: linhas de varredura e cantos escuros de TV de tubo.</p>
       <div className="button-row">
         <button type="button" className="btn btn--primary" onClick={() => setOpen(false)}>
           Fechar

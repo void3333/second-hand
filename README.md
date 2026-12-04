@@ -40,6 +40,9 @@
   <img alt="estado" src="https://img.shields.io/badge/estado-alpha-c99a2e?style=flat-square" />
   <img alt="plataforma" src="https://img.shields.io/badge/roda%20em-PC%20%7C%20tablet-698c82?style=flat-square" />
   <img alt="itens" src="https://img.shields.io/badge/itens%20no%20cat%C3%A1logo-1001-a69c85?style=flat-square" />
+  <img alt="arte" src="https://img.shields.io/badge/itens%20com%20arte-755-3d6b62?style=flat-square" />
+  <img alt="crt" src="https://img.shields.io/badge/filtro-CRT-1b1d1f?style=flat-square" />
+  <img alt="estúdio" src="https://img.shields.io/badge/est%C3%BAdio-VOID%20STUDIOS-050607?style=flat-square" />
   <img alt="backend" src="https://img.shields.io/badge/backend-nenhum-302f2c?style=flat-square" />
 </p>
 
@@ -57,6 +60,19 @@
 │                                                                    │
 └────────────────────────────────────────────────────────────────────┘
 ```
+
+<p align="center">
+  <img src="docs/readme/boot-void-studios.jpg" alt="Abertura: VOID STUDIOS apresenta" width="420" />
+  <img src="docs/readme/boot-legal.jpg" alt="Abertura: letrinhas de marca registrada" width="420" />
+</p>
+
+<p align="center">
+  <img src="docs/readme/counter.jpg" alt="Balcão: pechincha na régua e tíquete de lucro" width="840" />
+</p>
+
+<p align="center">
+  <img src="docs/readme/shelf-drag.jpg" alt="Prateleira: segurando um item, com o fantasma de encaixe" width="840" />
+</p>
 
 ```text
 ┌─[ O QUE TEM NO DISQUETE ]──────────────────────────────────────────┐
@@ -76,6 +92,14 @@
 │  [■] Finais  ..........  6 (2 vitórias, 4 derrotas)                │
 │  [■] Tutorial  ........  o Tio Zé ensina na primeira semana        │
 │  [■] Save  ............  automático, no navegador                  │
+│  [■] Raridade  ........  comum > incomum > raro > épico > lendário │
+│  [■] Prateleira  ......  segura, gira, troca de lugar, encaixa     │
+│  [■] Perícias  ........  pechincha, avaliação, conserto, garimpo   │
+│  [■] Pessoas  .........  rotinas, afinidade, conversas, 15 cenas   │
+│  [■] Música  ..........  12 cenas que mudam com o momento do jogo  │
+│  [■] Abertura  ........  marca registrada, VOID STUDIOS, avisos    │
+│  [■] Filtro CRT  ......  linhas de varredura; desliga em Opções    │
+│  [■] Sem rolagem  .....  tudo cabe na tela, do tablet ao 1080p     │
 │                                                                    │
 └────────────────────────────────────────────────────────────────────┘
 ```
@@ -110,11 +134,11 @@
 │   C:\> git clone https://github.com/void3333/second-hand.git       │
 │   C:\> cd second-hand                                              │
 │   C:\> npm install                                                 │
-│   C:\> npm run dev          ── jogo em http://localhost:5173        │
+│   C:\> npm run dev          ── jogo em http://localhost:5173       │
 │                                                                    │
 │   npm test                  ── testes (simulação, store, telas)    │
 │   npm run lint              ── oxlint                              │
-│   npm run build             ── build para o GitHub Pages            │
+│   npm run build             ── build para o GitHub Pages           │
 │   npm run art               ── painel de arte em localhost:5174    │
 │                                                                    │
 │   Balanceamento por bots:                                          │
@@ -129,9 +153,11 @@
 │   src/sim/      simulação em TypeScript puro, sem React,           │
 │                 determinística (RNG com semente)                   │
 │   src/store/    estado do jogo (Zustand), save, textos, tutorial   │
-│   src/ui/       telas em React                                     │
+│   src/ui/       telas em React, palco escalado, abertura, CRT      │
+│   src/audio/    trilha e efeitos gerados na hora (WebAudio)        │
+│   src/story/    cenas da novel, personagens e vidas dos NPCs       │
 │   src/data/     catálogo de itens (gerado de art/catalog.json)     │
-│   art/          catálogo-mestre de 1001 itens, 264 assets,         │
+│   art/          catálogo-mestre de 1001 itens (755 com arte),      │
 │                 prompts e progresso da arte                        │
 │   tools/        painel de arte (Node puro, sem dependências)       │
 │   scripts/      fatiadores de folhas de sprites e exportação       │
@@ -156,6 +182,11 @@
 └────────────────────────────────────────────────────────────────────┘
 ```
 
+<p align="center">
+  <img src="docs/readme/items.jpg" alt="Folha de contato com 144 itens do catálogo" width="840" />
+  <br /><sub>144 dos 755 itens com arte. Nenhuma marca real, nenhum produto real.</sub>
+</p>
+
 ```text
 ┌─[ GREETZ ]─────────────────────────────────────────────────────────┐
 │                                                                    │
@@ -164,6 +195,6 @@
 │  A quem gravou fita K7 do rádio esperando a música certa.          │
 │  E a "Probably Stolen", pela ideia de que o balcão é um jogo.      │
 │                                                                    │
-│            ── feito em 2026, com cara de 1999 ──                   │
+│      ── VOID STUDIOS · feito em 2026, com cara de 1999 ──          │
 └────────────────────────────────────────────────────────────────────┘
 ```
