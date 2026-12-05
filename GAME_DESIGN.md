@@ -70,3 +70,10 @@ Pesquisa: o loop de "Probably Stolen" (lojista que compra de clientes, revende c
 - Arriscado (compra e vende roubado): ~20% de vitória e ~38% de prisão. Alto risco, alto retorno.
 - Ferro-velho: itens falsos ou roubados descobertos podem ser descartados por 12% do preço de tabela. Sem isso o estoque enchia de falsificados e o jogo travava.
 - Melhorias baratearam (R$ 250 a R$ 2.500) porque antes não se pagavam no prazo. A atenção da polícia cai 3 por dia (5 com alarme) e cada venda de roubado soma 5.
+
+### Rebalanceamento de 2026-12-05 (40 partidas por perfil)
+Antes: cuidadoso (só poupa) vencia 90-95%, esperto 30-40%: ficar parado na garagem era o jeito seguro de ganhar.
+- **Virada Próspera** pede R$ 9.000 numa loja de verdade (lojinha ou galeria) e **R$ 12.000 na garagem** (`prosperGoal`). A meta no HUD mostra o valor do lugar atual.
+- **Valor do ponto comercial:** o patrimônio conta 25% do custo de mudança do lugar atual (`pointValue`; "passar o ponto"). Crescer vira investimento, não dinheiro jogado fora.
+- **Aluguel da Galeria:** R$ 500 → R$ 380 por semana.
+- Resultado: novato 0%, cuidadoso 18%, esperto 50%, arriscado 0% (preso em 33 de 40). Falta: o arriscado está punido demais (meta ~20%).

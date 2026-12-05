@@ -30,7 +30,7 @@ export const INTRO: readonly IntroSlide[] = [
     scene: 'garage-day',
     speaker: 'Tio Zé',
     portrait: 'tio-ze-happy',
-    text: 'Você começa com R$ 500. Até 31 de dezembro, junte {meta} entre caixa e estoque e isto aqui vira uma loja de verdade. Aluguel toda semana, e eu só perdoo um atraso.',
+    text: 'Você começa com R$ 500. Até 31 de dezembro, junte {meta} entre caixa e estoque numa loja de verdade. Ficar parado na garagem não basta. Aluguel toda semana, e eu só perdoo um atraso.',
   },
   {
     scene: 'title-key-art',

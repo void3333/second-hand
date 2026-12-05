@@ -1,6 +1,6 @@
 import { estimateValue } from './actions'
 import type { GameState, ItemDef } from './types'
-import { LAST_DAY } from './world'
+import { LAST_DAY, PREMISES } from './world'
 
 export type EndingId = 'buyout' | 'prosper' | 'survivor' | 'evicted' | 'arrested' | 'shutdown'
 
@@ -53,13 +53,34 @@ export const ENDINGS: Readonly<Record<EndingId, Ending>> = {
 /** Goal for the "buyout" ending and the money needed to claim the new year win. */
 export const BUYOUT_COST = 22000
 export const PROSPER_NET_WORTH = 9000
+/**
+ * Staying in the garage the whole year must not be the safe way to win ("poupar não basta"):
+ * from the garage the New Year goal is higher. Moving to a real shop brings it back down.
+ */
+export const PROSPER_GARAGE_NET_WORTH = 12000
+
+/** The New Year net-worth goal for where the shop is now. */
+export function prosperGoal(state: Pick<GameState, 'premises'>): number {
+  return state.premises === 'garage' ? PROSPER_GARAGE_NET_WORTH : PROSPER_NET_WORTH
+}
+
+/**
+ * Share of the move-in price that the shop's commercial point is worth ("passar o ponto"):
+ * growing into a bigger place is an investment, not money thrown away.
+ */
+export const POINT_VALUE_SHARE = 0.25
+
+/** What the commercial point is worth if you passed it on today. */
+export function pointValue(state: Pick<GameState, 'premises'>): number {
+  return Math.round(PREMISES[state.premises].cost * POINT_VALUE_SHARE)
+}
 
 export function netWorth(state: GameState, defById: (id: string) => ItemDef | undefined): number {
   const stockValue = state.stock.reduce((sum, s) => {
     const def = defById(s.defId)
     return sum + (def ? Math.round(estimateValue(def, s) * 0.8) : 0)
   }, 0)
-  return state.money + stockValue
+  return state.money + stockValue + pointValue(state)
 }
 
 export function canBuyout(state: GameState): boolean {
@@ -74,7 +95,7 @@ export function checkEnding(
   if (state.reputation <= 0) return 'shutdown'
   if (state.heat >= 100) return 'arrested'
   if (state.day > LAST_DAY) {
-    return netWorth(state, defById) >= PROSPER_NET_WORTH ? 'prosper' : 'survivor'
+    return netWorth(state, defById) >= prosperGoal(state) ? 'prosper' : 'survivor'
   }
   return null
 }

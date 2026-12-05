@@ -5,6 +5,7 @@ import {
   WEATHER_LABEL,
   weatherOf,
   PROSPER_NET_WORTH,
+  prosperGoal,
   activeEvent,
   dateOf,
   daysUntilPayday,
@@ -60,7 +61,8 @@ export function Hud() {
   const repTone: Tone = game.reputation >= 45 ? 'good' : game.reputation >= 25 ? 'caution' : 'danger'
   const heatTone: Tone = game.heat >= 60 ? 'danger' : game.heat >= 30 ? 'caution' : 'good'
   const heatText = game.heat >= 60 ? 'perigo: nada de roubado' : game.heat >= 30 ? 'de olho em você' : 'tranquilo'
-  const goal = Math.round((worth / PROSPER_NET_WORTH) * 100)
+  const target = prosperGoal(game)
+  const goal = Math.round((worth / target) * 100)
   const nextPlace = game.premises === 'garage' ? PREMISES.shop : game.premises === 'shop' ? PREMISES.gallery : null
 
   const rank = rankProgress(game)
@@ -105,8 +107,8 @@ export function Hud() {
         <Meter value={game.heat} tone={heatTone} label="Atenção da polícia" />
         <span className={`hud__sub tone--${heatTone}`}>{heatText}</span>
       </div>
-      <div className="hud__block" title="Patrimônio = caixa + estoque, em 31/12">
-        <span className="hud__label"><Icon name="icon-goals" />Meta · {formatMoney(PROSPER_NET_WORTH)}</span>
+      <div className="hud__block" title={`Patrimônio = caixa + estoque, em 31/12. ${game.premises === 'garage' ? `Na garagem a meta é ${formatMoney(target)}; numa loja de verdade cai para ${formatMoney(PROSPER_NET_WORTH)}.` : 'Meta de loja de verdade.'}`}>
+        <span className="hud__label"><Icon name="icon-goals" />Meta · {formatMoney(target)}</span>
         <Meter value={goal} tone={goal >= 100 ? 'good' : 'brand'} label="Meta de patrimônio" />
         <span className="hud__sub">patrimônio {formatMoney(worth)}</span>
       </div>

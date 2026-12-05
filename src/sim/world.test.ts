@@ -193,9 +193,12 @@ describe('goals and endings', () => {
   })
 
   it('ends the year with prosper or survivor, and shuts down at zero reputation', () => {
-    const late = { ...rich(), day: LAST_DAY + 1 }
+    const late = { ...rich(), day: LAST_DAY + 1, premises: 'shop' as const }
     expect(netWorth(late, byId)).toBeGreaterThanOrEqual(PROSPER_NET_WORTH)
     expect(checkEnding(late, byId)).toBe('prosper')
+    // The same fortune in the garage is not enough: growing is part of winning.
+    const garage = { ...late, premises: 'garage' as const, money: late.money + PROSPER_NET_WORTH - netWorth(late, byId) }
+    expect(checkEnding(garage, byId)).toBe('survivor')
     expect(checkEnding({ ...late, money: 10 }, byId)).toBe('survivor')
     expect(checkEnding({ ...rich(), reputation: 0 }, byId)).toBe('shutdown')
     expect(checkEnding(rich(), byId)).toBeNull()
