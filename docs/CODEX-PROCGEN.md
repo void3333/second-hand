@@ -34,7 +34,7 @@ Regras:
      - um segredo opcional (raro).
    - Roubado e falso deixam **pistas sutis** no texto, sem dizer a palavra.
 
-4. **`mail.ts`: correio da manhã** (para o T85).
+4. **`mail.ts`: correio da manhã** (para o T99).
    - `morningMail(seed, ctx)` devolve de 0 a 4 correspondências.
    - Tipos: carta pessoal, cobrança, boleto, pagamento de encomenda, propaganda, recado do Tio Zé, pacote com item (comum, estranho ou épico), carta misteriosa em série (uma história em capítulos ao longo de dias).
    - Formato de cada uma: `{ id, kind, from, subject, body, money?, itemHint?, chainId?, chainStep? }`.
@@ -60,7 +60,7 @@ Regras:
    - `customerRequest(seed, ctx)` gera encomendas com motivo e personalidade: "Meu pai faz 60 anos, quero um rádio igual ao dele", "Preciso de uma fita de vídeo para gravar o casamento até sexta".
    - Formato: `{ text, wants: { category?, tag?, maxPrice?, rarityMin? }, deadlineDays, tipPct, mood }`.
 
-8. **`nightEvents.ts`: atividades da madrugada** (para o T86).
+8. **`nightEvents.ts`: atividades da madrugada** (para o T100).
    - Tabela gerada de situações de madrugada (garimpo no ferro-velho, conserto na bancada, rádio pirata, feira clandestina, ajudar vizinho), cada uma com 2 ou 3 escolhas e resultados com chance.
    - Formato: `{ id, title, text, choices: { label, risk: 0-1, outcomes: { chance, text, money?, item?, heat?, rep? }[] }[] }`.
 
