@@ -73,3 +73,4 @@ Atualizado: 2026-12-04
 - `docs/PLANO.md`: o que aprendemos com How to Fish, TCG Card Shop Simulator, Minecraft e Balatro; diagnóstico; 7 pilares; ética; versões v0.2 a v0.6; métricas.
 - TASKS.md renovado por versão (v0.2 "Sentir" em andamento: T50-T58). Histórico resumido no fim; tarefas antigas em "Backlog antigo".
 - Modo app (04/12): `public/manifest.webmanifest` (display fullscreen, landscape), ícones em `public/icons/`, `ui/fullscreen.ts` (tela cheia no 1º toque, `settings.fullscreen`, prompt de instalação), `ui/AppModeOptions.tsx`. Instalabilidade verificada no Chrome (0 erros).
+- v0.2 (04/12): T50 venda estilo Balatro (`ui/SaleBurst.tsx`, sons tocados em sincronia), T51 compra com peso (`ui/BuyFly.tsx` voo balcão→prateleira, tique da régua sobe de tom, paciência pulsa), T53 vibração (`ui/haptics.ts`, `settings.haptics`). Falta: T52 som, T54, T55, T56.

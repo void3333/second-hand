@@ -258,6 +258,7 @@ export function ShelfGrid({ game, stock, size, cell, combos, selected, onSelect,
         return (
           <div
             key={it.uid}
+            data-uid={it.uid}
             className={[
               'shelf-item rframe',
               `rar--${def.rarity}`,

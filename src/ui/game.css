@@ -2041,3 +2041,11 @@ html[data-crt='on'] .boot { animation: crt-on 520ms ease-out both; }
 @keyframes sb-chip { from { transform: scale(1.6); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes sb-stamp { from { transform: rotate(-9deg) scale(2.4); opacity: 0; } to { transform: rotate(-9deg) scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .saleburst, .saleburst__chip, .saleburst__profit, .saleburst__stamp { animation: none !important; } }
+
+/* ============ COMPRA COM PESO ============ */
+.buyfly { position: fixed; z-index: 90; pointer-events: none; object-fit: contain; filter: drop-shadow(4px 8px 0 rgba(0, 0, 0, 0.35)); }
+.shelf-item--arrive { animation: shelf-arrive 380ms cubic-bezier(0.2, 1.8, 0.4, 1) both; }
+@keyframes shelf-arrive { 0% { transform: scale(1.18); } 45% { transform: scale(0.94); } 100% { transform: none; } }
+.counter__patience--low { color: #b3362b; animation: patience-beat 700ms ease-in-out infinite; display: inline-block; }
+@keyframes patience-beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.25); } 24% { transform: scale(1); } 36% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .shelf-item--arrive, .counter__patience--low { animation: none; } }

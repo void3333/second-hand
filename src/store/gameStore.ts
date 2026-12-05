@@ -337,7 +337,8 @@ export const useGameStore = create<GameStore>()((set, get) => {
     const offer = sellers[0]
     if (!offer) return
     apply(buyItem(game, offer.def, price, buyOptionsFor(game, offer)), (bought) => {
-      emit({ type: 'buy', price })
+      const had = new Set(game.stock.map((u) => u.uid))
+      emit({ type: 'buy', price, uid: bought.stock.find((u) => !had.has(u.uid))?.uid, rarity: offer.def.rarity })
       const next = nextSeller(bought, sellers)
       settle(next.game, {
         sellers: next.sellers,

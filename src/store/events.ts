@@ -5,7 +5,7 @@
 import type { Rarity } from '../sim'
 
 export type GameEvent =
-  | { readonly type: 'buy'; readonly price: number }
+  | { readonly type: 'buy'; readonly price: number; readonly uid?: string; readonly rarity?: Rarity }
   | {
       readonly type: 'sale'
       readonly price: number

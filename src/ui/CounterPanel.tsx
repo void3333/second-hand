@@ -105,7 +105,7 @@ export function CounterPanel() {
             Pede <b>{formatMoney(negotiation.ask)}</b>
             <span className={`deal tone-bg--${dealOf(negotiation.ask, seller.def.basePrice).tone}`}>{dealOf(negotiation.ask, seller.def.basePrice).text}</span>
             <span className="counter__table">tabela {formatMoney(seller.def.basePrice)}</span>
-            <span className="counter__patience" title="Quantas ofertas ele ainda aguenta antes de ir embora">
+            <span className={`counter__patience${maxRoundsFor(useGameStore.getState().game, MAX_ROUNDS) - 1 - negotiation.round <= 1 ? ' counter__patience--low' : ''}`} title="Quantas ofertas ele ainda aguenta antes de ir embora">
               {'●'.repeat(Math.max(0, maxRoundsFor(useGameStore.getState().game, MAX_ROUNDS) - 1 - negotiation.round))}
               {'○'.repeat(Math.min(maxRoundsFor(useGameStore.getState().game, MAX_ROUNDS) - 1, negotiation.round))}
             </span>

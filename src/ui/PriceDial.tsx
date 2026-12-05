@@ -51,9 +51,12 @@ export function PriceDial({ value, min, max, onChange, presets, mood, lines, rev
   const danger = dangerBelow === undefined ? 0 : pos(dangerBelow)
   const shown: Mood | null = reveal ? mood : (lastMood ?? null)
   const text = shown ? lines[shown] : 'Quanto você oferece?'
+  /** The tick climbs in pitch with the price: you hear how far you are pushing. */
+  const tick = (v: number) => play('tick', Math.round((pos(v) / 100) * 12))
   const step = (d: number) => {
-    play('tick')
-    onChange(Math.max(min, Math.min(max, value + d)))
+    const next = Math.max(min, Math.min(max, value + d))
+    tick(next)
+    onChange(next)
   }
   return (
     <div className="dial">
@@ -90,7 +93,7 @@ export function PriceDial({ value, min, max, onChange, presets, mood, lines, rev
           aria-label={label}
           style={{ ['--danger' as string]: `${danger}%` }}
           onChange={(e) => {
-            play('tick')
+            tick(Number(e.target.value))
             onChange(Number(e.target.value))
           }}
         />
