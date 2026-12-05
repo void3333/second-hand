@@ -903,6 +903,7 @@ body::after {
 
 /* ---- arte de UI (public/assets/ui-web) ---- */
 /* Molduras fatiadas em 9 partes: cantos chanfrados ficam nítidos, o centro estica. */
+.btn { padding: 2px 8px; }
 .btn,
 .btn:hover:not(:disabled),
 .btn:active:not(:disabled),
@@ -910,13 +911,12 @@ body::after {
   background: transparent;
   border: solid transparent;
   border-width: 8px;
-  padding: 2px 8px;
   image-rendering: pixelated;
   color: var(--ink);
   border-image: url(/assets/ui-web/btn-secondary-normal.png) 22 fill / 8px stretch;
 }
 .btn:hover:not(:disabled) { border-image-source: url(/assets/ui-web/btn-secondary-hover.png); }
-.btn:active:not(:disabled) { border-image-source: url(/assets/ui-web/btn-secondary-pressed.png); padding-top: 3px; padding-bottom: 1px; }
+.btn:active:not(:disabled) { border-image-source: url(/assets/ui-web/btn-secondary-pressed.png); transform: translateY(1px); }
 .btn:disabled { border-image-source: url(/assets/ui-web/btn-secondary-disabled.png); color: #6d695d; }
 
 .btn--primary,
@@ -2245,3 +2245,143 @@ html[data-crt='on'] .boot { animation: crt-on 520ms ease-out both; }
 /* O palco é escalado (--ui-z): o retrato nunca passa de 512 px reais na tela, nem de 76% da altura. */
 .novel__portrait { height: min(calc(76vh / var(--ui-z, 1)), calc(512px / var(--ui-z, 1))) !important; }
 .novel .novel__img { max-width: calc(512px / var(--ui-z, 1)) !important; max-height: 100% !important; }
+
+/* A ficha do item tem altura fixa: a prateleira nunca muda de tamanho (vazia, ao selecionar ou ao inspecionar). */
+.shelf-body > .shelf-detail { height: 156px !important; min-height: 156px; max-height: 156px; flex: none !important; overflow: hidden !important; display: flex; flex-direction: column; justify-content: center; }
+.shelf-body > .shelf-detail > .card { max-height: 100%; overflow-y: auto; overflow-x: hidden; }
+
+/* Medidores fatiados em 9 partes: as pontas chanfradas não esticam e o preenchimento fica sempre dentro do trilho. */
+.meter {
+  background: none !important;
+  border: solid transparent !important; border-width: 3px 7px !important; padding: 0 !important;
+  border-image: url(/assets/ui-web/meter-frame.png) 16 34 fill / 3px 7px stretch !important;
+  height: 14px; overflow: hidden;
+}
+.meter .meter__fill {
+  height: 100%; min-width: 0; box-sizing: border-box;
+  background: none !important; border: solid transparent; border-width: 0 3px;
+  border-image: url(/assets/ui-web/meter-fill-teal.png) 12 30 fill / 0 3px stretch;
+}
+.meter .meter__fill[style*="width: 0%"] { border-width: 0; border-image: none; }
+.meter .meter__fill.tone-bg--caution { border-image-source: url(/assets/ui-web/meter-fill-amber.png); }
+.meter .meter__fill.tone-bg--danger { border-image-source: url(/assets/ui-web/meter-fill-red.png); }
+
+/* ============ VIRADA DO DIA v2: porta de enrolar ============ */
+.daytr { overflow: hidden; }
+.shutter {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.25)),
+    repeating-linear-gradient(180deg, #8c8f8f 0 10px, #6c6f70 10px 13px, #a4a7a6 13px 15px, #7a7d7e 15px 22px);
+  box-shadow: inset 0 -14px 0 #4c4e4f, inset 0 -18px 0 #2e3031;
+}
+.shutter__lock { position: absolute; left: 50%; bottom: 26px; width: 46px; height: 16px; margin-left: -23px; background: #3c3e3f; border: 2px solid #232425; box-shadow: inset 0 3px 0 #555; }
+.shutter__sign {
+  position: absolute; left: 50%; top: 38%; transform: translateX(-50%) rotate(-2deg); white-space: nowrap;
+  padding: 8px 18px; font-size: clamp(16px, 2.4vw, 30px); letter-spacing: 0.08em; color: #fbf3dc; background: #a8432b;
+  border: 3px solid #f2e4c0; box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+/* Fechando: desce, segura, e sobe a noite por trás (some no fim). */
+.shutter--down { animation: shutter-down 4200ms cubic-bezier(0.55, 0, 0.75, 0.4) both; }
+@keyframes shutter-down {
+  0% { transform: translateY(-100%); }
+  22% { transform: translateY(0); }
+  25% { transform: translateY(-1.2%); }
+  28% { transform: translateY(0); }
+  48% { transform: translateY(0); opacity: 1; }
+  60% { transform: translateY(0); opacity: 0; }
+  100% { opacity: 0; }
+}
+/* Manhã: começa fechada e sobe revelando o cartão. */
+.shutter--up { animation: shutter-up 1500ms 350ms cubic-bezier(0.3, 0, 0.2, 1) both; }
+@keyframes shutter-up { 0% { transform: translateY(0); } 15% { transform: translateY(1%); } 100% { transform: translateY(-102%); } }
+
+.daytr--night { background: none !important; animation: night-wrap 4200ms linear both !important; }
+@keyframes night-wrap { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
+.night__sky { position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 15%, #2b3a6b 0%, #121a36 50%, #05070d 100%); animation: sky-in 4200ms linear both; }
+@keyframes sky-in { 0%, 44% { opacity: 0; } 58% { opacity: 1; } }
+.night__moon { position: absolute; top: 12%; right: 16%; width: 74px; height: 74px; border-radius: 50%; background: #f4efd2; box-shadow: 0 0 46px rgba(244, 239, 210, 0.55), inset -16px -8px 0 rgba(0, 0, 0, 0.12); animation: moon-rise 4200ms ease-out both; }
+@keyframes moon-rise { 0%, 50% { transform: translateY(60px); } 100% { transform: translateY(-14px); } }
+.night__star { position: absolute; width: 3px; height: 3px; background: #fff; box-shadow: 0 0 4px #fff; animation: twinkle 1.6s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: 0.2; } to { opacity: 1; } }
+.night__text { position: relative; z-index: 3; display: grid; justify-items: center; gap: 8px; text-align: center; color: #d9e1ff; text-shadow: 2px 2px 0 #000; animation: night-text 4200ms linear both; }
+@keyframes night-text { 0%, 52% { opacity: 0; transform: translateY(8px); } 62% { opacity: 1; transform: none; } }
+.night__text p { margin: 0; font-size: 34px; }
+.night__text small { font-size: 18px; max-width: 640px; color: #b9c3e6; }
+.night__clock { position: relative; height: 40px; width: 140px; overflow: hidden; font-size: 34px; color: #ffd27a; }
+.night__clock b { position: absolute; inset: 0; animation: clock-roll 4200ms steps(1) both; opacity: 0; }
+.night__clock b:nth-child(1) { animation-name: clock-1; } .night__clock b:nth-child(2) { animation-name: clock-2; }
+.night__clock b:nth-child(3) { animation-name: clock-3; } .night__clock b:nth-child(4) { animation-name: clock-4; }
+@keyframes clock-1 { 0%, 54% { opacity: 0; } 55%, 66% { opacity: 1; } 67%, 100% { opacity: 0; } }
+@keyframes clock-2 { 0%, 66% { opacity: 0; } 67%, 76% { opacity: 1; } 77%, 100% { opacity: 0; } }
+@keyframes clock-3 { 0%, 76% { opacity: 0; } 77%, 86% { opacity: 1; } 87%, 100% { opacity: 0; } }
+@keyframes clock-4 { 0%, 86% { opacity: 0; } 87%, 100% { opacity: 1; } }
+
+.daytr--morning { background: linear-gradient(180deg, rgba(255, 190, 120, 0.55), rgba(255, 236, 200, 0.35)) !important; animation: morning-wrap 6500ms ease both !important; }
+.wx--rain.daytr--morning { background: linear-gradient(180deg, rgba(90, 110, 140, 0.6), rgba(170, 185, 205, 0.4)) !important; }
+.wx--cloudy.daytr--morning { background: linear-gradient(180deg, rgba(150, 150, 145, 0.55), rgba(220, 215, 200, 0.35)) !important; }
+@keyframes morning-wrap { 0% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; } }
+.daytr--morning .daytr__card { position: relative; z-index: 1; grid-template-columns: auto auto; column-gap: 18px; text-align: left; animation: morning-card 700ms 1200ms cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.daytr--morning .daytr__wx { grid-column: 1 / -1; justify-self: center; }
+.daytr__day { display: grid; justify-items: center; font-size: 72px; line-height: 0.9; color: #a8432b; }
+.daytr__day small { font-size: 16px; letter-spacing: 0.3em; text-transform: uppercase; color: #6b665a; }
+.daytr__when { display: grid; align-content: center; gap: 2px; font-size: 16px; }
+.daytr__when b { font-size: 26px; }
+.daytr--morning .daytr__mood, .daytr--morning .daytr__plan, .daytr__skip { grid-column: 1 / -1; justify-self: center; text-align: center; }
+.daytr--morning .daytr__mood { min-height: 2.8em; }
+.daytr__skip { font-size: 12px; color: #8a8577; animation: twinkle 1.2s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) {
+  .shutter, .night__sky, .night__moon, .night__text, .night__clock b, .daytr--morning .daytr__card { animation: none !important; }
+  .shutter--up, .shutter--down { display: none; }
+  .night__clock b:not(:last-child) { display: none; } .night__clock b:last-child { opacity: 1; }
+}
+/* Qualidade baixa (sem animação): sem porta parada cobrindo a tela; noite e cartão aparecem direto. */
+html[data-quality='low'] .shutter { display: none; }
+html[data-quality='low'] .night__sky, html[data-quality='low'] .night__text { opacity: 1; }
+html[data-quality='low'] .night__clock b { opacity: 0; } html[data-quality='low'] .night__clock b:last-child { opacity: 1; }
+
+/* Efeitos de expressão: menores e no canto de fora da cabeça, nunca sobre os olhos. */
+.novel__fx { top: -2% !important; right: -10% !important; left: auto !important; }
+.novel__portrait--left .novel__fx { left: -10% !important; right: auto !important; }
+.face--happy .novel__fx { width: 54px !important; height: 54px !important; }
+.face--angry .novel__fx { width: 28px !important; height: 28px !important; top: 4% !important; }
+.face--worried .novel__fx { width: 16px !important; height: 24px !important; top: 6% !important; right: -4% !important; }
+.face--surprised .novel__fx { width: 70px !important; height: 70px !important; opacity: 0.55 !important; }
+
+/* Prateleira densa: itens sólidos, por cima da faixa da vitrine e dos lugares, imagem ocupando a célula. */
+.shelf__window, .shelf__spot { z-index: 0 !important; }
+.shelf .shelf-item, .shelf .shelf-item.rframe {
+  z-index: 1; opacity: 1; padding: 1px !important;
+  border-width: 1px !important; border-top-width: 2px !important;
+  background: #4a5653 !important;
+}
+.shelf .shelf-item .sprite, .shelf .shelf-item .placeholder { width: 100% !important; height: 100% !important; object-fit: contain; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.45)); }
+.shelf .shelf-item .rpips { transform: scale(0.75); transform-origin: left bottom; }
+.shelf .shelf-item__combo, .shelf .shelf-item__spot { font-size: 9px; line-height: 11px; padding: 0 2px; }
+.shelf__spot small { font-size: 8px; } .shelf__spot i { font-size: 14px; }
+.shelf__spot small { display: none; }
+
+/* ============ EFEITOS DE EXPRESSÃO v2 ============ */
+.novel__fx, .novel__fx::before, .novel__fx::after { pointer-events: none; }
+/* Feliz: três estrelinhas de 4 pontas piscando em tempos diferentes. */
+.face--happy .novel__fx { background: none !important; animation: none !important; }
+.face--happy .novel__fx, .face--happy .novel__fx::before, .face--happy .novel__fx::after { --star: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.face--happy .novel__fx::before, .face--happy .novel__fx::after { content: ''; position: absolute; background: #fff3a8; clip-path: var(--star); filter: drop-shadow(0 0 3px rgba(255, 230, 120, 0.9)); animation: fx-twinkle 1.3s ease-in-out infinite; }
+.face--happy .novel__fx::before { left: 4px; top: 6px; width: 22px; height: 22px; }
+.face--happy .novel__fx::after { left: 30px; top: 24px; width: 14px; height: 14px; animation-delay: 0.45s; }
+@keyframes fx-twinkle { 0%, 100% { transform: scale(0.4) rotate(0deg); opacity: 0.3; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+/* Bravo: veia de mangá com contorno, pulsando. */
+.face--angry .novel__fx { background: #d83a22 !important; border-radius: 3px; filter: drop-shadow(0 0 0 #5a1208) drop-shadow(1px 1px 0 #5a1208) drop-shadow(-1px -1px 0 #5a1208); animation: fx-vein 520ms ease-in-out infinite alternate !important; }
+@keyframes fx-vein { from { transform: scale(0.82) rotate(-6deg); } to { transform: scale(1.08) rotate(6deg); } }
+/* Preocupado: gota de suor com brilho, escorre e some. */
+.face--worried .novel__fx { background: linear-gradient(160deg, #e6f6ff 0 22%, #8fcdf2 30%, #4c9bd1 100%) !important; border: 2px solid #2d6e9e !important; animation: fx-sweat 1.6s ease-in infinite !important; }
+@keyframes fx-sweat { 0% { transform: translateY(-6px) scale(0.7); opacity: 0; } 20% { opacity: 1; transform: translateY(0) scale(1); } 80% { opacity: 1; } 100% { transform: translateY(16px) scale(0.9); opacity: 0; } }
+/* Surpreso: um "!" que salta, com raios finos atrás. */
+.face--surprised .novel__fx { background: repeating-conic-gradient(from 0deg, rgba(255, 243, 176, 0.75) 0 5deg, transparent 5deg 22deg) !important; clip-path: circle(50%); opacity: 1 !important; animation: fx-burst 600ms ease-out both !important; }
+.face--surprised .novel__fx::after { content: '!'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; font-weight: bold; color: #fff3b0; text-shadow: 2px 2px 0 #7a4a10, -1px -1px 0 #7a4a10; animation: fx-pop 600ms cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+@keyframes fx-burst { from { transform: scale(0.3) rotate(-20deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+@keyframes fx-pop { from { transform: translateY(10px) scale(0.4); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .novel__fx, .novel__fx::before, .novel__fx::after { animation: none !important; } }
+.face--happy .novel__fx::before { width: 26px; height: 26px; }
+.face--happy .novel__fx::after { width: 17px; height: 17px; }
+.face--surprised .novel__fx::after { font-size: 50px; }

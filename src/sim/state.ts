@@ -23,7 +23,7 @@ export function createInitialState(seed: number, options: InitialOptions = {}): 
     day: 1,
     money: options.money ?? 500,
     reputation: options.reputation ?? 50,
-    capacity: options.capacity ?? 10,
+    capacity: options.capacity ?? 40,
     stock: [],
     rngState: seed >>> 0,
     nextUid: 1,

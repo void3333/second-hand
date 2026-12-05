@@ -1,5 +1,16 @@
 # STATE.md
 
+## Onde paramos (atualize a cada sessão; máx. 15 linhas)
+- **Versão em andamento:** v0.2 "Sentir" (TASKS.md). Feito: T50, T51, T53-T56, T59, T59b, T68 (gente e clima). Falta: T52 (identidade sonora, parte feita com áudio CC0), T57 (e2e, Codex), T58 (docs/ui-style).
+- **Jogo publicado:** https://second-hand-game.github.io/ (build mais recente = último commit "deploy:" do repo da org). Branch de trabalho `feat/alpha-jogavel`, espelhado em `main`.
+- **Agora no jogo:** 300 moradores (cerca de 100 já com retrato próprio, o Codex segue a fila `cast` do painel), 31 conversas com escolhas e consequências, virada do dia com porta de enrolar e cartão da manhã, luz pela hora, música e chuva gravadas CC0, vitrine com 3 lugares, estoque 4× (40/80/160).
+- **Próximo do Claude:** T52 (stingers de raridade, ambiente por lugar), T21 (migração de save) antes da v0.3, depois a v0.3 (T60 em diante).
+- **Próximo do Codex:** retratos `cast` pelo painel (rodar `node art/build-cast-art.mjs` depois), T57 (e2e), T9b (atlas de sprites para portais).
+- **Humano:** publicar no itch.io (pacote pronto em `publish/itch/`, passo a passo em `docs/PUBLICAR.md`), decidir Pix e CrazyGames.
+- **Manual:** `AGENTS.md` (regras e papéis), `docs/AGENTES.md` (instalar, comandos, painel de arte, deploy), `docs/PUBLICAR.md` (portais).
+
+## Histórico
+
 Atualizado: 2026-12-04
 
 - Repositório GitHub criado: https://github.com/void3333/second-hand (privado). Pasta local: D:\DEV.

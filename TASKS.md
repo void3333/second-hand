@@ -7,7 +7,8 @@ As tarefas são pequenas e cabem numa sessão; uma tarefa grande vira subtarefas
 ## Regras do roadmap
 - O jogo cresce por **versões**. Cada versão tem um tema, uma lista fechada e um critério de "pronto". Toda versão é jogável e publicável sozinha.
 - Ideias novas vão para IDEIAS.md e só entram aqui quando viram tarefa com aceite.
-- Donos: `src/sim`, `src/ui`, `src/audio` e `src/story` são do Claude. `src/data`, `art/` e `public/assets` (arte e textos) são do GPT. Testes, e2e, deploy e scripts são do Codex. Código de pagamento: um agente escreve e outro revisa.
+- Donos (detalhes em AGENTS.md): `src/sim`, `src/ui`, `src/store`, `src/audio` e `src/story` são do Claude. `src/data`, `art/catalog.json` e `public/assets` (arte e textos) são do GPT. Testes, e2e, deploy, `scripts/`, `tools/` e a **operação do painel de arte** (retratos do elenco, lotes) são do Codex. Código de pagamento: um agente escreve e outro revisa.
+- Manual dos agentes: `docs/AGENTES.md`. Publicação e monetização: `docs/PUBLICAR.md`.
 - Ética (PLANO §4): sem punição por ausência, sem sorte paga e sem flash forte. Todo efeito novo respeita `prefers-reduced-motion`.
 - Deploy: `npm run build` e o `dist` vai para `second-hand-game/second-hand-game.github.io`.
 
@@ -97,7 +98,11 @@ Pronto quando: no playtest, a maioria joga 3 dias ou mais na primeira sessão.
 
 ## Publicação e medição
 - [x] T9 Deploy estático: https://second-hand-game.github.io/ (org `second-hand-game`).
-- [ ] T9b (Codex) Pacote para portais: zip do build, ícone, capturas e descrição em pt-BR e en.
+- [x] T9c (Claude) Página do itch.io que embute o site oficial (`publish/itch/`) e textos em pt-BR e en (`docs/PUBLICAR.md`).
+- [ ] T10a (humano) Criar a página no itch.io com o zip de `publish/itch/`, com "Donate" ligado. Passo a passo em `docs/PUBLICAR.md` §1.
+- [ ] T9b (Codex) Pacote completo para portais com anúncio (CrazyGames, GameDistribution): sprites de itens e retratos em atlas (menos de 300 arquivos e menos de 60 MB), ícone, capturas e descrição.
+- [ ] T9d (Codex + Claude) Adaptador de SDK do portal (anúncio só no fim do dia), isolado do jogo base. Só com aprovação humana.
+- [ ] T69 (Codex) Retratos de todo o elenco (fila `cast` do painel) e `node art/build-cast-art.mjs` a cada leva.
 - [ ] T10 (humano) CrazyGames (Basic Launch) e itch.io grátis. Sugestão: logo depois da v0.3.
 - [ ] T20 (Codex) Telemetria mínima e anônima (sessões, dias jogados, onde para). Só com aprovação humana do serviço.
 - [ ] Playtest com 5 pessoas por versão, seguindo o roteiro do PLANO §6. Registrar em STATE.md.

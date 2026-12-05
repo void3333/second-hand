@@ -61,11 +61,11 @@ export function hasUpgrade(state: GameState, id: string): boolean {
   return state.upgrades.includes(id)
 }
 
+/** Items are small on the shelf (big in the detail card): every place holds 4× the base. */
+export const CAPACITY_SCALE = 4
+
 export function capacityFor(premises: PremisesId, upgrades: readonly string[]): number {
-  return (
-    PREMISES[premises].capacity +
-    upgrades.reduce((sum, id) => sum + (SHELF_BONUS[id] ?? 0), 0)
-  )
+  return CAPACITY_SCALE * (PREMISES[premises].capacity + upgrades.reduce((sum, id) => sum + (SHELF_BONUS[id] ?? 0), 0))
 }
 
 /** Days a repair takes (bench halves it). */

@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import {
+  capacityFor,
   answerAsk,
   autoArrange,
   bonusFor,
@@ -299,6 +300,12 @@ function buyerWho(buyer: Buyer) {
   return buyerResident(buyer.type, buyer.id)
 }
 
+/** Old saves had the small shelf: bring the capacity up to the current rule (never down). */
+function withCapacity(g: GameState): GameState {
+  const cap = capacityFor(g.premises, g.upgrades)
+  return cap > g.capacity ? { ...g, capacity: cap } : g
+}
+
 let storyTimer: ReturnType<typeof setTimeout> | null = null
 /** Looks for a story scene to play a moment from now (lets sounds/animations finish first). */
 function scheduleStoryCheck(ms: number): void {
@@ -507,7 +514,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
   const resume = resolveResume(loadSession(), saved, INTRO.length)
   const base =
     resume.screen === 'playing' && saved
-      ? { ...fresh(), ...saved, game: normalizeShelf(saved.game, (id) => itemById(id)) }
+      ? { ...fresh(), ...saved, game: normalizeShelf(withCapacity(saved.game), (id) => itemById(id)) }
       : resume.screen === 'ended' && resume.endGame
         ? { ...fresh(), game: resume.endGame }
         : fresh()
@@ -550,7 +557,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
       emit({ type: 'load' })
       const s = loadSave()
       if (!s) return
-      set({ ...s, story: s.story ? { affinity: {}, chats: {}, ...s.story } : NO_STORY, dialog: null, summary: null, dayMark: null, game: normalizeShelf(s.game, (id) => itemById(id)), screen: 'playing', hasSave: true })
+      set({ ...s, story: s.story ? { affinity: {}, chats: {}, ...s.story } : NO_STORY, dialog: null, summary: null, dayMark: null, game: normalizeShelf(withCapacity(s.game), (id) => itemById(id)), screen: 'playing', hasSave: true })
     },
 
     toTitle: () => set({ screen: 'title', hasSave: loadSave() !== null, modal: null }),

@@ -33,6 +33,10 @@
   <a href="GAME_DESIGN.md">[ DESIGN ]</a>
   &nbsp;·&nbsp;
   <a href="TASKS.md">[ ROADMAP ]</a>
+  &nbsp;·&nbsp;
+  <a href="AGENTS.md">[ AGENTES ]</a>
+  &nbsp;·&nbsp;
+  <a href="docs/PUBLICAR.md">[ PUBLICAR ]</a>
 </p>
 
 <p align="center">

@@ -1,5 +1,7 @@
 # Fluxo de imagens (1001 itens)
 
+> **Atual:** o painel é operado pelo Codex. `/` é a página de observação e `/agente` a bancada; API e fluxo dos retratos do elenco em `docs/AGENTES.md` §4. O texto abaixo é o fluxo manual antigo, ainda válido.
+
 Os lotes 1 a 6 (30 itens) já estão feitos e aparecem no painel em "Feitos". Faltam 971, em 195 lotes de 5 (lotes 7 a 201).
 
 ## Como usar

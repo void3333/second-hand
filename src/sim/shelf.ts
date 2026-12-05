@@ -38,7 +38,7 @@ export function footprintOf(def: Pick<ItemDef, 'category'>): { w: number; h: num
 export function shelfSize(capacity: number): ShelfSize {
   if (capacity <= 0) return { cols: 0, rows: 0 }
   const cells = Math.ceil(capacity * SPACE_PER_SLOT)
-  const cols = Math.min(10, Math.max(3, Math.ceil(Math.sqrt(cells * 1.6))))
+  const cols = Math.min(22, Math.max(3, Math.ceil(Math.sqrt(cells * 1.6))))
   return { cols, rows: Math.ceil(cells / cols) }
 }
 

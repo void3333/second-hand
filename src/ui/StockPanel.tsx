@@ -38,7 +38,7 @@ function useFitCell(cols: number, rows: number): { ref: (el: HTMLDivElement | nu
   if (box.w === 0 || box.h === 0) return { ref, cell: typeof window === 'undefined' || window.innerWidth >= 1500 ? 80 : 64 }
   // minus the shelf frame (border + padding) so the last column never clips
   const cell = Math.floor(Math.min((box.w - 8) / cols, (box.h - 8) / rows))
-  return { ref, cell: Math.max(36, Math.min(120, cell)) }
+  return { ref, cell: Math.max(16, Math.min(96, cell)) }
 }
 
 function StockCard({ item, bonus, onRotate }: { readonly item: StockItem; readonly bonus: number; readonly onRotate: () => void }) {
