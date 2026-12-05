@@ -48,6 +48,7 @@ function sfxFor(e: GameEvent): Sfx | null {
     case 'oddityResult': return e.tone === 'good' ? 'goal' : e.tone === 'bad' ? (e.lost ? 'scrap' : 'error') : 'page'
     case 'mail': return e.count > 0 ? 'bell' : null
     case 'night': return e.good ? 'goal' : 'inspectBad'
+    case 'tension': return e.phase === 'start' ? 'alarm' : e.ok ? 'goal' : 'lose'
     case 'letter': return e.kind === 'paid' ? 'buy' : e.kind === 'collected' ? 'coin' : e.kind === 'item' ? 'swell' : e.kind === 'reward' ? 'goal' : 'page'
     // Played by the achievement toast, in time with its animation.
     case 'achievement': return null
@@ -79,6 +80,7 @@ export function modeNow(): MusicMode {
   if (modal === 'shop') return 'shop'
   if (modal === 'night') return 'scavenge'
   if (game.heat >= 60) return 'tense'
+  if (useGameStore.getState().tension && !useGameStore.getState().tension?.result) return 'tense'
   return phaseMusic(phaseAt(useAmbient.getState().minutes), weatherFor(game) === 'rain')
 }
 

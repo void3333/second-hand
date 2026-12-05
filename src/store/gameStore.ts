@@ -41,6 +41,9 @@ import {
   spotBonus,
   scheduleArrivals,
   gaveUp,
+  tensionPlan,
+  startTension,
+  finishTension,
   tonight,
   liveNight,
   deliverMail,
@@ -82,6 +85,7 @@ import type {
   Oddity,
   OddOutcome,
   DayPhase,
+  Tension,
   NightOutcome,
   StandId,
 } from '../sim'
@@ -217,6 +221,8 @@ export interface GameStore {
   readonly oddity: { readonly event: Oddity; readonly result: OddOutcome | null } | null
   readonly dayMark: DayMark | null
   readonly nightDone: boolean
+  /** A timed tension event on screen: its deadline (Date.now ms), clicks so far, and the result once over. */
+  readonly tension: { readonly t: Tension; readonly endsAt: number; readonly clicks: number; readonly result: { readonly ok: boolean; readonly text: string } | null } | null
   /** Tonight's lived situation and how it ended (one per night; null = still free). */
   readonly nightStory: { readonly eventId: string; readonly title: string; readonly outcome: NightOutcome; readonly good: boolean; readonly itemName: string | null } | null
   readonly ending: EndingId | null
@@ -246,6 +252,13 @@ export interface GameStore {
   storeStock: (uid: string) => boolean
   /** Opens a letter and does what it asks (pay, collect, open the parcel, take the reward). */
   openLetter: (id: string) => boolean
+  /** One more click on the tension target (thief, generator). */
+  tensionClick: () => void
+  /** Picks an offer / answer of the tension event. */
+  tensionChoose: (index: number) => void
+  /** Ends the tension event now (time ran out, or the task is done). */
+  finishTensionNow: () => void
+  closeTension: () => void
   /** Lives one choice of one of tonight's situations. */
   liveNightChoice: (eventId: string, choice: number) => void
   inspect: (uid: string) => void
@@ -308,7 +321,7 @@ function dayCrowd(game: GameState, tutorialFirstDay: boolean) {
 
 function fresh(): Pick<
   GameStore,
-  'game' | 'sellers' | 'negotiation' | 'buyers' | 'bids' | 'findings' | 'log' | 'news' | 'modal' | 'nightDone' | 'nightStory' | 'ending' | 'tutorialStep' | 'tutorialOn' | 'dayMark'
+  'game' | 'sellers' | 'negotiation' | 'buyers' | 'bids' | 'findings' | 'log' | 'news' | 'modal' | 'nightDone' | 'nightStory' | 'tension' | 'ending' | 'tutorialStep' | 'tutorialOn' | 'dayMark'
 > {
   const seed = Date.now() >>> 0
   // Each new year rolls its own rules (Codex's run modifiers): no two runs feel the same.
@@ -325,6 +338,7 @@ function fresh(): Pick<
     modal: null,
     nightDone: false,
     nightStory: null,
+    tension: null,
     ending: null,
     tutorialStep: 0,
     tutorialOn: true,
@@ -522,6 +536,28 @@ export const useGameStore = create<GameStore>()((set, get) => {
         negotiation: next.negotiation,
         log: addLog(log, `${prefix}${offer.def.name} por ${money(price)}.`),
       })
+    })
+  }
+
+  /** Applies the end of a tension event: lost pieces, customers walking out, the log. */
+  function finishTensionWith(input: { clicks?: number; choice?: number }): void {
+    const cur = get().tension
+    if (!cur || cur.result) return
+    const { findings, buyers, log } = get()
+    const r = finishTension(get().game, cur.t, input, (id) => itemById(id))
+    const lost = new Set(r.lost)
+    const minute = useAmbient.getState().minutes
+    const leaving = r.clearCustomers ? buyers.filter((b) => (b.arriveAt ?? 0) <= minute) : []
+    for (const b of leaving) emit({ type: 'buyerLeft', name: buyerWho(b)?.name ?? 'Cliente' })
+    if (r.bought) emit({ type: 'buy', price: 0, uid: r.state.stock[r.state.stock.length - 1]?.uid, rarity: r.bought.rarity })
+    emit({ type: 'tension', phase: 'end', kind: cur.t.event.kind, ok: r.ok })
+    if (!r.ok) saleStreak = 0
+    const gone = new Set(leaving.map((b) => b.id))
+    settle(normalizeShelf(r.state, (d) => itemById(d)), {
+      tension: { ...cur, result: { ok: r.ok, text: r.text } },
+      findings: Object.fromEntries(Object.entries(findings).filter(([k]) => !lost.has(k))),
+      buyers: buyers.filter((b) => !lost.has(b.stockUid) && !gone.has(b.id)),
+      log: addLog(log, `${cur.t.event.title}: ${r.text}`),
     })
   }
 
@@ -879,6 +915,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
         bids: {},
         nightDone: false,
         nightStory: null,
+        tension: null,
         news: lines.length > 0 ? lines : ['Um dia tranquilo na vizinhança.'],
         summary,
         dayMark: markOf(goals.state),
@@ -886,6 +923,28 @@ export const useGameStore = create<GameStore>()((set, get) => {
         log: addLog(log, `Amanheceu o dia ${day}.`, ...lines, ...mailLines, ...(newLetters > 0 ? [`📬 Chegaram ${newLetters} carta(s).`] : [])),
       })
     },
+
+    tensionClick: () => {
+      const cur = get().tension
+      if (!cur || cur.result) return
+      const clicks = cur.clicks + 1
+      set({ tension: { ...cur, clicks } })
+      if (clicks >= (cur.t.need ?? 5)) get().finishTensionNow()
+    },
+
+    tensionChoose: (index) => {
+      const cur = get().tension
+      if (!cur || cur.result) return
+      finishTensionWith({ choice: index })
+    },
+
+    finishTensionNow: () => {
+      const cur = get().tension
+      if (!cur || cur.result) return
+      finishTensionWith({ clicks: cur.clicks })
+    },
+
+    closeTension: () => set({ tension: null }),
 
     liveNightChoice: (eventId, choice) => {
       const { game, log, nightStory } = get()
@@ -1349,4 +1408,25 @@ useAmbient.subscribe(({ minutes }) => {
   rushPhase = isRush(phase) ? phase : null
   rushServed = 0
   rushLost = 0
+})
+
+/*
+ * Tension events: at most one a day, at an hour rolled when the day starts (in a rush when it
+ * can). Never during the tutorial, a conversation, a modal or an oddity. The clock keeps running.
+ */
+let tensionDay = -1
+let tensionAt: number | null = null
+useAmbient.subscribe(({ minutes }) => {
+  const s = useGameStore.getState()
+  if (s.screen !== 'playing') return
+  if (tensionDay !== s.game.day) {
+    tensionDay = s.game.day
+    tensionAt = tensionPlan((s.game.mailSeed ?? s.game.rngState) >>> 0, s.game.day)
+  }
+  if (tensionAt === null || minutes < tensionAt) return
+  if (s.dialog || s.modal || s.oddity || s.tension || s.tutorialOn) return
+  tensionAt = null
+  const started = startTension(s.game, ITEMS, allowedCategories(s.game), weatherFor(s.game))
+  emit({ type: 'tension', phase: 'start', kind: started.tension.event.kind })
+  useGameStore.setState({ game: started.state, tension: { t: started.tension, endsAt: Date.now() + started.tension.event.seconds * 1000, clicks: 0, result: null } })
 })

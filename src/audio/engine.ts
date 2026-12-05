@@ -58,6 +58,7 @@ export type Sfx =
   | 'stLegendary'
   | 'rushIn'
   | 'oddity'
+  | 'alarm'
   | 'achSmall'
   | 'achMid'
   | 'achBig'
@@ -442,6 +443,14 @@ const EFFECTS: Record<Sfx, () => void> = {
     tone({ freq: 2794, type: 'sine', dur: 1.0, vol: 0.03, delay: 0.88, bus: sfxBus })
     noise(1.1, 0.02, 'highpass', 6000, 0.8)
   },
+  // Trouble: a two-tone siren-like warning, short and sharp, then a low thud.
+  alarm: () => {
+    ;[0, 0.22, 0.44].forEach((d) => {
+      tone({ freq: 880, endFreq: 660, type: 'square', dur: 0.18, vol: 0.06, delay: d, bus: sfxBus, lowpass: 2600 })
+      tone({ freq: 660, endFreq: 880, type: 'square', dur: 0.18, vol: 0.05, delay: d + 0.11, bus: sfxBus, lowpass: 2600 })
+    })
+    tone({ freq: 110, endFreq: 55, type: 'sine', dur: 0.5, vol: 0.16, delay: 0.7, bus: sfxBus })
+  },
   // Something bizarre walks in: a wobbly theremin glide and a cartoon "boing".
   oddity: () => {
     ;[0, 0.09, 0.18, 0.27, 0.36, 0.45].forEach((d, i) => tone({ freq: 520 + (i % 2) * 70, endFreq: 560 + ((i + 1) % 2) * 70, type: 'sine', dur: 0.12, vol: 0.06, delay: d, bus: sfxBus }))
@@ -498,7 +507,7 @@ export function familyOf(name: Sfx): Family {
   return FAMILY[name] ?? (name.startsWith('st') || name === 'tick' ? 'ui' : 'music')
 }
 
-const IMPORTANT: ReadonlySet<Sfx> = new Set<Sfx>(['achSmall', 'achMid', 'achBig', 'achSecret', 'oddity', 'rushIn', 'calmIn', 'cash', 'goal', 'rankup', 'win', 'lose', 'open', 'close', 'day', 'night', 'boot', 'error', 'stCommon', 'stUncommon', 'stRare', 'stEpic', 'stLegendary'])
+const IMPORTANT: ReadonlySet<Sfx> = new Set<Sfx>(['alarm', 'achSmall', 'achMid', 'achBig', 'achSecret', 'oddity', 'rushIn', 'calmIn', 'cash', 'goal', 'rankup', 'win', 'lose', 'open', 'close', 'day', 'night', 'boot', 'error', 'stCommon', 'stUncommon', 'stRare', 'stEpic', 'stLegendary'])
 const MINOR: ReadonlySet<Sfx> = new Set<Sfx>(['click', 'tick', 'type', 'pickup', 'snap', 'page', 'autosave', 'voice', 'plastic'])
 
 export function priorityOf(name: Sfx): Priority {

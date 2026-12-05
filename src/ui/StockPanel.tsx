@@ -230,7 +230,15 @@ function FloatingCard({ anchor, unit, pinned, combos, onDone }: { readonly ancho
   )
 }
 
-function Stand({ game, stand, rush, drag, combos, onStart, onHover, onDouble }: {
+/** What a tension event is doing to the window right now (target piece, suspicious ones). */
+interface Danger {
+  readonly kind: string
+  readonly uid?: string
+  readonly suspects: ReadonlySet<string>
+  readonly onHit: () => void
+}
+
+function Stand({ game, stand, rush, drag, combos, onStart, onHover, onDouble, danger }: {
   readonly game: GameState
   readonly stand: StandId
   readonly rush: boolean
@@ -239,6 +247,7 @@ function Stand({ game, stand, rush, drag, combos, onStart, onHover, onDouble }: 
   readonly onStart: (uid: string, e: React.PointerEvent) => void
   readonly onHover: (a: Anchor | null) => void
   readonly onDouble: (uid: string) => void
+  readonly danger: Danger | null
 }) {
   const units = standUnits(game, stand)
   const info = STAND_INFO[stand]
@@ -259,9 +268,15 @@ function Stand({ game, stand, rush, drag, combos, onStart, onHover, onDouble }: 
               <div key={i} className={`stand__slot${u ? '' : ' stand__slot--empty'}${!u && rush ? ' stand__slot--urgent' : ''}${over ? ' stand__slot--over' : ''}`} data-drop="stand" data-stand={stand} data-slot={i}>
                 {u && def ? (
                   <div
-                    className={`unit rframe rar--${def.rarity}${lifted ? ' unit--lifted' : ''}${standFits(stand, def) || stand === 'front' ? '' : ' unit--nofit'}`}
+                    className={`unit rframe rar--${def.rarity}${lifted ? ' unit--lifted' : ''}${standFits(stand, def) || stand === 'front' ? '' : ' unit--nofit'}${danger?.uid === u.uid ? ` unit--danger unit--danger-${danger.kind}` : ''}${danger?.suspects.has(u.uid) ? ' unit--suspect' : ''}`}
                     onPointerDown={(e) => {
                       onHover(null)
+                      // During a theft, clicking the marked piece scares the thief instead of dragging.
+                      if (danger?.kind === 'ladrao' && danger.uid === u.uid) {
+                        e.preventDefault()
+                        danger.onHit()
+                        return
+                      }
                       onStart(u.uid, e)
                     }}
                     onPointerEnter={(e) => e.pointerType === 'mouse' && !drag && onHover(anchorOf(u.uid, e.currentTarget))}
@@ -271,6 +286,8 @@ function Stand({ game, stand, rush, drag, combos, onStart, onHover, onDouble }: 
                     <ItemArt def={def} framed={false} />
                     <RarityPips rarity={def.rarity} />
                     {combo?.uids.includes(u.uid) && <span className="unit__combo">+{Math.round(combo.bonus * 100)}%</span>}
+                    {danger?.uid === u.uid && <span className="unit__danger" aria-label="em perigo">{danger.kind === 'ladrao' ? '🦹' : '💧'}</span>}
+                    {danger?.suspects.has(u.uid) && <span className="unit__suspect">suspeito</span>}
                   </div>
                 ) : (
                   <span className="stand__empty">{rush ? 'vazio!' : '+'}</span>
@@ -314,6 +331,9 @@ export function StockPanel() {
   const storeStock = useGameStore((s) => s.storeStock)
   const arrange = useGameStore((s) => s.arrange)
   const rush = useAmbient((s) => isRush(phaseAt(s.minutes)))
+  const tension = useGameStore((s) => s.tension)
+  const findings = useGameStore((s) => s.findings)
+  const tensionClick = useGameStore((s) => s.tensionClick)
   const [pinned, setPinned] = useState<Anchor | null>(null)
   const [hover, setHover] = useState<Anchor | null>(null)
   const [page, setPage] = useState(0)
@@ -386,6 +406,19 @@ export function StockPanel() {
     }
   }, [pinned])
 
+  const live = tension && !tension.result ? tension : null
+  const danger: Danger | null = live
+    ? {
+        kind: live.t.event.kind,
+        uid: live.t.targetUid,
+        // At the inspection, what you already know is stolen or fake glows red.
+        suspects: new Set(live.t.event.kind === 'fiscal' ? game.stock.filter((u) => u.stand !== undefined && (findings[u.uid] === 'stolen' || findings[u.uid] === 'fake')).map((u) => u.uid) : []),
+        onHit: () => {
+          play('walked', 6)
+          tensionClick()
+        },
+      }
+    : null
   const card = drag?.moved ? null : (pinned ?? hover)
   const cardUnit = card ? game.stock.find((u) => u.uid === card.uid) : undefined
   const held = drag?.moved ? game.stock.find((u) => u.uid === drag.uid) : undefined
@@ -411,10 +444,10 @@ export function StockPanel() {
         <div className="vitrine">
           <div className="vitrine__row">
             {(['door', 'spotlight', 'register'] as const).map((st) => (
-              <Stand key={st} game={game} stand={st} rush={rush} drag={drag} combos={combos} onStart={start} onHover={setHover} onDouble={onDouble} />
+              <Stand key={st} game={game} stand={st} rush={rush} drag={drag} combos={combos} onStart={start} onHover={setHover} onDouble={onDouble} danger={danger} />
             ))}
           </div>
-          <Stand game={game} stand="front" rush={rush} drag={drag} combos={combos} onStart={start} onHover={setHover} onDouble={onDouble} />
+          <Stand game={game} stand="front" rush={rush} drag={drag} combos={combos} onStart={start} onHover={setHover} onDouble={onDouble} danger={danger} />
         </div>
         <div className={`deposit${drag?.moved && held?.stand !== undefined ? ' deposit--target' : ''}`} data-drop="deposit">
           <div className="deposit__head">

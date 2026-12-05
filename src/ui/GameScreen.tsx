@@ -26,6 +26,7 @@ import { DayBanner } from './DayBanner'
 import { PhaseBanner } from './PhaseBanner'
 import { PausedTag } from './TimeControls'
 import { OddityCard } from './OddityCard'
+import { TensionBanner } from './TensionBanner'
 import { MailButton, MailModal } from './Mailbox'
 import { AchievementToast, AchievementsButton, AchievementsMural } from './Achievements'
 import '../store/achievements'
@@ -49,6 +50,7 @@ import './achievements.css'
 import './stock.css'
 import './mail.css'
 import './night.css'
+import './tension.css'
 
 function LogPanel() {
   const log = useGameStore((s) => s.log)
@@ -149,6 +151,7 @@ export function GameScreen() {
       <PhaseBanner />
       <PausedTag />
       <OddityCard />
+      <TensionBanner />
       <AchievementsMural />
       <MailModal />
       <AchievementToast />
