@@ -68,6 +68,7 @@ import { advance as advanceScene, choose as chooseOption, pickScene, startDialog
 import type { Dialog, Effect, Scene, StoryCtx } from '../story/engine'
 import { ERROR_TEXT, FINDING_TEXT, money, nameOf, noteText } from './texts'
 import { TUTORIAL } from './tutorial'
+import { buyerResident, offerKey, sellerResident } from './residents'
 
 
 const MAX_LOG = 40
@@ -238,6 +239,14 @@ function fresh(): Pick<
     tutorialStep: 0,
     tutorialOn: true,
   }
+}
+
+/** The resident playing this seller / customer (name and voice for the log). */
+function sellerWho(game: GameState, offer: SellerOffer) {
+  return sellerResident(offer.seller, offerKey(game.day, offer))
+}
+function buyerWho(buyer: Buyer) {
+  return buyerResident(buyer.type, buyer.id)
 }
 
 let storyTimer: ReturnType<typeof setTimeout> | null = null
@@ -449,7 +458,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
         set({
           game: gain(game, 'haggle', 2),
           negotiation: outcome.negotiation,
-          log: addLog(log, `Você propôs ${money(price)}. O vendedor baixou para ${money(outcome.negotiation.ask)}.`),
+          log: addLog(log, `Você propôs ${money(price)}. ${sellerWho(game, offer)?.name ?? 'O vendedor'} baixou para ${money(outcome.negotiation.ask)}.`),
         })
       } else {
         emit({ type: 'haggle', outcome: 'walked' })
@@ -458,7 +467,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
           game: next.game,
           sellers: next.sellers,
           negotiation: next.negotiation,
-          log: addLog(log, `Você propôs ${money(price)}. O vendedor foi embora irritado.`),
+          log: addLog(log, `Você propôs ${money(price)}. ${sellerWho(game, offer)?.name ?? 'O vendedor'} foi embora irritado: "${sellerWho(game, offer)?.voice.angry ?? 'Assim não dá.'}"`),
         })
       }
     },
@@ -491,7 +500,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
         set({
           buyers: buyers.map((b) => (b.id === buyerId ? kept : b)),
           bids: { ...bids, [buyerId]: outcome.bid },
-          log: addLog(log, `O cliente achou caro e ofereceu ${money(outcome.bid)}.`),
+          log: addLog(log, `${buyerWho(buyer)?.name ?? 'O cliente'} achou caro e ofereceu ${money(outcome.bid)}.`),
         })
       } else {
         emit({ type: 'haggle', outcome: 'walked' })
@@ -499,7 +508,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
         set({
           buyers: buyers.filter((b) => b.id !== buyerId),
           bids: Object.fromEntries(Object.entries(bids).filter(([id]) => id !== buyerId)),
-          log: addLog(log, `Você pediu ${money(price)}. O cliente achou caro e foi embora.`),
+          log: addLog(log, `Você pediu ${money(price)}. ${buyerWho(buyer)?.name ?? 'O cliente'} foi embora: "${buyerWho(buyer)?.voice.angry ?? 'Tá caro.'}"`),
         })
       }
     },
@@ -511,10 +520,11 @@ export const useGameStore = create<GameStore>()((set, get) => {
 
     refuseBid: (buyerId) => {
       const { buyers, bids, log } = get()
+      const buyer = buyers.find((b) => b.id === buyerId)
       set({
         buyers: buyers.filter((b) => b.id !== buyerId),
         bids: Object.fromEntries(Object.entries(bids).filter(([id]) => id !== buyerId)),
-        log: addLog(log, 'Você recusou a oferta do cliente. Ele foi embora.'),
+        log: addLog(log, `Você recusou a oferta. ${(buyer && buyerWho(buyer)?.name) ?? 'O cliente'} foi embora.`),
       })
     },
 

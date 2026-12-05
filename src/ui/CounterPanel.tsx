@@ -5,11 +5,13 @@ import type { Mood } from '../sim'
 import { INSULT_RATIO, MAX_ROUNDS, hasPerk, maxRoundsFor, moodFuzzFor, sellerMood } from '../sim'
 import { useGameStore } from '../store/gameStore'
 import { SELLER_LABEL } from '../store/texts'
-import { CATEGORY_LABEL, assetUrl, dealOf, formatMoney } from './format'
+import { CATEGORY_LABEL, dealOf, formatMoney } from './format'
 import { DealTicket } from './DealTicket'
 import { ItemArt, RarityTag } from './ItemArt'
-import { Picture } from './Picture'
 import { PriceDial } from './PriceDial'
+import { ResidentFace } from './ResidentFace'
+import type { Resident } from '../store/residents'
+import { offerKey, residentMeta, sellerResident, signatureLine, typePortrait } from '../store/residents'
 
 const SELLER_LINES = {
   insulted: 'Tá de brincadeira?!',
@@ -19,7 +21,7 @@ const SELLER_LINES = {
 } as const
 
 /** Haggling controls: a slider with presets and the seller's face reacting to the offer. */
-function Haggle({ seller, negotiation }: { readonly seller: SellerOffer; readonly negotiation: Negotiation }) {
+function Haggle({ seller, negotiation, resident }: { readonly seller: SellerOffer; readonly negotiation: Negotiation; readonly resident: Resident | null }) {
   const counter = useGameStore((s) => s.counter)
   const floor = Math.max(1, Math.ceil(negotiation.ask * 0.4))
   const start = Math.max(floor, Math.round(negotiation.ask * 0.8))
@@ -33,14 +35,11 @@ function Haggle({ seller, negotiation }: { readonly seller: SellerOffer; readonl
   const shownMood = reveal ? mood : lastMood
   const face = shownMood === 'hot' ? 'happy' : shownMood === 'warm' || shownMood === undefined ? 'neutral' : 'angry'
   const faceEl = (
-    <Picture
-      key={shownMood ?? 'idle'}
-      className="portrait portrait--small haggle__face"
-      src={assetUrl('characters', `seller-${seller.seller}-a-${face}`)}
-      alt={SELLER_LABEL[seller.seller]}
-      category="vendedor"
-    />
+    <ResidentFace key={shownMood ?? 'idle'} resident={resident} face={face} typePortrait={typePortrait(`seller-${seller.seller}`, resident, face)} className="haggle__face" />
   )
+  // The resident speaks in their own voice at the extremes.
+  const lines = resident ? { ...SELLER_LINES, insulted: resident.voice.angry, hot: `${resident.voice.happy} Fechamos?` } : SELLER_LINES
+  const idle = resident ? signatureLine(resident, seller.def.id) : undefined
 
   return (
     <div className={`haggle haggle--${mood}`}>
@@ -53,7 +52,8 @@ function Haggle({ seller, negotiation }: { readonly seller: SellerOffer; readonl
         onChange={setPrice}
         dangerBelow={Math.ceil(negotiation.ask * INSULT_RATIO)}
         mood={mood}
-        lines={SELLER_LINES}
+        lines={lines}
+        idle={idle}
         reveal={reveal}
         lastMood={lastMood}
         marks={tries.map((t) => ({ value: t.price, mood: t.mood }))}
@@ -75,6 +75,8 @@ export function CounterPanel() {
   const accept = useGameStore((s) => s.acceptOffer)
   const decline = useGameStore((s) => s.declineOffer)
 
+  const day = useGameStore((s) => s.game.day)
+  const resident = seller ? sellerResident(seller.seller, offerKey(day, seller)) : null
   const rarity = seller?.def.rarity
   const uid = seller?.def.id
   // Reveal sound grows with rarity (higher and brighter).
@@ -111,7 +113,12 @@ export function CounterPanel() {
             </span>
           </p>
           {seller.clue && <p className="clue">Você nota: {seller.clue}</p>}
-          <Haggle key={`${seller.def.id}-${negotiation.ask}-${negotiation.round}`} seller={seller} negotiation={negotiation} />
+          {resident && (
+            <p className="counter__who" title={resident.backstory}>
+              <b>{resident.name}</b> <span>{residentMeta(resident)}</span>
+            </p>
+          )}
+          <Haggle key={`${seller.def.id}-${negotiation.ask}-${negotiation.round}`} seller={seller} negotiation={negotiation} resident={resident} />
           <div className="button-row counter__close">
             <button type="button" className="btn btn--good" onClick={accept}>
               Aceitar {formatMoney(negotiation.ask)}

@@ -4,15 +4,16 @@ import { GOALS, bonusFor, buyerMood, findCombos, hasPerk, moodFuzzFor } from '..
 import { itemById } from '../store/catalog'
 import { useGameStore } from '../store/gameStore'
 import { BUYER_LABEL } from '../store/texts'
-import { assetUrl, formatMoney } from './format'
+import { formatMoney } from './format'
 import { DealTicket } from './DealTicket'
 import { ItemArt } from './ItemArt'
-import { Picture } from './Picture'
 import { PagerBar } from './Pager'
 import { usePage } from './usePage'
 import { PeoplePanel } from './PeoplePanel'
 import { PriceDial } from './PriceDial'
 import { SkillsPanel } from './SkillsPanel'
+import { ResidentFace } from './ResidentFace'
+import { buyerResident, typePortrait } from '../store/residents'
 
 const BUYER_LINES = {
   insulted: 'Absurdo! Assim eu vou embora.',
@@ -32,6 +33,7 @@ function BuyerRow({ buyer }: { readonly buyer: Buyer }) {
   const stock = useGameStore((s) => s.game.stock)
   const combos = useMemo(() => findCombos(stock, (id) => itemById(id)), [stock])
   const [price, setPrice] = useState<number>(def?.basePrice ?? 1)
+  const resident = buyerResident(buyer.type, buyer.id)
   if (!def || !unit) return null
   const mood = buyerMood(buyer, price, bonusFor(combos, unit.uid), moodFuzzFor(useGameStore.getState().game))
   const face = mood === 'hot' ? 'happy' : mood === 'warm' ? 'neutral' : 'angry'
@@ -47,9 +49,11 @@ function BuyerRow({ buyer }: { readonly buyer: Buyer }) {
       }}
     >
       <div className="buyer__head">
-        <Picture className="portrait portrait--small" src={assetUrl('characters', `${buyer.type}-a-${face}`)} alt={buyer.type} category="cliente" />
+        <ResidentFace resident={resident} face={face} typePortrait={typePortrait(buyer.type, resident, face)} size="small" />
         <div className="buyer__who">
-          <p className="buyer__text">{BUYER_LABEL[buyer.type]}</p>
+          <p className="buyer__text" title={resident?.backstory}>
+            {resident ? <b>{resident.name}</b> : null} <span className="buyer__type">{BUYER_LABEL[buyer.type]}</span>
+          </p>
           <p className="buyer__want">
             Quer <b>{def.name}</b>
           </p>

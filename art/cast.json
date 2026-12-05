@@ -1147,7 +1147,7 @@
         "facialHair": null,
         "glasses": null,
         "accessories": [
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "orange and denim",
         "vibe": "a sideways glance and a guarded posture",
@@ -1240,7 +1240,7 @@
         "facialHair": "stubble",
         "glasses": null,
         "accessories": [
-          "a cassette walkman on the belt",
+          "a portable cassette player on the belt",
           "a leather briefcase strap"
         ],
         "palette": "teal and beige",
@@ -1347,7 +1347,7 @@
         "facialHair": null,
         "glasses": null,
         "accessories": [
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "navy and white",
         "vibe": "a sideways glance and a guarded posture",
@@ -1406,7 +1406,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "broad-shouldered 38-year-old woman with medium brown skin, black long straight hair, wearing a apron with grease stains, a cassette walkman on the belt, a small scar on the cheek, clothes in navy and white, a sideways glance and a guarded posture"
+      "portrait": "broad-shouldered 38-year-old woman with medium brown skin, black long straight hair, wearing a apron with grease stains, a portable cassette player on the belt, a small scar on the cheek, clothes in navy and white, a sideways glance and a guarded posture"
     },
     {
       "id": "cast-marcia-pipoca",
@@ -1750,7 +1750,7 @@
         "facialHair": null,
         "glasses": null,
         "accessories": [
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "mustard and brown",
         "vibe": "a sideways glance and a guarded posture",
@@ -1832,7 +1832,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "skinny 30-year-old woman with tan skin, dark brown long straight hair, wearing a apron with grease stains, a cassette walkman on the belt, clothes in mustard and brown, a sideways glance and a guarded posture"
+      "portrait": "skinny 30-year-old woman with tan skin, dark brown long straight hair, wearing a apron with grease stains, a portable cassette player on the belt, clothes in mustard and brown, a sideways glance and a guarded posture"
     },
     {
       "id": "cast-everton-mendes",
@@ -2601,7 +2601,7 @@
         "glasses": null,
         "accessories": [
           "a rosary",
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "orange and denim",
         "vibe": "an open, hopeful face",
@@ -2672,7 +2672,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "stocky 49-year-old man with freckled light skin, dyed blonde flat-top, wearing a work shirt with a pocket full of pens, a rosary, a cassette walkman on the belt, clothes in orange and denim, an open, hopeful face"
+      "portrait": "stocky 49-year-old man with freckled light skin, dyed blonde flat-top, wearing a work shirt with a pocket full of pens, a rosary, a portable cassette player on the belt, clothes in orange and denim, an open, hopeful face"
     },
     {
       "id": "cast-jairo-carvalho",
@@ -2804,7 +2804,7 @@
         "facialHair": null,
         "glasses": "tinted aviator glasses",
         "accessories": [
-          "a cassette walkman on the belt",
+          "a portable cassette player on the belt",
           "big hoop earrings"
         ],
         "palette": "faded red and grey",
@@ -2873,7 +2873,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "stocky 66-year-old man with medium brown skin, dyed red side part, tinted aviator glasses, wearing a football jersey, a cassette walkman on the belt, big hoop earrings, a small scar on the cheek, clothes in faded red and grey, a calculating smirk"
+      "portrait": "stocky 66-year-old man with medium brown skin, dyed red side part, tinted aviator glasses, wearing a football jersey, a portable cassette player on the belt, big hoop earrings, a small scar on the cheek, clothes in faded red and grey, a calculating smirk"
     },
     {
       "id": "cast-dona-joana",
@@ -2905,7 +2905,7 @@
         "facialHair": null,
         "glasses": "small round glasses",
         "accessories": [
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "lilac and cream",
         "vibe": "a relaxed, friendly look",
@@ -2980,7 +2980,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "skinny 64-year-old woman with olive skin, white curly shoulder-length hair, small round glasses, wearing a hand-knitted poncho, a cassette walkman on the belt, clothes in lilac and cream, a relaxed, friendly look"
+      "portrait": "skinny 64-year-old woman with olive skin, white curly shoulder-length hair, small round glasses, wearing a hand-knitted poncho, a portable cassette player on the belt, clothes in lilac and cream, a relaxed, friendly look"
     },
     {
       "id": "cast-mauro-ribeiro",
@@ -3011,7 +3011,7 @@
         "facialHair": null,
         "glasses": null,
         "accessories": [
-          "a cassette walkman on the belt",
+          "a portable cassette player on the belt",
           "a plastic shopping bag"
         ],
         "palette": "navy and white",
@@ -3085,7 +3085,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "tall and lanky 29-year-old man with dark brown skin, grey short dreadlocks, wearing a cardigan over a blouse, a cassette walkman on the belt, a plastic shopping bag, clothes in navy and white, a sideways glance and a guarded posture"
+      "portrait": "tall and lanky 29-year-old man with dark brown skin, grey short dreadlocks, wearing a cardigan over a blouse, a portable cassette player on the belt, a plastic shopping bag, clothes in navy and white, a sideways glance and a guarded posture"
     },
     {
       "id": "cast-tio-juninho",
@@ -3314,7 +3314,7 @@
         "facialHair": null,
         "glasses": "thick-rimmed glasses",
         "accessories": [
-          "a cassette walkman on the belt",
+          "a portable cassette player on the belt",
           "a football team scarf"
         ],
         "palette": "mustard and brown",
@@ -3391,15 +3391,15 @@
         "happy",
         "angry"
       ],
-      "portrait": "skinny 44-year-old man with light skin, dark brown messy bed hair, thick-rimmed glasses, wearing a school-style t-shirt, a cassette walkman on the belt, a football team scarf, clothes in mustard and brown, a curious, attentive look"
+      "portrait": "skinny 44-year-old man with light skin, dark brown messy bed hair, thick-rimmed glasses, wearing a school-style t-shirt, a portable cassette player on the belt, a football team scarf, clothes in mustard and brown, a curious, attentive look"
     },
     {
-      "id": "cast-sonia-alemao",
+      "id": "cast-sonia-alemoa",
       "index": 33,
       "handmade": false,
-      "name": "Sônia Alemão",
+      "name": "Sônia Alemoa",
       "fullName": "Sônia Santos",
-      "nickname": "Alemão",
+      "nickname": "Alemoa",
       "gender": "f",
       "age": 45,
       "role": "visitor",
@@ -3474,7 +3474,7 @@
           "Sabia que a padaria fechou?"
         ]
       },
-      "backstory": "Sônia Alemão é aposentado da Light e está montando um som para o carro, peça por peça.",
+      "backstory": "Sônia Alemoa é aposentado da Light e está montando um som para o carro, peça por peça.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -3694,12 +3694,12 @@
       "portrait": "broad-shouldered 74-year-old woman with deep brown skin, white grey hair in a neat set, cheap sunglasses pushed up on the head, wearing a shiny suit a size too big, a rosary, clothes in mustard and brown, a calculating smirk"
     },
     {
-      "id": "cast-tereza-neguinho",
+      "id": "cast-tereza-neguinha",
       "index": 36,
       "handmade": false,
-      "name": "Tereza Neguinho",
+      "name": "Tereza Neguinha",
       "fullName": "Tereza Rocha",
-      "nickname": "Neguinho",
+      "nickname": "Neguinha",
       "gender": "f",
       "age": 70,
       "role": "buyer-haggler",
@@ -3777,7 +3777,7 @@
           "Ali na feira tem mais barato."
         ]
       },
-      "backstory": "Tereza Neguinho é desempregado de dia e radialista pirata de madrugada.",
+      "backstory": "Tereza Neguinha é desempregado de dia e radialista pirata de madrugada.",
       "secret": null,
       "relationships": [
         {
@@ -3922,7 +3922,7 @@
         "glasses": null,
         "accessories": [
           "big hoop earrings",
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "mustard and brown",
         "vibe": "a relaxed, friendly look",
@@ -3996,7 +3996,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "petite 65-year-old woman with warm golden skin, white curly shoulder-length hair, wearing a tank top and a cap, big hoop earrings, a cassette walkman on the belt, clothes in mustard and brown, a relaxed, friendly look"
+      "portrait": "petite 65-year-old woman with warm golden skin, white curly shoulder-length hair, wearing a tank top and a cap, big hoop earrings, a portable cassette player on the belt, clothes in mustard and brown, a relaxed, friendly look"
     },
     {
       "id": "cast-tereza-nunes",
@@ -4672,7 +4672,7 @@
         "glasses": "thick-rimmed glasses",
         "accessories": [
           "a tattoo on the neck",
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "lilac and cream",
         "vibe": "a relaxed, friendly look",
@@ -4743,7 +4743,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "stocky 73-year-old woman with warm golden skin, white braids, thick-rimmed glasses, wearing a photographer vest, a tattoo on the neck, a cassette walkman on the belt, clothes in lilac and cream, a relaxed, friendly look"
+      "portrait": "stocky 73-year-old woman with warm golden skin, white braids, thick-rimmed glasses, wearing a photographer vest, a tattoo on the neck, a portable cassette player on the belt, clothes in lilac and cream, a relaxed, friendly look"
     },
     {
       "id": "cast-daniela-mendes",
@@ -5050,12 +5050,12 @@
       "portrait": "average build 40-year-old woman with freckled light skin, salt-and-pepper grey hair in a neat set, wearing a sleeveless shirt and a fanny pack, a pencil behind the ear, clothes in teal and beige, tired eyes and a worried brow"
     },
     {
-      "id": "cast-raimunda-professor",
+      "id": "cast-raimunda-professora",
       "index": 49,
       "handmade": false,
-      "name": "Raimunda Professor",
+      "name": "Raimunda Professora",
       "fullName": "Raimunda Teixeira",
-      "nickname": "Professor",
+      "nickname": "Professora",
       "gender": "f",
       "age": 42,
       "role": "buyer-regular",
@@ -5137,7 +5137,7 @@
           "Só passando pra dar uma olhada."
         ]
       },
-      "backstory": "Raimunda Professor é funcionário público e coleciona qualquer coisa que tenha botão.",
+      "backstory": "Raimunda Professora é funcionário público e coleciona qualquer coisa que tenha botão.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -5291,7 +5291,7 @@
         "facialHair": null,
         "glasses": null,
         "accessories": [
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "faded red and grey",
         "vibe": "a suspicious squint",
@@ -5353,7 +5353,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "chubby 54-year-old man with deep brown skin, dyed red short dreadlocks, wearing a vest full of pockets, a cassette walkman on the belt, a small scar on the cheek, clothes in faded red and grey, a suspicious squint"
+      "portrait": "chubby 54-year-old man with deep brown skin, dyed red short dreadlocks, wearing a vest full of pockets, a portable cassette player on the belt, a small scar on the cheek, clothes in faded red and grey, a suspicious squint"
     },
     {
       "id": "cast-dona-neide",
@@ -5664,12 +5664,12 @@
       "portrait": "wiry 59-year-old woman with deep brown skin, brown big 90s perm, cheap sunglasses pushed up on the head, wearing a short-sleeve dress shirt and a cheap tie, a wristband, a football team scarf, clothes in lilac and cream, an open, hopeful face"
     },
     {
-      "id": "cast-viviane-baixinho",
+      "id": "cast-viviane-baixinha",
       "index": 55,
       "handmade": false,
-      "name": "Viviane Baixinho",
+      "name": "Viviane Baixinha",
       "fullName": "Viviane Santos",
-      "nickname": "Baixinho",
+      "nickname": "Baixinha",
       "gender": "f",
       "age": 77,
       "role": "buyer-regular",
@@ -5749,7 +5749,7 @@
           "Só passando pra dar uma olhada."
         ]
       },
-      "backstory": "Viviane Baixinho largou o emprego de manicure depois de uma briga com o chefe e vive de rolo.",
+      "backstory": "Viviane Baixinha largou o emprego de manicure depois de uma briga com o chefe e vive de rolo.",
       "secret": null,
       "relationships": [
         {
@@ -5772,12 +5772,12 @@
       "portrait": "skinny 77-year-old woman with light skin, dyed blonde short pixie cut, thick-rimmed glasses, wearing a pastel salon smock, a bandage on the cheek, a wristband, clothes in mustard and brown, a relaxed, friendly look"
     },
     {
-      "id": "cast-eliane-doutor",
+      "id": "cast-eliane-doutora",
       "index": 56,
       "handmade": false,
-      "name": "Eliane Doutor",
+      "name": "Eliane Doutora",
       "fullName": "Eliane Martins",
-      "nickname": "Doutor",
+      "nickname": "Doutora",
       "gender": "f",
       "age": 66,
       "role": "buyer-hurried",
@@ -5857,7 +5857,7 @@
           "Embrulha rápido, por favor."
         ]
       },
-      "backstory": "Eliane Doutor é porteiro de prédio há vinte anos e conhece o bairro inteiro pelo nome.",
+      "backstory": "Eliane Doutora é porteiro de prédio há vinte anos e conhece o bairro inteiro pelo nome.",
       "secret": null,
       "relationships": [
         {
@@ -5867,7 +5867,7 @@
         }
       ],
       "quest": {
-        "id": "cast-eliane-doutor-quest",
+        "id": "cast-eliane-doutora-quest",
         "ask": "Procura foto (edição limitada).",
         "category": "photo",
         "minRarity": "uncommon",
@@ -6091,12 +6091,12 @@
       "portrait": "chubby 49-year-old woman with olive skin, salt-and-pepper tight bun, wearing a security guard sweater, a plastic shopping bag, clothes in navy and white, a curious, attentive look"
     },
     {
-      "id": "cast-helena-baixinho",
+      "id": "cast-helena-baixinha",
       "index": 59,
       "handmade": false,
-      "name": "Helena Baixinho",
+      "name": "Helena Baixinha",
       "fullName": "Helena Lima",
-      "nickname": "Baixinho",
+      "nickname": "Baixinha",
       "gender": "f",
       "age": 75,
       "role": "buyer-hurried",
@@ -6174,7 +6174,7 @@
           "Aceita cheque pré?"
         ]
       },
-      "backstory": "Helena Baixinho trabalha como porteiro de prédio e sonha em abrir o próprio negócio.",
+      "backstory": "Helena Baixinha trabalha como porteiro de prédio e sonha em abrir o próprio negócio.",
       "secret": null,
       "relationships": [
         {
@@ -7053,7 +7053,7 @@
         "glasses": "small round glasses",
         "accessories": [
           "a leather briefcase strap",
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "lilac and cream",
         "vibe": "an open, hopeful face",
@@ -7119,7 +7119,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "broad-shouldered 49-year-old man with warm golden skin, dyed red buzz cut, small round glasses, wearing a white t-shirt dusted with flour, a leather briefcase strap, a cassette walkman on the belt, clothes in lilac and cream, an open, hopeful face"
+      "portrait": "broad-shouldered 49-year-old man with warm golden skin, dyed red buzz cut, small round glasses, wearing a white t-shirt dusted with flour, a leather briefcase strap, a portable cassette player on the belt, clothes in lilac and cream, an open, hopeful face"
     },
     {
       "id": "cast-jessica-ribeiro",
@@ -7448,7 +7448,7 @@
         "facialHair": "a thin pencil mustache",
         "glasses": null,
         "accessories": [
-          "a cassette walkman on the belt",
+          "a portable cassette player on the belt",
           "a pencil behind the ear"
         ],
         "palette": "faded red and grey",
@@ -7517,7 +7517,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "average build 21-year-old man with tan skin, auburn curly hair, a thin pencil mustache, wearing a apron over a striped polo, a cassette walkman on the belt, a pencil behind the ear, a small scar on the cheek, clothes in faded red and grey, a suspicious squint"
+      "portrait": "average build 21-year-old man with tan skin, auburn curly hair, a thin pencil mustache, wearing a apron over a striped polo, a portable cassette player on the belt, a pencil behind the ear, a small scar on the cheek, clothes in faded red and grey, a suspicious squint"
     },
     {
       "id": "cast-beto-doutor",
@@ -7923,12 +7923,12 @@
       "portrait": "broad-shouldered 38-year-old man with light skin, brown buzz cut, a thin pencil mustache, wearing a cardigan over a blouse, a straw hat, a pencil behind the ear, clothes in lilac and cream, a suspicious squint"
     },
     {
-      "id": "cast-fernanda-ruivo",
+      "id": "cast-fernanda-ruiva",
       "index": 77,
       "handmade": false,
-      "name": "Fernanda Ruivo",
+      "name": "Fernanda Ruiva",
       "fullName": "Fernanda Pereira",
-      "nickname": "Ruivo",
+      "nickname": "Ruiva",
       "gender": "f",
       "age": 42,
       "role": "buyer-haggler",
@@ -8009,7 +8009,7 @@
           "Faz por menos que eu levo dois."
         ]
       },
-      "backstory": "Fernanda Ruivo é manicure e está montando um som para o carro, peça por peça.",
+      "backstory": "Fernanda Ruiva é manicure e está montando um som para o carro, peça por peça.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -9509,12 +9509,12 @@
       "portrait": "wiry 32-year-old man with light skin, black flat-top, a full beard, small round glasses, wearing a cement-stained tank top, a pager clipped to the collar, a bandana, clothes in lilac and cream, a calculating smirk"
     },
     {
-      "id": "cast-edna-professor",
+      "id": "cast-edna-professora",
       "index": 92,
       "handmade": false,
-      "name": "Edna Professor",
+      "name": "Edna Professora",
       "fullName": "Edna Nunes",
-      "nickname": "Professor",
+      "nickname": "Professora",
       "gender": "f",
       "age": 39,
       "role": "seller-honest",
@@ -9591,7 +9591,7 @@
           "Tá funcionando, juro. Pode testar."
         ]
       },
-      "backstory": "Edna Professor é radioamador, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
+      "backstory": "Edna Professora é radioamador, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
       "secret": "Trabalhou com o Tio Zé na oficina antiga.",
       "relationships": [
         {
@@ -9601,7 +9601,7 @@
         }
       ],
       "quest": {
-        "id": "cast-edna-professor-quest",
+        "id": "cast-edna-professora-quest",
         "ask": "Procura vídeo (para consertar).",
         "category": "video",
         "minRarity": "rare",
@@ -9738,7 +9738,7 @@
         "facialHair": "a goatee",
         "glasses": "tinted aviator glasses",
         "accessories": [
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "teal and beige",
         "vibe": "a lively salesman grin",
@@ -9818,7 +9818,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "stocky 33-year-old man with tan skin, dyed blonde curly hair, a goatee, tinted aviator glasses, wearing a denim jacket, a cassette walkman on the belt, clothes in teal and beige, a lively salesman grin"
+      "portrait": "stocky 33-year-old man with tan skin, dyed blonde curly hair, a goatee, tinted aviator glasses, wearing a denim jacket, a portable cassette player on the belt, clothes in teal and beige, a lively salesman grin"
     },
     {
       "id": "cast-dirceu-santos",
@@ -10153,7 +10153,7 @@
         "glasses": "tinted aviator glasses",
         "accessories": [
           "a tattoo on the neck",
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "lilac and cream",
         "vibe": "a sideways glance and a guarded posture",
@@ -10224,7 +10224,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "stocky 70-year-old woman with deep brown skin, dyed blonde grey hair in a neat set, tinted aviator glasses, wearing a apron over a striped polo, a tattoo on the neck, a cassette walkman on the belt, clothes in lilac and cream, a sideways glance and a guarded posture"
+      "portrait": "stocky 70-year-old woman with deep brown skin, dyed blonde grey hair in a neat set, tinted aviator glasses, wearing a apron over a striped polo, a tattoo on the neck, a portable cassette player on the belt, clothes in lilac and cream, a sideways glance and a guarded posture"
     },
     {
       "id": "cast-fabio-ribeiro",
@@ -10371,7 +10371,7 @@
         "facialHair": null,
         "glasses": null,
         "accessories": [
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "navy and white",
         "vibe": "a curious, attentive look",
@@ -10446,7 +10446,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "wiry 70-year-old woman with light skin, salt-and-pepper high ponytail, wearing a blazer with shoulder pads, a cassette walkman on the belt, clothes in navy and white, a curious, attentive look"
+      "portrait": "wiry 70-year-old woman with light skin, salt-and-pepper high ponytail, wearing a blazer with shoulder pads, a portable cassette player on the belt, clothes in navy and white, a curious, attentive look"
     },
     {
       "id": "cast-adriano-professor",
@@ -10587,7 +10587,7 @@
         "facialHair": null,
         "glasses": null,
         "accessories": [
-          "a cassette walkman on the belt",
+          "a portable cassette player on the belt",
           "a football team scarf"
         ],
         "palette": "forest green and tan",
@@ -10664,7 +10664,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "broad-shouldered 21-year-old woman with dark brown skin, dyed red braids, wearing a doorman jacket, a cassette walkman on the belt, a football team scarf, clothes in forest green and tan, a sideways glance and a guarded posture"
+      "portrait": "broad-shouldered 21-year-old woman with dark brown skin, dyed red braids, wearing a doorman jacket, a portable cassette player on the belt, a football team scarf, clothes in forest green and tan, a sideways glance and a guarded posture"
     },
     {
       "id": "cast-tio-cristiano",
@@ -11081,12 +11081,12 @@
       "portrait": "broad-shouldered 57-year-old man with olive skin, dark brown buzz cut, wearing a beige short-sleeve shirt, a small shoulder purse, a small scar on the cheek, clothes in faded red and grey, an open, hopeful face"
     },
     {
-      "id": "cast-sonia-neguinho",
+      "id": "cast-sonia-neguinha",
       "index": 107,
       "handmade": false,
-      "name": "Sônia Neguinho",
+      "name": "Sônia Neguinha",
       "fullName": "Sônia Rocha",
-      "nickname": "Neguinho",
+      "nickname": "Neguinha",
       "gender": "f",
       "age": 51,
       "role": "buyer-haggler",
@@ -11109,7 +11109,7 @@
         "facialHair": null,
         "glasses": null,
         "accessories": [
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "orange and denim",
         "vibe": "a suspicious squint",
@@ -11161,11 +11161,11 @@
           "Faz por menos que eu levo dois."
         ]
       },
-      "backstory": "Sônia Neguinho veio do interior, virou gerente de locadora e manda dinheiro para a mãe todo mês.",
+      "backstory": "Sônia Neguinha veio do interior, virou gerente de locadora e manda dinheiro para a mãe todo mês.",
       "secret": null,
       "relationships": [],
       "quest": {
-        "id": "cast-sonia-neguinho-quest",
+        "id": "cast-sonia-neguinha-quest",
         "ask": "Procura brinquedo (raridade).",
         "category": "toys",
         "minRarity": "rare",
@@ -11178,7 +11178,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "wiry 51-year-old woman with freckled light skin, brown grey hair in a neat set, wearing a polo shirt with a name tag (blank), a cassette walkman on the belt, clothes in orange and denim, a suspicious squint"
+      "portrait": "wiry 51-year-old woman with freckled light skin, brown grey hair in a neat set, wearing a polo shirt with a name tag (blank), a portable cassette player on the belt, clothes in orange and denim, a suspicious squint"
     },
     {
       "id": "cast-cida-carvalho",
@@ -12894,7 +12894,7 @@
         "glasses": null,
         "accessories": [
           "a bandage on the cheek",
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "olive and khaki",
         "vibe": "an open, hopeful face",
@@ -12979,7 +12979,7 @@
         "worried",
         "surprised"
       ],
-      "portrait": "wiry 56-year-old man with light skin, black buzz cut, wearing a shiny suit a size too big, a bandage on the cheek, a cassette walkman on the belt, clothes in olive and khaki, an open, hopeful face"
+      "portrait": "wiry 56-year-old man with light skin, black buzz cut, wearing a shiny suit a size too big, a bandage on the cheek, a portable cassette player on the belt, clothes in olive and khaki, an open, hopeful face"
     },
     {
       "id": "cast-dirceu-sorriso",
@@ -13220,7 +13220,7 @@
         "glasses": null,
         "accessories": [
           "a plastic shopping bag",
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "faded red and grey",
         "vibe": "a suspicious squint",
@@ -13288,7 +13288,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "stocky 41-year-old man with warm golden skin, black buzz cut, wearing a short-sleeve dress shirt and a cheap tie, a plastic shopping bag, a cassette walkman on the belt, clothes in faded red and grey, a suspicious squint"
+      "portrait": "stocky 41-year-old man with warm golden skin, black buzz cut, wearing a short-sleeve dress shirt and a cheap tie, a plastic shopping bag, a portable cassette player on the belt, clothes in faded red and grey, a suspicious squint"
     },
     {
       "id": "cast-dona-renata",
@@ -13616,12 +13616,12 @@
       "portrait": "tall and lanky 27-year-old man with light skin, brown short dreadlocks, wearing a white nurse uniform, a rosary, a plastic shopping bag, a small scar on the cheek, clothes in forest green and tan, a sideways glance and a guarded posture"
     },
     {
-      "id": "cast-tatiane-galego",
+      "id": "cast-tatiane-galega",
       "index": 131,
       "handmade": false,
-      "name": "Tatiane Galego",
+      "name": "Tatiane Galega",
       "fullName": "Tatiane Vieira",
-      "nickname": "Galego",
+      "nickname": "Galega",
       "gender": "f",
       "age": 27,
       "role": "buyer-collector",
@@ -13703,7 +13703,7 @@
           "Tem com caixa original?"
         ]
       },
-      "backstory": "Tatiane Galego é taxista, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
+      "backstory": "Tatiane Galega é taxista, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
       "secret": "Já foi preso por receptação, mas ninguém sabe.",
       "relationships": [],
       "quest": null,
@@ -13851,7 +13851,7 @@
         "glasses": null,
         "accessories": [
           "a leather briefcase strap",
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "olive and khaki",
         "vibe": "an open, hopeful face",
@@ -13924,7 +13924,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "skinny 21-year-old woman with medium brown skin, auburn big 90s perm, wearing a football jersey, a leather briefcase strap, a cassette walkman on the belt, clothes in olive and khaki, an open, hopeful face"
+      "portrait": "skinny 21-year-old woman with medium brown skin, auburn big 90s perm, wearing a football jersey, a leather briefcase strap, a portable cassette player on the belt, clothes in olive and khaki, an open, hopeful face"
     },
     {
       "id": "cast-renata-martins",
@@ -14031,12 +14031,12 @@
       "portrait": "skinny 23-year-old woman with freckled light skin, grey wavy hair with a scrunchie, tinted aviator glasses, wearing a work shirt with a pocket full of pens, a leather briefcase strap, clothes in mustard and brown, a curious, attentive look"
     },
     {
-      "id": "cast-claudia-careca",
+      "id": "cast-claudia-loira",
       "index": 135,
       "handmade": false,
-      "name": "Cláudia Careca",
+      "name": "Cláudia Loira",
       "fullName": "Cláudia Rocha",
-      "nickname": "Careca",
+      "nickname": "Loira",
       "gender": "f",
       "age": 52,
       "role": "trader",
@@ -14116,7 +14116,7 @@
           "Troco por qualquer coisa que toque fita."
         ]
       },
-      "backstory": "Cláudia Careca é bancário e coleciona qualquer coisa que tenha botão.",
+      "backstory": "Cláudia Loira é bancário e coleciona qualquer coisa que tenha botão.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -14459,12 +14459,12 @@
       "portrait": "stocky 20-year-old woman with deep brown skin, dyed blonde grey hair in a neat set, wearing a bus driver uniform shirt, a bandana, clothes in olive and khaki, an open, hopeful face"
     },
     {
-      "id": "cast-fatima-alemao",
+      "id": "cast-fatima-alemoa",
       "index": 139,
       "handmade": false,
-      "name": "Fátima Alemão",
+      "name": "Fátima Alemoa",
       "fullName": "Fátima Rocha",
-      "nickname": "Alemão",
+      "nickname": "Alemoa",
       "gender": "f",
       "age": 40,
       "role": "buyer-hurried",
@@ -14543,7 +14543,7 @@
           "Embrulha rápido, por favor."
         ]
       },
-      "backstory": "Fátima Alemão perdeu tudo numa enchente e recomeçou como taxista.",
+      "backstory": "Fátima Alemoa perdeu tudo numa enchente e recomeçou como taxista.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -14774,12 +14774,12 @@
       "portrait": "petite 69-year-old man with dark brown skin, dyed blonde slicked-back hair, tinted aviator glasses, wearing a white t-shirt dusted with flour, a wristwatch with a calculator, clothes in navy and white, a relaxed, friendly look"
     },
     {
-      "id": "cast-vanessa-professor",
+      "id": "cast-vanessa-professora",
       "index": 142,
       "handmade": false,
-      "name": "Vanessa Professor",
+      "name": "Vanessa Professora",
       "fullName": "Vanessa Nascimento",
-      "nickname": "Professor",
+      "nickname": "Professora",
       "gender": "f",
       "age": 69,
       "role": "seller-honest",
@@ -14858,7 +14858,7 @@
           "Só quero um preço justo."
         ]
       },
-      "backstory": "Vanessa Professor largou o emprego de eletricista depois de uma briga com o chefe e vive de rolo.",
+      "backstory": "Vanessa Professora largou o emprego de eletricista depois de uma briga com o chefe e vive de rolo.",
       "secret": null,
       "relationships": [
         {
@@ -14873,7 +14873,7 @@
         }
       ],
       "quest": {
-        "id": "cast-vanessa-professor-quest",
+        "id": "cast-vanessa-professora-quest",
         "ask": "Procura videogame (com caixa).",
         "category": "games",
         "minRarity": "uncommon",
@@ -14919,7 +14919,7 @@
         "glasses": "thick-rimmed glasses",
         "accessories": [
           "a bandana",
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "olive and khaki",
         "vibe": "a curious, attentive look",
@@ -15003,15 +15003,15 @@
         "happy",
         "angry"
       ],
-      "portrait": "petite 22-year-old woman with deep brown skin, grey braids, thick-rimmed glasses, wearing a pressed white shirt, a bandana, a cassette walkman on the belt, clothes in olive and khaki, a curious, attentive look"
+      "portrait": "petite 22-year-old woman with deep brown skin, grey braids, thick-rimmed glasses, wearing a pressed white shirt, a bandana, a portable cassette player on the belt, clothes in olive and khaki, a curious, attentive look"
     },
     {
-      "id": "cast-helena-bigode",
+      "id": "cast-helena-pimenta",
       "index": 144,
       "handmade": false,
-      "name": "Helena Bigode",
+      "name": "Helena Pimenta",
       "fullName": "Helena Rocha",
-      "nickname": "Bigode",
+      "nickname": "Pimenta",
       "gender": "f",
       "age": 28,
       "role": "buyer-haggler",
@@ -15096,11 +15096,11 @@
           "Faz por menos que eu levo dois."
         ]
       },
-      "backstory": "Helena Bigode é feirante há vinte anos e conhece o bairro inteiro pelo nome.",
+      "backstory": "Helena Pimenta é feirante há vinte anos e conhece o bairro inteiro pelo nome.",
       "secret": null,
       "relationships": [],
       "quest": {
-        "id": "cast-helena-bigode-quest",
+        "id": "cast-helena-pimenta-quest",
         "ask": "Procura informática (com caixa).",
         "category": "computing",
         "minRarity": "uncommon",
@@ -15116,12 +15116,12 @@
       "portrait": "skinny 28-year-old woman with medium brown skin, grey big 90s perm, tinted aviator glasses, wearing a apron over a striped polo, big hoop earrings, a leather briefcase strap, clothes in teal and beige, a suspicious squint"
     },
     {
-      "id": "cast-bete-professor",
+      "id": "cast-bete-professora",
       "index": 145,
       "handmade": false,
-      "name": "Bete Professor",
+      "name": "Bete Professora",
       "fullName": "Bete Souza",
-      "nickname": "Professor",
+      "nickname": "Professora",
       "gender": "f",
       "age": 26,
       "role": "seller-honest",
@@ -15201,11 +15201,11 @@
           "Só quero um preço justo."
         ]
       },
-      "backstory": "Bete Professor é motorista de ônibus e está sempre devendo alguém na rua.",
+      "backstory": "Bete Professora é motorista de ônibus e está sempre devendo alguém na rua.",
       "secret": "Já foi preso por receptação, mas ninguém sabe.",
       "relationships": [],
       "quest": {
-        "id": "cast-bete-professor-quest",
+        "id": "cast-bete-professora-quest",
         "ask": "Procura informática (cor diferente).",
         "category": "computing",
         "minRarity": "uncommon",
@@ -15747,7 +15747,7 @@
         "facialHair": null,
         "glasses": null,
         "accessories": [
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "forest green and tan",
         "vibe": "tired eyes and a worried brow",
@@ -15821,7 +15821,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "wiry 39-year-old woman with tan skin, dyed red headscarf, wearing a polo shirt with sweat marks, a cassette walkman on the belt, clothes in forest green and tan, tired eyes and a worried brow"
+      "portrait": "wiry 39-year-old woman with tan skin, dyed red headscarf, wearing a polo shirt with sweat marks, a portable cassette player on the belt, clothes in forest green and tan, tired eyes and a worried brow"
     },
     {
       "id": "cast-vo-renata-2",
@@ -16079,7 +16079,7 @@
         "facialHair": null,
         "glasses": null,
         "accessories": [
-          "a cassette walkman on the belt",
+          "a portable cassette player on the belt",
           "a pencil behind the ear"
         ],
         "palette": "forest green and tan",
@@ -16142,7 +16142,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "average build 43-year-old woman with deep brown skin, salt-and-pepper tight bun, wearing a old company jacket, a cassette walkman on the belt, a pencil behind the ear, clothes in forest green and tan, a chatty, expressive face"
+      "portrait": "average build 43-year-old woman with deep brown skin, salt-and-pepper tight bun, wearing a old company jacket, a portable cassette player on the belt, a pencil behind the ear, clothes in forest green and tan, a chatty, expressive face"
     },
     {
       "id": "cast-fatima-rodrigues",
@@ -16566,12 +16566,12 @@
       "portrait": "average build 25-year-old woman with dark brown skin, salt-and-pepper curly shoulder-length hair, wearing a football jersey, a tattoo on the neck, clothes in forest green and tan, a lively salesman grin"
     },
     {
-      "id": "cast-jessica-professor",
+      "id": "cast-jessica-professora",
       "index": 159,
       "handmade": false,
-      "name": "Jéssica Professor",
+      "name": "Jéssica Professora",
       "fullName": "Jéssica Oliveira",
-      "nickname": "Professor",
+      "nickname": "Professora",
       "gender": "f",
       "age": 75,
       "role": "seller-desperate",
@@ -16649,7 +16649,7 @@
           "Preciso pagar a luz até sexta."
         ]
       },
-      "backstory": "Jéssica Professor é pedreiro e está sempre devendo alguém na rua.",
+      "backstory": "Jéssica Professora é pedreiro e está sempre devendo alguém na rua.",
       "secret": null,
       "relationships": [
         {
@@ -17096,7 +17096,7 @@
         "facialHair": null,
         "glasses": null,
         "accessories": [
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "navy and white",
         "vibe": "a lively salesman grin",
@@ -17161,7 +17161,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "chubby 48-year-old man with dark brown skin, salt-and-pepper flat-top, wearing a chef jacket, a cassette walkman on the belt, clothes in navy and white, a lively salesman grin"
+      "portrait": "chubby 48-year-old man with dark brown skin, salt-and-pepper flat-top, wearing a chef jacket, a portable cassette player on the belt, clothes in navy and white, a lively salesman grin"
     },
     {
       "id": "cast-vo-valdir",
@@ -17879,12 +17879,12 @@
       "portrait": "tall and lanky 37-year-old woman with dark brown skin, auburn grey hair in a neat set, wearing a doorman jacket, a wristband, a toothpick in the mouth, clothes in teal and beige, a suspicious squint"
     },
     {
-      "id": "cast-tatiane-doutor",
+      "id": "cast-tatiane-doutora",
       "index": 172,
       "handmade": false,
-      "name": "Tatiane Doutor",
+      "name": "Tatiane Doutora",
       "fullName": "Tatiane Nascimento",
-      "nickname": "Doutor",
+      "nickname": "Doutora",
       "gender": "f",
       "age": 34,
       "role": "seller-shady",
@@ -17958,7 +17958,7 @@
           "Nota? Que nota?"
         ]
       },
-      "backstory": "Tatiane Doutor largou o emprego de fotógrafo de casamento depois de uma briga com o chefe e vive de rolo.",
+      "backstory": "Tatiane Doutora largou o emprego de fotógrafo de casamento depois de uma briga com o chefe e vive de rolo.",
       "secret": null,
       "relationships": [
         {
@@ -18111,7 +18111,7 @@
         "facialHair": null,
         "glasses": null,
         "accessories": [
-          "a cassette walkman on the belt",
+          "a portable cassette player on the belt",
           "a baseball cap"
         ],
         "palette": "mustard and brown",
@@ -18184,15 +18184,15 @@
         "happy",
         "angry"
       ],
-      "portrait": "tall and lanky 59-year-old man with dark brown skin, dark brown messy bed hair, wearing a sleeveless shirt and a fanny pack, a cassette walkman on the belt, a baseball cap, clothes in mustard and brown, an open, hopeful face"
+      "portrait": "tall and lanky 59-year-old man with dark brown skin, dark brown messy bed hair, wearing a sleeveless shirt and a fanny pack, a portable cassette player on the belt, a baseball cap, clothes in mustard and brown, an open, hopeful face"
     },
     {
-      "id": "cast-edna-bigode",
+      "id": "cast-edna-pimenta",
       "index": 175,
       "handmade": false,
-      "name": "Edna Bigode",
+      "name": "Edna Pimenta",
       "fullName": "Edna Nascimento",
-      "nickname": "Bigode",
+      "nickname": "Pimenta",
       "gender": "f",
       "age": 72,
       "role": "buyer-reseller",
@@ -18270,7 +18270,7 @@
           "Tenho uma banca no centro."
         ]
       },
-      "backstory": "Edna Bigode veio do interior, virou gerente de locadora e manda dinheiro para a mãe todo mês.",
+      "backstory": "Edna Pimenta veio do interior, virou gerente de locadora e manda dinheiro para a mãe todo mês.",
       "secret": null,
       "relationships": [
         {
@@ -18285,7 +18285,7 @@
         }
       ],
       "quest": {
-        "id": "cast-edna-bigode-quest",
+        "id": "cast-edna-pimenta-quest",
         "ask": "Procura foto (com manual).",
         "category": "photo",
         "minRarity": "uncommon",
@@ -18301,12 +18301,12 @@
       "portrait": "average build 72-year-old woman with tan skin, salt-and-pepper wavy hair with a scrunchie, small round glasses, wearing a polo shirt with a name tag (blank), a leather briefcase strap, a cigarette behind the ear, clothes in lilac and cream, a calculating smirk"
     },
     {
-      "id": "cast-sonia-neguinho-2",
+      "id": "cast-sonia-neguinha-2",
       "index": 176,
       "handmade": false,
-      "name": "Sônia Neguinho",
+      "name": "Sônia Neguinha",
       "fullName": "Sônia Rodrigues",
-      "nickname": "Neguinho",
+      "nickname": "Neguinha",
       "gender": "f",
       "age": 72,
       "role": "trader",
@@ -18392,7 +18392,7 @@
           "Faço rolo, volto troco, faço tudo."
         ]
       },
-      "backstory": "Sônia Neguinho veio do interior, virou técnico de TV e manda dinheiro para a mãe todo mês.",
+      "backstory": "Sônia Neguinha veio do interior, virou técnico de TV e manda dinheiro para a mãe todo mês.",
       "secret": null,
       "relationships": [
         {
@@ -18638,12 +18638,12 @@
       "portrait": "petite 31-year-old man with olive skin, black buzz cut, sideburns, wearing a work shirt with a pocket full of pens, a football team scarf, a rosary, clothes in forest green and tan, a lively salesman grin"
     },
     {
-      "id": "cast-zilda-ruivo",
+      "id": "cast-zilda-ruiva",
       "index": 179,
       "handmade": false,
-      "name": "Zilda Ruivo",
+      "name": "Zilda Ruiva",
       "fullName": "Zilda Monteiro",
-      "nickname": "Ruivo",
+      "nickname": "Ruiva",
       "gender": "f",
       "age": 35,
       "role": "seller-honest",
@@ -18720,11 +18720,11 @@
           "Tá funcionando, juro. Pode testar."
         ]
       },
-      "backstory": "Zilda Ruivo perdeu tudo numa enchente e recomeçou como DJ de baile.",
+      "backstory": "Zilda Ruiva perdeu tudo numa enchente e recomeçou como DJ de baile.",
       "secret": null,
       "relationships": [],
       "quest": {
-        "id": "cast-zilda-ruivo-quest",
+        "id": "cast-zilda-ruiva-quest",
         "ask": "Procura ferramenta (com manual).",
         "category": "tools",
         "minRarity": "rare",
@@ -18740,12 +18740,12 @@
       "portrait": "wiry 35-year-old woman with freckled light skin, black grey hair in a neat set, thick-rimmed glasses, wearing a oversized sports jersey, a cigarette behind the ear, a tattoo on the neck, clothes in mustard and brown, an open, hopeful face"
     },
     {
-      "id": "cast-rosangela-doutor",
+      "id": "cast-rosangela-doutora",
       "index": 180,
       "handmade": false,
-      "name": "Rosângela Doutor",
+      "name": "Rosângela Doutora",
       "fullName": "Rosângela Carvalho",
-      "nickname": "Doutor",
+      "nickname": "Doutora",
       "gender": "f",
       "age": 64,
       "role": "buyer-regular",
@@ -18822,11 +18822,11 @@
           "Só passando pra dar uma olhada."
         ]
       },
-      "backstory": "Rosângela Doutor é dono de lanchonete, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
+      "backstory": "Rosângela Doutora é dono de lanchonete, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
       "secret": null,
       "relationships": [],
       "quest": {
-        "id": "cast-rosangela-doutor-quest",
+        "id": "cast-rosangela-doutora-quest",
         "ask": "Procura foto (para consertar).",
         "category": "photo",
         "minRarity": "common",
@@ -18842,12 +18842,12 @@
       "portrait": "average build 64-year-old woman with light skin, dyed red high ponytail, cheap sunglasses pushed up on the head, wearing a apron with grease stains, a tattoo on the neck, clothes in navy and white, a relaxed, friendly look"
     },
     {
-      "id": "cast-regina-galego",
+      "id": "cast-regina-galega",
       "index": 181,
       "handmade": false,
-      "name": "Regina Galego",
+      "name": "Regina Galega",
       "fullName": "Regina Lima",
-      "nickname": "Galego",
+      "nickname": "Galega",
       "gender": "f",
       "age": 16,
       "role": "seller-honest",
@@ -18925,7 +18925,7 @@
           "Tá funcionando, juro. Pode testar."
         ]
       },
-      "backstory": "Regina Galego trabalha como aposentado da Light e sonha em abrir o próprio negócio.",
+      "backstory": "Regina Galega trabalha como aposentado da Light e sonha em abrir o próprio negócio.",
       "secret": "Já foi preso por receptação, mas ninguém sabe.",
       "relationships": [],
       "quest": null,
@@ -18965,7 +18965,7 @@
         "facialHair": "sideburns",
         "glasses": null,
         "accessories": [
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "teal and beige",
         "vibe": "an open, hopeful face",
@@ -19035,7 +19035,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "wiry 58-year-old man with freckled light skin, dyed red curly hair, sideburns, wearing a postal worker shirt, a cassette walkman on the belt, clothes in teal and beige, an open, hopeful face"
+      "portrait": "wiry 58-year-old man with freckled light skin, dyed red curly hair, sideburns, wearing a postal worker shirt, a portable cassette player on the belt, clothes in teal and beige, an open, hopeful face"
     },
     {
       "id": "cast-sonia-pirata",
@@ -19886,12 +19886,12 @@
       "portrait": "petite 38-year-old man with medium brown skin, black messy bed hair, a thick mustache, thick-rimmed glasses, wearing a oversized sports jersey, a small shoulder purse, clothes in faded red and grey, a calculating smirk"
     },
     {
-      "id": "cast-debora-gigante",
+      "id": "cast-debora-girafa",
       "index": 191,
       "handmade": false,
-      "name": "Débora Gigante",
+      "name": "Débora Girafa",
       "fullName": "Débora Dias",
-      "nickname": "Gigante",
+      "nickname": "Girafa",
       "gender": "f",
       "age": 45,
       "role": "seller-desperate",
@@ -19970,7 +19970,7 @@
           "Faz qualquer preço, moço."
         ]
       },
-      "backstory": "Débora Gigante é office-boy e coleciona qualquer coisa que tenha botão.",
+      "backstory": "Débora Girafa é office-boy e coleciona qualquer coisa que tenha botão.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -20743,7 +20743,7 @@
         "facialHair": null,
         "glasses": "cheap sunglasses pushed up on the head",
         "accessories": [
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "mustard and brown",
         "vibe": "a curious, attentive look",
@@ -20827,7 +20827,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "wiry 60-year-old man with freckled light skin, grey flat-top, cheap sunglasses pushed up on the head, wearing a bus driver uniform shirt, a cassette walkman on the belt, clothes in mustard and brown, a curious, attentive look"
+      "portrait": "wiry 60-year-old man with freckled light skin, grey flat-top, cheap sunglasses pushed up on the head, wearing a bus driver uniform shirt, a portable cassette player on the belt, clothes in mustard and brown, a curious, attentive look"
     },
     {
       "id": "cast-tio-cristiano-2",
@@ -20927,12 +20927,12 @@
       "portrait": "petite 74-year-old man with deep brown skin, dyed blonde side part, cheap sunglasses pushed up on the head, wearing a university hoodie, a toothpick in the mouth, a small shoulder purse, clothes in forest green and tan, a lively salesman grin"
     },
     {
-      "id": "cast-lurdes-galego",
+      "id": "cast-lurdes-galega",
       "index": 201,
       "handmade": false,
-      "name": "Lurdes Galego",
+      "name": "Lurdes Galega",
       "fullName": "Lurdes Rocha",
-      "nickname": "Galego",
+      "nickname": "Galega",
       "gender": "f",
       "age": 78,
       "role": "buyer-regular",
@@ -21014,7 +21014,7 @@
           "Chegou coisa nova?"
         ]
       },
-      "backstory": "Lurdes Galego é artesã e está sempre devendo alguém na rua.",
+      "backstory": "Lurdes Galega é artesã e está sempre devendo alguém na rua.",
       "secret": null,
       "relationships": [
         {
@@ -21900,7 +21900,7 @@
         "glasses": "thick-rimmed glasses",
         "accessories": [
           "a backpack strap",
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "olive and khaki",
         "vibe": "an impatient, restless look",
@@ -21976,7 +21976,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "average build 55-year-old man with deep brown skin, dark brown short dreadlocks, stubble, thick-rimmed glasses, wearing a white nurse uniform, a backpack strap, a cassette walkman on the belt, clothes in olive and khaki, an impatient, restless look"
+      "portrait": "average build 55-year-old man with deep brown skin, dark brown short dreadlocks, stubble, thick-rimmed glasses, wearing a white nurse uniform, a backpack strap, a portable cassette player on the belt, clothes in olive and khaki, an impatient, restless look"
     },
     {
       "id": "cast-adriano-martins",
@@ -22502,7 +22502,7 @@
         "facialHair": "stubble",
         "glasses": null,
         "accessories": [
-          "a cassette walkman on the belt",
+          "a portable cassette player on the belt",
           "a gold chain"
         ],
         "palette": "teal and beige",
@@ -22571,7 +22571,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "skinny 34-year-old man with freckled light skin, dyed blonde slicked-back hair, stubble, wearing a blouse with a measuring tape around the neck, a cassette walkman on the belt, a gold chain, clothes in teal and beige, a sideways glance and a guarded posture"
+      "portrait": "skinny 34-year-old man with freckled light skin, dyed blonde slicked-back hair, stubble, wearing a blouse with a measuring tape around the neck, a portable cassette player on the belt, a gold chain, clothes in teal and beige, a sideways glance and a guarded posture"
     },
     {
       "id": "cast-vo-marcia-2",
@@ -23003,12 +23003,12 @@
       "portrait": "tall and lanky 32-year-old man with olive skin, dyed red buzz cut, a full beard, wearing a photographer vest, a wristwatch with a calculator, clothes in olive and khaki, an open, hopeful face"
     },
     {
-      "id": "cast-renata-neguinho",
+      "id": "cast-renata-neguinha",
       "index": 221,
       "handmade": false,
-      "name": "Renata Neguinho",
+      "name": "Renata Neguinha",
       "fullName": "Renata Santos",
-      "nickname": "Neguinho",
+      "nickname": "Neguinha",
       "gender": "f",
       "age": 48,
       "role": "seller-honest",
@@ -23082,7 +23082,7 @@
           "Tá funcionando, juro. Pode testar."
         ]
       },
-      "backstory": "Renata Neguinho é fotógrafo de casamento e junta dinheiro para a festa de 15 anos da filha.",
+      "backstory": "Renata Neguinha é fotógrafo de casamento e junta dinheiro para a festa de 15 anos da filha.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -23636,12 +23636,12 @@
       "portrait": "broad-shouldered 76-year-old woman with warm golden skin, grey curly shoulder-length hair, wearing a apron with grease stains, big hoop earrings, clothes in olive and khaki, a relaxed, friendly look"
     },
     {
-      "id": "cast-aline-galego",
+      "id": "cast-aline-galega",
       "index": 227,
       "handmade": false,
-      "name": "Aline Galego",
+      "name": "Aline Galega",
       "fullName": "Aline Ribeiro",
-      "nickname": "Galego",
+      "nickname": "Galega",
       "gender": "f",
       "age": 58,
       "role": "visitor",
@@ -23715,7 +23715,7 @@
           "Ouvi dizer que o fiscal vem amanhã."
         ]
       },
-      "backstory": "Aline Galego é taxista e está sempre devendo alguém na rua.",
+      "backstory": "Aline Galega é taxista e está sempre devendo alguém na rua.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -24171,7 +24171,7 @@
         "facialHair": null,
         "glasses": "reading glasses on a cord",
         "accessories": [
-          "a cassette walkman on the belt",
+          "a portable cassette player on the belt",
           "a tattoo on the neck"
         ],
         "palette": "lilac and cream",
@@ -24247,7 +24247,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "broad-shouldered 72-year-old woman with light skin, dyed red headscarf, reading glasses on a cord, wearing a white t-shirt dusted with flour, a cassette walkman on the belt, a tattoo on the neck, clothes in lilac and cream, an open, hopeful face"
+      "portrait": "broad-shouldered 72-year-old woman with light skin, dyed red headscarf, reading glasses on a cord, wearing a white t-shirt dusted with flour, a portable cassette player on the belt, a tattoo on the neck, clothes in lilac and cream, an open, hopeful face"
     },
     {
       "id": "cast-vo-simone-2",
@@ -24278,7 +24278,7 @@
         "facialHair": null,
         "glasses": null,
         "accessories": [
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "mustard and brown",
         "vibe": "a calculating smirk",
@@ -24363,7 +24363,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "wiry 74-year-old woman with deep brown skin, dyed red big 90s perm, wearing a pastel salon smock, a cassette walkman on the belt, clothes in mustard and brown, a calculating smirk"
+      "portrait": "wiry 74-year-old woman with deep brown skin, dyed red big 90s perm, wearing a pastel salon smock, a portable cassette player on the belt, clothes in mustard and brown, a calculating smirk"
     },
     {
       "id": "cast-rosangela-tampinha",
@@ -24571,12 +24571,12 @@
       "portrait": "wiry 46-year-old man with olive skin, dyed red curly hair, wearing a sleeveless shirt and a fanny pack, a cigarette behind the ear, clothes in forest green and tan, a suspicious squint"
     },
     {
-      "id": "cast-aline-magrao",
+      "id": "cast-aline-magrela",
       "index": 236,
       "handmade": false,
-      "name": "Aline Magrão",
+      "name": "Aline Magrela",
       "fullName": "Aline Almeida",
-      "nickname": "Magrão",
+      "nickname": "Magrela",
       "gender": "f",
       "age": 41,
       "role": "seller-desperate",
@@ -24654,11 +24654,11 @@
           "Preciso pagar a luz até sexta."
         ]
       },
-      "backstory": "Aline Magrão é jogador de várzea de dia e radialista pirata de madrugada.",
+      "backstory": "Aline Magrela é jogador de várzea de dia e radialista pirata de madrugada.",
       "secret": "Guarda um protótipo de videogame que nunca foi lançado.",
       "relationships": [],
       "quest": {
-        "id": "cast-aline-magrao-quest",
+        "id": "cast-aline-magrela-quest",
         "ask": "Procura vídeo (presente de aniversário).",
         "category": "video",
         "minRarity": "rare",
@@ -25557,7 +25557,7 @@
         "glasses": "reading glasses on a cord",
         "accessories": [
           "a toothpick in the mouth",
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "olive and khaki",
         "vibe": "a lively salesman grin",
@@ -25636,15 +25636,15 @@
         "happy",
         "angry"
       ],
-      "portrait": "skinny 76-year-old woman with light skin, dyed blonde high ponytail, reading glasses on a cord, wearing a apron over a striped polo, a toothpick in the mouth, a cassette walkman on the belt, clothes in olive and khaki, a lively salesman grin"
+      "portrait": "skinny 76-year-old woman with light skin, dyed blonde high ponytail, reading glasses on a cord, wearing a apron over a striped polo, a toothpick in the mouth, a portable cassette player on the belt, clothes in olive and khaki, a lively salesman grin"
     },
     {
-      "id": "cast-luana-galego",
+      "id": "cast-luana-galega",
       "index": 246,
       "handmade": false,
-      "name": "Luana Galego",
+      "name": "Luana Galega",
       "fullName": "Luana Ribeiro",
-      "nickname": "Galego",
+      "nickname": "Galega",
       "gender": "f",
       "age": 30,
       "role": "buyer-haggler",
@@ -25720,7 +25720,7 @@
           "Ali na feira tem mais barato."
         ]
       },
-      "backstory": "Luana Galego é ambulante de praia há vinte anos e conhece o bairro inteiro pelo nome.",
+      "backstory": "Luana Galega é ambulante de praia há vinte anos e conhece o bairro inteiro pelo nome.",
       "secret": null,
       "relationships": [
         {
@@ -25767,7 +25767,7 @@
         "glasses": null,
         "accessories": [
           "a wristband",
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "faded red and grey",
         "vibe": "a chatty, expressive face",
@@ -25845,7 +25845,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "broad-shouldered 19-year-old woman with olive skin, dyed red long straight hair, wearing a cardigan over a blouse, a wristband, a cassette walkman on the belt, clothes in faded red and grey, a chatty, expressive face"
+      "portrait": "broad-shouldered 19-year-old woman with olive skin, dyed red long straight hair, wearing a cardigan over a blouse, a wristband, a portable cassette player on the belt, clothes in faded red and grey, a chatty, expressive face"
     },
     {
       "id": "cast-daniela-souza",
@@ -25876,7 +25876,7 @@
         "facialHair": null,
         "glasses": "cheap sunglasses pushed up on the head",
         "accessories": [
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "olive and khaki",
         "vibe": "a curious, attentive look",
@@ -25965,7 +25965,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "stocky 70-year-old woman with medium brown skin, dyed red wavy hair with a scrunchie, cheap sunglasses pushed up on the head, wearing a cheap dress shirt and a backpack, a cassette walkman on the belt, clothes in olive and khaki, a curious, attentive look"
+      "portrait": "stocky 70-year-old woman with medium brown skin, dyed red wavy hair with a scrunchie, cheap sunglasses pushed up on the head, wearing a cheap dress shirt and a backpack, a portable cassette player on the belt, clothes in olive and khaki, a curious, attentive look"
     },
     {
       "id": "cast-nelson-tampinha",
@@ -26218,7 +26218,7 @@
         "facialHair": "a thin pencil mustache",
         "glasses": null,
         "accessories": [
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "orange and denim",
         "vibe": "an open, hopeful face",
@@ -26276,7 +26276,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "average build 42-year-old man with deep brown skin, dyed blonde short dreadlocks, a thin pencil mustache, wearing a blazer with shoulder pads, a cassette walkman on the belt, clothes in orange and denim, an open, hopeful face"
+      "portrait": "average build 42-year-old man with deep brown skin, dyed blonde short dreadlocks, a thin pencil mustache, wearing a blazer with shoulder pads, a portable cassette player on the belt, clothes in orange and denim, an open, hopeful face"
     },
     {
       "id": "cast-rosangela-nascimento",
@@ -26611,7 +26611,7 @@
         "facialHair": "a thick mustache",
         "glasses": null,
         "accessories": [
-          "a cassette walkman on the belt",
+          "a portable cassette player on the belt",
           "a straw hat"
         ],
         "palette": "olive and khaki",
@@ -26691,7 +26691,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "tall and lanky 65-year-old man with light skin, dyed red mullet, a thick mustache, wearing a oversized sports jersey, a cassette walkman on the belt, a straw hat, clothes in olive and khaki, a lively salesman grin"
+      "portrait": "tall and lanky 65-year-old man with light skin, dyed red mullet, a thick mustache, wearing a oversized sports jersey, a portable cassette player on the belt, a straw hat, clothes in olive and khaki, a lively salesman grin"
     },
     {
       "id": "cast-helena-silva",
@@ -28334,12 +28334,12 @@
       "portrait": "petite 75-year-old woman with warm golden skin, dyed red high ponytail, wearing a security guard sweater, a football team scarf, a small scar on the cheek, clothes in mustard and brown, a suspicious squint"
     },
     {
-      "id": "cast-ana-doutor",
+      "id": "cast-ana-doutora",
       "index": 272,
       "handmade": false,
-      "name": "Ana Doutor",
+      "name": "Ana Doutora",
       "fullName": "Ana Cardoso",
-      "nickname": "Doutor",
+      "nickname": "Doutora",
       "gender": "f",
       "age": 62,
       "role": "buyer-regular",
@@ -28420,7 +28420,7 @@
           "Separa pra mim que eu volto."
         ]
       },
-      "backstory": "Ana Doutor largou o emprego de vigia noturno depois de uma briga com o chefe e vive de rolo.",
+      "backstory": "Ana Doutora largou o emprego de vigia noturno depois de uma briga com o chefe e vive de rolo.",
       "secret": "Tem medo de aparelho com tela.",
       "relationships": [],
       "quest": null,
@@ -28552,7 +28552,7 @@
         "facialHair": "a goatee",
         "glasses": "small round glasses",
         "accessories": [
-          "a cassette walkman on the belt",
+          "a portable cassette player on the belt",
           "a bandana"
         ],
         "palette": "forest green and tan",
@@ -28620,7 +28620,7 @@
         "worried",
         "surprised"
       ],
-      "portrait": "petite 71-year-old man with medium brown skin, dyed red receding hairline, a goatee, small round glasses, wearing a pastel salon smock, a cassette walkman on the belt, a bandana, clothes in forest green and tan, an impatient, restless look"
+      "portrait": "petite 71-year-old man with medium brown skin, dyed red receding hairline, a goatee, small round glasses, wearing a pastel salon smock, a portable cassette player on the belt, a bandana, clothes in forest green and tan, an impatient, restless look"
     },
     {
       "id": "cast-zilda-araujo",
@@ -29977,12 +29977,12 @@
       "portrait": "stocky 57-year-old woman with dark brown skin, brown short pixie cut, wearing a oversized sports jersey, a wristband, a football team scarf, clothes in orange and denim, a lively salesman grin"
     },
     {
-      "id": "cast-patricia-doutor",
+      "id": "cast-patricia-doutora",
       "index": 288,
       "handmade": false,
-      "name": "Patrícia Doutor",
+      "name": "Patrícia Doutora",
       "fullName": "Patrícia Souza",
-      "nickname": "Doutor",
+      "nickname": "Doutora",
       "gender": "f",
       "age": 35,
       "role": "visitor",
@@ -30060,7 +30060,7 @@
           "Ouvi dizer que o fiscal vem amanhã."
         ]
       },
-      "backstory": "Patrícia Doutor é fotógrafo de casamento e está sempre devendo alguém na rua.",
+      "backstory": "Patrícia Doutora é fotógrafo de casamento e está sempre devendo alguém na rua.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -31030,12 +31030,12 @@
       "portrait": "stocky 46-year-old woman with deep brown skin, brown high ponytail, wearing a blazer with shoulder pads, a tattoo on the neck, a backpack strap, clothes in navy and white, a suspicious squint"
     },
     {
-      "id": "cast-priscila-neguinho",
+      "id": "cast-priscila-neguinha",
       "index": 298,
       "handmade": false,
-      "name": "Priscila Neguinho",
+      "name": "Priscila Neguinha",
       "fullName": "Priscila Campos",
-      "nickname": "Neguinho",
+      "nickname": "Neguinha",
       "gender": "f",
       "age": 80,
       "role": "buyer-regular",
@@ -31060,7 +31060,7 @@
         "glasses": "small round glasses",
         "accessories": [
           "a pencil behind the ear",
-          "a cassette walkman on the belt"
+          "a portable cassette player on the belt"
         ],
         "palette": "lilac and cream",
         "vibe": "a relaxed, friendly look",
@@ -31114,7 +31114,7 @@
           "Só passando pra dar uma olhada."
         ]
       },
-      "backstory": "Priscila Neguinho é costureira e junta dinheiro para a festa de 15 anos da filha.",
+      "backstory": "Priscila Neguinha é costureira e junta dinheiro para a festa de 15 anos da filha.",
       "secret": null,
       "relationships": [
         {
@@ -31134,7 +31134,7 @@
         "happy",
         "angry"
       ],
-      "portrait": "skinny 80-year-old woman with deep brown skin, white short pixie cut, small round glasses, wearing a blouse with a measuring tape around the neck, a pencil behind the ear, a cassette walkman on the belt, clothes in lilac and cream, a relaxed, friendly look"
+      "portrait": "skinny 80-year-old woman with deep brown skin, white short pixie cut, small round glasses, wearing a blouse with a measuring tape around the neck, a pencil behind the ear, a portable cassette player on the belt, clothes in lilac and cream, a relaxed, friendly look"
     },
     {
       "id": "cast-leandro-costa",

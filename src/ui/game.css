@@ -2049,3 +2049,26 @@ html[data-crt='on'] .boot { animation: crt-on 520ms ease-out both; }
 .counter__patience--low { color: #b3362b; animation: patience-beat 700ms ease-in-out infinite; display: inline-block; }
 @keyframes patience-beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.25); } 24% { transform: scale(1); } 36% { transform: scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .shelf-item--arrive, .counter__patience--low { animation: none; } }
+
+/* ============ MORADORES (elenco) ============ */
+.resident { position: relative; display: inline-flex; flex: none; }
+.resident__btn { all: unset; cursor: pointer; position: relative; display: inline-flex; border-radius: 6px; }
+.resident__btn:focus-visible { outline: 2px solid var(--teal, #45675f); outline-offset: 2px; }
+.resident--medium .portrait { width: 58px; height: 58px; }
+.resident--rare .portrait { box-shadow: 0 0 0 2px #4f7fb0; border-radius: 6px; }
+.resident--legend .portrait { box-shadow: 0 0 0 2px #d9a33a, 0 0 10px rgba(217, 163, 58, 0.55); border-radius: 6px; }
+.resident__mark { position: absolute; right: -4px; bottom: -4px; font-size: 10px; line-height: 1; padding: 2px 3px; border-radius: 3px; background: #302f2c; color: #f0c95a; }
+.resident__card {
+  position: absolute; z-index: 40; left: 0; top: calc(100% + 6px); width: 240px; padding: 8px 10px;
+  display: flex; flex-direction: column; gap: 3px; text-align: left; cursor: pointer;
+  background: #f3ecd8; color: #302f2c; border: 2px solid #302f2c; border-radius: 6px; box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+  font-size: 12px; line-height: 1.35; animation: face-pop 160ms steps(3) both;
+}
+.resident__card b { font-size: 14px; }
+.resident__card small { color: #6b665a; }
+.resident__traits { color: #45675f; font-weight: 600; }
+.resident__card q { font-style: italic; }
+.counter__who { margin: 2px 0 0; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.counter__who span { color: #6b665a; font-size: 12px; }
+.buyer__text b { margin-right: 4px; }
+.buyer__type { color: #6b665a; font-size: 11px; }

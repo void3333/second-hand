@@ -36,6 +36,8 @@ interface Props {
   readonly maxLabel: string
   /** Shown beside the speech bubble (the face that reacts). */
   readonly lead?: ReactNode
+  /** Bubble text before any offer (the person's own line). */
+  readonly idle?: string
 }
 
 const LEVEL: Record<Mood, number> = { insulted: 0, cold: 1, warm: 2, hot: 3 }
@@ -45,12 +47,12 @@ const MARK_GLYPH: Record<Mood, string> = { insulted: '✕', cold: '✕', warm: '
  * Offer bar (KCD-style): drag to set your offer, then confirm it. The reaction comes after you
  * offer; only a skilled haggler reads it live. Past offers stay on the bar as marks.
  */
-export function PriceDial({ value, min, max, onChange, presets, mood, lines, reveal, lastMood, marks = [], dangerBelow, label, minLabel, maxLabel, lead }: Props) {
+export function PriceDial({ value, min, max, onChange, presets, mood, lines, reveal, lastMood, marks = [], dangerBelow, label, minLabel, maxLabel, lead, idle }: Props) {
   const span = Math.max(1, max - min)
   const pos = (v: number) => Math.max(0, Math.min(100, ((v - min) / span) * 100))
   const danger = dangerBelow === undefined ? 0 : pos(dangerBelow)
   const shown: Mood | null = reveal ? mood : (lastMood ?? null)
-  const text = shown ? lines[shown] : 'Quanto você oferece?'
+  const text = shown ? lines[shown] : (idle ?? 'Quanto você oferece?')
   /** The tick climbs in pitch with the price: you hear how far you are pushing. */
   const tick = (v: number) => play('tick', Math.round((pos(v) / 100) * 12))
   const step = (d: number) => {

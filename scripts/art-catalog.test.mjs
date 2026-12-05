@@ -148,7 +148,7 @@ describe('art/assets.json', () => {
   })
 
   it('has a roadmap of milestones: tier = milestone, ordered, title and garage first', () => {
-    expect(assets.batches.every((b) => [1, 2, 3, 4, 5, 6, 7].includes(b.tier))).toBe(true)
+    expect(assets.batches.every((b) => [1, 2, 3, 4, 5, 6, 7, 9].includes(b.tier))).toBe(true)
     const m1 = assets.batches.filter((b) => b.tier === 1).sort((a, b) => a.rank - b.rank)
     expect(m1.map((b) => b.names[0])).toEqual(['title-key-art', 'garage-day', 'tio-ze-neutral'])
     expect(assets.batches.filter((b) => b.tier === 2)).toHaveLength(6)

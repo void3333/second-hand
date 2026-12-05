@@ -42,6 +42,8 @@ Pronto quando: nenhuma ação "muda"; vender e comprar dão prazer sozinhos; os 
 - [x] T59 (Claude) Modo app e tela cheia: PWA instalável (manifesto, ícones, abre em tela cheia e deitado), botão "Instalar app" no título e em Opções, dica para iPad, tela cheia automática no primeiro toque (Opções > Tela).
 - [ ] T58 (Claude) Atualizar `docs/ui-style.md`: sem rolagem, caderno de loja, manipulação de itens, abertura e CRT.
 
+- [x] T59b (Claude) **Elenco do bairro:** 300 moradores com ficha, rosto, nome e bordões no balcão e nos clientes; ficha ao clicar. Falta: retratos (marco 9 do painel, Codex/GPT) e memória do morador (T73).
+
 ## v0.3 "O Achado": revelação e coleção
 Pronto quando: o 1º achado raro sai em menos de 10 min; há 1 revelação forte por dia; o caderno dá vontade de completar.
 - [ ] T60 (Claude) **Inspeção como abertura de pacote.** Etapas: antecipação (lupa, tiques, som subindo), revelação (cor e stinger da raridade, estado, autenticidade) e reação (balão do Tio Zé ou do vendedor). Golpe e defeito também têm revelação própria.

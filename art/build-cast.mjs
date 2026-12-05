@@ -47,6 +47,7 @@ const FIRST = {
 }
 const LAST = ['Silva', 'Souza', 'Oliveira', 'Santos', 'Pereira', 'Lima', 'Carvalho', 'Ferreira', 'Rodrigues', 'Almeida', 'Costa', 'Gomes', 'Ribeiro', 'Martins', 'Araújo', 'Barbosa', 'Rocha', 'Dias', 'Nascimento', 'Moreira', 'Cardoso', 'Teixeira', 'Freitas', 'Mendes', 'Nunes', 'Batista', 'Campos', 'Vieira', 'Monteiro', 'Pinto']
 const NICK_PREFIX = { f: ['Dona', 'Tia', 'Vó', ''], m: ['Seu', 'Tio', 'Vô', ''] }
+const NICKS_F = ['Baixinha', 'Alemoa', 'Magrela', 'Neguinha', 'Ruiva', 'Loira', 'Japa', 'Pretinha', 'Galega', 'Professora', 'Doutora', 'Sorriso', 'Pimenta', 'Fumaça', 'Pirata', 'Faísca', 'Pipoca', 'Formiga', 'Tampinha', 'Girafa']
 const NICKS = ['Baixinho', 'Alemão', 'Magrão', 'Neguinho', 'Ruivo', 'Careca', 'Japa', 'Barba', 'Galego', 'Professor', 'Doutor', 'Sorriso', 'Bigode', 'Fumaça', 'Pirata', 'Faísca', 'Pipoca', 'Formiga', 'Tampinha', 'Gigante']
 
 /** Papel no jogo: diz como o personagem entra no balcão ou na fila de clientes. */
@@ -104,7 +105,7 @@ const HAIR = {
 const HAIR_COLOR = ['black', 'dark brown', 'brown', 'auburn', 'dyed blonde', 'salt-and-pepper', 'grey', 'white', 'dyed red']
 const FACIAL = ['a thick mustache', 'a goatee', 'stubble', 'a full beard', 'sideburns', 'a thin pencil mustache']
 const GLASSES = ['thick-rimmed glasses', 'small round glasses', 'tinted aviator glasses', 'reading glasses on a cord', 'cheap sunglasses pushed up on the head']
-const ACCESSORY = ['a wristwatch with a calculator', 'a gold chain', 'a rosary', 'a cassette walkman on the belt', 'a pager clipped to the collar', 'a cigarette behind the ear', 'a pencil behind the ear', 'a football team scarf', 'big hoop earrings', 'a straw hat', 'a baseball cap', 'a bandana', 'a backpack strap', 'a plastic shopping bag', 'a leather briefcase strap', 'a small shoulder purse', 'a toothpick in the mouth', 'a bandage on the cheek', 'a tattoo on the neck', 'a wristband']
+const ACCESSORY = ['a wristwatch with a calculator', 'a gold chain', 'a rosary', 'a portable cassette player on the belt', 'a pager clipped to the collar', 'a cigarette behind the ear', 'a pencil behind the ear', 'a football team scarf', 'big hoop earrings', 'a straw hat', 'a baseball cap', 'a bandana', 'a backpack strap', 'a plastic shopping bag', 'a leather briefcase strap', 'a small shoulder purse', 'a toothpick in the mouth', 'a bandage on the cheek', 'a tattoo on the neck', 'a wristband']
 const PALETTE = ['teal and beige', 'mustard and brown', 'faded red and grey', 'navy and white', 'olive and khaki', 'lilac and cream', 'orange and denim', 'forest green and tan']
 const VIBE = {
   'seller-honest': 'an open, hopeful face',
@@ -332,7 +333,7 @@ function makeGenerated(i) {
   const first = pick(FIRST[gender])
   const last = pick(LAST)
   const prefix = age >= 50 ? pick(NICK_PREFIX[gender]) : ''
-  const nickname = chance(0.35) ? pick(NICKS) : null
+  const nickname = chance(0.35) ? pick(gender === 'f' ? NICKS_F : NICKS) : null
   const name = nickname ? `${first} ${nickname}` : prefix ? `${prefix} ${first}` : `${first} ${last}`
   const [occupation, outfit] = pick(OCCUPATIONS)
   const rarity = weighted(RARITY)
@@ -391,5 +392,11 @@ if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1])))
     cast,
   }
   await writeFile(path.join(ROOT, 'art', 'cast.json'), `${JSON.stringify(out, null, 2)}\n`, 'utf8')
+  // Versão enxuta para o jogo (só o que a interface mostra).
+  const game = cast.map((c) => ({
+    id: c.id, name: c.name, gender: c.gender, age: c.age, role: c.role, rarity: c.rarity, occupation: c.occupation,
+    neighborhood: c.neighborhood, traits: c.traits, voice: c.voice, backstory: c.backstory, expressions: c.expressions,
+  }))
+  await writeFile(path.join(ROOT, 'src', 'data', 'cast.json'), `${JSON.stringify(game)}\n`, 'utf8')
   console.log(`cast.json: ${cast.length} personagens`, out.stats)
 }
