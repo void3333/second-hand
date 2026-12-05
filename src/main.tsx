@@ -10,8 +10,8 @@ startFullscreenWatch()
 
 // Dev only: lets the headless screenshot script drive the real store (never in the build).
 if (import.meta.env.DEV) {
-  void Promise.all([import('./store/gameStore'), import('./sim'), import('./store/catalog')]).then(([store, sim, catalog]) => {
-    ;(window as unknown as { __sh: unknown }).__sh = { store: store.useGameStore, sim, catalog }
+  void Promise.all([import('./store/gameStore'), import('./sim'), import('./store/catalog'), import('./store/ambient'), import('./store/events')]).then(([store, sim, catalog, ambient, events]) => {
+    ;(window as unknown as { __sh: unknown }).__sh = { store: store.useGameStore, sim, catalog, ambient: ambient.useAmbient, emit: events.emit }
   })
 }
 

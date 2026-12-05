@@ -97,3 +97,11 @@ Antes: cuidadoso (só poupa) vencia 90-95%, esperto 30-40%: ficar parado na gara
 Com regras sorteadas, eventos de tensão, correio com multa e madrugada: novato 0%, cuidadoso 3%, esperto 43%, arriscado 0%.
 - A feira traz +1 vendedor no dia dela (com +2, o esperto chegava a 85%: relatório do Codex em `tools/balance/modificadores.md`).
 - Falta: o arriscado ainda nunca vence (meta ~20%). "Peças em falta" derruba o esperto para cerca de 20%.
+
+### Ritmo "Nunca Parado" (2026-12-05)
+- **Gente:** garagem com 9 clientes e 5 vendedores por dia, mais o bônus de cada lugar. Os vendedores chegam ao longo do dia, seguindo a curva das partes do dia.
+- **Relógio:** quando não há ninguém para atender e nada acontecendo, ele corre 4× até a próxima chegada.
+- **Economia para compensar:**
+  - Aluguel base: garagem R$ 200, lojinha R$ 300, galeria R$ 480 (metade nas 2 primeiras semanas, +5% por semana).
+  - Virada Próspera: R$ 10.500 numa loja de verdade, R$ 17.500 na garagem. O valor do ponto comercial conta 30%.
+- **Bots (40 partidas):** novato 0%, cuidadoso 3%, esperto 53%, arriscado 0%.

@@ -56,7 +56,7 @@ describe('screens render without crashing', () => {
     s.setModal(null)
     const out = html()
     expect(out).toContain('Estoque (2/40)')
-    expect(out).toMatch(/Inspecionar|sem sinais|suspeito/)
+    expect(out).toMatch(/Vitrine|Depósito/)
   })
 
   it('modals render', () => {

@@ -23,9 +23,9 @@ export interface Premises {
 }
 
 export const PREMISES: Readonly<Record<PremisesId, Premises>> = {
-  garage: { id: 'garage', name: 'Garagem do Tio Zé', capacity: 10, rent: 120, cost: 0, minReputation: 0, traffic: 0 },
-  shop: { id: 'shop', name: 'Lojinha na Rua 7', capacity: 20, rent: 200, cost: 2500, minReputation: 45, traffic: 3 },
-  gallery: { id: 'gallery', name: 'Box na Galeria Central', capacity: 40, rent: 380, cost: 9000, minReputation: 65, traffic: 6 },
+  garage: { id: 'garage', name: 'Garagem do Tio Zé', capacity: 10, rent: 200, cost: 0, minReputation: 0, traffic: 0 },
+  shop: { id: 'shop', name: 'Lojinha na Rua 7', capacity: 20, rent: 300, cost: 2500, minReputation: 45, traffic: 3 },
+  gallery: { id: 'gallery', name: 'Box na Galeria Central', capacity: 40, rent: 480, cost: 9000, minReputation: 65, traffic: 6 },
 }
 
 export const PREMISES_ORDER: readonly PremisesId[] = ['garage', 'shop', 'gallery']
@@ -115,14 +115,14 @@ export function dateOf(day: number): string {
 export function traffic(state: GameState): { sellers: number; buyers: number } {
   const place = PREMISES[state.premises].traffic
   const buyers =
-    5 +
+    9 +
     place +
     (hasUpgrade(state, 'window') ? 1 : 0) +
     (hasUpgrade(state, 'ads') ? 1 : 0) +
     (state.reputation >= 60 ? 1 : 0)
   return {
     // The flea-market weekday of this run brings one more seller to the counter (two broke the balance).
-    sellers: 3 + place + (hasUpgrade(state, 'phone') ? 1 : 0) + (isFairDay(state) ? 1 : 0),
+    sellers: 5 + place + (hasUpgrade(state, 'phone') ? 1 : 0) + (isFairDay(state) ? 1 : 0),
     buyers: Math.max(1, Math.round(buyers * runPct(state, 'customerTrafficPct'))),
   }
 }

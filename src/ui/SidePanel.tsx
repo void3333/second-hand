@@ -1,3 +1,4 @@
+import { BuyerLine } from './ShopTalk'
 import { PatienceBar, WaitStrip } from './Patience'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { play } from '../audio/engine'
@@ -64,6 +65,7 @@ function BuyerRow({ buyer }: { readonly buyer: Buyer }) {
         </div>
         <ItemArt className="sprite--tiny" def={def} />
       </div>
+      <BuyerLine buyer={buyer} />
       <PatienceBar buyer={buyer} />
       <div className="buyer__main">
         {bid !== undefined && (

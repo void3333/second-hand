@@ -27,6 +27,7 @@ import { PhaseBanner } from './PhaseBanner'
 import { PausedTag } from './TimeControls'
 import { OddityCard } from './OddityCard'
 import { TensionBanner } from './TensionBanner'
+import { ShopTalk } from './ShopTalk'
 import { MailButton, MailModal } from './Mailbox'
 import { AchievementToast, AchievementsButton, AchievementsMural } from './Achievements'
 import '../store/achievements'
@@ -152,6 +153,7 @@ export function GameScreen() {
       <PausedTag />
       <OddityCard />
       <TensionBanner />
+      <ShopTalk />
       <AchievementsMural />
       <MailModal />
       <AchievementToast />

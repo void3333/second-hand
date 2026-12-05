@@ -1,3 +1,4 @@
+import { RadioTicker } from './ShopTalk'
 import { useState } from 'react'
 import {
   LAST_DAY,
@@ -19,7 +20,7 @@ import { rankProgress } from '../sim'
 import { CountUp } from './CountUp'
 import { Icon } from './Icon'
 import { PhaseChip } from './PhaseBanner'
-import { TimeControls } from './TimeControls'
+import { SkipTag, TimeControls } from './TimeControls'
 import { ClockDial } from './ClockDial'
 
 /** Color meaning used everywhere: good = green, caution = amber, danger = red, brand = teal. */
@@ -76,7 +77,7 @@ export function Hud() {
           <span className="hud__label"><Icon name="icon-calendar" />{PREMISES[game.premises].name}</span>
           <span className="hud__value">{dateOf(game.day)}</span>
           <span className={`hud__sub hud__clock wx--${weather}`}>
-            <TimeControls /> <PhaseChip /> · {WEATHER_LABEL[weather]}
+            <TimeControls /> <PhaseChip /> <SkipTag /> · {WEATHER_LABEL[weather]}
           </span>
         </div>
       </div>
@@ -113,7 +114,7 @@ export function Hud() {
       </div>
       <div className="hud__block hud__block--wide" data-tip={[event ? `${event.name}: ${event.text}` : '', ...(game.runMods ?? []).map((m) => `🎲 ${m.name}: ${m.description}`)].filter(Boolean).join(' · ') || undefined}>
         <span className="hud__label"><Icon name="icon-news" />Notícia · <b>{event ? event.name : 'bairro tranquilo'}</b></span>
-        <span className="hud__sub hud__news">{event ? event.text : 'Nada de especial hoje.'}</span>
+        <span className="hud__sub hud__news">{event ? event.text : <RadioTicker />}</span>
       </div>
     </header>
   )

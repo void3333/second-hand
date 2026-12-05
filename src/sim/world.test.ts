@@ -28,9 +28,9 @@ describe('world', () => {
   })
 
   it('charges half rent in the first two weeks, then grows', () => {
-    expect(rentForWeek('garage', 1)).toBe(60)
-    expect(rentForWeek('garage', 2)).toBe(63)
-    expect(rentForWeek('garage', 3)).toBe(132)
+    expect(rentForWeek('garage', 1)).toBe(100)
+    expect(rentForWeek('garage', 2)).toBe(105)
+    expect(rentForWeek('garage', 3)).toBe(220)
     expect(rentForWeek('garage', 10)).toBeGreaterThan(rentForWeek('garage', 3))
   })
 
@@ -209,7 +209,7 @@ describe('endDay', () => {
   it('pays rent on payday, evicts when short twice', () => {
     const payday = { ...rich(), day: 7 }
     const r = endDay(payday, byId, items)
-    expect(r.notes[0]).toEqual({ kind: 'rent-paid', amount: 60 })
+    expect(r.notes[0]).toEqual({ kind: 'rent-paid', amount: 100 })
     expect(r.state.day).toBe(8)
     const broke = { ...payday, money: 5 }
     const forgiven = endDay(broke, byId, items)

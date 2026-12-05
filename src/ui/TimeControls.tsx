@@ -70,6 +70,13 @@ export function TimeControls() {
   )
 }
 
+/** Shown while the clock races through a quiet stretch. */
+export function SkipTag() {
+  const skipping = useAmbient((s) => s.skipping)
+  if (!skipping) return null
+  return <span className="skiptag" data-tip="Ninguém na loja: o tempo corre 4× até alguém entrar">⏩ rua calma</span>
+}
+
 /** A quiet "paused" tag over the scene while the clock is stopped. */
 export function PausedTag() {
   const paused = useAmbient((s) => s.speed === 0)

@@ -41,6 +41,7 @@ import {
   spotBonus,
   scheduleArrivals,
   gaveUp,
+  scheduleSellers,
   tensionPlan,
   startTension,
   finishTension,
@@ -305,7 +306,7 @@ function dayCrowd(game: GameState, tutorialFirstDay: boolean) {
   let g: GameState = { ...game, rngState: queue.rngState }
   // The very first seller of the game brings a find (the first ten minutes need a peak).
   const firstFind = tutorialFirstDay ? withFirstFind(g, ITEMS, honest) : { offers: honest, rngState: g.rngState }
-  const offers = firstFind.offers
+  const offers = scheduleSellers(firstFind.offers, g.rngState ^ (g.day * 4099))
   g = { ...g, rngState: firstFind.rngState }
   const first = offers[0]
   let negotiation: Negotiation | null = null

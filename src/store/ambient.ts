@@ -90,6 +90,9 @@ interface AmbientStore {
   advance: (seconds: number) => void
   reset: () => void
   setSpeed: (speed: Speed) => void
+  /** True while the clock races through a quiet stretch (nobody in the shop, nothing going on). */
+  readonly skipping: boolean
+  setSkipping: (on: boolean) => void
 }
 
 export const useAmbient = create<AmbientStore>()((set) => ({
@@ -99,6 +102,8 @@ export const useAmbient = create<AmbientStore>()((set) => ({
     set((s) => (s.speed === 0 ? s : { minutes: Math.min(LAST_MINUTE, s.minutes + seconds * s.speed * MINUTES_PER_SECOND) })),
   reset: () => set({ minutes: OPEN_MINUTE }),
   setSpeed: (speed) => set({ speed }),
+  skipping: false,
+  setSkipping: (skipping) => set((s) => (s.skipping === skipping ? s : { skipping })),
 }))
 
 // A new day (or a new game) starts the clock again at opening time.

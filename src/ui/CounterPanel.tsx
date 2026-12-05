@@ -1,3 +1,4 @@
+import { clockText, useAmbient } from '../store/ambient'
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { STINGER, play } from '../audio'
@@ -107,8 +108,11 @@ function SellerTab({ seller, resident }: { readonly seller: SellerOffer; readonl
 }
 
 export function CounterPanel() {
-  const seller = useGameStore((s) => s.sellers[0])
-  const waiting = useGameStore((s) => Math.max(0, s.sellers.length - 1))
+  const minute = useAmbient((s) => Math.floor(s.minutes))
+  const first = useGameStore((s) => s.sellers[0])
+  const seller = first && (first.arriveAt ?? 0) <= minute ? first : undefined
+  const waiting = useGameStore((s) => Math.max(0, s.sellers.filter((o) => (o.arriveAt ?? 0) <= minute).length - 1))
+  const nextAt = useGameStore((s) => s.sellers.find((o) => (o.arriveAt ?? 0) > minute)?.arriveAt)
   const negotiation = useGameStore((s) => s.negotiation)
   const accept = useGameStore((s) => s.acceptOffer)
   const decline = useGameStore((s) => s.declineOffer)
@@ -189,7 +193,7 @@ export function CounterPanel() {
           )}
         </>
       ) : (
-        <p className="empty-note">Ninguém no balcão. Os próximos vendedores chegam amanhã de manhã.</p>
+        <p className="empty-note">{nextAt !== undefined ? `Ninguém no balcão agora. O próximo vendedor deve chegar lá pelas ${clockText(nextAt)}.` : 'Ninguém no balcão. Os próximos vendedores chegam amanhã de manhã.'}</p>
       )}
     </section>
   )

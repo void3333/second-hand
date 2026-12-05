@@ -1,3 +1,4 @@
+import { crowdMinute } from './dayparts'
 import { originOf, runPct } from './runmods'
 import { makeOffer } from './offers'
 import type { Offer } from './offers'
@@ -54,6 +55,20 @@ export interface SellerOffer extends Offer {
   readonly clue: string | null
   /** The game's first find: sound, genuine and cheap (never defective, fake or stolen). */
   readonly find?: boolean
+  /** Minute of the day this seller walks in (absent = already at the counter). */
+  readonly arriveAt?: number
+}
+
+/** Spreads the day's sellers along the crowd curve: the first at opening, the rest through the day. */
+export function scheduleSellers<T extends { readonly arriveAt?: number }>(offers: readonly T[], seed: number): readonly T[] {
+  let rng = seed >>> 0 || 1
+  return offers.map((o, i) => {
+    if (i === 0) return { ...o, arriveAt: 8 * 60 }
+    const [roll, next] = nextRandom(rng)
+    rng = next
+    const u = (i + (roll - 0.5) * 0.7) / offers.length
+    return { ...o, arriveAt: Math.round(crowdMinute(u, 8 * 60 + 20, 18 * 60 + 15)) }
+  })
 }
 
 export function categoriesFor(premises: string): readonly Category[] {

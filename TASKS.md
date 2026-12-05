@@ -59,6 +59,18 @@ Norte: aconchegante e viciante, misturado com tensão, geração procedural e mi
 - [ ] T101 (Claude) **Conquista e dor:** combo de vendas, dia perfeito, câmera lenta na venda grande; perda com som grave, música murchando e comentário do Tio Zé.
 - [ ] T102 (GPT) Mais frases de carta por item e por categoria (`src/data`), cartas e correspondências com tom de 1999.
 
+## v0.2.6 "Nunca Parado" (EM ANDAMENTO, pedido do humano em 2026-12-05: "não pode ter hora sem nada acontecendo")
+- [x] T103 (Claude) **Ritmo:** clientes 5 → 9 por dia na garagem e vendedores 3 → 5; os vendedores chegam ao longo do dia (`scheduleSellers`), não todos de manhã; o relógio corre 4× sozinho quando a loja está vazia ("⏩ rua calma").
+- [x] T104 (Claude) **Vida na tela:** cliente fala enquanto espera (`chatter` do Codex, muda com a paciência); Tio Zé e vizinhos comentam o que acontece (`commentary`, no máximo 1 a cada 20 s); rádio AM com notícias a cada 2 horas de jogo (`radio`).
+- [x] T105 (Claude) **Rebalanceamento** com o novo ritmo: aluguel garagem 200 / lojinha 300 / galeria 480; Virada Próspera R$ 10.500 (garagem R$ 17.500). Bots: novato 0%, cuidadoso 3%, esperto 53%, arriscado 0%.
+- [ ] T101 (Claude) **Conquista e dor** (já listada acima): medidor de combo na tela, carimbo de dia perfeito, câmera lenta na venda grande, perda com som grave e música murchando.
+- [ ] T106 (Claude) **Pedidos dos clientes** com motivo e prazo (`requests` do Codex): cliente pede algo específico; achar no depósito, no garimpo ou no balcão.
+- [ ] T107 (Claude) **Variações das unidades** (`variants` do Codex): cor, edição, acessórios e série curiosa na carta e no preço.
+- [ ] T108 (Claude) **Moradores vivos:** rotina (vêm na hora deles, lembram da última visita) e amizades/rivalidades (`routines`, `relationships`) na aba Pessoas e nas falas.
+- [ ] T109 (Claude) **Rádio que mexe no mercado:** notícias com efeito de procura, oferta ou polícia por alguns dias.
+- [ ] T110 (Claude) **Arriscado jogável** (meta ~20% de vitória) e "Peças em falta" menos punitivo.
+- [ ] T111 (Claude) **Acessibilidade** (issue #5 do Codex): teclado, contraste e movimento reduzido.
+
 ## v0.3 "O Achado": revelação e coleção
 Pronto quando: o 1º achado raro sai em menos de 10 min; há 1 revelação forte por dia; o caderno dá vontade de completar.
 - [ ] T60 (Claude) **Inspeção como abertura de pacote.** Etapas: antecipação (lupa, tiques, som subindo), revelação (cor e stinger da raridade, estado, autenticidade) e reação (balão do Tio Zé ou do vendedor). Golpe e defeito também têm revelação própria.
