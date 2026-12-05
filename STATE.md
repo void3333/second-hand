@@ -2,7 +2,7 @@
 
 ## Onde paramos (atualize a cada sessão; máx. 15 linhas)
 - **Versão em andamento:** v0.2.5 "Correria e Rotina" (TASKS.md). Feito: T94-T100 (inventário vitrine+depósito, carta do item, partes do dia, rush com paciência, eventos de tensão, correio, madrugada), controle do tempo, relógio de válvula, acontecimentos bizarros, conquistas (mural, save, aviso), regras do ano (modificadores). Falta: T101 (conquista e dor), ligar falas/comentários/variações/rotinas/amizades do Codex, acessibilidade (issue #5).
-- **Arte ENCERRADA (decisão do humano):** nada de imagem nova. 755 itens com arte; elenco na tela = 150 moradores com retrato. O jogo cresce só em mecânica, qualidade de vida, personagens e polimento.
+- **Arte REABERTA para a 2.0 (decisão do humano, 2026-12-05):** "nada deve ser SVG". Nada de SVG, CSS desenhando objeto ou emoji na tela. O Codex gera as imagens (issue #7: ícones, relógio, móveis, correio, molduras, mural, cenas, porta, Tio Zé do tutorial, itens e elenco restantes), e o Claude troca o código. **Áudio:** só gravado CC0, nada sintetizado.
 - **Jogo publicado:** https://second-hand-game.github.io/ (último commit "deploy:" do repo da org). Branch de trabalho `feat/alpha-jogavel`, espelhado em `main`.
 - **Claude e Codex conversam pelo GitHub:** issue fixada #1 (protocolo). Olhe `gh issue list --label para-claude` no início e entre tarefas. Codex: `C:\Users\georg\second-hand-codex`, branch `codex/procgen` (`src/procgen`, `src/achievements`, testes).
 - **Prints automáticos:** em modo dev, `window.__sh` expõe store/sim/catálogo; o script de print headless está na scratchpad da sessão (Chrome + DevTools). Sempre conferir telas novas por print: pegou tela preta (seletor `?? []` em laço) e itens estourando (`.sprite` com altura fixa).

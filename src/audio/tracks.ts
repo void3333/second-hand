@@ -1,8 +1,8 @@
 import type { MusicMode } from './music'
 
 /**
- * Recorded music (CC0, see public/audio/CREDITS.md). Scenes listed here play these tracks as a
- * shuffled playlist; the others keep the generated music. 'novel' keeps whatever is playing.
+ * Recorded music (CC0, see public/audio/CREDITS.md). Every scene plays these tracks as a
+ * shuffled playlist; 'novel' keeps whatever is playing. Nothing is generated.
  */
 export const TRACKS: Partial<Record<MusicMode, readonly string[]>> = {
   title: ['title-letting-go'],
@@ -14,6 +14,12 @@ export const TRACKS: Partial<Record<MusicMode, readonly string[]>> = {
   tense: ['tense-shut-in'],
   summary: ['summary-puppy-love'],
   shop: ['shop-bossa'],
+  intro: ['intro-yesterday'],
+  rush: ['rush-mixed-signals', 'rush-not-it'],
+  dusk: ['dusk-seasons-change'],
+  scavenge: ['scavenge-cellar-door', 'scavenge-static'],
+  win: ['day-new-shoes'],
+  lose: ['lose-all-the-way-sad'],
 }
 
 /** Recorded rain loop (CC0). */
