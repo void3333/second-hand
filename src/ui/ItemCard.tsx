@@ -3,7 +3,7 @@ import { WINDOW_SPOTS, footprintOf, SUB } from '../sim'
 import type { Finding, ItemDef, StockItem } from '../sim'
 import type { SpotId } from '../sim'
 import { CONDITION_LABEL, cardLook } from './cardLook'
-import { flavorFor } from './flavor'
+import { flavorFor, provenanceOf } from './flavor'
 import { CATEGORY_LABEL, formatMoney } from './format'
 import { ItemArt, RarityTag } from './ItemArt'
 import { itemMeta } from './rarity'
@@ -42,7 +42,8 @@ export function ItemCard({ def, unit, finding, extra, actions, className = '', s
   const size = footprintOf(def)
   const spots = idealSpots(def)
   const serial = String(hashSerial(def.id)).padStart(4, '0')
-  const flavor = flavorFor(def.id, unit?.uid ?? '', def.category, def.rarity, look.condition)
+  const flavor = flavorFor(def.id, unit?.uid ?? '', def.category, def.rarity, look.condition, def.name)
+  const prov = unit ? provenanceOf(unit, def.category, def.rarity) : null
   const profit = unit && unit.paid > 0 ? def.basePrice - unit.paid : null
 
   return (
@@ -98,6 +99,12 @@ export function ItemCard({ def, unit, finding, extra, actions, className = '', s
             {meta.tags.map((t) => (
               <span key={t}>#{t}</span>
             ))}
+          </p>
+        )}
+        {prov && (
+          <p className="icard__prov">
+            <span>{prov.origin}</span> <span className="icard__wear">{prov.wear}</span>
+            {prov.secret && <span className="icard__secret"> {prov.secret}</span>}
           </p>
         )}
         {finding && <p className={`icard__finding icard__finding--${finding}`}>{FINDING_LINE[finding]}</p>}

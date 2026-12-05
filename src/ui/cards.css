@@ -171,3 +171,8 @@
   .icard--float, .icard--holo, .icard__holo, .icard__shine::after, .shelf--holding .shelf__spot { animation: none !important; }
   .shelf--holding .shelf__spot { background-color: rgba(255, 220, 120, 0.16); }
 }
+
+/* Procedência (gerador do Codex) */
+.icard__prov { margin: 0 0 5px; font-size: 12px; line-height: 1.3; color: #4a4035; }
+.icard__wear { opacity: 0.85; }
+.icard__secret { color: #6a3a8a; font-style: italic; }
