@@ -1,3 +1,4 @@
+import { isFairDay, runPct } from './runmods'
 import type { GameState, PremisesId, Result, SimError } from './types'
 
 /** Day 1 is 1 September 1999; the year ends on day 122 (31 December). */
@@ -73,11 +74,22 @@ export function repairDays(state: GameState): number {
   return hasUpgrade(state, 'bench') ? 1 : 2
 }
 
-/** Rent due on payday (week = 1, 2, 3...). */
+/** Rent due on payday (week = 1, 2, 3...), before the year's rules. */
 export function rentForWeek(premises: PremisesId, week: number): number {
   const base = PREMISES[premises].rent * (1 + RENT_GROWTH * (week - 1))
   const full = Math.round(base)
   return week <= RENT_DISCOUNT_WEEKS ? Math.round(full / 2) : full
+}
+
+/**
+ * Rent this run actually charges: the year's rent rule scales it, and in the first weeks
+ * Tio Zé's discount grows or shrinks with how generous he is this year.
+ */
+export function rentDue(state: Pick<GameState, 'premises' | 'day' | 'runMods'>, week = weekOf(state.day)): number {
+  const full = Math.round(PREMISES[state.premises].rent * (1 + RENT_GROWTH * (week - 1)) * runPct(state, 'rentPct'))
+  if (week > RENT_DISCOUNT_WEEKS) return full
+  const discount = Math.min(0.9, Math.max(0, 0.5 * runPct(state, 'uncleHelpPct')))
+  return Math.round(full * (1 - discount))
 }
 
 export function weekOf(day: number): number {
@@ -102,14 +114,16 @@ export function dateOf(day: number): string {
 
 export function traffic(state: GameState): { sellers: number; buyers: number } {
   const place = PREMISES[state.premises].traffic
+  const buyers =
+    5 +
+    place +
+    (hasUpgrade(state, 'window') ? 1 : 0) +
+    (hasUpgrade(state, 'ads') ? 1 : 0) +
+    (state.reputation >= 60 ? 1 : 0)
   return {
-    sellers: 3 + place + (hasUpgrade(state, 'phone') ? 1 : 0),
-    buyers:
-      5 +
-      place +
-      (hasUpgrade(state, 'window') ? 1 : 0) +
-      (hasUpgrade(state, 'ads') ? 1 : 0) +
-      (state.reputation >= 60 ? 1 : 0),
+    // The flea-market weekday of this run brings two more sellers to the counter.
+    sellers: 3 + place + (hasUpgrade(state, 'phone') ? 1 : 0) + (isFairDay(state) ? 2 : 0),
+    buyers: Math.max(1, Math.round(buyers * runPct(state, 'customerTrafficPct'))),
   }
 }
 

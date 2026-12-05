@@ -3,15 +3,14 @@ import {
   LAST_DAY,
   PREMISES,
   WEATHER_LABEL,
-  weatherOf,
+  weatherFor,
   PROSPER_NET_WORTH,
   prosperGoal,
   activeEvent,
   dateOf,
   daysUntilPayday,
   netWorth,
-  rentForWeek,
-  weekOf,
+  rentDue,
 } from '../sim'
 import { itemById } from '../store/catalog'
 import { useGameStore } from '../store/gameStore'
@@ -46,9 +45,9 @@ function useDayStart(day: number, money: number): number {
 
 export function Hud() {
   const game = useGameStore((s) => s.game)
-  const weather = weatherOf(game.day)
+  const weather = weatherFor(game)
   const event = activeEvent(game)
-  const rent = rentForWeek(game.premises, weekOf(game.day))
+  const rent = rentDue(game)
   const until = daysUntilPayday(game.day)
   const start = useDayStart(game.day, game.money)
   const delta = game.money - start
@@ -112,7 +111,7 @@ export function Hud() {
         <Meter value={goal} tone={goal >= 100 ? 'good' : 'brand'} label="Meta de patrimônio" />
         <span className="hud__sub">patrimônio {formatMoney(worth)}</span>
       </div>
-      <div className="hud__block hud__block--wide" title={event ? `${event.name}: ${event.text}` : undefined}>
+      <div className="hud__block hud__block--wide" data-tip={[event ? `${event.name}: ${event.text}` : '', ...(game.runMods ?? []).map((m) => `🎲 ${m.name}: ${m.description}`)].filter(Boolean).join(' · ') || undefined}>
         <span className="hud__label"><Icon name="icon-news" />Notícia · <b>{event ? event.name : 'bairro tranquilo'}</b></span>
         <span className="hud__sub hud__news">{event ? event.text : 'Nada de especial hoje.'}</span>
       </div>

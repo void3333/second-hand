@@ -208,9 +208,18 @@ function OrdersPaged({ orders }: { readonly orders: readonly Order[] }) {
 
 function Goals() {
   const done = useGameStore((s) => s.game.goalsDone)
-  const { page, pages, setPage, slice } = usePage(GOALS.length, 5)
+  const mods = useGameStore((s) => s.game.runMods ?? [])
+  const { page, pages, setPage, slice } = usePage(GOALS.length, mods.length > 0 ? 4 : 5)
   return (
     <>
+    {mods.length > 0 && (
+      <div className="runmods" aria-label="Regras deste ano">
+        <b>🎲 Este ano no bairro</b>
+        {mods.map((m) => (
+          <span key={m.id} className="runmods__mod" data-tip={m.description}>{m.name}</span>
+        ))}
+      </div>
+    )}
     <p className="small">Metas cumpridas: {done.length} de {GOALS.length}</p>
     <ul className="goals">
       {slice(GOALS).map((g) => {

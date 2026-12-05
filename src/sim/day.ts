@@ -1,3 +1,4 @@
+import { runEffect } from './runmods'
 import { advanceDay } from './actions'
 import { checkEnding } from './endings'
 import type { EndingId } from './endings'
@@ -6,7 +7,7 @@ import { completeGoals } from './goals'
 import { expireOrders, rollOrder } from './orders'
 import { nextRandom } from './rng'
 import type { GameState, ItemDef } from './types'
-import { hasUpgrade, isPayday, rentForWeek, weekOf } from './world'
+import { hasUpgrade, isPayday, rentDue } from './world'
 
 /** What happened overnight. The UI turns each note into a message. */
 export type DayNote =
@@ -48,7 +49,7 @@ export function endDay(
 
   // 1) Rent.
   if (isPayday(state.day)) {
-    const rent = rentForWeek(state.premises, weekOf(state.day))
+    const rent = rentDue(state)
     if (state.money >= rent) {
       state = { ...state, money: state.money - rent }
       notes.push({ kind: 'rent-paid', amount: rent })
@@ -67,7 +68,15 @@ export function endDay(
   if (rolled.started) notes.push({ kind: 'event-started', id: rolled.started.id })
 
   // 3) Instant events.
-  const instant = rolled.started ? eventById(rolled.started.id)?.instant : undefined
+  let instant = rolled.started ? eventById(rolled.started.id)?.instant : undefined
+  // The year's inspection rule: a busier office adds surprise inspections, a quieter one skips some.
+  const inspPts = runEffect(state, 'inspectionChancePts')
+  if (inspPts !== 0 && state.day >= 8) {
+    const [roll, next] = nextRandom(state.rngState)
+    state = { ...state, rngState: next }
+    if (!instant && inspPts > 0 && roll < inspPts / 100) instant = 'inspection'
+    else if (instant === 'inspection' && inspPts < 0 && roll < (-inspPts * 4) / 100) instant = undefined
+  }
   if (instant === 'inspection') {
     const stolen = state.stock.filter((s) => s.stolen)
     const hidden = hasUpgrade(state, 'safe') ? Math.min(1, stolen.length) : 0

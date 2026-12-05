@@ -1,3 +1,4 @@
+import { runPct } from './runmods'
 import type { GameState } from './types'
 
 /**
@@ -131,7 +132,8 @@ export function maxRoundsFor(state: GameState, base: number): number {
 
 /** Repair cost and time after skill perks. */
 export function repairCostFor(state: GameState, cost: number): number {
-  return hasPerk(state, 'repair-light') ? Math.max(1, Math.round(cost * 0.85)) : cost
+  const base = Math.round(cost * runPct(state, 'repairCostPct'))
+  return hasPerk(state, 'repair-light') ? Math.max(1, Math.round(base * 0.85)) : Math.max(1, base)
 }
 export function repairDaysFor(state: GameState, days: number): number {
   return hasPerk(state, 'repair-fast') ? Math.max(1, days - 1) : days

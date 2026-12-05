@@ -1,3 +1,4 @@
+import { originOf } from '../sim'
 import type { ItemDef, Rarity } from '../sim'
 
 export interface Tier {
@@ -32,7 +33,6 @@ export interface ItemMeta {
   readonly derived: boolean
 }
 
-const ORIGINS = ['Nacional', 'Nacional', 'Importado', 'Importado', 'Paralelo']
 
 const KEYWORD_TAGS: readonly (readonly [RegExp, string])[] = [
   [/port[áa]til/i, 'portátil'],
@@ -63,7 +63,7 @@ export function itemMeta(def: ItemDef): ItemMeta {
   const derivedTags = [...KEYWORD_TAGS.filter(([re]) => re.test(def.name)).map(([, t]) => t), TIER_TAG[def.rarity]].filter((t): t is string => Boolean(t))
   return {
     year: def.year ?? 1985 + (h % 15),
-    origin: def.origin ?? ORIGINS[(h >>> 4) % ORIGINS.length] ?? 'Nacional',
+    origin: originOf(def),
     tags: def.tags ?? derivedTags,
     derived: def.year === undefined || def.origin === undefined || def.tags === undefined,
   }

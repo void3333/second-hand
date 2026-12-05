@@ -41,6 +41,7 @@ import {
   spotBonus,
   scheduleArrivals,
   gaveUp,
+  rollRunModifiers,
   autoFillStands,
   exposeUnit,
   storeUnit,
@@ -53,7 +54,7 @@ import {
   isRush,
   phaseAt,
   gradeDay,
-  weatherOf,
+  weatherFor,
   addSkillXp,
   type SkillId,
   maxRoundsFor,
@@ -298,7 +299,9 @@ function fresh(): Pick<
   GameStore,
   'game' | 'sellers' | 'negotiation' | 'buyers' | 'bids' | 'findings' | 'log' | 'news' | 'modal' | 'nightDone' | 'ending' | 'tutorialStep' | 'tutorialOn' | 'dayMark'
 > {
-  const crowd = dayCrowd(createInitialState(Date.now() >>> 0), true)
+  const seed = Date.now() >>> 0
+  // Each new year rolls its own rules (Codex's run modifiers): no two runs feel the same.
+  const crowd = dayCrowd({ ...createInitialState(seed), runMods: rollRunModifiers(seed ^ 0x5eed) }, true)
   return {
     game: crowd.game,
     sellers: crowd.sellers,
@@ -306,7 +309,7 @@ function fresh(): Pick<
     buyers: crowd.buyers,
     bids: {},
     findings: {},
-    log: addLog([], 'Setembro de 1999. A garagem do Tio Zé é sua. Boa sorte!'),
+    log: addLog([], 'Setembro de 1999. A garagem do Tio Zé é sua. Boa sorte!', `Este ano no bairro: ${(crowd.game.runMods ?? []).map((m) => m.name).join(' · ')}.`),
     news: [],
     modal: null,
     nightDone: false,
@@ -410,7 +413,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
 
   function storyCtx(s: GameStore): StoryCtx {
     const due = Object.fromEntries(Object.entries(s.story.pending ?? {}).map(([k, v]) => [k, v.day]))
-    return { game: s.game, flags: new Set(s.story.flags), weather: weatherOf(s.game.day), rank: rankIndex(s.game), affinity: s.story.affinity, due }
+    return { game: s.game, flags: new Set(s.story.flags), weather: weatherFor(s.game), rank: rankIndex(s.game), affinity: s.story.affinity, due }
   }
 
   /** Adds skill experience and announces a level-up (with the perks it unlocks). */

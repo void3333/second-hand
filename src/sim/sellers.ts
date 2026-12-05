@@ -1,3 +1,4 @@
+import { originOf, runPct } from './runmods'
 import { makeOffer } from './offers'
 import type { Offer } from './offers'
 import { nextRandom } from './rng'
@@ -110,7 +111,9 @@ export function makeSellerQueue(
         rolled.offer.askingPrice *
           rules.ask *
           askMultiplier(state) *
-          priceMultiplier(state, rolled.offer.def.category),
+          priceMultiplier(state, rolled.offer.def.category) *
+          // The year's dollar: imported pieces cost more (or less) to buy.
+          (originOf(rolled.offer.def) === 'Importado' ? runPct(state, 'importPricePct') : 1),
       ),
     )
     offers.push({ def: rolled.offer.def, askingPrice: ask, seller, stolen, clue })

@@ -113,6 +113,8 @@ export interface GameState {
   readonly skills?: Readonly<Partial<Record<'haggle' | 'appraisal' | 'repair' | 'scavenge', number>>>
   /** 1 once the save uses the window furniture (older saves get their window filled on load). */
   readonly standsVersion?: number
+  /** The year's rules, rolled at New Game (see runmods.ts). Missing in old saves = none. */
+  readonly runMods?: readonly import('../procgen/runs').RunModifier[]
 }
 
 export type SimError =

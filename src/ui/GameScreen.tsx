@@ -1,4 +1,4 @@
-import { LAST_DAY, PREMISES, weatherOf } from '../sim'
+import { LAST_DAY, PREMISES, runEffect, weatherOf } from '../sim'
 import { NIGHT_MINUTE, useAmbient } from '../store/ambient'
 import { DayLight, Rain, RoomLight } from './Ambient'
 import { useClock } from './useClock'
@@ -71,7 +71,8 @@ function Playing() {
   const day = useGameStore((s) => s.game.day)
   const isNight = useAmbient((s) => s.minutes >= NIGHT_MINUTE)
   const scene = assetUrl('scenes', `${premises}-${isNight ? 'night' : 'day'}`)
-  const raining = weatherOf(day) === 'rain'
+  const rainPts = useGameStore((s) => runEffect(s.game, 'rainChancePts'))
+  const raining = weatherOf(day, rainPts) === 'rain'
   useClock()
 
   return (

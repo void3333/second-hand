@@ -1,3 +1,4 @@
+import { runEffect, runPct } from './runmods'
 import { nextRandom } from './rng'
 import type { Category, GameState } from './types'
 import { hasUpgrade } from './world'
@@ -81,7 +82,11 @@ export function activeEvent(state: GameState): GameEvent | undefined {
 
 /** Price multiplier of the running event for a category (1 when none). */
 export function priceMultiplier(state: GameState, category: Category): number {
-  return activeEvent(state)?.priceMult?.[category] ?? 1
+  const event = activeEvent(state)?.priceMult?.[category] ?? 1
+  // The year's rules: radio lovers in town, and a rival on the corner squeezing what people pay.
+  const audio = category === 'audio' ? runPct(state, 'audioDemandPct') : 1
+  const rival = 1 - (runEffect(state, 'rivalPressurePct') / 100) * 0.3
+  return event * audio * rival
 }
 
 export function askMultiplier(state: GameState): number {

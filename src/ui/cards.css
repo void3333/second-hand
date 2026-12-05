@@ -229,3 +229,8 @@
 .counter__noclue { margin: 0; font-size: 13px; opacity: 0.7; }
 .counter__talk { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 @media (prefers-reduced-motion: reduce) { .counter__tab--bell, .bell { animation: none; } }
+
+/* Regras do ano (modificadores de partida) na aba Metas */
+.runmods { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0 0 6px; padding: 5px 8px; background: #2a241c; color: #f4ead0; border: 2px solid #15130f; font-size: 13px; }
+.runmods b { margin-right: 4px; }
+.runmods__mod { padding: 0 6px; background: #c9a24a; color: #1d1b17; border: 1px solid #15130f; cursor: help; }

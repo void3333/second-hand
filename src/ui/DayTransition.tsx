@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { WEATHER_LABEL, weatherOf } from '../sim'
+import { WEATHER_LABEL, runEffect, weatherOf } from '../sim'
 import { play } from '../audio/engine'
 import { onGameEvent } from '../store/events'
 import { useGameStore } from '../store/gameStore'
@@ -117,7 +117,8 @@ function Night({ day, onDone }: { readonly day: number; readonly onDone: () => v
 function Morning({ day, onDone }: { readonly day: number; readonly onDone: () => void }) {
   const buyers = useGameStore((s) => s.buyers.length)
   const sellers = useGameStore((s) => s.sellers.length)
-  const weather = weatherOf(day)
+  const rainPts = useGameStore((s) => runEffect(s.game, 'rainChancePts'))
+  const weather = weatherOf(day, rainPts)
   const wd = weekdayOf(day)
   const { shown } = useTypewriter(moodLine(day, weather, wd))
   return (

@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { play, voicePitch } from '../audio'
-import { rankIndex, weatherOf } from '../sim'
+import { rankIndex, weatherFor } from '../sim'
 import { useGameStore } from '../store/gameStore'
 import { CHARACTERS, portraitFile } from '../story/characters'
 import { currentOf, lineText, renderText } from '../story/engine'
@@ -37,7 +37,7 @@ export function NovelDialog() {
   const vars = dialog?.vars
   const guest = dialog?.guest ? CAST.find((r) => r.id === dialog.guest) : undefined
   const affinity = useGameStore((s) => s.story.affinity)
-  const ctx: StoryCtx = { game, flags: new Set(flagsList), weather: weatherOf(game.day), rank: rankIndex(game), affinity }
+  const ctx: StoryCtx = { game, flags: new Set(flagsList), weather: weatherFor(game), rank: rankIndex(game), affinity }
   const cur = scene && dialog ? currentOf(scene, dialog) : null
   const line = cur?.kind === 'line' ? cur.line : null
   const text = line ? renderText(lineText(line, ctx), vars) : ''

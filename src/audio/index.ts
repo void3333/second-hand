@@ -2,7 +2,7 @@ import { onGameEvent } from '../store/events'
 import type { GameEvent } from '../store/events'
 import { useGameStore } from '../store/gameStore'
 import { useSettings } from '../store/settings'
-import { ENDINGS, isRush, phaseAt, phaseInfo, weatherOf } from '../sim'
+import { ENDINGS, isRush, phaseAt, phaseInfo, weatherFor } from '../sim'
 import type { DayPhase } from '../sim'
 import type { Rarity } from '../sim'
 import { useAmbient } from '../store/ambient'
@@ -76,7 +76,7 @@ export function modeNow(): MusicMode {
   if (modal === 'shop') return 'shop'
   if (modal === 'night') return 'scavenge'
   if (game.heat >= 60) return 'tense'
-  return phaseMusic(phaseAt(useAmbient.getState().minutes), weatherOf(game.day) === 'rain')
+  return phaseMusic(phaseAt(useAmbient.getState().minutes), weatherFor(game) === 'rain')
 }
 
 /** The music of each part of the day. Rain softens the calm parts; the rushes stay rushes. */
@@ -141,7 +141,7 @@ export function startAudio(): void {
   const syncAudio = () => {
     setMusicMode(modeNow())
     const { screen, game } = useGameStore.getState()
-    setRain(screen === 'playing' && weatherOf(game.day) === 'rain')
+    setRain(screen === 'playing' && weatherFor(game) === 'rain')
     syncPart()
   }
   // The shop's own background (garage, Rua 7, gallery) by the hour; silence on menus.
