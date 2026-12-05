@@ -36,6 +36,8 @@ import {
   BUYOUT_COST,
   ENDINGS,
   rankIndex,
+  rankProgress,
+  gradeDay,
   weatherOf,
   addSkillXp,
   type SkillId,
@@ -56,6 +58,7 @@ import type {
   PremisesId,
   Result,
   SellerOffer,
+  DayStar,
 } from '../sim'
 import { ITEMS, itemById } from './catalog'
 import { emit, onGameEvent } from './events'
@@ -96,14 +99,22 @@ export interface DaySummary {
   readonly night: number
   readonly stars: 0 | 1 | 2 | 3
   readonly money: number
+  /** The three named stars (what counted, what was missing). */
+  readonly checks?: readonly DayStar[]
+  /** Best deal of the day: a sale's profit or a bargain bought below table. */
+  readonly best?: DayBest | null
+  /** Career rank at the start of the day, so the bar can fill on screen. */
+  readonly rankBefore?: { readonly index: number; readonly progress: number }
+  /** The very first day of the game: a bigger celebration. */
+  readonly first?: boolean
 }
 
-/** 0-3 stars for a day: sell something, earn a decent profit, earn a great one. */
-export function starsFor(sold: number, profit: number): 0 | 1 | 2 | 3 {
-  if (sold <= 0) return 0
-  if (profit >= 150) return 3
-  if (profit >= 50) return 2
-  return 1
+export interface DayBest {
+  readonly kind: 'sale' | 'find'
+  readonly defId: string
+  readonly name: string
+  /** Profit (sale) or table value minus price paid (find). */
+  readonly value: number
 }
 
 /** What the player has lived in the story: scenes seen, choices made (flags) and how each person feels. */
@@ -122,6 +133,23 @@ interface DayMark {
   readonly sold: number
   readonly bought: number
   readonly profit: number
+  /** Table value minus price paid over today's purchases (positive part). */
+  readonly bargains?: number
+  readonly best?: DayBest | null
+  readonly rankIndex?: number
+  readonly rankProgress?: number
+}
+
+/** The day starts here: stats and rank now, nothing bought or sold yet. */
+function markOf(game: GameState): DayMark {
+  const r = rankProgress(game)
+  return { sold: game.stats.sold, bought: game.stats.bought, profit: game.stats.profit, bargains: 0, best: null, rankIndex: r.index, rankProgress: r.progress }
+}
+
+/** Keeps the bigger of the day's best deal and a new one. */
+function withBest(mark: DayMark, best: DayBest, bargain = 0): DayMark {
+  const cur = mark.best
+  return { ...mark, bargains: (mark.bargains ?? 0) + Math.max(0, bargain), best: !cur || best.value > cur.value ? best : cur }
 }
 
 export interface GameStore {
@@ -221,7 +249,7 @@ function dayCrowd(game: GameState, tutorialFirstDay: boolean) {
 
 function fresh(): Pick<
   GameStore,
-  'game' | 'sellers' | 'negotiation' | 'buyers' | 'bids' | 'findings' | 'log' | 'news' | 'modal' | 'nightDone' | 'ending' | 'tutorialStep' | 'tutorialOn'
+  'game' | 'sellers' | 'negotiation' | 'buyers' | 'bids' | 'findings' | 'log' | 'news' | 'modal' | 'nightDone' | 'ending' | 'tutorialStep' | 'tutorialOn' | 'dayMark'
 > {
   const crowd = dayCrowd(createInitialState(Date.now() >>> 0), true)
   return {
@@ -238,6 +266,7 @@ function fresh(): Pick<
     ending: null,
     tutorialStep: 0,
     tutorialOn: true,
+    dayMark: markOf(crowd.game),
   }
 }
 
@@ -354,7 +383,9 @@ export const useGameStore = create<GameStore>()((set, get) => {
       const had = new Set(game.stock.map((u) => u.uid))
       emit({ type: 'buy', price, uid: bought.stock.find((u) => !had.has(u.uid))?.uid, rarity: offer.def.rarity })
       const next = nextSeller(bought, sellers)
+      const bargain = offer.def.basePrice - price
       settle(next.game, {
+        dayMark: withBest(get().dayMark ?? markOf(game), { kind: 'find', defId: offer.def.id, name: offer.def.name, value: bargain }, bargain),
         sellers: next.sellers,
         negotiation: next.negotiation,
         log: addLog(log, `${prefix}${offer.def.name} por ${money(price)}.`),
@@ -378,6 +409,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
       const gone = new Set(buyers.filter((b) => b.stockUid === uid).map((b) => b.id))
       const skilled = gain(sold, 'haggle', 3 + (price >= buyer.maxPrice * (1 + bonus) * 0.95 ? 3 : 0))
       settle(skilled, {
+        dayMark: withBest(get().dayMark ?? markOf(game), { kind: 'sale', defId: unit?.defId ?? '', name, value: price - paid }),
         buyers: buyers.filter((b) => !gone.has(b.id)),
         bids: Object.fromEntries(Object.entries(bids).filter(([id]) => !gone.has(id))),
         findings: Object.fromEntries(Object.entries(findings).filter(([k]) => k !== uid)),
@@ -411,14 +443,14 @@ export const useGameStore = create<GameStore>()((set, get) => {
 
     newGame: () => {
       clearSave()
-      set({ ...fresh(), summary: null, dayMark: null, story: NO_STORY, dialog: null, screen: 'playing', hasSave: false })
+      set({ ...fresh(), summary: null, story: NO_STORY, dialog: null, screen: 'playing', hasSave: false })
     },
 
     beginIntro: () => {
       emit({ type: 'start' })
       saleStreak = 0
       clearSave()
-      set({ ...fresh(), summary: null, dayMark: null, introIndex: 0, story: NO_STORY, dialog: null, screen: 'intro', hasSave: false })
+      set({ ...fresh(), summary: null, introIndex: 0, story: NO_STORY, dialog: null, screen: 'intro', hasSave: false })
     },
 
     finishIntro: () => set({ screen: 'playing' }),
@@ -631,16 +663,29 @@ export const useGameStore = create<GameStore>()((set, get) => {
         const notes = result.notes.map(noteText)
         return finish(result.state, result.ending, { log: addLog(log, ...notes) })
       }
-      const mark = get().dayMark ?? { sold: game.stats.sold, bought: game.stats.bought, profit: game.stats.profit }
+      const mark = get().dayMark ?? markOf(game)
       const sold = game.stats.sold - mark.sold
+      const bought = game.stats.bought - mark.bought
       const profit = game.stats.profit - mark.profit
+      const grade = gradeDay({
+        sold,
+        bought,
+        profit,
+        bargains: mark.bargains ?? 0,
+        shelfScore: shelfScore(game, (id) => itemById(id)).score,
+        windowItems: game.stock.filter((s) => s.slot?.y === 0).length,
+      })
       const summary: DaySummary = {
         day: game.day,
         sold,
-        bought: game.stats.bought - mark.bought,
+        bought,
         profit,
         night: result.state.money - game.money,
-        stars: starsFor(sold, profit),
+        stars: grade.stars,
+        checks: grade.checks,
+        best: mark.best ?? null,
+        rankBefore: mark.rankIndex === undefined ? undefined : { index: mark.rankIndex, progress: mark.rankProgress ?? 0 },
+        first: game.day === 1,
         money: result.state.money,
       }
       const crowd = dayCrowd(result.state, false)
@@ -660,7 +705,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
         nightDone: false,
         news: lines.length > 0 ? lines : ['Um dia tranquilo na vizinhança.'],
         summary,
-        dayMark: { sold: goals.state.stats.sold, bought: goals.state.stats.bought, profit: goals.state.stats.profit },
+        dayMark: markOf(goals.state),
         modal: 'summary',
         log: addLog(log, `Amanheceu o dia ${day}.`, ...lines),
       })

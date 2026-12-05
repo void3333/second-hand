@@ -31,12 +31,12 @@ Pronto quando: nenhuma ação "muda"; vender e comprar dão prazer sozinhos; os 
   Aceite: sem erro em navegador sem suporte.
 - [ ] T54 (Claude) **Números vivos.** Todo dinheiro, XP e reputação que muda conta na tela e mostra "+R$ 40" flutuando de onde veio.
   Aceite: um componente só, reaproveitado no HUD, nos painéis e nos modais.
-- [~] T55 (Claude) **Primeiros 10 minutos.** (feito: achado garantido no 1º vendedor, `withFirstFind` + teste; falta: comemoração do dia 1, junto da T56)
+- [x] T55 (Claude) **Primeiros 10 minutos.** Achado garantido no 1º vendedor (`withFirstFind`) e fim do dia 1 com festa (Tio Zé comenta o achado, confete).
   - a 1ª oferta do jogo é um achado garantido (raro barato, com revelação);
   - o Tio Zé ensina fazendo, no máximo 3 balões por vez;
   - o dia 1 fecha com comemoração e estrelas;
   - teste de bot: o primeiro achado acontece no dia 1.
-- [ ] T56 (Claude) **Resumo do dia com estrelas.** De 1 a 3 estrelas por lucro, vendas e capricho. A barra de posto enche na tela e o melhor negócio do dia vira destaque.
+- [x] T56 (Claude) **Resumo do dia com estrelas.** De 1 a 3 estrelas por lucro, vendas e capricho. A barra de posto enche na tela e o melhor negócio do dia vira destaque.
   Aceite: o resumo cabe sem rolagem; dá para pular.
 - [ ] T57 (Codex) e2e com Playwright: abertura (pular), novo jogo, comprar, arrastar, vender, próximo dia. Rodar em 1280×720 e 1024×768 com toque.
 - [x] T59 (Claude) Modo app e tela cheia: PWA instalável (manifesto, ícones, abre em tela cheia e deitado), botão "Instalar app" no título e em Opções, dica para iPad, tela cheia automática no primeiro toque (Opções > Tela).

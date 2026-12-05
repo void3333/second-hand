@@ -2072,3 +2072,21 @@ html[data-crt='on'] .boot { animation: crt-on 520ms ease-out both; }
 .counter__who span { color: #6b665a; font-size: 12px; }
 .buyer__text b { margin-right: 4px; }
 .buyer__type { color: #6b665a; font-size: 11px; }
+
+/* ============ RESUMO DO DIA (T56) ============ */
+.recap__stars { gap: 14px; align-items: flex-start; }
+.recap__check { display: flex; flex-direction: column; align-items: center; width: 132px; text-align: center; gap: 2px; opacity: 0.55; transition: opacity 200ms; }
+.recap__check b { font-size: 13px; }
+.recap__check small { font-size: 11px; color: #6b665a; }
+.recap__check--ok, .recap__check--miss { opacity: 1; }
+.recap__check--miss .recap__star { animation: star-miss 300ms steps(3) both; }
+@keyframes star-miss { 0% { transform: translateX(0); } 33% { transform: translateX(-3px); } 66% { transform: translateX(3px); } 100% { transform: none; } }
+.recap__best { display: flex; gap: 10px; align-items: center; width: 100%; padding: 6px 10px; border: 2px dashed #e0a83c; background: rgba(224, 168, 60, 0.12); animation: face-pop 300ms steps(4) both; animation-delay: 2.6s; }
+.recap__best > div { display: flex; flex-direction: column; min-width: 0; }
+.recap__best small { font-size: 11px; color: #6b665a; text-transform: uppercase; letter-spacing: 1px; }
+.recap__best b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.recap__mentor { display: flex; gap: 10px; align-items: center; width: 100%; max-width: 460px; }
+.recap__mentor p { margin: 0; padding: 8px 10px; background: #fffaf0; border: 2px solid #302f2c; border-radius: 6px; font-size: 14px; }
+.recap--first .recap__line { color: #45675f; }
+.recap__up { color: #b5761f; }
+@media (prefers-reduced-motion: reduce) { .recap__best, .recap__check--miss .recap__star { animation: none; } }
