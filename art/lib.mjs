@@ -133,7 +133,7 @@ const STYLE_TEXTURE = [
 
 function styleLines(group) {
   if (group === 'ui') return STYLE_UI
-  if (group === 'characters') return STYLE_CHAR
+  if (group === 'characters' || group === 'cast') return STYLE_CHAR
   if (group === 'fx') return STYLE_FX
   if (group === 'textures') return STYLE_TEXTURE
   return STYLE_WORLD
@@ -227,12 +227,15 @@ export function buildAssetCommit(groups, batch) {
 }
 
 /** Estado completo enviado para a interface. */
-export function buildState(catalog, progress, assets = { groups: {}, tiers: {}, batches: [] }) {
+export function buildState(catalog, progress, assets = { groups: {}, tiers: {}, batches: [] }, castList = []) {
+  const cast = Object.fromEntries(castList.map((c) => [c.id, c]))
   const done = progress.done ?? {}
   const doneAssets = progress.assets ?? {}
   const batches = groupBatches(catalog).map(({ batch, items }) => ({
     batch,
     done: Boolean(done[batch]) || items.every((i) => i.art === 'done'),
+    date: done[batch] ?? null,
+    raw: `raw/lote${batch}.png`,
     items: items.map(({ id, legacyId, name, category, rarity, basePrice, subject, image }) => ({
       id: legacyId ?? id, name, category, rarity, basePrice, subject, thumbs: [`/img/items/${image}`],
     })),
@@ -248,6 +251,9 @@ export function buildState(catalog, progress, assets = { groups: {}, tiers: {}, 
     tier: b.tier ?? 3,
     rank: b.rank ?? 1000,
     done: Boolean(doneAssets[b.id]),
+    date: doneAssets[b.id] ?? null,
+    raw: `raw/${b.id}.png`,
+    cast: b.cast ? cast[b.cast] ?? null : null,
     items: b.names.map((name, i) => ({
       id: name,
       name,

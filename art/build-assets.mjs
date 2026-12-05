@@ -7,6 +7,7 @@
 import { writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { buildCast } from './build-cast.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -19,6 +20,7 @@ export const GROUPS = {
   props: { label: 'Props', dir: 'props' },
   textures: { label: 'Texturas', dir: 'textures' },
   fx: { label: 'Efeitos', dir: 'fx' },
+  cast: { label: 'Elenco (moradores)', dir: 'characters/cast' },
 }
 
 const batches = []
@@ -274,6 +276,14 @@ frames('Contando dinheiro', 'money-count', 6, 'hands counting a bundle of plain 
 frames('Lupa inspecionando', 'magnify-scan', 6, 'a magnifying glass sweeping over a gadget, close view', { max: 384 })
 frames('Solda esquentando', 'solder', 6, 'a soldering iron tip touching a circuit board with a small glow and wisp of smoke', { max: 384 })
 
+// ---------------------------------------------------------------- Elenco (art/cast.json)
+// Cada morador do bairro = 1 lote com 3 expressões (5 nos lendários). Marco 9, na ordem do elenco.
+const CAST_START = batches.length
+for (const c of buildCast()) {
+  sheet('cast', `${c.name} · ${c.roleLabel} · ${c.rarity}`, c.expressions.map((e) => [`${c.id}-${e}`, `bust portrait of ${c.portrait}, ${e} expression`]), { max: 512 })
+  batches.at(-1).cast = c.id
+}
+
 // ---------------------------------------------------------------- roadmap
 // A fila segue o fluxo do jogo, em marcos. Ao fechar um marco o painel sugere testar o jogo.
 // O campo "tier" de cada lote é o número do marco; o marco 8 (itens) é definido no painel.
@@ -313,6 +323,11 @@ export const TIERS = {
     why: 'Camadas de cenário, props, texturas, efeitos e variações. Pode esperar.',
     test: 'Peça para usar as camadas, props e texturas nas cenas.',
   },
+  9: {
+    label: 'Elenco do bairro',
+    why: 'Centenas de moradores (art/cast.json) com retrato em 3 expressões. Os lendários têm 5.',
+    test: 'Peça para ligar o elenco ao jogo: vendedores e clientes passam a ter rosto, nome e história próprios.',
+  },
   8: {
     label: 'Itens',
     why: 'Os itens do catálogo. Cada lote novo entra no jogo na hora (categorias novas se abrem sozinhas).',
@@ -339,8 +354,9 @@ const MILESTONES = {
   ],
 }
 for (const b of batches) {
-  b.tier = 7
-  b.rank = 1000 + batches.indexOf(b)
+  const i = batches.indexOf(b)
+  b.tier = i >= CAST_START ? 9 : 7
+  b.rank = i >= CAST_START ? 20000 + i : 1000 + i
 }
 for (const [tier, names] of Object.entries(MILESTONES)) {
   names.forEach((name, i) => {

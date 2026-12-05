@@ -178,7 +178,7 @@ const msTested = (n) => Boolean(state.tested?.[n])
 /** Primeiro marco (1 a 7) concluído que ainda não foi testado no jogo. */
 const readyToTest = () => [1, 2, 3, 4, 5, 6, 7].find((n) => msStats(n).full && !msTested(n))
 /** Primeiro marco com lotes pendentes. */
-const currentMilestone = () => [1, 2, 3, 4, 5, 6, 7, 8].find((n) => !msStats(n).full)
+const currentMilestone = () => [1, 2, 3, 4, 5, 6, 7, 8, 9].find((n) => !msStats(n).full)
 
 async function load() {
   state = await (await fetch('/api/state')).json()
@@ -216,7 +216,7 @@ function renderSide() {
   const ready = readyToTest()
   const road = $('road')
   road.innerHTML = '<h3>Até a meta</h3>'
-  for (let n = 1; n <= ITEM_MILESTONE; n++) {
+  for (let n = 1; n <= 9; n++) {
     if (n === GOAL_MILESTONE + 1) road.insertAdjacentHTML('beforeend', '<h3 class="later-h">Depois da meta</h3>')
     const s = msStats(n)
     const row = document.createElement('div')
