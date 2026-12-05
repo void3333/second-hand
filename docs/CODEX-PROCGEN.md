@@ -41,7 +41,7 @@ Regras:
    - `ctx` traz: `{ day, money, reputation, heat, premises, rentDueInDays, lastSales: string[] }`.
    - Sem dinheiro de verdade; os valores são sugestões que o Claude balanceia.
 
-5. **`radio.ts`: rádio AM do bairro.**
+5. [x] **`radio.ts`: rádio AM do bairro.** Vinhetas, notícias do bairro e oportunidades temporárias para demanda, oferta e fiscalização.
    - `radioBulletin(seed, { day, weather, hour })` devolve uma vinheta e de 1 a 3 notícias fictícias do bairro e da cidade em 1999 (feira, falta de luz, time da várzea, bug do milênio, novela fictícia, preço do dólar fictício).
    - Às vezes, uma notícia que **vira oportunidade** de jogo: `{ text, effect?: { kind: 'demand' | 'supply' | 'heat', category?, days } }`.
 
