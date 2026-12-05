@@ -78,3 +78,63 @@
   .stand__slot--urgent, .stockbar__count--urgent b { animation: none; }
   .unit { transition: none; }
 }
+
+/* ---- Correções pelo print de 2026-12-05: vagas de tamanho fixo, nada vaza do móvel ---- */
+.stock { --slot: 78px; }
+.stock__body { grid-template-rows: auto minmax(0, 1fr); }
+.vitrine { gap: 10px; padding: 10px; }
+.vitrine__row { grid-template-columns: auto auto auto; justify-content: space-between; align-items: end; gap: 10px; }
+.stand { width: max-content; max-width: 100%; }
+.stand--front { width: 100%; }
+.stand__furniture { padding: 8px 10px 10px; }
+.stand__slots { display: flex !important; flex-wrap: nowrap; justify-content: center; gap: 8px; }
+.stand__slot { width: var(--slot); height: var(--slot); max-height: none; aspect-ratio: auto; flex: none; }
+.stand--front .stand__slot { max-height: none; }
+.stand--front .stand__slots { justify-content: center; }
+.stand .unit { width: 100%; height: 100%; }
+.stand__plaque { white-space: nowrap; }
+.stand__plaque span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.deposit__grid .unit--box { width: 70px; height: 70px; }
+.deposit { min-height: 140px; }
+/* A imagem do item (.sprite tem altura fixa de 96 px no game.css) cabe sempre na caixa. */
+.unit { overflow: hidden; min-width: 0; min-height: 0; }
+.unit img, .unit .sprite, .unit .picture { width: 100% !important; height: 100% !important; max-width: 100%; max-height: 100%; object-fit: contain; }
+.unit > .picture, .unit > picture { display: block; width: 100%; height: 100%; }
+/* Selo de combo dentro da caixa (a caixa corta o que passa da borda). */
+.unit__combo { right: 2px; top: 2px; font-size: 10px; padding: 0 3px; border-width: 1px; z-index: 2; }
+/* Vitrine um pouco mais baixa para o depósito ter duas fileiras inteiras. */
+.stock { --slot: 70px; }
+.vitrine { padding: 8px 10px; gap: 8px; }
+.stand__furniture { padding: 6px 8px 8px; }
+.stand__plaque { padding: 2px 6px 3px; }
+.deposit { padding: 4px 8px 6px; min-height: 0; }
+.deposit__head { margin-bottom: 4px; }
+.deposit__grid .unit--box { width: 64px; height: 64px; }
+
+/* Balcão: os botões ficam sempre à vista; o balão de fala usa no máximo duas linhas. */
+.counter__body { display: flex; flex-direction: column; }
+.counter__close { margin-top: auto; flex: none; }
+.counter .ticket { display: none; }
+.counter .dial__top .dial__bubble { min-height: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.counter .haggle__face, .counter .haggle .resface { max-width: 64px; max-height: 64px; }
+/* Placas numa linha só e vagas um pouco menores: duas fileiras inteiras no depósito. */
+.stock { --slot: 66px; }
+.stand__plaque { flex-direction: row; justify-content: center; align-items: baseline; gap: 6px; padding: 2px 8px; }
+.stand__plaque b { font-size: 12px; }
+.stand__plaque span::before { content: "· "; }
+
+/* Carta: texto sobre papel liso (o padrão fica só na moldura), selo de estado numa linha, cantos inteiros. */
+.icard__facts, .icard__prov, .icard__flavor, .icard__tags, .icard__spots, .icard__finding, .icard__extra { position: relative; z-index: 1; background: var(--paper); }
+.icard__facts { padding: 2px 4px; }
+.icard__cond { white-space: nowrap; font-size: 11px; padding: 1px 5px; }
+.icard__row { flex-wrap: nowrap; }
+.icard__row .rtag { flex: none; }
+.icard--orn0 .icard__inner::after, .icard--orn1 .icard__inner::after, .icard--orn2 .icard__inner::after, .icard--orn4 .icard__inner::after { right: 4px; bottom: 4px; }
+.icard--orn1 .icard__inner::before, .icard--orn4 .icard__inner::before { right: 5px; top: 5px; }
+.icard__stain { opacity: 0.55; }
+/* A vitrine nunca passa da largura do painel. */
+.vitrine { min-width: 0; overflow: hidden; }
+.vitrine__row { grid-template-columns: repeat(3, minmax(0, max-content)); }
+.stand { min-width: 0; }
+/* Balcão: nome do item em no máximo duas linhas. */
+.counter__name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

@@ -21,11 +21,11 @@ import { getUiScale } from './uiScale'
  * expose / store at once (the fast move for a rush).
  */
 
-const STAND_INFO: Readonly<Record<StandId, { readonly name: string; readonly furniture: string; readonly icon: string; readonly rule: string }>> = {
-  door: { name: 'Porta', furniture: 'Cesto da porta', icon: '🚪', rule: 'até R$ 100 · chama clientes · +5%' },
-  spotlight: { name: 'Holofote', furniture: 'Pedestal com luz', icon: '💡', rule: 'raro ou melhor · +15%' },
-  register: { name: 'Caixa', furniture: 'Balcão do caixa', icon: '🧾', rule: 'jogo, telefone, foto, brinquedo · +10%' },
-  front: { name: 'Prateleira', furniture: 'Prateleira da frente', icon: '🪵', rule: 'qualquer item' },
+const STAND_INFO: Readonly<Record<StandId, { readonly name: string; readonly furniture: string; readonly icon: string; readonly rule: string; readonly tip: string }>> = {
+  door: { name: 'Porta', furniture: 'Cesto da porta', icon: '🚪', rule: 'até R$ 100 · +5%', tip: 'Cesto da porta: itens de até R$ 100 chamam 2,5× mais clientes e vendem 5% mais caro.' },
+  spotlight: { name: 'Holofote', furniture: 'Pedestal com luz', icon: '💡', rule: 'raros · +15%', tip: 'Pedestal com luz: peça rara, épica ou lendária atrai 2× mais olhares e vende 15% mais caro.' },
+  register: { name: 'Caixa', furniture: 'Balcão do caixa', icon: '🧾', rule: 'pequenos · +10%', tip: 'Balcão do caixa: jogo, telefone, foto ou brinquedo, o cliente leva junto e paga 10% a mais.' },
+  front: { name: 'Prateleira', furniture: 'Prateleira da frente', icon: '🪵', rule: 'qualquer item', tip: 'Prateleira da frente: aceita qualquer item, sem bônus de lugar. Mesma categoria lado a lado faz combo.' },
 }
 
 /** One place for drags to start and land. */
@@ -202,10 +202,14 @@ function FloatingCard({ anchor, unit, pinned, combos, onDone }: { readonly ancho
     const vh = window.innerHeight / z
     const w = el.offsetWidth
     const h = el.offsetHeight
-    const gap = 14
-    let left = anchor.right + gap
-    if (left + w > vw - 8) left = anchor.left - gap - w
-    if (left < 8) left = Math.max(8, Math.min(vw - w - 8, anchor.left))
+    const gap = 12
+    // Beside the whole stock panel (over the side column), so the card never hides the shelf.
+    const panel = document.querySelector('.stock')?.getBoundingClientRect()
+    const pl = panel ? panel.left / z : anchor.left
+    const pr = panel ? panel.right / z : anchor.right
+    let left = pr + gap
+    if (left + w > vw - 8) left = pl - gap - w
+    if (left < 8) left = Math.max(8, Math.min(vw - w - 8, anchor.right + gap))
     const top = Math.max(8, Math.min(vh - h - 8, anchor.top + (anchor.bottom - anchor.top) / 2 - h / 2))
     setPos({ left, top })
   }, [anchor, unit.uid, pinned])
@@ -276,7 +280,7 @@ function Stand({ game, stand, rush, drag, combos, onStart, onHover, onDouble }: 
           })}
         </div>
       </div>
-      <div className="stand__plaque">
+      <div className="stand__plaque" data-tip={info.tip}>
         <b>{info.icon} {info.name}</b>
         <span>{info.rule}</span>
       </div>
@@ -328,7 +332,7 @@ export function StockPanel() {
         return (da?.category ?? '').localeCompare(db?.category ?? '') || (rank[da?.rarity ?? 'common'] ?? 4) - (rank[db?.rarity ?? 'common'] ?? 4)
       })
   }, [game.stock])
-  const fit = useFit(76)
+  const fit = useFit(64)
   const pages = Math.max(1, Math.ceil(back.length / fit.perPage))
   const pg = Math.min(page, pages - 1)
   const pageItems = back.slice(pg * fit.perPage, pg * fit.perPage + fit.perPage)
