@@ -18,6 +18,7 @@ import {
   generateBuyers,
   inspectItem,
   makeSellerQueue,
+  withFirstFind,
   dropItem,
   moveTo,
   normalizeShelf,
@@ -197,10 +198,14 @@ function dayCrowd(game: GameState, tutorialFirstDay: boolean) {
   const t = traffic(game)
   const queue = makeSellerQueue(game, ITEMS, t.sellers)
   // Day 1 is gentle: honest sellers only, so the tutorial never starts with a trap.
-  const offers = tutorialFirstDay
+  const honest = tutorialFirstDay
     ? queue.offers.map((o) => ({ ...o, seller: 'honest' as const, stolen: false, clue: null }))
     : queue.offers
   let g: GameState = { ...game, rngState: queue.rngState }
+  // The very first seller of the game brings a find (the first ten minutes need a peak).
+  const firstFind = tutorialFirstDay ? withFirstFind(g, ITEMS, honest) : { offers: honest, rngState: g.rngState }
+  const offers = firstFind.offers
+  g = { ...g, rngState: firstFind.rngState }
   const first = offers[0]
   let negotiation: Negotiation | null = null
   if (first) {

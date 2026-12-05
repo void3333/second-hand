@@ -31,7 +31,7 @@ Pronto quando: nenhuma ação "muda"; vender e comprar dão prazer sozinhos; os 
   Aceite: sem erro em navegador sem suporte.
 - [ ] T54 (Claude) **Números vivos.** Todo dinheiro, XP e reputação que muda conta na tela e mostra "+R$ 40" flutuando de onde veio.
   Aceite: um componente só, reaproveitado no HUD, nos painéis e nos modais.
-- [ ] T55 (Claude) **Primeiros 10 minutos.**
+- [~] T55 (Claude) **Primeiros 10 minutos.** (feito: achado garantido no 1º vendedor, `withFirstFind` + teste; falta: comemoração do dia 1, junto da T56)
   - a 1ª oferta do jogo é um achado garantido (raro barato, com revelação);
   - o Tio Zé ensina fazendo, no máximo 3 balões por vez;
   - o dia 1 fecha com comemoração e estrelas;

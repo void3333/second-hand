@@ -51,6 +51,8 @@ export interface SellerOffer extends Offer {
   /** Hidden to the player. */
   readonly stolen: boolean
   readonly clue: string | null
+  /** The game's first find: sound, genuine and cheap (never defective, fake or stolen). */
+  readonly find?: boolean
 }
 
 export function categoriesFor(premises: string): readonly Category[] {
@@ -118,9 +120,42 @@ export function makeSellerQueue(
 
 /** What the purchase from this seller does to the unit (events + seller type). */
 export function buyOptionsFor(state: GameState, offer: SellerOffer): BuyOptions {
+  if (offer.find) return { stolen: false, defectAdd: -1, fakeMult: 0 }
   return {
     stolen: offer.stolen,
     defectAdd: defectAdd(state),
     fakeMult: fakeMultiplier(state) * SELLER_TYPES[offer.seller].fakeMult,
   }
+}
+
+/** The first find asks this fraction of the table price: a clear bargain the player can afford. */
+export const FIRST_FIND_ASK = 0.4
+/** Table price range for the first find (cheap enough to buy with the starting cash, rare enough to feel). */
+export const FIRST_FIND_PRICE = { min: 80, max: 450 } as const
+
+/**
+ * The first ten minutes need a peak: the game's very first seller brings a rare unit, sound
+ * and genuine, at a bargain. Replaces the first offer of the queue. Deterministic (game RNG).
+ */
+export function withFirstFind(
+  state: GameState,
+  items: readonly ItemDef[],
+  offers: readonly SellerOffer[],
+): { offers: readonly SellerOffer[]; rngState: number } {
+  const allowed = CATEGORIES_BY_PREMISES[state.premises] ?? []
+  const inRange = (i: ItemDef) => allowed.includes(i.category) && i.basePrice >= FIRST_FIND_PRICE.min && i.basePrice <= FIRST_FIND_PRICE.max
+  const rares = items.filter((i) => i.rarity === 'rare' && inRange(i))
+  const pool = rares.length > 0 ? rares : items.filter((i) => i.rarity === 'uncommon' && inRange(i))
+  if (pool.length === 0) return { offers, rngState: state.rngState }
+  const [roll, rngState] = nextRandom(state.rngState)
+  const def = pool[Math.floor(roll * pool.length)] as ItemDef
+  const find: SellerOffer = {
+    def,
+    askingPrice: Math.max(1, Math.round(def.basePrice * FIRST_FIND_ASK)),
+    seller: 'honest',
+    stolen: false,
+    clue: null,
+    find: true,
+  }
+  return { offers: [find, ...offers.slice(1)], rngState }
 }
