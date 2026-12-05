@@ -915,8 +915,8 @@ body::after {
   color: var(--ink);
   border-image: url(/assets/ui-web/btn-secondary-normal.png) 22 fill / 8px stretch;
 }
-.btn:hover:not(:disabled) { border-image-source: url(/assets/ui-web/btn-secondary-hover.png); }
-.btn:active:not(:disabled) { border-image-source: url(/assets/ui-web/btn-secondary-pressed.png); transform: translateY(1px); }
+.btn:hover:not(:disabled) { filter: brightness(1.12); }
+.btn:active:not(:disabled) { filter: brightness(0.9); }
 .btn:disabled { border-image-source: url(/assets/ui-web/btn-secondary-disabled.png); color: #6d695d; }
 
 .btn--primary,
@@ -931,8 +931,8 @@ body::after {
   text-shadow: 1px 1px 0 #101414;
   border-image-source: url(/assets/ui-web/btn-primary-normal.png);
 }
-.btn--primary:hover:not(:disabled), .btn--good:hover:not(:disabled) { border-image-source: url(/assets/ui-web/btn-primary-hover.png); }
-.btn--primary:active:not(:disabled), .btn--good:active:not(:disabled) { border-image-source: url(/assets/ui-web/btn-primary-pressed.png); }
+.btn--primary:hover:not(:disabled), .btn--good:hover:not(:disabled) { filter: brightness(1.12); }
+.btn--primary:active:not(:disabled), .btn--good:active:not(:disabled) { filter: brightness(0.9); }
 .btn--primary:disabled, .btn--good:disabled { border-image-source: url(/assets/ui-web/btn-primary-disabled.png); color: #a9b4ae; text-shadow: none; }
 
 .btn--danger,
@@ -943,8 +943,8 @@ body::after {
   text-shadow: 1px 1px 0 #2a0f08;
   border-image-source: url(/assets/ui-web/btn-danger-normal.png);
 }
-.btn--danger:hover:not(:disabled) { border-image-source: url(/assets/ui-web/btn-danger-hover.png); }
-.btn--danger:active:not(:disabled) { border-image-source: url(/assets/ui-web/btn-danger-pressed.png); }
+.btn--danger:hover:not(:disabled) { filter: brightness(1.12); }
+.btn--danger:active:not(:disabled) { filter: brightness(0.9); }
 .btn--danger:disabled { border-image-source: url(/assets/ui-web/btn-danger-disabled.png); color: #c9aba2; text-shadow: none; }
 
 /* Janelas: só a moldura vem da arte; o miolo continua com a cor da interface. */
@@ -2385,3 +2385,6 @@ html[data-quality='low'] .night__clock b { opacity: 0; } html[data-quality='low'
 .face--happy .novel__fx::before { width: 26px; height: 26px; }
 .face--happy .novel__fx::after { width: 17px; height: 17px; }
 .face--surprised .novel__fx::after { font-size: 50px; }
+
+/* Botões: hover e clique só mudam o brilho; a moldura (e o tamanho) é sempre a mesma. */
+.btn, .btn:hover:not(:disabled), .btn:active:not(:disabled) { transform: none !important; transition: filter 80ms; }
