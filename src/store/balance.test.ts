@@ -1,6 +1,7 @@
 // Balance harness: bots with different skill play whole runs through the real store.
-// Skipped in normal runs. Use:  BALANCE=1 npx vitest run src/store/balance.test.ts
-import { afterEach, describe, it, vi } from 'vitest'
+// BALANCE=1 runs the baseline. BALANCE=procgen samples 20 runs per bot after integration.
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { runModifiers } from '../procgen'
 import { PREMISES, PREMISES_ORDER, UPGRADES, canBuyout, hasUpgrade, netWorth } from '../sim'
 import { ITEMS, itemById } from './catalog'
 import { useGameStore } from './gameStore'
@@ -115,7 +116,76 @@ function playDay(skill: Skill): void {
 
 afterEach(() => vi.restoreAllMocks())
 
-describe.skipIf(!env.BALANCE)('balance', () => {
+function startRun(seed: number): void {
+  vi.spyOn(Date, 'now').mockReturnValue(seed)
+  store().newGame()
+  store().tutorialSkip()
+}
+
+function playRun(skill: Skill): string {
+  let guard = 0
+  while (store().screen === 'playing' && guard++ < 140) playDay(skill)
+  return store().ending ?? 'none'
+}
+
+function won(ending: string): boolean {
+  return ending === 'buyout' || ending === 'prosper'
+}
+
+function balanceFlag(wins: number, runs: number): string {
+  return wins / runs > 0.9 ? 'acima de 90%' : wins / runs < 0.05 ? 'abaixo de 5%' : ''
+}
+
+function selectScenarios() {
+  const candidates = Array.from({ length: 1000 }, (_, index) => {
+    const seed = 1000 + index * 7919
+    return { seed, modifiers: runModifiers(seed) }
+  })
+  const scenarios: typeof candidates = []
+  const appearances = new Map<string, number>()
+  // Select by modifier coverage before playing any run.
+  const score = (scenario: (typeof candidates)[number]) => scenario.modifiers.reduce(
+    (sum, { id }) => sum + 1 / 4 ** (appearances.get(id) ?? 0), 0,
+  )
+  for (let index = 0; index < 20; index++) {
+    let best = 0
+    for (let candidate = 1; candidate < candidates.length; candidate++) {
+      if (score(candidates[candidate]) > score(candidates[best])) best = candidate
+    }
+    const [selected] = candidates.splice(best, 1)
+    scenarios.push(selected)
+    for (const { id } of selected.modifiers) appearances.set(id, (appearances.get(id) ?? 0) + 1)
+  }
+  return scenarios
+}
+
+function verifyActiveModifiers(expected: ReturnType<typeof runModifiers>): void {
+  const game: ReturnType<typeof store>['game'] & {
+    readonly runModifiers?: ReturnType<typeof runModifiers>
+  } = store().game
+  expect(
+    game.runModifiers,
+    'Integração pendente: o jogo precisa registrar em game.runModifiers os modificadores efetivamente aplicados à partida.',
+  ).toEqual(expected)
+}
+
+describe('limites do relatório de balanceamento', () => {
+  it('sinaliza apenas taxas acima de 90% ou abaixo de 5%', () => {
+    expect(balanceFlag(19, 20)).toBe('acima de 90%')
+    expect(balanceFlag(0, 20)).toBe('abaixo de 5%')
+    expect(balanceFlag(18, 20)).toBe('')
+    expect(balanceFlag(1, 20)).toBe('')
+  })
+
+  it('cobre os 30 modificadores em 20 sementes distintas', () => {
+    const scenarios = selectScenarios()
+    expect(new Set(scenarios.map(scenario => scenario.seed)).size).toBe(20)
+    expect(new Set(scenarios.flatMap(scenario => scenario.modifiers.map(modifier => modifier.id))).size)
+      .toBeGreaterThanOrEqual(30)
+  })
+})
+
+describe.skipIf(!env.BALANCE || env.BALANCE === 'procgen')('balance', () => {
   it('reports endings and money by skill', () => {
     const RUNS = Number(env.RUNS ?? 40)
     const lines: string[] = []
@@ -130,14 +200,10 @@ describe.skipIf(!env.BALANCE)('balance', () => {
       let profit = 0
       let sold = 0
       for (let run = 0; run < RUNS; run++) {
-        vi.spyOn(Date, 'now').mockReturnValue(1000 + run * 7919)
-        store().newGame()
-        store().tutorialSkip()
-        let guard = 0
-        while (store().screen === 'playing' && guard++ < 140) playDay(skill)
-        const e = store().ending ?? 'none'
+        startRun(1000 + run * 7919)
+        const e = playRun(skill)
         endings[e] = (endings[e] ?? 0) + 1
-        if (e === 'buyout' || e === 'prosper') wins++
+        if (won(e)) wins++
         money += store().game.money
         profit += store().game.stats.profit
         sold += store().game.stats.sold
@@ -152,6 +218,38 @@ describe.skipIf(!env.BALANCE)('balance', () => {
     }
     // eslint-disable-next-line no-console
     console.log(`\nITENS COM ARTE NO POOL: ${ITEMS.length}\n${lines.join('\n')}`)
+  }, 600_000)
+})
+
+describe.skipIf(env.BALANCE !== 'procgen')('balanceamento dos modificadores', () => {
+  it('relata vitórias em 20 sementes por perfil e sinaliza taxas extremas', () => {
+    const scenarios = selectScenarios()
+    const lines: string[] = []
+    for (const skill of SKILLS) {
+      const results = new Map<string, { runs: number; wins: number }>()
+      let wins = 0
+      for (const { seed, modifiers } of scenarios) {
+        startRun(seed)
+        verifyActiveModifiers(modifiers)
+        const victory = Number(won(playRun(skill)))
+        wins += victory
+        for (const { id } of modifiers) {
+          const row = results.get(id) ?? { runs: 0, wins: 0 }
+          row.runs++
+          row.wins += victory
+          results.set(id, row)
+        }
+      }
+      lines.push(`${skill.name}: ${wins}/${scenarios.length} vitórias`)
+      for (const [id, row] of [...results].sort(([a], [b]) => a.localeCompare(b))) {
+        const flag = balanceFlag(row.wins, row.runs)
+        const percent = (100 * row.wins / row.runs).toFixed(1)
+        lines.push(`  ${id}: ${row.wins}/${row.runs} (${percent}%)${flag ? ` · ${flag}` : ''}`)
+      }
+    }
+    // Os efeitos aparecem juntos; as taxas são alertas para investigação, não efeitos isolados.
+    // eslint-disable-next-line no-console
+    console.log(`\nMODIFICADORES PRESENTES NAS PARTIDAS POR PERFIL\n${lines.join('\n')}`)
   }, 600_000)
 })
 

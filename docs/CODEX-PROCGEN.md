@@ -64,7 +64,8 @@ Regras:
    - Tabela gerada de situações de madrugada (garimpo no ferro-velho, conserto na bancada, rádio pirata, feira clandestina, ajudar vizinho), cada uma com 2 ou 3 escolhas e resultados com chance.
    - Formato: `{ id, title, text, choices: { label, risk: 0-1, outcomes: { chance, text, money?, item?, heat?, rep? }[] }[] }`.
 
-9. **Balanceamento:** estenda `src/store/balance.test.ts` (é seu, como testes) para rodar os bots com 20 sementes de `runModifiers` e reportar quais modificadores quebram a partida (vitória acima de 90% ou abaixo de 5%).
+9. [ ] **Balanceamento:** o teste dos bots já cobre os 30 modificadores em 20 sementes por perfil e sinaliza vitória acima de 90% ou abaixo de 5%. Falta rodar com os efeitos integrados e registrar o relatório. Para o teste, a nova partida deve registrar em `game.runModifiers` a lista efetivamente aplicada a partir da semente inicial. Rode com `BALANCE=procgen` e `npm test -- src/store/balance.test.ts --disableConsoleIntercept`. As taxas agrupam partidas em que cada modificador aparece junto com outros e servem para triagem.
+   - Referência do jogo atual, sem modificadores (20 partidas por perfil): novato 0/20, cuidadoso 19/20, esperto 8/20, arriscado 0/20.
 
 ## Ao terminar cada item
 Atualize a linha do item aqui com `[x]` e uma frase do que saiu. Não mexa em `STATE.md` nem em `TASKS.md` (é o Claude quem junta tudo no merge).
