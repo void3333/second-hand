@@ -8,6 +8,8 @@ export function AppModeOptions() {
   const canInstall = useApp((s) => s.canInstall)
   const full = useApp((s) => s.fullscreen)
   const app = isAppMode()
+  const haptics = useSettings((s) => s.haptics)
+  const setHaptics = useSettings((s) => s.setHaptics)
   return (
     <>
       <div className="opt__choices" role="radiogroup" aria-label="Tela cheia">
@@ -31,6 +33,14 @@ export function AppModeOptions() {
         {app ? 'Rodando como app instalado.' : full ? 'Em tela cheia agora.' : canFullscreen() ? 'Entra em tela cheia no próximo toque.' : 'Este navegador não deixa usar tela cheia; instale como app.'}
       </p>
       <InstallButton />
+      <div className="opt__choices" role="radiogroup" aria-label="Vibração">
+        {([true, false] as const).map((on) => (
+          <button key={String(on)} type="button" role="radio" aria-checked={haptics === on} className={`btn btn--small${haptics === on ? ' btn--primary' : ''}`} onClick={() => setHaptics(on)}>
+            {on ? 'Vibração ligada' : 'Sem vibração'}
+          </button>
+        ))}
+      </div>
+      <p className="small">Vibra nos grandes momentos (venda, achado), em celulares e tablets que suportam.</p>
       {!app && !canInstall && isIos() && <p className="small">No iPad: toque em Compartilhar ⬆ e depois em "Adicionar à Tela de Início". O jogo abre como app, sem barras.</p>}
     </>
   )

@@ -14,6 +14,7 @@ import { StockPanel } from './StockPanel'
 import { BuildStamp } from './BuildStamp'
 import { useCallback, useEffect, useState } from 'react'
 import { BootScreens } from './Boot'
+import { SaleBurst } from './SaleBurst'
 import { shouldBoot } from './bootGate'
 import { watchFps } from '../store/perf'
 import { useSettings } from '../store/settings'
@@ -125,6 +126,7 @@ export function GameScreen() {
       <NovelDialog />
       <RankToast />
       <SkillToast />
+      <SaleBurst />
       </div>
       <FxLayer />
     </>

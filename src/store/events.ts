@@ -2,9 +2,23 @@
  * Things that happen in the game, announced to whoever listens (sound, particles).
  * The store emits; nothing here knows about audio or the screen. No listeners = no cost.
  */
+import type { Rarity } from '../sim'
+
 export type GameEvent =
   | { readonly type: 'buy'; readonly price: number }
-  | { readonly type: 'sale'; readonly price: number; readonly profit: number; readonly streak: number }
+  | {
+      readonly type: 'sale'
+      readonly price: number
+      readonly profit: number
+      readonly streak: number
+      readonly name?: string
+      readonly rarity?: Rarity
+      readonly paid?: number
+      /** Shelf combo bonus already inside the price (0.04 = +4%). */
+      readonly combo?: number
+      /** Sold from the window row. */
+      readonly window?: boolean
+    }
   | { readonly type: 'error' }
   | { readonly type: 'goal' }
   | { readonly type: 'newDay'; readonly day: number }

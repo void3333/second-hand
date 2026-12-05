@@ -353,10 +353,12 @@ export const useGameStore = create<GameStore>()((set, get) => {
     if (!buyer) return
     const uid = buyer.stockUid
     const name = nameOf(game.stock.find((s) => s.uid === uid)?.defId ?? '')
-    const paid = game.stock.find((s) => s.uid === uid)?.paid ?? 0
+    const unit = game.stock.find((s) => s.uid === uid)
+    const paid = unit?.paid ?? 0
+    const def = unit ? itemById(unit.defId) : undefined
     apply(sellItem(game, uid, price), (sold) => {
       saleStreak += 1
-      emit({ type: 'sale', price, profit: price - paid, streak: saleStreak })
+      emit({ type: 'sale', price, profit: price - paid, streak: saleStreak, name, rarity: def?.rarity, paid, combo: bonus, window: unit?.slot?.y === 0 })
       if (rankIndex(sold) > rankIndex(game)) emit({ type: 'rankup', rank: rankIndex(sold) })
       const gone = new Set(buyers.filter((b) => b.stockUid === uid).map((b) => b.id))
       const skilled = gain(sold, 'haggle', 3 + (price >= buyer.maxPrice * (1 + bonus) * 0.95 ? 3 : 0))

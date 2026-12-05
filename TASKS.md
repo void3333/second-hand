@@ -15,7 +15,7 @@ As tarefas são pequenas e cabem numa sessão; uma tarefa grande vira subtarefas
 
 ## v0.2 "Sentir": game feel e som (EM ANDAMENTO)
 Pronto quando: nenhuma ação "muda"; vender e comprar dão prazer sozinhos; os primeiros 10 minutos têm um pico.
-- [ ] T50 (Claude) **Venda estilo Balatro.** O preço conta de 0 até o valor com tique de tom crescente. Multiplicadores entram um a um (combo, vitrine, sequência, raridade), cada um com selo e som. Termina com carimbo "VENDIDO", moedas e vibração. Arquivos: `src/ui/SidePanel.tsx`, novo `src/ui/SaleBurst.tsx`, `src/audio/engine.ts`.
+- [x] T50 (Claude) **Venda estilo Balatro.** O preço conta de 0 até o valor com tique de tom crescente. Multiplicadores entram um a um (combo, vitrine, sequência, raridade), cada um com selo e som. Termina com carimbo "VENDIDO", moedas e vibração. Arquivos: `src/ui/SidePanel.tsx`, novo `src/ui/SaleBurst.tsx`, `src/audio/engine.ts`.
   Aceite: dá para pular com toque; dura no máximo 1,6 s; com `reduced-motion`, mostra só o total.
 - [ ] T51 (Claude) **Compra com peso.** O item voa do balcão para a prateleira, onde cai no primeiro espaço livre e pulsa. O dinheiro sai contando no HUD. Na régua de pechincha: tique a cada passo e paciência do vendedor como batimento que acelera.
   Aceite: compra, recusa e "vendedor desistiu" têm sons e animações próprios.
@@ -27,7 +27,7 @@ Pronto quando: nenhuma ação "muda"; vender e comprar dão prazer sozinhos; os 
 
   Arquivos: `src/audio/*`.
   Aceite: teste do engine para a prioridade; Opções com volume separado de ambiente.
-- [ ] T53 (Claude) **Vibração no tablet** (`navigator.vibrate`) nos picos: venda, achado, golpe e aluguel pago. Opções > Tela tem liga/desliga.
+- [x] T53 (Claude) **Vibração no tablet** (`navigator.vibrate`) nos picos: venda, achado, golpe e aluguel pago. Opções > Tela tem liga/desliga.
   Aceite: sem erro em navegador sem suporte.
 - [ ] T54 (Claude) **Números vivos.** Todo dinheiro, XP e reputação que muda conta na tela e mostra "+R$ 40" flutuando de onde veio.
   Aceite: um componente só, reaproveitado no HUD, nos painéis e nos modais.

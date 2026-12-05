@@ -63,7 +63,7 @@ export function modeNow(): MusicMode {
 }
 
 /** Semitones above normal for sale #1, #2, #3...: a major scale going up, so a streak sounds like a melody. */
-const STREAK_STEPS = [0, 2, 4, 5, 7, 9, 11, 12]
+export const STREAK_STEPS = [0, 2, 4, 5, 7, 9, 11, 12]
 
 let started = false
 
@@ -87,10 +87,8 @@ export function startAudio(): void {
   )
 
   onGameEvent((e) => {
-    if (e.type === 'sale') {
-      play('cash', STREAK_STEPS[Math.min(STREAK_STEPS.length, Math.max(1, e.streak)) - 1] ?? 0)
-      return
-    }
+    // The sale's sounds are played by the sale sequence on screen (ui/SaleBurst), in time with it.
+    if (e.type === 'sale') return
     const s = sfxFor(e)
     if (s) play(s)
   })

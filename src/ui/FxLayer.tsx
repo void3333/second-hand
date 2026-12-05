@@ -3,7 +3,7 @@ import { onGameEvent } from '../store/events'
 import type { GameEvent } from '../store/events'
 import { useSettings } from '../store/settings'
 import { assetUrl } from './format'
-import { PARTICLE_CAP, burstCount, signedMoney } from './fxMath'
+import { PARTICLE_CAP, burstCount } from './fxMath'
 
 type Kind = 'square' | 'coin' | 'text'
 
@@ -104,8 +104,7 @@ export function FxLayer() {
       const { x, y } = pointer
       switch (e.type) {
         case 'sale': {
-          text(x, y - 20, signedMoney(e.profit), e.profit >= 0 ? '#7fe0a0' : '#ff9a80')
-          if (e.streak >= 2) text(x, y - 52, `sequência x${e.streak}!`, '#f3c969')
+          // The numbers are told by the sale sequence (SaleBurst); here only coins and confetti.
           if (e.streak >= 5 && e.streak % 5 === 0) confetti(x, y, 30)
           if (e.profit > 0) {
             loadCoins()

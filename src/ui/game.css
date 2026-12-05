@@ -2025,3 +2025,19 @@ html[data-crt='on'] .boot { animation: crt-on 520ms ease-out both; }
 }
 .boot__never { font: inherit; color: #a9a28d; background: none; border: 0; border-bottom: 1px dashed #6c675a; padding: 0 2px; cursor: pointer; }
 .boot__never:hover, .boot__never:focus-visible { color: #e8c15a; border-color: #e8c15a; }
+
+/* ============ VENDA ESTILO BALATRO (SaleBurst) ============ */
+.saleburst { position: absolute; z-index: 80; pointer-events: none; padding: 10px 14px 12px; background: var(--paper, #ece5d0); border: 3px solid #101414; box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35); text-align: center; animation: sb-in 220ms cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.saleburst::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--rar, #8d8670); }
+.saleburst--out { animation: sb-out 280ms ease-in both; }
+.saleburst__name { margin: 2px 0 0; font-size: 14px; color: #4a4639; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.saleburst__price { margin: 0; font-family: 'VT323', monospace; font-size: 44px; line-height: 1; color: #1b1d1f; font-variant-numeric: tabular-nums; }
+.saleburst__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; min-height: 26px; margin: 4px 0; }
+.saleburst__chip { display: inline-block; padding: 1px 8px; font-size: 14px; background: #1b1d1f; color: #f3e3a6; border: 2px solid #e0a83c; animation: sb-chip 200ms cubic-bezier(0.2, 1.8, 0.4, 1) both; }
+.saleburst__profit { margin: 2px 0 0; font-family: 'VT323', monospace; font-size: 26px; animation: sb-chip 220ms ease-out both; }
+.saleburst__stamp { position: absolute; right: -14px; bottom: -10px; padding: 2px 10px; font-family: 'Pixelify Sans', 'VT323', monospace; font-size: 22px; letter-spacing: 0.08em; color: #b3362b; border: 3px solid #b3362b; background: rgba(236, 229, 208, 0.92); transform: rotate(-9deg); animation: sb-stamp 260ms cubic-bezier(0.3, 1.8, 0.5, 1) both; }
+@keyframes sb-in { from { transform: translateY(10px) scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sb-out { to { transform: translateY(-14px); opacity: 0; } }
+@keyframes sb-chip { from { transform: scale(1.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sb-stamp { from { transform: rotate(-9deg) scale(2.4); opacity: 0; } to { transform: rotate(-9deg) scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .saleburst, .saleburst__chip, .saleburst__profit, .saleburst__stamp { animation: none !important; } }

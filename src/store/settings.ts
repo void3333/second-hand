@@ -53,9 +53,11 @@ interface Persisted {
   readonly boot: boolean
   /** Ask for full screen on every tap while outside it. */
   readonly fullscreen: boolean
+  /** Vibrate on big moments (phones/tablets that support it). */
+  readonly haptics: boolean
 }
 
-const DEFAULTS: Persisted = { music: 0.5, sfx: 0.7, quality: 'auto', autoTier: null, crt: true, boot: true, fullscreen: true }
+const DEFAULTS: Persisted = { music: 0.5, sfx: 0.7, quality: 'auto', autoTier: null, crt: true, boot: true, fullscreen: true, haptics: true }
 
 function load(): Persisted {
   try {
@@ -65,7 +67,7 @@ function load(): Persisted {
     const level = (v: unknown, d: number) => (typeof v === 'number' && v >= 0 && v <= 1 ? v : d)
     const quality = p.quality === 'low' || p.quality === 'medium' || p.quality === 'high' ? p.quality : 'auto'
     const autoTier = p.autoTier === 'low' || p.autoTier === 'medium' ? p.autoTier : null
-    return { music: level(p.music, DEFAULTS.music), sfx: level(p.sfx, DEFAULTS.sfx), quality, autoTier, crt: typeof p.crt === 'boolean' ? p.crt : DEFAULTS.crt, boot: typeof p.boot === 'boolean' ? p.boot : DEFAULTS.boot, fullscreen: typeof p.fullscreen === 'boolean' ? p.fullscreen : DEFAULTS.fullscreen }
+    return { music: level(p.music, DEFAULTS.music), sfx: level(p.sfx, DEFAULTS.sfx), quality, autoTier, crt: typeof p.crt === 'boolean' ? p.crt : DEFAULTS.crt, boot: typeof p.boot === 'boolean' ? p.boot : DEFAULTS.boot, fullscreen: typeof p.fullscreen === 'boolean' ? p.fullscreen : DEFAULTS.fullscreen, haptics: typeof p.haptics === 'boolean' ? p.haptics : DEFAULTS.haptics }
   } catch {
     return DEFAULTS
   }
@@ -80,6 +82,7 @@ export interface SettingsStore extends Persisted {
   setCrt: (on: boolean) => void
   setBoot: (on: boolean) => void
   setFullscreen: (on: boolean) => void
+  setHaptics: (on: boolean) => void
   /** The FPS watchdog calls this when the game runs slowly on "auto". */
   downgrade: () => void
   setOpen: (open: boolean) => void
@@ -114,6 +117,7 @@ export const useSettings = create<SettingsStore>()((set, get) => ({
   setCrt: (crt) => set({ crt }),
   setBoot: (boot) => set({ boot }),
   setFullscreen: (fullscreen) => set({ fullscreen }),
+  setHaptics: (haptics) => set({ haptics }),
 }))
 
 /** The tier the device would get with no manual choice (for the options screen). */
@@ -126,7 +130,7 @@ function sync(s: SettingsStore): void {
   }
   try {
     if (typeof localStorage !== 'undefined') {
-      const out: Persisted = { music: s.music, sfx: s.sfx, quality: s.quality, autoTier: s.autoTier, crt: s.crt, boot: s.boot, fullscreen: s.fullscreen }
+      const out: Persisted = { music: s.music, sfx: s.sfx, quality: s.quality, autoTier: s.autoTier, crt: s.crt, boot: s.boot, fullscreen: s.fullscreen, haptics: s.haptics }
       localStorage.setItem(KEY, JSON.stringify(out))
     }
   } catch {
