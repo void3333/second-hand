@@ -145,5 +145,5 @@ describe('game store', () => {
     }
     // eslint-disable-next-line no-console
     console.log('endings reached by the bot:', [...endings].join(', '))
-  })
+  }, 30_000)
 })

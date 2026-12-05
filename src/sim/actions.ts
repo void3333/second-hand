@@ -1,5 +1,6 @@
 import { nextRandom } from './rng'
 import { spotFor } from './shelf'
+import { bestStand } from './stands'
 import type { GameState, ItemDef, Result, SimError, StockItem } from './types'
 
 const REPUTATION_MIN = 0
@@ -59,9 +60,10 @@ export function buyItem(
 ): Result {
   if (!isValidMoney(price)) return fail('INVALID_PRICE')
   if (state.stock.length >= state.capacity) return fail('STOCK_FULL')
-  const slot = spotFor(state, def)
-  if (!slot) return fail('STOCK_FULL')
   if (state.money < price) return fail('INSUFFICIENT_FUNDS')
+  // Straight to a free slot of the window that fits it; otherwise into the stockroom.
+  const shown = bestStand(state, def)
+  const slot = shown ? undefined : (spotFor(state, def) ?? undefined)
 
   const [defectRoll, afterDefect] = nextRandom(state.rngState)
   const [fakeRoll, afterFake] = nextRandom(afterDefect)
@@ -75,7 +77,8 @@ export function buyItem(
     stolen: options.stolen ?? false,
     repaired: false,
     repairDaysLeft: 0,
-    slot,
+    ...(slot ? { slot } : {}),
+    ...(shown ? { stand: shown.stand, standSlot: shown.slot } : {}),
   }
 
   return {
@@ -97,7 +100,7 @@ export function addFoundItem(
   def: ItemDef,
   options: BuyOptions = {},
 ): Result {
-  if (state.stock.length >= state.capacity || !spotFor(state, def)) return fail('STOCK_FULL')
+  if (state.stock.length >= state.capacity) return fail('STOCK_FULL')
   const bought = buyItem({ ...state, money: Number.MAX_SAFE_INTEGER }, def, 1, options)
   if (!bought.ok) return bought
   const stock = bought.state.stock.map((s) =>

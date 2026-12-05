@@ -1,4 +1,3 @@
-import { shelfSize, touches, WINDOW_ROWS, WINDOW_WEIGHT } from './shelf'
 import type { GameState, ItemDef, StockItem } from './types'
 
 /** Price bonus for a group of same-category units sitting edge to edge. */
@@ -16,36 +15,21 @@ export interface Combo {
   readonly bonus: number
 }
 
-/** Groups of 2+ same-category units that touch (connected through chains of neighbours). */
+/** Groups of 2+ same-category units on the same piece of window furniture (see stands.ts). */
 export function findCombos(
   stock: readonly StockItem[],
   defById: (id: string) => ItemDef | undefined,
 ): Combo[] {
-  const items = stock.flatMap((s) => {
+  const groups = new Map<string, { category: string; uids: string[] }>()
+  for (const s of stock) {
     const def = defById(s.defId)
-    return s.slot && def ? [{ uid: s.uid, slot: s.slot, category: def.category }] : []
-  })
-  const parent = items.map((_, i) => i)
-  const root = (i: number): number => {
-    let r = i
-    while (parent[r] !== r) r = parent[r] ?? r
-    return r
+    if (!def || s.stand === undefined) continue
+    const key = `${s.stand}|${def.category}`
+    const g = groups.get(key) ?? { category: def.category, uids: [] }
+    g.uids.push(s.uid)
+    groups.set(key, g)
   }
-  for (let i = 0; i < items.length; i++) {
-    for (let j = i + 1; j < items.length; j++) {
-      const a = items[i]
-      const b = items[j]
-      if (a && b && a.category === b.category && touches(a.slot, b.slot)) parent[root(i)] = root(j)
-    }
-  }
-  const groups = new Map<number, typeof items>()
-  items.forEach((it, i) => groups.set(root(i), [...(groups.get(root(i)) ?? []), it]))
-  const combos: Combo[] = []
-  for (const g of groups.values()) {
-    if (g.length < 2) continue
-    combos.push({ category: g[0]?.category ?? '', uids: g.map((x) => x.uid), bonus: comboBonus(g.length) })
-  }
-  return combos
+  return [...groups.values()].filter((g) => g.uids.length >= 2).map((g) => ({ category: g.category, uids: g.uids, bonus: comboBonus(g.uids.length) }))
 }
 
 /** Sale-price bonus (0..0.1) of one unit from the combo it belongs to. */
@@ -53,13 +37,14 @@ export function bonusFor(combos: readonly Combo[], uid: string): number {
   return combos.find((c) => c.uids.includes(uid))?.bonus ?? 0
 }
 
-/** Units in the front row (the window). */
+/** On display in the window (customers only buy these). */
 export function inWindow(item: StockItem): boolean {
-  return item.slot !== undefined && item.slot.y < WINDOW_ROWS
+  return item.stand !== undefined
 }
 
+/** Customers only pick what is on display. */
 export function pickWeight(item: StockItem): number {
-  return inWindow(item) ? WINDOW_WEIGHT : 1
+  return inWindow(item) ? 1 : 0
 }
 
 export interface ShelfScore {
@@ -71,13 +56,11 @@ export interface ShelfScore {
   readonly score: number
 }
 
-export function shelfScore(state: GameState, defById: (id: string) => ItemDef | undefined): ShelfScore {
-  const size = shelfSize(state.capacity)
-  const total = size.cols * size.rows
-  const placed = state.stock.filter((s) => s.slot)
-  const covered = placed.reduce((sum, s) => sum + (s.slot ? s.slot.w * s.slot.h : 0), 0)
+/** How good the window looks: how full it is and how much of it forms combos. */
+export function shelfScore(state: GameState, defById: (id: string) => ItemDef | undefined, totalSlots = 9): ShelfScore {
+  const shown = state.stock.filter((s) => s.stand !== undefined)
   const inCombo = new Set(findCombos(state.stock, defById).flatMap((c) => c.uids)).size
-  const fill = total > 0 ? Math.round((covered / total) * 100) : 0
-  const grouped = placed.length > 0 ? Math.round((inCombo / placed.length) * 100) : 0
+  const fill = totalSlots > 0 ? Math.min(100, Math.round((shown.length / totalSlots) * 100)) : 0
+  const grouped = shown.length > 0 ? Math.round((inCombo / shown.length) * 100) : 0
   return { fill, grouped, score: Math.round((fill + grouped) / 2) }
 }

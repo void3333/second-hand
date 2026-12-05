@@ -73,7 +73,22 @@ Pesquisa: o loop de "Probably Stolen" (lojista que compra de clientes, revende c
 
 ### Rebalanceamento de 2026-12-05 (40 partidas por perfil)
 Antes: cuidadoso (só poupa) vencia 90-95%, esperto 30-40%: ficar parado na garagem era o jeito seguro de ganhar.
-- **Virada Próspera** pede R$ 9.000 numa loja de verdade (lojinha ou galeria) e **R$ 12.000 na garagem** (`prosperGoal`). A meta no HUD mostra o valor do lugar atual.
+- **Virada Próspera** pede R$ 9.000 numa loja de verdade (lojinha ou galeria) e **R$ 13.000 na garagem** (`prosperGoal`). A meta no HUD mostra o valor do lugar atual.
 - **Valor do ponto comercial:** o patrimônio conta 25% do custo de mudança do lugar atual (`pointValue`; "passar o ponto"). Crescer vira investimento, não dinheiro jogado fora.
 - **Aluguel da Galeria:** R$ 500 → R$ 380 por semana.
-- Resultado: novato 0%, cuidadoso 18%, esperto 50%, arriscado 0% (preso em 33 de 40). Falta: o arriscado está punido demais (meta ~20%).
+- Resultado (com a vitrine): novato 0%, cuidadoso 10%, esperto 55%, arriscado 0% (quase sempre preso). Falta: o arriscado está punido demais (meta ~20%).
+
+### Vitrine e depósito (2026-12-05)
+- **Vitrine:** quatro móveis com vagas.
+  - Garagem: cesto da Porta 2, pedestal do Holofote 1, balcão do Caixa 2, prateleira da frente 4.
+  - Lojinha: 3/2/3/6. Galeria: 4/3/4/9.
+  - A melhoria Vitrine dá +2 vagas na prateleira da frente.
+- **Só vende o que está exposto.** O resto fica no depósito.
+- **Compra:** o item comprado vai direto para a vaga livre que combina com ele. Sem vaga, vai para o depósito.
+- **De manhã a vitrine é arrumada sozinha.** No meio do dia, cada venda abre um buraco que o jogador repõe. No rush, isso é a correria.
+- **Ao entrar,** o cliente escolhe algo do que está exposto naquele momento. Se a vitrine estiver vazia, vai embora.
+- **Lugares especiais:**
+  - Porta: até R$ 100, com mais clientes e +5%.
+  - Holofote: raro ou melhor, com +15%.
+  - Caixa: itens pequenos, com +10%.
+- **Combo:** mesma categoria no mesmo móvel (2 ou mais), de +2% a +10%.

@@ -141,7 +141,8 @@ export function generateBuyers(
   defById: (id: string) => ItemDef | undefined,
   count: number = BUYERS_PER_DAY,
 ): BuyersResult {
-  const pool = state.stock.filter((s) => s.repairDaysLeft <= 0 && defById(s.defId))
+  // Customers only see what is on display in the window.
+  const pool = state.stock.filter((s) => s.repairDaysLeft <= 0 && s.stand !== undefined && defById(s.defId))
   const buyers: Buyer[] = []
   let rng = state.rngState
 

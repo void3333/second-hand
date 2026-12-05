@@ -53,6 +53,9 @@ export interface StockItem {
   readonly repairDaysLeft: number
   /** Where it sits on the shelf grid (see shelf.ts). Missing in old saves: normalizeShelf places it. */
   readonly slot?: Slot
+  /** On display in the window (see stands.ts). Absent = in the stockroom, not for sale. */
+  readonly stand?: import('./stands').StandId
+  readonly standSlot?: number
 }
 
 export type PremisesId = 'garage' | 'shop' | 'gallery'
@@ -108,6 +111,8 @@ export interface GameState {
   readonly graceUsed: boolean
   /** Experience per skill (see skills.ts). Missing in old saves = zero. */
   readonly skills?: Readonly<Partial<Record<'haggle' | 'appraisal' | 'repair' | 'scavenge', number>>>
+  /** 1 once the save uses the window furniture (older saves get their window filled on load). */
+  readonly standsVersion?: number
 }
 
 export type SimError =

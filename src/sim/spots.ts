@@ -1,4 +1,4 @@
-import { SUB, WINDOW_ROWS, overlaps, shelfSize } from './shelf'
+import { SUB, WINDOW_ROWS } from './shelf'
 import type { GameState, ItemDef, Slot, StockItem } from './types'
 
 /**
@@ -73,13 +73,10 @@ export function spotZones(cols: number): Readonly<Record<SpotId, Slot>> {
   }
 }
 
-/** The spot a unit sits on (its footprint touches the spot's area), if any. Spotlight wins ties. */
+/** The special piece of window furniture a unit sits on, if any (the front shelf has no rule). */
 export function spotOf(state: GameState, unit: StockItem): SpotId | null {
-  const slot = unit.slot
-  if (!slot) return null
-  const zones = spotZones(shelfSize(state.capacity).cols)
-  for (const id of ['spotlight', 'door', 'register'] as const) if (overlaps(slot, zones[id])) return id
-  return null
+  void state
+  return unit.stand === 'door' || unit.stand === 'spotlight' || unit.stand === 'register' ? unit.stand : null
 }
 
 /** The spot's effect on this unit: null when it is not on a spot or does not fit it. */

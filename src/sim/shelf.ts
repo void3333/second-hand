@@ -1,3 +1,4 @@
+import { autoFillStands, normalizeStands } from './stands'
 import type { Category, GameState, ItemDef, Result, Slot, StockItem } from './types'
 
 /**
@@ -112,6 +113,13 @@ export function moveItem(state: GameState, uid: string, x: number, y: number, ro
  * smaller shelf). A unit that cannot be placed as is gets squeezed to 1x1.
  */
 export function normalizeShelf(state: GameState, defById: (id: string) => ItemDef | undefined): GameState {
+  // Window furniture: keep its slots valid; a save from before it gets its window filled once.
+  state = normalizeStands(state)
+  if ((state.standsVersion ?? 0) < 1) state = { ...autoFillStands(state, defById), standsVersion: 1 }
+  return normalizeGrid(state, defById)
+}
+
+function normalizeGrid(state: GameState, defById: (id: string) => ItemDef | undefined): GameState {
   // Saves from before the fine grid: every slot grows SUB× in place.
   if ((state.shelfGrid ?? 1) !== SUB) {
     const k = SUB / (state.shelfGrid ?? 1)

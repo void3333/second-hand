@@ -3,7 +3,6 @@ import {
   inWindow,
   capacityFor,
   answerAsk,
-  autoArrange,
   bonusFor,
   buyItem,
   categoriesFor,
@@ -42,6 +41,10 @@ import {
   spotBonus,
   scheduleArrivals,
   gaveUp,
+  autoFillStands,
+  exposeUnit,
+  storeUnit,
+  totalStandSlots,
   addFoundItem,
   nextRandom,
   resolveOddity,
@@ -74,6 +77,7 @@ import type {
   Oddity,
   OddOutcome,
   DayPhase,
+  StandId,
 } from '../sim'
 import { ITEMS, itemById } from './catalog'
 import { emit, onGameEvent } from './events'
@@ -228,6 +232,10 @@ export interface GameStore {
   scrap: (uid: string) => void
   moveStock: (uid: string, x: number, y: number, rotate: boolean) => boolean
   arrange: () => void
+  /** Puts a unit on a piece of window furniture (swaps if the slot is taken). */
+  exposeStock: (uid: string, stand: StandId, slot?: number) => boolean
+  /** Takes a unit off the window, back to the stockroom. */
+  storeStock: (uid: string) => boolean
   inspect: (uid: string) => void
   nextDay: () => void
   buyUpgrade: (id: string) => void
@@ -734,10 +742,34 @@ export const useGameStore = create<GameStore>()((set, get) => {
 
     arrange: () => {
       const { game, log } = get()
-      const next = autoArrange(game, (id) => itemById(id))
-      if (next === game) return set({ log: addLog(log, 'Não deu para reorganizar a prateleira.') })
-      const score = shelfScore(next, (id) => itemById(id)).score
-      set({ game: next, log: addLog(log, `Prateleira arrumada por categoria. Nota de arrumação: ${score}.`) })
+      const next = autoFillStands(game, (id) => itemById(id))
+      if (next === game) return set({ log: addLog(log, 'A vitrine já está cheia (ou o depósito está vazio).') })
+      emit({ type: 'shelfMove' })
+      const score = shelfScore(next, (id) => itemById(id), totalStandSlots(next)).score
+      set({ game: next, log: addLog(log, `Vitrine arrumada. Nota da vitrine: ${score}.`) })
+    },
+
+    exposeStock: (uid, stand, slot) => {
+      const { game } = get()
+      const before = Math.max(0, ...findCombos(game.stock, (id) => itemById(id)).map((c) => c.uids.length))
+      const r = exposeUnit(game, uid, stand, slot)
+      if (!r.ok) {
+        emit({ type: 'error' })
+        return false
+      }
+      emit({ type: 'shelfMove' })
+      const after = Math.max(0, ...findCombos(r.state.stock, (id) => itemById(id)).map((c) => c.uids.length))
+      if (after > before) emit({ type: 'combo', size: after })
+      set({ game: r.state })
+      return true
+    },
+
+    storeStock: (uid) => {
+      const r = storeUnit(get().game, uid)
+      if (!r.ok) return false
+      emit({ type: 'shelfMove' })
+      set({ game: r.state })
+      return true
     },
 
     inspect: (uid) => {
@@ -786,7 +818,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
         bought,
         profit,
         bargains: mark.bargains ?? 0,
-        shelfScore: shelfScore(game, (id) => itemById(id)).score,
+        shelfScore: shelfScore(game, (id) => itemById(id), totalStandSlots(game)).score,
         windowItems: game.stock.filter(inWindow).length,
       })
       const summary: DaySummary = {
@@ -808,7 +840,8 @@ export const useGameStore = create<GameStore>()((set, get) => {
         else if (note.kind === 'rent-forgiven') emit({ type: 'rentPaid', amount: 0, late: true })
         else if (note.kind === 'inspection-seized') emit({ type: 'seized', count: note.units, fine: note.fine })
       }
-      const crowd = dayCrowd(result.state, false)
+      // Morning: the window is set before the doors open (the rushes are up to you).
+      const crowd = dayCrowd(autoFillStands(result.state, (id) => itemById(id)), false)
       const notes = result.notes.map(noteText)
       const day = crowd.game.day
       const goals = completeGoals(crowd.game)
@@ -1159,6 +1192,40 @@ useAmbient.subscribe(({ minutes }) => {
   if (s.dialog || s.modal || s.oddity || (s.tutorialOn && s.game.day === 1)) {
     // Paused: push every waiting clock forward by the time that passed.
     useGameStore.setState({ buyers: s.buyers.map((b) => (inside(b) ? { ...b, waitFrom: (b.waitFrom ?? b.arriveAt ?? 0) + delta } : b)) })
+    return
+  }
+  // A customer walking in looks at the window as it is now: if what they wanted left the
+  // display (sold or taken to the back), they pick something else on show, or walk out.
+  const targeted = new Set(s.buyers.filter((b) => inside(b) && b.id).map((b) => b.stockUid))
+  const shown = s.game.stock.filter((u) => u.stand !== undefined && u.repairDaysLeft <= 0)
+  let repicked = false
+  const empty: Buyer[] = []
+  const buyers = s.buyers.map((b) => {
+    if (!inside(b) || (b.arriveAt ?? 0) < minutes - delta - 1) return b
+    if (shown.some((u) => u.uid === b.stockUid)) return b
+    const old = itemById(s.game.stock.find((u) => u.uid === b.stockUid)?.defId ?? '')
+    const pick = shown.find((u) => !targeted.has(u.uid))
+    if (!pick) {
+      empty.push(b)
+      return b
+    }
+    targeted.add(pick.uid)
+    repicked = true
+    const def = itemById(pick.defId)
+    const ratio = old && old.basePrice > 0 ? b.maxPrice / old.basePrice : 1
+    return { ...b, stockUid: pick.uid, maxPrice: Math.max(1, Math.round((def?.basePrice ?? 0) * ratio)) }
+  })
+  if (empty.length > 0) {
+    const ids = new Set(empty.map((b) => b.id))
+    for (const b of empty) emit({ type: 'buyerLeft', name: buyerWho(b)?.name ?? 'Cliente' })
+    useGameStore.setState({
+      buyers: buyers.filter((b) => !ids.has(b.id)),
+      log: addLog(s.log, ...empty.map((b) => `${buyerWho(b)?.name ?? 'Um cliente'} olhou a vitrine vazia e foi embora.`)),
+    })
+    return
+  }
+  if (repicked) {
+    useGameStore.setState({ buyers })
     return
   }
   const gone = s.buyers.filter((b) => gaveUp(b, minutes))
