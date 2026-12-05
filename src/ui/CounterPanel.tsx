@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
 import { play } from '../audio/engine'
 import type { Negotiation, SellerOffer } from '../sim'
 import type { Mood } from '../sim'
@@ -21,7 +22,7 @@ const SELLER_LINES = {
 } as const
 
 /** Haggling controls: a slider with presets and the seller's face reacting to the offer. */
-function Haggle({ seller, negotiation, resident }: { readonly seller: SellerOffer; readonly negotiation: Negotiation; readonly resident: Resident | null }) {
+function Haggle({ seller, negotiation, resident, patience }: { readonly seller: SellerOffer; readonly negotiation: Negotiation; readonly resident: Resident | null; readonly patience: ReactNode }) {
   const counter = useGameStore((s) => s.counter)
   const floor = Math.max(1, Math.ceil(negotiation.ask * 0.4))
   const start = Math.max(floor, Math.round(negotiation.ask * 0.8))
@@ -45,6 +46,13 @@ function Haggle({ seller, negotiation, resident }: { readonly seller: SellerOffe
     <div className={`haggle haggle--${mood}`}>
       <PriceDial
         lead={faceEl}
+        heading={
+          <p className="counter__who" title={resident ? `${residentMeta(resident)}. ${resident.backstory}` : undefined}>
+            {resident && <b>{resident.name}</b>}
+            {resident && <span>{resident.occupation}, {resident.age}</span>}
+            {patience}
+          </p>
+        }
         label="Sua proposta em reais"
         value={price}
         min={floor}
@@ -107,18 +115,14 @@ export function CounterPanel() {
             Pede <b>{formatMoney(negotiation.ask)}</b>
             <span className={`deal tone-bg--${dealOf(negotiation.ask, seller.def.basePrice).tone}`}>{dealOf(negotiation.ask, seller.def.basePrice).text}</span>
             <span className="counter__table">tabela {formatMoney(seller.def.basePrice)}</span>
-            <span className={`counter__patience${maxRoundsFor(useGameStore.getState().game, MAX_ROUNDS) - 1 - negotiation.round <= 1 ? ' counter__patience--low' : ''}`} title="Quantas ofertas ele ainda aguenta antes de ir embora">
-              {'●'.repeat(Math.max(0, maxRoundsFor(useGameStore.getState().game, MAX_ROUNDS) - 1 - negotiation.round))}
-              {'○'.repeat(Math.min(maxRoundsFor(useGameStore.getState().game, MAX_ROUNDS) - 1, negotiation.round))}
-            </span>
           </p>
           {seller.clue && <p className="clue">Você nota: {seller.clue}</p>}
-          {resident && (
-            <p className="counter__who" title={resident.backstory}>
-              <b>{resident.name}</b> <span>{residentMeta(resident)}</span>
-            </p>
-          )}
-          <Haggle key={`${seller.def.id}-${negotiation.ask}-${negotiation.round}`} seller={seller} negotiation={negotiation} resident={resident} />
+          <Haggle key={`${seller.def.id}-${negotiation.ask}-${negotiation.round}`} seller={seller} negotiation={negotiation} resident={resident} patience={
+            <span className={`counter__patience${maxRoundsFor(useGameStore.getState().game, MAX_ROUNDS) - 1 - negotiation.round <= 1 ? ' counter__patience--low' : ''}`} title="Quantas ofertas ele ainda aguenta antes de ir embora">
+                {'●'.repeat(Math.max(0, maxRoundsFor(useGameStore.getState().game, MAX_ROUNDS) - 1 - negotiation.round))}
+                {'○'.repeat(Math.min(maxRoundsFor(useGameStore.getState().game, MAX_ROUNDS) - 1, negotiation.round))}
+              </span>
+          } />
           <div className="button-row counter__close">
             <button type="button" className="btn btn--good" onClick={accept}>
               Aceitar {formatMoney(negotiation.ask)}
