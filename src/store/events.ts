@@ -55,6 +55,10 @@ export type GameEvent =
   | { readonly type: 'stolenFound' }
   /** A rush ended: customers served and lost during it. */
   | { readonly type: 'rush'; readonly phase: DayPhase; readonly served: number; readonly lost: number }
+  /** The morning mail arrived (count = new letters, late = bills charged with the fee). */
+  | { readonly type: 'mail'; readonly count: number; readonly late: number }
+  /** A letter was handled: paid, collected, a parcel opened, a story finished. */
+  | { readonly type: 'letter'; readonly kind: 'paid' | 'collected' | 'item' | 'reward' | 'read' }
   /** An achievement unlocked (the toast and the sound listen to this). */
   | { readonly type: 'achievement'; readonly id: string; readonly tier: 'pequena' | 'media' | 'grande' | 'secreta' }
 

@@ -115,6 +115,12 @@ export interface GameState {
   readonly standsVersion?: number
   /** The year's rules, rolled at New Game (see runmods.ts). Missing in old saves = none. */
   readonly runMods?: readonly import('../procgen/runs').RunModifier[]
+  /** Morning mail (see mail.ts): the seed of this run's letters and stories, the inbox and how far each story went. */
+  readonly mailSeed?: number
+  readonly inbox?: readonly import('./mail').Letter[]
+  readonly chainProgress?: Readonly<Record<string, import('./mail').ChainProgress>>
+  /** Categories sold, in order (the mail stories ask for some). */
+  readonly soldCats?: readonly Category[]
 }
 
 export type SimError =

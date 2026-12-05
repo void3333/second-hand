@@ -1,3 +1,4 @@
+import { pendingLetters } from '../sim'
 import {
   BUYOUT_COST,
   PREMISES,
@@ -31,6 +32,7 @@ export function NewsModal() {
   const news = useGameStore((s) => s.news)
   const day = useGameStore((s) => s.game.day)
   const setModal = useGameStore((s) => s.setModal)
+  const waiting = useGameStore((s) => pendingLetters(s.game))
   return (
     <Modal title={`Jornal da manhã · dia ${day}`}>
       <ul className="news">
@@ -39,9 +41,15 @@ export function NewsModal() {
         ))}
       </ul>
       <div className="button-row">
-        <button type="button" className="btn btn--primary" onClick={() => setModal(null)}>
-          Abrir a loja
-        </button>
+        {waiting > 0 ? (
+          <button type="button" className="btn btn--primary" onClick={() => setModal('mail')}>
+            📬 Ver o correio ({waiting})
+          </button>
+        ) : (
+          <button type="button" className="btn btn--primary" onClick={() => setModal(null)}>
+            Abrir a loja
+          </button>
+        )}
       </div>
     </Modal>
   )

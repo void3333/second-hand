@@ -1,0 +1,71 @@
+/* =====================================================================
+   CORREIO DA MANHÃ: envelopes à esquerda, a carta aberta em papel à direita.
+   Sem rolagem: a lista pagina de 6 em 6.
+   ===================================================================== */
+.mailbtn { position: relative; }
+.mailbtn--new { background-color: #ffe0a0; }
+.mailbtn__new { position: absolute; top: -9px; right: -8px; padding: 0 5px; font-size: 11px; line-height: 17px; color: #fff; background: #c9542f; border: 2px solid #1a1712; border-radius: 9px; }
+
+.mailbox { position: fixed; inset: 0; z-index: 105; display: grid; place-items: center; background: rgba(12, 10, 8, 0.65); animation: oddity-fade 180ms ease-out both; }
+.mailbox__desk {
+  display: flex; flex-direction: column; width: min(980px, 92vw); height: min(620px, 86vh); padding: 14px 16px; box-sizing: border-box;
+  background: linear-gradient(135deg, #6e4a2a, #5a3b20); border: 10px solid #3a2614; box-shadow: inset 0 0 0 3px #2a1a0c, 0 14px 0 rgba(0, 0, 0, 0.5);
+}
+.mailbox__head { display: flex; align-items: center; gap: 14px; flex: none; margin-bottom: 10px; color: #f4ead0; }
+.mailbox__head h2 { margin: 0; font-size: 24px; }
+.mailbox__warn { padding: 2px 8px; font-size: 13px; color: #1a1712; background: #f6c76a; border: 2px solid #1a1712; animation: chip-pulse 0.9s ease-in-out infinite alternate; }
+.mailbox__close { margin-left: auto; }
+.mailbox__empty { margin: auto; color: #f4ead0; font-size: 16px; }
+.mailbox__body { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 14px; }
+.mailbox__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+.mailbox__pager { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: auto; color: #f4ead0; }
+
+.envelope {
+  position: relative; display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px; text-align: left; font: inherit; cursor: pointer;
+  color: #2a241c; background: linear-gradient(to bottom, #f3ecd8, #e2d6b4); border: 2px solid #1a1712;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35); transition: transform 90ms;
+}
+.envelope::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: linear-gradient(170deg, rgba(0, 0, 0, 0.08) 50%, transparent 50%), linear-gradient(-170deg, rgba(0, 0, 0, 0.08) 50%, transparent 50%); pointer-events: none; }
+.envelope:hover { transform: translateX(3px); }
+.envelope--on { outline: 3px solid #f3d98a; transform: translateX(6px); }
+.envelope--done { opacity: 0.6; filter: saturate(0.6); }
+.envelope__icon { font-size: 22px; flex: none; }
+.envelope__text { display: flex; flex-direction: column; min-width: 0; }
+.envelope__text b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.envelope__text small { font-size: 11px; opacity: 0.75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.envelope__dot { position: absolute; right: 8px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: #c9542f; box-shadow: 0 0 0 2px #1a1712; }
+.envelope--collection, .envelope--bill { border-left: 6px solid #b8442c; }
+.envelope--order-payment { border-left: 6px solid #3f8f74; }
+.envelope--parcel { border-left: 6px solid #c99a2e; }
+.envelope--chain, .envelope--mystery { border-left: 6px solid #7a4ab0; }
+
+.letter {
+  position: relative; display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 18px 22px; color: #2a241c;
+  background: repeating-linear-gradient(0deg, transparent 0 25px, rgba(60, 90, 140, 0.14) 25px 26px), #f6f0dc;
+  border: 2px solid #1a1712; box-shadow: 4px 6px 0 rgba(0, 0, 0, 0.35); transform: rotate(-0.6deg);
+  animation: letter-in 220ms ease-out both;
+}
+.letter__from { margin: 0 0 4px; font-size: 13px; opacity: 0.8; }
+.letter__chain { margin: 0 0 4px; font-size: 12px; color: #5a2a8a; font-style: italic; }
+.letter__subject { margin: 4px 0 10px; font-size: 22px; line-height: 1.15; }
+.letter__body { margin: 0; font-size: 16px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; }
+.letter__money { margin: 12px 0 0; font-size: 15px; }
+.letter__money b { font-size: 20px; }
+.letter__money--out b { color: #a3261a; }
+.letter__money--in b { color: #2f6b3b; }
+.letter__parcel { margin: 10px 0 0; font-style: italic; }
+.letter__actions { margin-top: auto; padding-top: 12px; display: flex; justify-content: flex-end; }
+.letter__stamp { padding: 2px 12px; font-size: 18px; letter-spacing: 3px; color: rgba(140, 30, 20, 0.8); border: 3px double rgba(140, 30, 20, 0.8); transform: rotate(-8deg); }
+.letter--done .letter__stamp { animation: stamp-in 260ms cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+@keyframes letter-in { from { opacity: 0; transform: translateY(8px) rotate(-2deg); } to { opacity: 1; transform: rotate(-0.6deg); } }
+@keyframes stamp-in { from { transform: scale(1.8) rotate(-20deg); opacity: 0; } to { transform: rotate(-8deg); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mailbox, .letter, .letter--done .letter__stamp, .mailbox__warn { animation: none; }
+  .envelope { transition: none; }
+}
+
+/* A caixa se ajusta ao conteudo (sem papel vazio enorme), com teto para nunca passar da tela. */
+.mailbox__desk { height: auto; max-height: min(620px, 86vh); }
+.mailbox__body { flex: 0 1 auto; grid-template-rows: minmax(300px, auto); }
+.letter { min-height: 300px; }

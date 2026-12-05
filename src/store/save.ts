@@ -82,7 +82,7 @@ export type ResumeScreen = 'title' | 'intro' | 'playing' | 'ended'
 /** Where the player was. The game itself lives in SaveData; this is the "which screen" part. */
 export interface SessionData {
   readonly screen: ResumeScreen
-  readonly modal: 'shop' | 'night' | 'news' | 'summary' | null
+  readonly modal: 'shop' | 'night' | 'news' | 'summary' | 'mail' | null
   readonly summary: unknown
   readonly dayMark: unknown
   /** Scene being played (so F5 does not skip a conversation). */
@@ -104,7 +104,7 @@ export function writeSession(data: SessionData): void {
 }
 
 const SCREENS: readonly string[] = ['title', 'intro', 'playing', 'ended']
-const MODALS: readonly string[] = ['shop', 'night', 'news', 'summary']
+const MODALS: readonly string[] = ['shop', 'night', 'news', 'summary', 'mail']
 
 export function loadSession(): SessionData | null {
   try {

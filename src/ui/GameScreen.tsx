@@ -25,6 +25,7 @@ import { DayBanner } from './DayBanner'
 import { PhaseBanner } from './PhaseBanner'
 import { PausedTag } from './TimeControls'
 import { OddityCard } from './OddityCard'
+import { MailButton, MailModal } from './Mailbox'
 import { AchievementToast, AchievementsButton, AchievementsMural } from './Achievements'
 import '../store/achievements'
 import { FxLayer } from './FxLayer'
@@ -45,6 +46,7 @@ import './rush.css'
 import './oddity.css'
 import './achievements.css'
 import './stock.css'
+import './mail.css'
 
 function LogPanel() {
   const log = useGameStore((s) => s.log)
@@ -114,6 +116,7 @@ function Playing() {
               Opções
             </button>
             <AchievementsButton />
+            <MailButton />
           </div>
         </div>
       </div>
@@ -144,6 +147,7 @@ export function GameScreen() {
       <PausedTag />
       <OddityCard />
       <AchievementsMural />
+      <MailModal />
       <AchievementToast />
       <NovelDialog />
       <RankToast />

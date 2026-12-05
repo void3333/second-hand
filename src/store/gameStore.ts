@@ -41,6 +41,8 @@ import {
   spotBonus,
   scheduleArrivals,
   gaveUp,
+  deliverMail,
+  actOnLetter,
   rollRunModifiers,
   autoFillStands,
   exposeUnit,
@@ -109,7 +111,7 @@ export interface LogEntry {
 }
 
 export type Screen = 'title' | 'intro' | 'playing' | 'ended'
-export type Modal = 'shop' | 'night' | 'news' | 'summary' | null
+export type Modal = 'shop' | 'night' | 'news' | 'summary' | 'mail' | null
 
 /** What the player did during a day, shown in the evening recap. */
 export interface DaySummary {
@@ -237,6 +239,8 @@ export interface GameStore {
   exposeStock: (uid: string, stand: StandId, slot?: number) => boolean
   /** Takes a unit off the window, back to the stockroom. */
   storeStock: (uid: string) => boolean
+  /** Opens a letter and does what it asks (pay, collect, open the parcel, take the reward). */
+  openLetter: (id: string) => boolean
   inspect: (uid: string) => void
   nextDay: () => void
   buyUpgrade: (id: string) => void
@@ -301,7 +305,7 @@ function fresh(): Pick<
 > {
   const seed = Date.now() >>> 0
   // Each new year rolls its own rules (Codex's run modifiers): no two runs feel the same.
-  const crowd = dayCrowd({ ...createInitialState(seed), runMods: rollRunModifiers(seed ^ 0x5eed) }, true)
+  const crowd = dayCrowd({ ...createInitialState(seed), runMods: rollRunModifiers(seed ^ 0x5eed), mailSeed: (seed ^ 0x3a11) >>> 0 }, true)
   return {
     game: crowd.game,
     sellers: crowd.sellers,
@@ -522,7 +526,9 @@ export const useGameStore = create<GameStore>()((set, get) => {
     const unit = game.stock.find((s) => s.uid === uid)
     const paid = unit?.paid ?? 0
     const def = unit ? itemById(unit.defId) : undefined
-    apply(sellItem(game, uid, price), (sold) => {
+    apply(sellItem(game, uid, price), (soldState) => {
+      // Remember the category (some mail stories wait for a sale of a kind).
+      const sold = def ? { ...soldState, soldCats: [...(soldState.soldCats ?? []), def.category].slice(-40) } : soldState
       saleStreak += 1
       emit({ type: 'sale', price, profit: price - paid, streak: saleStreak, name, rarity: def?.rarity, paid, combo: bonus, window: unit ? inWindow(unit) : false })
       if (rankIndex(sold) > rankIndex(game)) emit({ type: 'rankup', rank: rankIndex(sold) })
@@ -852,8 +858,13 @@ export const useGameStore = create<GameStore>()((set, get) => {
       const lines = [...notes, ...goalLogs.filter((g) => !notes.includes(g)), ...lifeNotes(day)]
       const stillAlive = checkEnding(goals.state, (id) => itemById(id))
       if (stillAlive) return finish(goals.state, stillAlive, { log })
+      // The morning mail: late bills are charged with the fee, then today's letters arrive.
+      const mail = deliverMail({ ...goals.state, mailSeed: goals.state.mailSeed ?? ((goals.state.rngState ^ 0x3a11) >>> 0) })
+      const mailLines = mail.late.map((l) => `Multa! O boleto de ${l.from} venceu e saiu ${money(Math.round(-(l.money ?? 0) * 1.5))}. Reputação −2.`)
+      const newLetters = (mail.state.inbox ?? []).filter((l) => l.day === mail.state.day).length
+      emit({ type: 'mail', count: newLetters, late: mail.late.length })
       put({
-        game: goals.state,
+        game: mail.state,
         sellers: crowd.sellers,
         negotiation: crowd.negotiation,
         buyers: crowd.buyers,
@@ -863,8 +874,34 @@ export const useGameStore = create<GameStore>()((set, get) => {
         summary,
         dayMark: markOf(goals.state),
         modal: 'summary',
-        log: addLog(log, `Amanheceu o dia ${day}.`, ...lines),
+        log: addLog(log, `Amanheceu o dia ${day}.`, ...lines, ...mailLines, ...(newLetters > 0 ? [`📬 Chegaram ${newLetters} carta(s).`] : [])),
       })
+    },
+
+    openLetter: (id) => {
+      const { game, log } = get()
+      const letter = (game.inbox ?? []).find((l) => l.id === id)
+      const r = actOnLetter(game, id, ITEMS, allowedCategories(game))
+      if (!r.ok) {
+        emit({ type: 'error' })
+        set({ log: addLog(log, r.error === 'INSUFFICIENT_FUNDS' ? 'Dinheiro não dá para pagar este boleto agora.' : r.error === 'STOCK_FULL' ? 'Sem espaço no estoque para o pacote. Venda algo antes.' : ERROR_TEXT[r.error]) })
+        return false
+      }
+      const o = r.outcome
+      emit({ type: 'letter', kind: o.kind === 'item' ? 'item' : o.kind })
+      if (o.kind === 'item' || (o.kind === 'reward' && o.def)) {
+        const def = o.kind === 'item' ? o.def : o.def
+        const added = r.state.stock[r.state.stock.length - 1]
+        if (def) emit({ type: 'buy', price: 0, uid: added?.uid, rarity: def.rarity })
+      }
+      const text =
+        o.kind === 'paid' ? `Você pagou ${money(o.amount)} (${letter?.from ?? 'boleto'}).`
+        : o.kind === 'collected' ? `Você recebeu ${money(o.amount)} pelo correio.`
+        : o.kind === 'item' ? (o.def ? `Pacote aberto: ${o.def.name}! Foi para o depósito.` : 'O pacote estava vazio. Só papel picado.')
+        : o.kind === 'reward' ? `Fim da história "${letter?.chainTitle ?? ''}": ${o.reward.kind === 'money' ? money(o.reward.amount) : o.reward.kind === 'rep' ? `+${o.reward.amount} de reputação` : (o.def?.name ?? 'um item')}!`
+        : ''
+      settle(normalizeShelf(r.state, (d) => itemById(d)), text ? { log: addLog(log, text) } : {})
+      return true
     },
 
     buyUpgrade: (id) => {

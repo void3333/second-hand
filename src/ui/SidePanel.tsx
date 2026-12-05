@@ -208,7 +208,7 @@ function OrdersPaged({ orders }: { readonly orders: readonly Order[] }) {
 
 function Goals() {
   const done = useGameStore((s) => s.game.goalsDone)
-  const mods = useGameStore((s) => s.game.runMods ?? [])
+  const mods = useGameStore((s) => s.game.runMods) ?? []
   const { page, pages, setPage, slice } = usePage(GOALS.length, mods.length > 0 ? 4 : 5)
   return (
     <>
