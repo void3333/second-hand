@@ -40,3 +40,13 @@
   .phasebanner, .phasebanner--rush { animation: none; }
   .phasechip--rush { animation: none; }
 }
+
+/* Controle do tempo: pausa, normal, 2x, 4x */
+.timectl { display: inline-flex; gap: 2px; margin: 0 4px; vertical-align: middle; }
+.timectl__btn { min-width: 26px; height: 22px; padding: 0 4px; font: inherit; font-size: 11px; line-height: 18px; letter-spacing: -2px; cursor: pointer; color: #2a241c; background: rgba(255, 255, 255, 0.35); border: 2px solid rgba(0, 0, 0, 0.3); }
+.timectl__btn:hover { background: rgba(255, 255, 255, 0.6); }
+.timectl__btn--on { color: #fff6d8; background: #2a6b62; border-color: #15130f; }
+.timectl--paused .timectl__btn--on { background: #c9542f; animation: chip-pulse 0.9s ease-in-out infinite alternate; }
+.pausedtag { position: fixed; left: 50%; top: 62px; z-index: 64; transform: translateX(-50%); pointer-events: none; padding: 4px 14px; font-size: 18px; letter-spacing: 3px; color: #fff6d8; background: rgba(28, 24, 20, 0.88); border: 2px solid #c9542f; }
+.pausedtag span { margin-left: 10px; font-size: 12px; letter-spacing: 0; opacity: 0.75; }
+@media (prefers-reduced-motion: reduce) { .timectl--paused .timectl__btn--on { animation: none; } }

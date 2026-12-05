@@ -162,15 +162,20 @@ export function startAudio(): void {
     const cue = phaseSound(from, phase)
     if (cue && useGameStore.getState().screen === 'playing') play(cue)
   })
-  // Options/pause: music goes behind a wall, with a soft whoosh each way.
-  let paused = useSettings.getState().open
+  // Options or the paused clock: music goes behind a wall, with a soft whoosh each way.
+  const isPaused = () => useSettings.getState().open || (useAmbient.getState().speed === 0 && useGameStore.getState().screen === 'playing')
+  let paused = isPaused()
   setMuffled(paused)
-  useSettings.subscribe((st) => {
-    if (st.open === paused) return
-    paused = st.open
+  const syncPause = () => {
+    const now = isPaused()
+    if (now === paused) return
+    paused = now
     setMuffled(paused)
     play(paused ? 'pause' : 'resume')
-  })
+  }
+  useSettings.subscribe(syncPause)
+  useAmbient.subscribe(syncPause)
+  useGameStore.subscribe(syncPause)
   document.addEventListener('visibilitychange', () => setHidden(document.hidden))
 }
 

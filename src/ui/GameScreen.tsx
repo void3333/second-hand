@@ -23,6 +23,7 @@ import { watchFps } from '../store/perf'
 import { useSettings } from '../store/settings'
 import { DayBanner } from './DayBanner'
 import { PhaseBanner } from './PhaseBanner'
+import { PausedTag } from './TimeControls'
 import { FxLayer } from './FxLayer'
 import { RankToast } from './RankToast'
 import { SaveIndicator } from './SaveIndicator'
@@ -132,6 +133,7 @@ export function GameScreen() {
       <SaveIndicator />
       <DayBanner />
       <PhaseBanner />
+      <PausedTag />
       <NovelDialog />
       <RankToast />
       <SkillToast />

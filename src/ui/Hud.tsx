@@ -20,6 +20,7 @@ import { clockText, useAmbient } from '../store/ambient'
 import { CountUp } from './CountUp'
 import { Icon } from './Icon'
 import { PhaseChip } from './PhaseBanner'
+import { TimeControls } from './TimeControls'
 
 /** Color meaning used everywhere: good = green, caution = amber, danger = red, brand = teal. */
 export type Tone = 'good' | 'caution' | 'danger' | 'brand'
@@ -73,7 +74,7 @@ export function Hud() {
         <span className="hud__label"><Icon name="icon-calendar" />{PREMISES[game.premises].name}</span>
         <span className="hud__value">{dateOf(game.day)}</span>
         <span className={`hud__sub hud__clock wx--${weather}`} title="Hora e tempo (só ambiente)">
-          <b>{clock}</b> <PhaseChip /> · {WEATHER_LABEL[weather]} · dia {game.day}
+          <b>{clock}</b> <TimeControls /> <PhaseChip /> · {WEATHER_LABEL[weather]} · dia {game.day}
         </span>
       </div>
       <div className="hud__block" data-hud="money">
