@@ -25,6 +25,8 @@ import { DayBanner } from './DayBanner'
 import { PhaseBanner } from './PhaseBanner'
 import { PausedTag } from './TimeControls'
 import { OddityCard } from './OddityCard'
+import { AchievementToast, AchievementsButton, AchievementsMural } from './Achievements'
+import '../store/achievements'
 import { FxLayer } from './FxLayer'
 import { RankToast } from './RankToast'
 import { SaveIndicator } from './SaveIndicator'
@@ -41,6 +43,7 @@ import './cards.css'
 import './phases.css'
 import './rush.css'
 import './oddity.css'
+import './achievements.css'
 
 function LogPanel() {
   const log = useGameStore((s) => s.log)
@@ -108,6 +111,7 @@ function Playing() {
             <button type="button" className="btn btn--small" onClick={() => useSettings.getState().setOpen(true)}>
               Opções
             </button>
+            <AchievementsButton />
           </div>
         </div>
       </div>
@@ -137,6 +141,8 @@ export function GameScreen() {
       <PhaseBanner />
       <PausedTag />
       <OddityCard />
+      <AchievementsMural />
+      <AchievementToast />
       <NovelDialog />
       <RankToast />
       <SkillToast />

@@ -58,6 +58,10 @@ export type Sfx =
   | 'stLegendary'
   | 'rushIn'
   | 'oddity'
+  | 'achSmall'
+  | 'achMid'
+  | 'achBig'
+  | 'achSecret'
   | 'calmIn'
 
 /**
@@ -407,6 +411,37 @@ const EFFECTS: Record<Sfx, () => void> = {
     ;[392, 494, 587, 698, 784].forEach((f, i) => tone({ freq: f, dur: 0.08, vol: 0.07, delay: 0.32 + i * 0.05, bus: sfxBus, lowpass: 3000 }))
     ;[0, 0.04, 0.08, 0.12, 0.16, 0.2].forEach((d, i) => noise(0.05, 0.04 + i * 0.012, 'bandpass', 2400, 0.36 + d))
   },
+  /*
+   * Achievement unlocks, one per tier: the bigger the badge, the longer and brighter the cue.
+   * Short enough to stack on top of a sale without hiding it.
+   */
+  achSmall: () => {
+    tone({ freq: 1319, type: 'square', dur: 0.08, vol: 0.07, bus: sfxBus, lowpass: 4000 })
+    tone({ freq: 1760, type: 'square', dur: 0.16, vol: 0.07, delay: 0.08, bus: sfxBus, lowpass: 4000 })
+    ;[2637, 3136, 3520].forEach((f, i) => tone({ freq: f, type: 'sine', dur: 0.18, vol: 0.025, delay: 0.2 + i * 0.05, bus: sfxBus }))
+  },
+  achMid: () => {
+    ;[784, 988, 1175, 1568].forEach((f, i) => tone({ freq: f, type: 'triangle', dur: 0.16, vol: 0.09, delay: i * 0.07, bus: sfxBus }))
+    tone({ freq: 2093, type: 'sine', dur: 0.9, vol: 0.06, delay: 0.3, bus: sfxBus })
+    tone({ freq: 3136, type: 'sine', dur: 0.6, vol: 0.03, delay: 0.32, bus: sfxBus })
+    ;[0, 0.06, 0.12, 0.18].forEach((d, i) => tone({ freq: 3520 + i * 220, type: 'sine', dur: 0.12, vol: 0.02, delay: 0.5 + d, bus: sfxBus }))
+  },
+  achBig: () => {
+    tone({ freq: 140, endFreq: 50, type: 'sine', dur: 0.4, vol: 0.2, bus: sfxBus })
+    noise(0.12, 0.12, 'lowpass', 2500, 0, 400)
+    ;[523, 659, 784, 1047].forEach((f, i) => tone({ freq: f, dur: 0.14, vol: 0.1, delay: 0.08 + i * 0.09, bus: sfxBus, lowpass: 3500 }))
+    ;[523, 659, 784, 1047, 1319].forEach((f, i) => tone({ freq: f, type: 'triangle', dur: 1.4, vol: 0.06, attack: 0.04, delay: 0.46 + i * 0.02, bus: sfxBus }))
+    tone({ freq: 2093, type: 'sine', dur: 1.2, vol: 0.05, delay: 0.5, bus: sfxBus })
+    ;[0, 0.07, 0.14, 0.21, 0.28, 0.35].forEach((d, i) => tone({ freq: 2637 + (i % 3) * 523, type: 'sine', dur: 0.15, vol: 0.025, delay: 0.7 + d, bus: sfxBus }))
+  },
+  achSecret: () => {
+    tone({ freq: 220, type: 'sine', dur: 1.4, vol: 0.07, attack: 0.25, bus: sfxBus })
+    tone({ freq: 261.6, type: 'sine', dur: 1.3, vol: 0.05, attack: 0.3, delay: 0.05, bus: sfxBus })
+    ;[523, 587, 659, 740, 831, 932].forEach((f, i) => tone({ freq: f * 2, type: 'sine', dur: 0.22, vol: 0.04, delay: 0.25 + i * 0.09, bus: sfxBus }))
+    tone({ freq: 1865, type: 'sine', dur: 1.3, vol: 0.05, delay: 0.85, bus: sfxBus })
+    tone({ freq: 2794, type: 'sine', dur: 1.0, vol: 0.03, delay: 0.88, bus: sfxBus })
+    noise(1.1, 0.02, 'highpass', 6000, 0.8)
+  },
   // Something bizarre walks in: a wobbly theremin glide and a cartoon "boing".
   oddity: () => {
     ;[0, 0.09, 0.18, 0.27, 0.36, 0.45].forEach((d, i) => tone({ freq: 520 + (i % 2) * 70, endFreq: 560 + ((i + 1) % 2) * 70, type: 'sine', dur: 0.12, vol: 0.06, delay: d, bus: sfxBus }))
@@ -463,7 +498,7 @@ export function familyOf(name: Sfx): Family {
   return FAMILY[name] ?? (name.startsWith('st') || name === 'tick' ? 'ui' : 'music')
 }
 
-const IMPORTANT: ReadonlySet<Sfx> = new Set<Sfx>(['oddity', 'rushIn', 'calmIn', 'cash', 'goal', 'rankup', 'win', 'lose', 'open', 'close', 'day', 'night', 'boot', 'error', 'stCommon', 'stUncommon', 'stRare', 'stEpic', 'stLegendary'])
+const IMPORTANT: ReadonlySet<Sfx> = new Set<Sfx>(['achSmall', 'achMid', 'achBig', 'achSecret', 'oddity', 'rushIn', 'calmIn', 'cash', 'goal', 'rankup', 'win', 'lose', 'open', 'close', 'day', 'night', 'boot', 'error', 'stCommon', 'stUncommon', 'stRare', 'stEpic', 'stLegendary'])
 const MINOR: ReadonlySet<Sfx> = new Set<Sfx>(['click', 'tick', 'type', 'pickup', 'snap', 'page', 'autosave', 'voice', 'plastic'])
 
 export function priorityOf(name: Sfx): Priority {

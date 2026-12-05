@@ -1,3 +1,4 @@
+import { AchievementsButton } from './Achievements'
 import { ENDINGS, LAST_DAY, dateOf } from '../sim'
 import { itemById } from '../store/catalog'
 import { useGameStore } from '../store/gameStore'
@@ -42,6 +43,7 @@ export function TitleScreen() {
             Opções
           </button>
           <InstallButton className="btn" />
+          <AchievementsButton className="btn" />
         </nav>
         <p className="title__dates">1º de setembro a 31 de dezembro de 1999</p>
       </div>

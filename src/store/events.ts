@@ -2,7 +2,7 @@
  * Things that happen in the game, announced to whoever listens (sound, particles).
  * The store emits; nothing here knows about audio or the screen. No listeners = no cost.
  */
-import type { Rarity } from '../sim'
+import type { DayPhase, EndingId, PremisesId, Rarity } from '../sim'
 
 export type GameEvent =
   | { readonly type: 'buy'; readonly price: number; readonly uid?: string; readonly rarity?: Rarity }
@@ -30,7 +30,7 @@ export type GameEvent =
   | { readonly type: 'scrap' }
   | { readonly type: 'rankup'; readonly rank: number }
   | { readonly type: 'skillup'; readonly skill: string; readonly level: number; readonly perks: readonly string[] }
-  | { readonly type: 'ending'; readonly win: boolean }
+  | { readonly type: 'ending'; readonly win: boolean; readonly id?: EndingId }
   | { readonly type: 'start' }
   | { readonly type: 'shop'; readonly open: boolean }
   | { readonly type: 'save'; readonly manual: boolean }
@@ -40,7 +40,23 @@ export type GameEvent =
   /** Something bizarre walks in. */
   | { readonly type: 'oddity' }
   /** How it ended: good, bad or neutral. */
-  | { readonly type: 'oddityResult'; readonly tone: 'good' | 'bad' | 'neutral'; readonly lost: boolean }
+  | { readonly type: 'oddityResult'; readonly tone: 'good' | 'bad' | 'neutral'; readonly lost: boolean; readonly kind?: string }
+  /** End of a day, with its grade (used by achievements and the day card). */
+  | { readonly type: 'dayEnd'; readonly day: number; readonly profitToday: number; readonly sales: number; readonly stars: number }
+  | { readonly type: 'rentPaid'; readonly amount: number; readonly late: boolean }
+  | { readonly type: 'moved'; readonly premises: PremisesId }
+  | { readonly type: 'upgradeBought'; readonly id: string }
+  | { readonly type: 'orderDelivered'; readonly price: number }
+  | { readonly type: 'scavenged'; readonly outcome: 'found' | 'junk' | 'hurt'; readonly rarity?: Rarity }
+  | { readonly type: 'chat'; readonly residentId: string }
+  | { readonly type: 'seized'; readonly count: number; readonly fine: number }
+  /** An inspection revealed it (only then: never before the player knows). */
+  | { readonly type: 'fakeFound' }
+  | { readonly type: 'stolenFound' }
+  /** A rush ended: customers served and lost during it. */
+  | { readonly type: 'rush'; readonly phase: DayPhase; readonly served: number; readonly lost: number }
+  /** An achievement unlocked (the toast and the sound listen to this). */
+  | { readonly type: 'achievement'; readonly id: string; readonly tier: 'pequena' | 'media' | 'grande' | 'secreta' }
 
 type Listener = (event: GameEvent) => void
 

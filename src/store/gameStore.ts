@@ -47,6 +47,8 @@ import {
   resolveOddity,
   makeOddity,
   oddityPlan,
+  isRush,
+  phaseAt,
   gradeDay,
   weatherOf,
   addSkillXp,
@@ -71,6 +73,7 @@ import type {
   DayStar,
   Oddity,
   OddOutcome,
+  DayPhase,
 } from '../sim'
 import { ITEMS, itemById } from './catalog'
 import { emit, onGameEvent } from './events'
@@ -459,7 +462,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
 
   function finish(game: GameState, ending: EndingId, extra: Partial<GameStore> = {}): void {
     clearSave()
-    emit({ type: 'ending', win: ENDINGS[ending].win })
+    emit({ type: 'ending', win: ENDINGS[ending].win, id: ending })
     set({ ...extra, game, ending, screen: 'ended', modal: null, hasSave: false })
   }
 
@@ -673,6 +676,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
       const order = game.orders.find((o) => o.id === orderId)
       apply(deliverOrder(game, orderId, uid), (next) => {
         const delivered = next.orders.length < game.orders.length
+        if (delivered) emit({ type: 'orderDelivered', price: order?.price ?? 0 })
         settle(next, {
           findings: delivered ? Object.fromEntries(Object.entries(findings).filter(([k]) => k !== uid)) : findings,
           buyers: get().buyers.filter((b) => b.stockUid !== uid || !delivered),
@@ -745,6 +749,8 @@ export const useGameStore = create<GameStore>()((set, get) => {
         return set({ log: addLog(log, ERROR_TEXT[result.error]) })
       }
       emit({ type: 'inspect', bad: result.finding !== 'nothing' })
+      if (result.finding === 'fake') emit({ type: 'fakeFound' })
+      if (result.finding === 'stolen') emit({ type: 'stolenFound' })
       settle(
         gain(
           {
@@ -796,6 +802,12 @@ export const useGameStore = create<GameStore>()((set, get) => {
         first: game.day === 1,
         money: result.state.money,
       }
+      emit({ type: 'dayEnd', day: game.day, profitToday: profit, sales: sold, stars: grade.stars })
+      for (const note of result.notes) {
+        if (note.kind === 'rent-paid') emit({ type: 'rentPaid', amount: note.amount, late: false })
+        else if (note.kind === 'rent-forgiven') emit({ type: 'rentPaid', amount: 0, late: true })
+        else if (note.kind === 'inspection-seized') emit({ type: 'seized', count: note.units, fine: note.fine })
+      }
       const crowd = dayCrowd(result.state, false)
       const notes = result.notes.map(noteText)
       const day = crowd.game.day
@@ -821,16 +833,18 @@ export const useGameStore = create<GameStore>()((set, get) => {
 
     buyUpgrade: (id) => {
       const { game, log } = get()
-      apply(buyUpgrade(game, id), (next) =>
-        settle(normalizeShelf(next, (d) => itemById(d)), { log: addLog(log, `Melhoria comprada: ${upgradeById(id)?.name ?? id}.`) }),
-      )
+      apply(buyUpgrade(game, id), (next) => {
+        emit({ type: 'upgradeBought', id })
+        settle(normalizeShelf(next, (d) => itemById(d)), { log: addLog(log, `Melhoria comprada: ${upgradeById(id)?.name ?? id}.`) })
+      })
     },
 
     moveTo: (id) => {
       const { game, log } = get()
-      apply(moveTo(game, id), (next) =>
-        settle(normalizeShelf(next, (d) => itemById(d)), { log: addLog(log, `Você se mudou para: ${PREMISES[id].name}!`) }),
-      )
+      apply(moveTo(game, id), (next) => {
+        emit({ type: 'moved', premises: id })
+        settle(normalizeShelf(next, (d) => itemById(d)), { log: addLog(log, `Você se mudou para: ${PREMISES[id].name}!`) })
+      })
     },
 
     scavenge: (spotId) => {
@@ -841,6 +855,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
         return set({ log: addLog(log, result.ok ? 'Nada aconteceu.' : ERROR_TEXT[result.error]) })
       }
       const outcome = result.outcome
+      emit({ type: 'scavenged', outcome: outcome.kind === 'found' ? 'found' : outcome.kind === 'junk' ? 'junk' : 'hurt', rarity: outcome.kind === 'found' ? outcome.def.rarity : undefined })
       const text =
         outcome.kind === 'found'
           ? `Você garimpou ${outcome.def.name} (de graça!). Falta descobrir o estado dele.`
@@ -894,7 +909,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
       }
       const good = (outcome.money ?? 0) > 0 || (outcome.rep ?? 0) > 0 || Boolean(outcome.item)
       const bad = (outcome.money ?? 0) < 0 || (outcome.rep ?? 0) < 0 || (outcome.heat ?? 0) > 0 || Boolean(lostUid)
-      emit({ type: 'oddityResult', tone: bad && !good ? 'bad' : good && !bad ? 'good' : bad ? 'bad' : 'neutral', lost: Boolean(lostUid) })
+      emit({ type: 'oddityResult', tone: bad && !good ? 'bad' : good && !bad ? 'good' : bad ? 'bad' : 'neutral', lost: Boolean(lostUid), kind: oddity.event.id.split('-')[0] })
       settle(g, {
         oddity: { event: oddity.event, result: outcome },
         findings: lostUid ? Object.fromEntries(Object.entries(findings).filter(([k]) => k !== lostUid)) : findings,
@@ -957,6 +972,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
       const first = t.resident.name
       const vars = { nome: first, item: t.item, preco: money(t.price), tabela: money(t.table), type: t.type, seed: String(h) }
       const auto0 = s.story.auto?.day === s.game.day ? s.story.auto : { day: s.game.day, n: 0 }
+      emit({ type: 'chat', residentId: t.resident.id })
       set({
         dialog: { ...base, guest: t.resident.id, vars, target },
         story: {
@@ -1184,4 +1200,22 @@ useAmbient.subscribe(({ minutes }) => {
   const event = makeOddity((s.game.rngState ^ Math.imul(s.game.day * 31 + oddNext, 2654435761)) >>> 0, { day: s.game.day, shelf, money: s.game.money })
   emit({ type: 'oddity' })
   useGameStore.setState({ oddity: { event, result: null } })
+})
+
+/* Each rush is a round: count the customers served and lost while it lasts, report at its end. */
+let rushPhase: DayPhase | null = null
+let rushServed = 0
+let rushLost = 0
+onGameEvent((e) => {
+  if (!rushPhase) return
+  if (e.type === 'sale') rushServed++
+  else if (e.type === 'buyerLeft') rushLost++
+})
+useAmbient.subscribe(({ minutes }) => {
+  const phase = phaseAt(minutes)
+  if (phase === rushPhase) return
+  if (rushPhase && useGameStore.getState().screen === 'playing') emit({ type: 'rush', phase: rushPhase, served: rushServed, lost: rushLost })
+  rushPhase = isRush(phase) ? phase : null
+  rushServed = 0
+  rushLost = 0
 })

@@ -128,6 +128,11 @@ export function FxLayer() {
         case 'goal':
           confetti(window.innerWidth / 2, window.innerHeight * 0.3, 40)
           break
+        case 'achievement':
+          // Out of the toast's corner: confetti for the big ones, a gold spark for the rest.
+          if (e.tier === 'grande' || e.tier === 'secreta') confetti(window.innerWidth - 220, 110, e.tier === 'grande' ? 60 : 40)
+          else burst(window.innerWidth - 220, 110, e.tier === 'media' ? 18 : 10, { colors: ['#f3d98a', '#fff6d8', '#e0a83c'], speed: 180, up: 60, g: 80, size: 5, life: 0.8 })
+          break
         case 'rankup':
           confetti(window.innerWidth / 2, window.innerHeight * 0.35, 70)
           break
