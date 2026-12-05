@@ -57,6 +57,7 @@ export type Sfx =
   | 'stEpic'
   | 'stLegendary'
   | 'rushIn'
+  | 'oddity'
   | 'calmIn'
 
 /**
@@ -406,6 +407,13 @@ const EFFECTS: Record<Sfx, () => void> = {
     ;[392, 494, 587, 698, 784].forEach((f, i) => tone({ freq: f, dur: 0.08, vol: 0.07, delay: 0.32 + i * 0.05, bus: sfxBus, lowpass: 3000 }))
     ;[0, 0.04, 0.08, 0.12, 0.16, 0.2].forEach((d, i) => noise(0.05, 0.04 + i * 0.012, 'bandpass', 2400, 0.36 + d))
   },
+  // Something bizarre walks in: a wobbly theremin glide and a cartoon "boing".
+  oddity: () => {
+    ;[0, 0.09, 0.18, 0.27, 0.36, 0.45].forEach((d, i) => tone({ freq: 520 + (i % 2) * 70, endFreq: 560 + ((i + 1) % 2) * 70, type: 'sine', dur: 0.12, vol: 0.06, delay: d, bus: sfxBus }))
+    tone({ freq: 330, endFreq: 880, type: 'triangle', dur: 0.35, vol: 0.07, delay: 0.55, bus: sfxBus })
+    tone({ freq: 160, endFreq: 240, type: 'square', dur: 0.12, vol: 0.05, delay: 0.92, bus: sfxBus, lowpass: 900 })
+    tone({ freq: 240, endFreq: 140, type: 'square', dur: 0.16, vol: 0.05, delay: 1.04, bus: sfxBus, lowpass: 900 })
+  },
   // The rush is over: a long exhale (a falling pad) and a soft chime.
   calmIn: () => {
     noise(0.9, 0.035, 'lowpass', 1800, 0, 250)
@@ -455,7 +463,7 @@ export function familyOf(name: Sfx): Family {
   return FAMILY[name] ?? (name.startsWith('st') || name === 'tick' ? 'ui' : 'music')
 }
 
-const IMPORTANT: ReadonlySet<Sfx> = new Set<Sfx>(['rushIn', 'calmIn', 'cash', 'goal', 'rankup', 'win', 'lose', 'open', 'close', 'day', 'night', 'boot', 'error', 'stCommon', 'stUncommon', 'stRare', 'stEpic', 'stLegendary'])
+const IMPORTANT: ReadonlySet<Sfx> = new Set<Sfx>(['oddity', 'rushIn', 'calmIn', 'cash', 'goal', 'rankup', 'win', 'lose', 'open', 'close', 'day', 'night', 'boot', 'error', 'stCommon', 'stUncommon', 'stRare', 'stEpic', 'stLegendary'])
 const MINOR: ReadonlySet<Sfx> = new Set<Sfx>(['click', 'tick', 'type', 'pickup', 'snap', 'page', 'autosave', 'voice', 'plastic'])
 
 export function priorityOf(name: Sfx): Priority {

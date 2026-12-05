@@ -44,6 +44,8 @@ function sfxFor(e: GameEvent): Sfx | null {
     case 'ending': return e.win ? 'win' : 'lose'
     case 'start': return 'start'
     case 'buyerLeft': return 'walked'
+    case 'oddity': return 'oddity'
+    case 'oddityResult': return e.tone === 'good' ? 'goal' : e.tone === 'bad' ? (e.lost ? 'scrap' : 'error') : 'page'
   }
 }
 
