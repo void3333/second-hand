@@ -8,7 +8,7 @@
 - **Prints automáticos:** em modo dev, `window.__sh` expõe store/sim/catálogo; o script de print headless está na scratchpad da sessão (Chrome + DevTools). Sempre conferir telas novas por print: pegou tela preta (seletor `?? []` em laço) e itens estourando (`.sprite` com altura fixa).
 - **Equilíbrio (40 partidas, ritmo novo):** novato 0%, cuidadoso 3%, esperto 53%, arriscado 0%. Falta: arriscado ~20% (T110).
 - **Próximo do Claude:** v2.0 "Cozy" (TASKS.md): T116 correio novo, T117 imersão, T118 trocar SVG/emoji pela arte do Codex (issue #7); depois T106-T111. Feito na 2.0: HUD estável, 13 clientes, só som gravado (T114), tutorial novo (T115).
-- **Tutorial:** `src/store/tutorial.ts` (passos com `target` = seletor CSS do elemento real) e `src/ui/Tutorial.tsx` (cartão posicionado ao lado do alvo, nunca em cima). Mudou classe de painel? Confira os seletores.
+- **Tutorial:** `src/store/tutorial.ts` (passos com `target` = seletor CSS do elemento real) e `src/ui/Tutorial.tsx` (camada por cima do jogo: escurece tudo menos o alvo; o Tio Zé fica no canto que menos cobre o alvo). Mudou classe de painel? Confira os seletores.
 - **Humano:** playtest; publicar no itch.io (`publish/itch/`, `docs/PUBLICAR.md`); decidir Pix e CrazyGames.
 
 ## Histórico
