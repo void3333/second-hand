@@ -3,7 +3,7 @@
 ## Onde paramos (atualize a cada sessão; máx. 15 linhas)
 - **Versão em andamento:** v0.2 "Sentir" (TASKS.md). Feito: T50, T51, T53-T56, T59, T59b, T68 (gente e clima). Falta: T52 (identidade sonora, parte feita com áudio CC0), T57 (e2e, Codex), T58 (docs/ui-style).
 - **Jogo publicado:** https://second-hand-game.github.io/ (build mais recente = último commit "deploy:" do repo da org). Branch de trabalho `feat/alpha-jogavel`, espelhado em `main`.
-- **Agora no jogo:** 300 moradores (cerca de 100 já com retrato próprio, o Codex segue a fila `cast` do painel), 31 conversas com escolhas e consequências, virada do dia com porta de enrolar e cartão da manhã, luz pela hora, música e chuva gravadas CC0, vitrine com 3 lugares, estoque 4× (40/80/160) numa sub-grade (`SUB = 2` em `src/sim/shelf.ts`: cada item ocupa 2×2 das células antigas, a grade rola na vertical, saves antigos migram por `shelfGrid`), vitrine com 2 linhas e Porta/Holofote/Caixa como áreas 4×2 (`spotZones`), dicas do jogo no lugar do `title` do navegador (`src/ui/GameTip.tsx`).
+- **Agora no jogo:** 300 moradores (150 já com retrato próprio, todos com nome único, o Codex segue a fila `cast` do painel), 31 conversas com escolhas e consequências, virada do dia com porta de enrolar e cartão da manhã, luz pela hora, música e chuva gravadas CC0, vitrine com 3 lugares, estoque 4× (40/80/160) numa sub-grade (`SUB = 2` em `src/sim/shelf.ts`: cada item ocupa 2×2 das células antigas, a grade rola na vertical, saves antigos migram por `shelfGrid`), vitrine com 2 linhas e Porta/Holofote/Caixa como áreas 4×2 (`spotZones`), dicas do jogo no lugar do `title` do navegador (`src/ui/GameTip.tsx`).
 - **Próximo do Claude:** T52 (stingers de raridade, ambiente por lugar), T21 (migração de save) antes da v0.3, depois a v0.3 (T60 em diante).
 - **Próximo do Codex:** retratos `cast` pelo painel (rodar `node art/build-cast-art.mjs` depois), T57 (e2e), T9b (atlas de sprites para portais).
 - **Humano:** publicar no itch.io (pacote pronto em `publish/itch/`, passo a passo em `docs/PUBLICAR.md`), decidir Pix e CrazyGames.
@@ -100,3 +100,8 @@ Atualizado: 2026-12-04
 - Itens 2× maiores na prateleira (sub-grade 2×2), rolagem vertical, migração de saves antigos.
 - Porta, Holofote e Caixa viram áreas na faixa da vitrine: valem para item de qualquer tamanho que encoste nelas.
 - Botões só mudam o brilho no hover/clique. Dica própria do jogo substitui o balão do navegador. Efeitos de expressão redesenhados, no lugar original.
+
+### 2026-12-05 · Claude · retratos publicados e nomes únicos
+- Publicados os retratos do Codex: 150 moradores com 3 a 5 expressões (todas ≤ 512 px).
+- 16 nomes repetidos renomeados sem mudar ids (ex.: o segundo "Mauro da Padaria" virou "Mauro Rocha"); teste novo garante nomes únicos.
+- Pendente do Codex: refazer o retrato da Cida Carvalho (rosto ambíguo).

@@ -6304,7 +6304,7 @@
       "id": "cast-thiago-nascimento-2",
       "index": 61,
       "handmade": false,
-      "name": "Thiago Nascimento",
+      "name": "Thiago da Feira",
       "fullName": "Thiago Nascimento",
       "nickname": null,
       "gender": "m",
@@ -6384,7 +6384,7 @@
           "Não é fácil vender isso, sabe?"
         ]
       },
-      "backstory": "Thiago Nascimento é funcionário público e está montando um som para o carro, peça por peça.",
+      "backstory": "Thiago da Feira é funcionário público e está montando um som para o carro, peça por peça.",
       "secret": null,
       "relationships": [
         {
@@ -12442,7 +12442,7 @@
       "id": "cast-mauro-fumaca-2",
       "index": 120,
       "handmade": false,
-      "name": "Mauro da Padaria",
+      "name": "Mauro Rocha",
       "fullName": "Mauro Rocha",
       "nickname": "da Padaria",
       "gender": "m",
@@ -12518,7 +12518,7 @@
           "Tá funcionando, juro. Pode testar."
         ]
       },
-      "backstory": "Mauro da Padaria trabalha como vendedor de seguros e sonha em abrir o próprio negócio.",
+      "backstory": "Mauro Rocha trabalha como vendedor de seguros e sonha em abrir o próprio negócio.",
       "secret": null,
       "relationships": [],
       "quest": {
@@ -15413,7 +15413,7 @@
       "id": "cast-severino-barbosa-2",
       "index": 148,
       "handmade": false,
-      "name": "Severino Barbosa",
+      "name": "Severino da Feira",
       "fullName": "Severino Barbosa",
       "nickname": null,
       "gender": "m",
@@ -15490,7 +15490,7 @@
           "Não é fácil vender isso, sabe?"
         ]
       },
-      "backstory": "Severino Barbosa é dono de lanchonete e jura que já viu o bug do milênio acontecer antes da hora.",
+      "backstory": "Severino da Feira é dono de lanchonete e jura que já viu o bug do milênio acontecer antes da hora.",
       "secret": null,
       "relationships": [
         {
@@ -15827,7 +15827,7 @@
       "id": "cast-vo-renata-2",
       "index": 152,
       "handmade": false,
-      "name": "Vó Renata",
+      "name": "Renata Rodrigues",
       "fullName": "Renata Rodrigues",
       "nickname": null,
       "gender": "f",
@@ -15912,7 +15912,7 @@
           "Ali na feira tem mais barato."
         ]
       },
-      "backstory": "Vó Renata é feirante, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
+      "backstory": "Renata Rodrigues é feirante, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
       "secret": null,
       "relationships": [
         {
@@ -18304,7 +18304,7 @@
       "id": "cast-sonia-neguinha-2",
       "index": 176,
       "handmade": false,
-      "name": "Sônia do Bolo",
+      "name": "Sônia Rodrigues",
       "fullName": "Sônia Rodrigues",
       "nickname": "do Bolo",
       "gender": "f",
@@ -18392,7 +18392,7 @@
           "Faço rolo, volto troco, faço tudo."
         ]
       },
-      "backstory": "Sônia do Bolo veio do interior, virou técnico de TV e manda dinheiro para a mãe todo mês.",
+      "backstory": "Sônia Rodrigues veio do interior, virou técnico de TV e manda dinheiro para a mãe todo mês.",
       "secret": null,
       "relationships": [
         {
@@ -20090,7 +20090,7 @@
       "id": "cast-tio-severino-2",
       "index": 193,
       "handmade": false,
-      "name": "Tio Severino",
+      "name": "Severino Martins",
       "fullName": "Severino Martins",
       "nickname": null,
       "gender": "m",
@@ -20168,7 +20168,7 @@
           "Chegou coisa nova?"
         ]
       },
-      "backstory": "Tio Severino é técnico de TV de dia e radialista pirata de madrugada.",
+      "backstory": "Severino Martins é técnico de TV de dia e radialista pirata de madrugada.",
       "secret": null,
       "relationships": [
         {
@@ -20833,7 +20833,7 @@
       "id": "cast-tio-cristiano-2",
       "index": 200,
       "handmade": false,
-      "name": "Tio Cristiano",
+      "name": "Cristiano Rocha",
       "fullName": "Cristiano Rocha",
       "nickname": null,
       "gender": "m",
@@ -20915,7 +20915,7 @@
           "Olha o que eu trouxe hoje!"
         ]
       },
-      "backstory": "Tio Cristiano é estudante de engenharia e junta dinheiro para a festa de 15 anos da filha.",
+      "backstory": "Cristiano Rocha é estudante de engenharia e junta dinheiro para a festa de 15 anos da filha.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -21251,7 +21251,7 @@
       "id": "cast-vo-gilmar-2",
       "index": 204,
       "handmade": false,
-      "name": "Vô Gilmar",
+      "name": "Gilmar Nunes",
       "fullName": "Gilmar Nunes",
       "nickname": null,
       "gender": "m",
@@ -21332,7 +21332,7 @@
           "Chegou coisa nova?"
         ]
       },
-      "backstory": "Vô Gilmar é carteiro de dia e radialista pirata de madrugada.",
+      "backstory": "Gilmar Nunes é carteiro de dia e radialista pirata de madrugada.",
       "secret": "Deve dinheiro para o Tigrão.",
       "relationships": [
         {
@@ -21673,7 +21673,7 @@
       "id": "cast-dona-vanessa-2",
       "index": 208,
       "handmade": false,
-      "name": "Dona Vanessa",
+      "name": "Vanessa Ribeiro",
       "fullName": "Vanessa Ribeiro",
       "nickname": null,
       "gender": "f",
@@ -21751,7 +21751,7 @@
           "Faz qualquer preço, moço."
         ]
       },
-      "backstory": "Dona Vanessa largou o emprego de radioamador depois de uma briga com o chefe e vive de rolo.",
+      "backstory": "Vanessa Ribeiro largou o emprego de radioamador depois de uma briga com o chefe e vive de rolo.",
       "secret": null,
       "relationships": [
         {
@@ -22577,7 +22577,7 @@
       "id": "cast-vo-marcia-2",
       "index": 217,
       "handmade": false,
-      "name": "Vó Márcia",
+      "name": "Márcia Silva",
       "fullName": "Márcia Silva",
       "nickname": null,
       "gender": "f",
@@ -22659,7 +22659,7 @@
           "Era do meu pai, cuida bem."
         ]
       },
-      "backstory": "Vó Márcia é office-boy, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
+      "backstory": "Márcia Silva é office-boy, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
       "secret": null,
       "relationships": [],
       "quest": {
@@ -24253,7 +24253,7 @@
       "id": "cast-vo-simone-2",
       "index": 233,
       "handmade": false,
-      "name": "Vó Simone",
+      "name": "Simone Pinto",
       "fullName": "Simone Pinto",
       "nickname": null,
       "gender": "f",
@@ -24335,7 +24335,7 @@
           "Quanto sai no atacado?"
         ]
       },
-      "backstory": "Vó Simone é manicure, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
+      "backstory": "Simone Pinto é manicure, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
       "secret": "Guarda um protótipo de videogame que nunca foi lançado.",
       "relationships": [
         {
@@ -25531,7 +25531,7 @@
       "id": "cast-vo-sonia-2",
       "index": 245,
       "handmade": false,
-      "name": "Vó Sônia",
+      "name": "Sônia Mendes",
       "fullName": "Sônia Mendes",
       "nickname": null,
       "gender": "f",
@@ -25616,7 +25616,7 @@
           "Troco por qualquer coisa que toque fita."
         ]
       },
-      "backstory": "Vó Sônia largou o emprego de feirante depois de uma briga com o chefe e vive de rolo.",
+      "backstory": "Sônia Mendes largou o emprego de feirante depois de uma briga com o chefe e vive de rolo.",
       "secret": null,
       "relationships": [
         {
@@ -26487,7 +26487,7 @@
       "id": "cast-tia-vanessa-2",
       "index": 254,
       "handmade": false,
-      "name": "Tia Vanessa",
+      "name": "Vanessa Oliveira",
       "fullName": "Vanessa Oliveira",
       "nickname": null,
       "gender": "f",
@@ -26571,7 +26571,7 @@
           "Tá caro, hein?"
         ]
       },
-      "backstory": "Tia Vanessa largou o emprego de feirante depois de uma briga com o chefe e vive de rolo.",
+      "backstory": "Vanessa Oliveira largou o emprego de feirante depois de uma briga com o chefe e vive de rolo.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -26996,7 +26996,7 @@
       "id": "cast-vo-toninho-2",
       "index": 259,
       "handmade": false,
-      "name": "Vô Toninho",
+      "name": "Toninho Cardoso",
       "fullName": "Toninho Cardoso",
       "nickname": null,
       "gender": "m",
@@ -27075,7 +27075,7 @@
           "Era do meu pai, cuida bem."
         ]
       },
-      "backstory": "Vô Toninho é enfermeira e jura que já viu o bug do milênio acontecer antes da hora.",
+      "backstory": "Toninho Cardoso é enfermeira e jura que já viu o bug do milênio acontecer antes da hora.",
       "secret": null,
       "relationships": [
         {
@@ -29771,7 +29771,7 @@
       "id": "cast-dona-vanessa-3",
       "index": 286,
       "handmade": false,
-      "name": "Dona Vanessa",
+      "name": "Vanessa Monteiro",
       "fullName": "Vanessa Monteiro",
       "nickname": null,
       "gender": "f",
@@ -29852,7 +29852,7 @@
           "Era do meu pai, cuida bem."
         ]
       },
-      "backstory": "Dona Vanessa perdeu tudo numa enchente e recomeçou como manicure.",
+      "backstory": "Vanessa Monteiro perdeu tudo numa enchente e recomeçou como manicure.",
       "secret": "Guarda um protótipo de videogame que nunca foi lançado.",
       "relationships": [
         {
@@ -30397,7 +30397,7 @@
       "id": "cast-vo-vanessa-2",
       "index": 292,
       "handmade": false,
-      "name": "Vó Vanessa",
+      "name": "Vanessa da Feira",
       "fullName": "Vanessa Gomes",
       "nickname": null,
       "gender": "f",
@@ -30477,7 +30477,7 @@
           "Faz por menos que eu levo dois."
         ]
       },
-      "backstory": "Vó Vanessa é costureira e jura que já viu o bug do milênio acontecer antes da hora.",
+      "backstory": "Vanessa da Feira é costureira e jura que já viu o bug do milênio acontecer antes da hora.",
       "secret": null,
       "relationships": [
         {
@@ -30815,7 +30815,7 @@
       "id": "cast-tio-jairo-2",
       "index": 296,
       "handmade": false,
-      "name": "Tio Jairo",
+      "name": "Jairo Pinto",
       "fullName": "Jairo Pinto",
       "nickname": null,
       "gender": "m",
@@ -30899,7 +30899,7 @@
           "Preciso pagar a luz até sexta."
         ]
       },
-      "backstory": "Tio Jairo é office-boy, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
+      "backstory": "Jairo Pinto é office-boy, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
       "secret": "Guarda um protótipo de videogame que nunca foi lançado.",
       "relationships": [
         {

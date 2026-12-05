@@ -63,3 +63,10 @@ describe('the day roster', () => {
     expect(new Set(faces).size).toBe(faces.length)
   })
 })
+
+describe('names', () => {
+  it('no two residents share a name', () => {
+    const names = CAST.map((r) => r.name)
+    expect(new Set(names).size).toBe(names.length)
+  })
+})

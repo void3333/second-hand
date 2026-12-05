@@ -333,6 +333,30 @@ function makeHandmade(h, i) {
   return c
 }
 
+/**
+ * Two people on screen can never share a name: a repeated name becomes the full name, then
+ * the first name with another place nickname, then another surname. Ids never change (portraits).
+ * Texts that quote the old name follow the new one.
+ */
+function uniqueNames(cast) {
+  const used = new Set()
+  for (const c of cast) {
+    if (!used.has(c.name)) {
+      used.add(c.name)
+      continue
+    }
+    const first = c.fullName ? c.fullName.split(' ')[0] : c.name.split(' ')[0]
+    const nicks = c.gender === 'f' ? SHOWN_NICKS_F : SHOWN_NICKS
+    const options = [c.fullName, ...nicks.map((n) => `${first} ${n}`), ...LAST.map((l) => `${first} ${l}`)].filter(Boolean)
+    const name = options.find((n) => !used.has(n))
+    const old = c.name
+    const swap = (v) => (typeof v === 'string' ? v.split(old).join(name) : Array.isArray(v) ? v.map(swap) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, swap(x)])) : v)
+    for (const k of Object.keys(c)) if (k !== 'id' && k !== 'fullName') c[k] = swap(c[k])
+    c.name = name
+    used.add(name)
+  }
+}
+
 function makeGenerated(i) {
   const gender = chance(0.5) ? 'f' : 'm'
   const role = weighted(ROLES)
@@ -392,6 +416,7 @@ export function buildCast(count = COUNT) {
 
 if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1]))) {
   const cast = buildCast()
+  uniqueNames(cast)
   const stats = (k) => cast.reduce((m, c) => ((m[c[k]] = (m[c[k]] ?? 0) + 1), m), {})
   const out = {
     version: 1,

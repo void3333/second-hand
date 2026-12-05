@@ -102,7 +102,10 @@ Pronto quando: no playtest, a maioria joga 3 dias ou mais na primeira sessão.
 - [ ] T10a (humano) Criar a página no itch.io com o zip de `publish/itch/`, com "Donate" ligado. Passo a passo em `docs/PUBLICAR.md` §1.
 - [ ] T9b (Codex) Pacote completo para portais com anúncio (CrazyGames, GameDistribution): sprites de itens e retratos em atlas (menos de 300 arquivos e menos de 60 MB), ícone, capturas e descrição.
 - [ ] T9d (Codex + Claude) Adaptador de SDK do portal (anúncio só no fim do dia), isolado do jogo base. Só com aprovação humana.
-- [ ] T69 (Codex) Retratos de todo o elenco (fila `cast` do painel) e `node art/build-cast-art.mjs` a cada leva.
+- [ ] T69 (Codex) Retratos de todo o elenco (fila `cast` do painel) e `node art/build-cast-art.mjs` a cada leva. **150/300 prontos e publicados** (2026-12-05).
+  - [ ] Refazer `cast-cida-carvalho` (Cida, mulher de 29): o rosto atual ficou ambíguo.
+- [x] T70 (Claude) Nomes únicos no elenco (`uniqueNames` em `art/build-cast.mjs`, com teste); ids e retratos mantidos.
+- [x] T71 (Claude) Prateleira em sub-grade 2×2 (itens maiores, rolagem), Porta/Holofote/Caixa como áreas da vitrine, dica do jogo no lugar do `title`.
 - [ ] T10 (humano) CrazyGames (Basic Launch) e itch.io grátis. Sugestão: logo depois da v0.3.
 - [ ] T20 (Codex) Telemetria mínima e anônima (sessões, dias jogados, onde para). Só com aprovação humana do serviço.
 - [ ] Playtest com 5 pessoas por versão, seguindo o roteiro do PLANO §6. Registrar em STATE.md.
