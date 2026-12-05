@@ -22,13 +22,15 @@ export const FOOTPRINT: Readonly<Record<Category, { readonly w: number; readonly
 
 /** Each base cell is split SUB×SUB: an item that took 1 cell now takes 4 small ones (finer placement, bigger art). */
 export const SUB = 2
-/** The window: the top band of the shelf, one base row (SUB fine rows) tall. */
-export const WINDOW_ROWS = SUB
+/** The window: the top band of the shelf, two base rows tall, so a TV fits whole on a spot. */
+export const WINDOW_ROWS = 2 * SUB
 
 /** Base cells per unit of capacity. Lower = tighter shelf = harder puzzle. */
 export const SPACE_PER_SLOT = 2.2
 /** Units in the front row (the window) are this many times more likely to be picked by a customer. */
 export const WINDOW_WEIGHT = 2
+/** Shelf width / height in cells: landscape, so it fills the stock panel without scrolling. */
+export const SHELF_ASPECT = 2.2
 
 export interface ShelfSize {
   readonly cols: number
@@ -42,10 +44,11 @@ export function footprintOf(def: Pick<ItemDef, 'category'>): { w: number; h: num
 
 export function shelfSize(capacity: number): ShelfSize {
   if (capacity <= 0) return { cols: 0, rows: 0 }
-  // Laid out in base cells (taller than wide: the shelf scrolls down), then split SUB×SUB.
+  // Laid out in base cells, wide like the panel it lives in (never scrolls), then split SUB×SUB.
+  // At least 3 base rows: the window (2) plus one row of back shelf.
   const cells = Math.ceil(capacity * SPACE_PER_SLOT)
-  const cols = Math.min(11, Math.max(3, Math.ceil(Math.sqrt(cells * 0.9))))
-  return { cols: cols * SUB, rows: Math.ceil(cells / cols) * SUB }
+  const cols = Math.max(4, Math.ceil(Math.sqrt(cells * SHELF_ASPECT)))
+  return { cols: cols * SUB, rows: Math.max(3, Math.ceil(cells / cols)) * SUB }
 }
 
 export function overlaps(a: Slot, b: Slot): boolean {

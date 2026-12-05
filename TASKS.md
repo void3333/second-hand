@@ -46,6 +46,19 @@ Pronto quando: nenhuma ação "muda"; vender e comprar dão prazer sozinhos; os 
 
 - [x] T59b (Claude) **Elenco do bairro:** 300 moradores com ficha, rosto, nome e bordões no balcão e nos clientes; ficha ao clicar. Falta: retratos (marco 9 do painel, Codex/GPT) e memória do morador (T73).
 
+## v0.2.5 "Correria e Rotina": o coração do jogo (EM ANDAMENTO, pedido do humano em 2026-12-05)
+Norte: aconchegante e viciante, misturado com tensão, geração procedural e milhares de itens e pessoas. Comprar, vender e mexer no estoque é a parte mais frenética. Cada hora do dia tem clima, música e tensão próprios. Conquista dá orgulho e perda dói. Áudio, história e transição de clima com atenção aos mínimos detalhes.
+
+- [x] T94 (Claude) **Inventário espaçoso, sem rolagem.** A prateleira deita e cabe inteira no painel; vitrine com 2 fileiras; Porta, Holofote e Caixa bem maiores.
+- [x] T95 (Claude) **Carta do item.** No hover, uma carta bonita com todos os metadados (ano, origem, tags, tabela, pago, lugar ideal, frase). Cada item tem a sua variação procedural (padrão, cor, moldura, carimbo, inclinação). Raro ou melhor brilha (foil, holo); lixo e comum vêm sujos, amassados e rasgados; defeito descoberto racha; falso leva carimbo. Clique fixa a carta com as ações.
+- [ ] T96 (Claude) **Horas do dia com clima próprio:** manhã, meio-dia, tarde, fim de tarde, noite e madrugada, cada uma com música, ambiente, ritmo de clientes e tensão. Transições com som e luz.
+- [ ] T97 (Claude) **Hora do rush:** leva de clientes com barra de paciência, música tensa e reposição da vitrine sob pressão.
+- [ ] T98 (Claude) **Eventos de tensão com barra de tempo:** fiscal na esquina (esconder roubados), ladrão na loja, mudança do vizinho (escolher na caixa).
+- [ ] T99 (Claude) **Correio da manhã:** cartas, cobranças, pagamentos, itens comuns, estranhos e épicos, conforme a história.
+- [ ] T100 (Claude) **Madrugada com atividades extras** divertidas e com risco (garimpo, consertos de bancada, rádio pirata, rolês).
+- [ ] T101 (Claude) **Conquista e dor:** combo de vendas, dia perfeito, câmera lenta na venda grande; perda com som grave, música murchando e comentário do Tio Zé.
+- [ ] T102 (GPT) Mais frases de carta por item e por categoria (`src/data`), cartas e correspondências com tom de 1999.
+
 ## v0.3 "O Achado": revelação e coleção
 Pronto quando: o 1º achado raro sai em menos de 10 min; há 1 revelação forte por dia; o caderno dá vontade de completar.
 - [ ] T60 (Claude) **Inspeção como abertura de pacote.** Etapas: antecipação (lupa, tiques, som subindo), revelação (cor e stinger da raridade, estado, autenticidade) e reação (balão do Tio Zé ou do vendedor). Golpe e defeito também têm revelação própria.

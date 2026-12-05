@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { buyItem } from './actions'
 import { generateBuyers } from './buyers'
-import { autoArrange, dropItem, fits, footprintOf, moveItem, normalizeShelf, planDrop, shelfSize, spotFor } from './shelf'
+import { WINDOW_ROWS, autoArrange, dropItem, fits, footprintOf, moveItem, normalizeShelf, planDrop, shelfSize, spotFor } from './shelf'
 import { createInitialState } from './state'
 import { bonusFor, comboBonus, findCombos, shelfScore } from './synergy'
 import type { GameState, ItemDef } from './types'
@@ -47,8 +47,9 @@ describe('shelf grid', () => {
   })
 
   it('refuses a purchase when there is no room even with free count', () => {
-    let s = createInitialState(1, { money: 1000, capacity: 2 })
-    // 2 slots -> 3x2 cells: a 2x2 TV leaves no room for a second one.
+    let s = createInitialState(1, { money: 1000, capacity: 3 })
+    // 3 slots -> 4x3 base cells: two 2x2 TVs fill it, the third has no room (count still free).
+    s = buy(s, tv)
     s = buy(s, tv)
     expect(spotFor(s, tv)).toBeNull()
     expect(buyItem(s, tv, 10)).toEqual({ ok: false, error: 'STOCK_FULL' })
@@ -136,7 +137,7 @@ describe('combos and window', () => {
     s = buy(s, game)
     s = buy(s, game)
     const front = s.stock[0]?.uid
-    const back = moveItem(s, s.stock[1]?.uid ?? '', 0, 2, false)
+    const back = moveItem(s, s.stock[1]?.uid ?? '', 0, WINDOW_ROWS, false)
     if (!back.ok) throw new Error('move failed')
     let frontPicks = 0
     let backPicks = 0

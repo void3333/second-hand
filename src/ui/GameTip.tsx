@@ -19,16 +19,35 @@ export function GameTip() {
       target = null
       setTip(null)
     }
-    const onOver = (e: MouseEvent) => {
-      const el = e.target instanceof Element ? e.target.closest('[title],[data-tip]') : null
-      if (el && el.hasAttribute('title')) {
-        const t = el.getAttribute('title') ?? ''
-        el.removeAttribute('title')
-        if (t) {
-          el.setAttribute('data-tip', t)
-          if (!el.hasAttribute('aria-label')) el.setAttribute('aria-description', t)
-        }
+    /** Moves an element's `title` to `data-tip`, so the browser never draws its own box. */
+    const convert = (el: Element) => {
+      const t = el.getAttribute('title')
+      if (t === null) return
+      el.removeAttribute('title')
+      if (t) {
+        el.setAttribute('data-tip', t)
+        if (!el.hasAttribute('aria-label')) el.setAttribute('aria-description', t)
+      } else el.removeAttribute('data-tip')
+    }
+    // Every title, anywhere, as soon as it appears or React writes it again (a parent's title
+    // would otherwise still show the grey box over its children).
+    document.querySelectorAll('[title]').forEach(convert)
+    const observer = new MutationObserver((records) => {
+      for (const r of records) {
+        if (r.type === 'attributes' && r.target instanceof Element) convert(r.target)
+        r.addedNodes.forEach((node) => {
+          if (!(node instanceof Element)) return
+          convert(node)
+          node.querySelectorAll('[title]').forEach(convert)
+        })
       }
+    })
+    observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['title'] })
+    const onOver = (e: MouseEvent) => {
+      let el = e.target instanceof Element ? e.target : null
+      // Safety net: strip any title left on the way up.
+      for (let up = el; up; up = up.parentElement) if (up.hasAttribute('title')) convert(up)
+      el = el?.closest('[data-tip]') ?? null
       if (el === target) return
       hide()
       const text = el?.getAttribute('data-tip')
@@ -46,6 +65,7 @@ export function GameTip() {
     document.addEventListener('keydown', hide, true)
     return () => {
       clearTimeout(timer)
+      observer.disconnect()
       document.removeEventListener('mouseover', onOver, true)
       document.removeEventListener('mousemove', onMove, true)
       document.removeEventListener('mousedown', hide, true)

@@ -34,6 +34,7 @@ import { EndingScreen, TitleScreen } from './Screens'
 import { Tutorial } from './Tutorial'
 import { useUiScale } from './uiScale'
 import './game.css'
+import './cards.css'
 
 function LogPanel() {
   const log = useGameStore((s) => s.log)
