@@ -27,7 +27,7 @@ Regras:
    - Pelo menos 25 regras por categoria (as 12 de `CATEGORIES`), mais variações por raridade (lendário soa mítico, comum soa banal ou triste) e por condição.
    - Meta: mais de 10.000 frases distintas.
 
-3. **`provenance.ts`: a procedência de cada unidade.**
+3. [x] **`provenance.ts`: a procedência de cada unidade.** Origens, marcas de uso, pistas discretas e segredos raros.
    - `provenanceFor(seed, { category, rarity, stolen?, fake? })` devolve:
      - de onde veio (herança da avó, mudança, penhor, sucata, feira de domingo...);
      - uma marca de uso ("adesivo de time raspado", "nome escrito a caneta: 'Lu'", "fita dentro ainda");
