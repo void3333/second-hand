@@ -1,3 +1,4 @@
+import { StreakMeter } from './Moments'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
@@ -435,6 +436,7 @@ export function StockPanel() {
           Vitrine <b>{shown}/{total}</b>
         </span>
         <span data-tip="Vitrine cheia e itens da mesma categoria no mesmo móvel">Nota da vitrine <b>{score.score}</b></span>
+        <StreakMeter />
         <span className="stockbar__hint">duplo clique: expor/guardar · arraste · clique: ficha</span>
         <button type="button" className={`btn btn--small${shown < total && back.length > 0 ? ' btn--primary' : ''}`} onClick={arrange} disabled={shown >= total || back.length === 0}>
           Encher vitrine

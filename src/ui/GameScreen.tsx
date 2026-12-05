@@ -28,6 +28,7 @@ import { PausedTag } from './TimeControls'
 import { OddityCard } from './OddityCard'
 import { TensionBanner } from './TensionBanner'
 import { ShopTalk } from './ShopTalk'
+import { MomentFx } from './Moments'
 import { MailButton, MailModal } from './Mailbox'
 import { AchievementToast, AchievementsButton, AchievementsMural } from './Achievements'
 import '../store/achievements'
@@ -52,6 +53,7 @@ import './stock.css'
 import './mail.css'
 import './night.css'
 import './tension.css'
+import './moments.css'
 
 function LogPanel() {
   const log = useGameStore((s) => s.log)
@@ -154,6 +156,7 @@ export function GameScreen() {
       <OddityCard />
       <TensionBanner />
       <ShopTalk />
+      <MomentFx />
       <AchievementsMural />
       <MailModal />
       <AchievementToast />

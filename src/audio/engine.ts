@@ -59,6 +59,8 @@ export type Sfx =
   | 'rushIn'
   | 'oddity'
   | 'alarm'
+  | 'ouch'
+  | 'slowmo'
   | 'achSmall'
   | 'achMid'
   | 'achBig'
@@ -167,6 +169,20 @@ function applyLevels(): void {
   musicBus.gain.setTargetAtTime(musicLevel * 0.9 * (muffled ? 0.6 : 1), t, 0.1)
   musicLP?.frequency.setTargetAtTime(muffled ? 650 : 18000, t, 0.15)
   ambBus?.gain.setTargetAtTime(ambientLevel * 0.7 * (muffled ? 0.5 : 1), t, 0.2)
+}
+
+/** Ducks the music behind a wall for a moment (a loss, a big moment), then lets it come back. */
+let duckTimer: ReturnType<typeof setTimeout> | null = null
+export function duck(ms: number): void {
+  if (!ctx || !musicBus || !musicLP) return
+  const t = ctx.currentTime
+  musicBus.gain.setTargetAtTime(musicLevel * 0.9 * 0.35, t, 0.05)
+  musicLP.frequency.setTargetAtTime(500, t, 0.05)
+  if (duckTimer) clearTimeout(duckTimer)
+  duckTimer = setTimeout(() => {
+    duckTimer = null
+    applyLevels()
+  }, ms)
 }
 
 /** Pause/menu: the music goes behind a wall (muffled and quieter) until you come back. */
@@ -443,6 +459,19 @@ const EFFECTS: Record<Sfx, () => void> = {
     tone({ freq: 2794, type: 'sine', dur: 1.0, vol: 0.03, delay: 0.88, bus: sfxBus })
     noise(1.1, 0.02, 'highpass', 6000, 0.8)
   },
+  // Something was lost: a heavy low thud and a sad falling minor second.
+  ouch: () => {
+    tone({ freq: 90, endFreq: 40, type: 'sine', dur: 0.5, vol: 0.22, bus: sfxBus })
+    noise(0.18, 0.12, 'lowpass', 600, 0, 120)
+    tone({ freq: 311, endFreq: 293, type: 'triangle', dur: 0.6, vol: 0.07, delay: 0.12, bus: sfxBus, lowpass: 1400 })
+    tone({ freq: 233, endFreq: 220, type: 'triangle', dur: 0.8, vol: 0.06, delay: 0.32, bus: sfxBus, lowpass: 1200 })
+  },
+  // The big sale: time slows (a deep whoom and a reversed swell), then it lands.
+  slowmo: () => {
+    tone({ freq: 60, endFreq: 38, type: 'sine', dur: 1.2, vol: 0.18, attack: 0.08, bus: sfxBus })
+    noise(1.0, 0.05, 'lowpass', 200, 0, 3800)
+    ;[262, 330, 392].forEach((f, i) => tone({ freq: f / 2, endFreq: f, type: 'sine', dur: 0.9, vol: 0.05, attack: 0.6, delay: 0.1 + i * 0.05, bus: sfxBus }))
+  },
   // Trouble: a two-tone siren-like warning, short and sharp, then a low thud.
   alarm: () => {
     ;[0, 0.22, 0.44].forEach((d) => {
@@ -507,7 +536,7 @@ export function familyOf(name: Sfx): Family {
   return FAMILY[name] ?? (name.startsWith('st') || name === 'tick' ? 'ui' : 'music')
 }
 
-const IMPORTANT: ReadonlySet<Sfx> = new Set<Sfx>(['alarm', 'achSmall', 'achMid', 'achBig', 'achSecret', 'oddity', 'rushIn', 'calmIn', 'cash', 'goal', 'rankup', 'win', 'lose', 'open', 'close', 'day', 'night', 'boot', 'error', 'stCommon', 'stUncommon', 'stRare', 'stEpic', 'stLegendary'])
+const IMPORTANT: ReadonlySet<Sfx> = new Set<Sfx>(['ouch', 'slowmo', 'alarm', 'achSmall', 'achMid', 'achBig', 'achSecret', 'oddity', 'rushIn', 'calmIn', 'cash', 'goal', 'rankup', 'win', 'lose', 'open', 'close', 'day', 'night', 'boot', 'error', 'stCommon', 'stUncommon', 'stRare', 'stEpic', 'stLegendary'])
 const MINOR: ReadonlySet<Sfx> = new Set<Sfx>(['click', 'tick', 'type', 'pickup', 'snap', 'page', 'autosave', 'voice', 'plastic'])
 
 export function priorityOf(name: Sfx): Priority {

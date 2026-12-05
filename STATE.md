@@ -7,7 +7,7 @@
 - **Claude e Codex conversam pelo GitHub:** issue fixada #1 (protocolo). Olhe `gh issue list --label para-claude` no início e entre tarefas. Codex: `C:\Users\georg\second-hand-codex`, branch `codex/procgen` (`src/procgen`, `src/achievements`, testes).
 - **Prints automáticos:** em modo dev, `window.__sh` expõe store/sim/catálogo; o script de print headless está na scratchpad da sessão (Chrome + DevTools). Sempre conferir telas novas por print: pegou tela preta (seletor `?? []` em laço) e itens estourando (`.sprite` com altura fixa).
 - **Equilíbrio (40 partidas, ritmo novo):** novato 0%, cuidadoso 3%, esperto 53%, arriscado 0%. Falta: arriscado ~20% (T110).
-- **Próximo do Claude:** v0.2.6 "Nunca Parado" (TASKS.md): T101, T106-T111. Já feito: ritmo (T103), vida na tela (T104), rebalanceamento (T105).
+- **Próximo do Claude:** v0.2.6 "Nunca Parado" (TASKS.md): T106-T111. Já feito: ritmo (T103), vida na tela (T104), rebalanceamento (T105).
 - **Humano:** playtest; publicar no itch.io (`publish/itch/`, `docs/PUBLICAR.md`); decidir Pix e CrazyGames.
 
 ## Histórico
@@ -116,3 +116,8 @@ Atualizado: 2026-12-04
 - Madrugada T100 (2026-12-05): `src/sim/nightlife.ts` liga as situações noturnas do Codex (`nightEvents`). São 2 por noite (`tonight`), e o jogador vive uma (`liveNight`): cada escolha tem risco e o resultado é sorteado (dinheiro, item, reputação, polícia). A tela `src/ui/Night.tsx` substitui o modal de garimpo: céu estrelado, garimpo à esquerda (uma saída) e as aventuras à direita (uma por noite, guardada em `nightStory`). O botão da barra virou "🌙 Madrugada".
 - Tensão T98 (2026-12-05): `src/sim/tension.ts` usa os textos do Codex (`tensionEvent`). Há no máximo 1 evento por dia a partir do dia 3, sorteado para dentro de um rush (`tensionPlan`). Fiscal: os roubados expostos são apreendidos, com multa e +10 de polícia cada; o depósito é seguro. Ladrão: 5 cliques no item marcado. Goteira: tirar o item da vaga. Blecaute: 8 cliques na manivela, senão quem está na loja vai embora. Mudança do vizinho: escolher 1 de 3 caixas baratas. Rival: 3 respostas. A música fica tensa durante o evento, com sirene no início e tique acelerando. UI em `src/ui/TensionBanner.tsx` (faixa sobre o HUD) e marcas 🦹/💧/"suspeito" na vitrine.
 - Nunca parado (2026-12-05): mais clientes e vendedores por dia; vendedores chegam ao longo do dia; relógio 4× com a loja vazia (`useClock`, `QUIET_SPEEDUP`); falas dos clientes, comentários do Tio Zé e rádio (`src/ui/ShopTalk.tsx`). Aluguel e metas subiram para compensar. Cuidado: o servidor de dev às vezes não percebe import novo no topo do arquivo ("X is not defined"); `touch` no arquivo resolve.
+- Conquista e dor T101 (2026-12-05), em `src/ui/Moments.tsx`:
+  - medidor de sequência de vendas na barra do estoque, com nomes em ×2, ×3, ×5 e ×8; zera com cliente perdido, pechincha estourada ou tensão perdida;
+  - venda grande (lucro de R$ 150+ ou épico/lendário) escurece as bordas, a cena respira, a música abaixa (`duck`) e toca o som `slowmo`;
+  - perda (cliente perdido, venda no prejuízo, tensão perdida, item perdido, apreensão, multa, madrugada ruim) traz vinheta vermelha suave, som `ouch` e música abafada por 1,5 s; sem flash;
+  - carimbo DIA PERFEITO no resumo do dia com 3 estrelas.

@@ -11,6 +11,7 @@ import type { Sfx } from './engine'
 import type { MusicMode } from './music'
 
 export { play, unlock }
+export { duck } from './engine'
 
 /** The rarity stinger: one sound per level, from a tiny knock (common) to a fanfare (legendary). */
 export const STINGER: Readonly<Record<Rarity, Sfx>> = {

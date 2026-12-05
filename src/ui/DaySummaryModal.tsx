@@ -64,6 +64,8 @@ export function DaySummaryModal() {
     timers.push(window.setTimeout(() => setRankFilled(true), done))
     // Three stars, or the first day of the shop: confetti.
     if (summary.stars === 3 || summary.first) timers.push(window.setTimeout(() => emit({ type: 'goal' }), done))
+    // The perfect-day stamp lands with its own fanfare.
+    if (summary.stars === 3) timers.push(window.setTimeout(() => play('achBig'), done + 120))
     return () => timers.forEach((t) => clearTimeout(t))
   }, [summary, starCount])
 
@@ -103,6 +105,7 @@ export function DaySummaryModal() {
             )
           })}
         </div>
+        {summary.stars === 3 && rankFilled && <div className="recap__perfect" aria-label="Dia perfeito">DIA PERFEITO</div>}
         <p className="recap__line">{LINES[summary.stars]}</p>
         {best && bestDef && best.value > 0 && (
           <div className="recap__best">
