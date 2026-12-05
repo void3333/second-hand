@@ -1,0 +1,45 @@
+/* =====================================================================
+   MADRUGADA: céu de estrelas, garimpo à esquerda, as aventuras da noite à direita.
+   ===================================================================== */
+.night { position: fixed; inset: 0; z-index: 105; display: grid; place-items: center; background: rgba(6, 6, 18, 0.72); animation: oddity-fade 220ms ease-out both; }
+.night__sky {
+  position: relative; display: flex; flex-direction: column; width: min(1080px, 94vw); max-height: 88vh; padding: 16px 18px 18px; box-sizing: border-box; overflow: hidden;
+  color: #e9e6ff;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 28% 8%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 22%, #fff8c8 50%, transparent 51%), radial-gradient(1px 1px at 63% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 26%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 90% 6%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 40%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 52% 4%, #fff 50%, transparent 51%),
+    linear-gradient(to bottom, #0d1030, #1c1a4a 60%, #2a1f45);
+  border: 4px solid #0a0a1c; box-shadow: 0 0 0 3px #4a4a8a, 0 14px 0 rgba(0, 0, 0, 0.55);
+}
+.night__moon { position: absolute; right: 70px; top: 18px; width: 44px; height: 44px; border-radius: 50%; box-shadow: -10px 4px 0 0 #f4efd0; pointer-events: none; }
+.night__head { display: flex; align-items: baseline; gap: 14px; flex: none; margin-bottom: 12px; position: relative; z-index: 1; }
+.night__head h2 { margin: 0; font-size: 26px; color: #fff3c2; }
+.night__head span { font-size: 13px; opacity: 0.8; }
+.night__close { margin-left: auto; }
+.night__body { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 16px; min-height: 0; position: relative; z-index: 1; }
+.night__col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.night__col h3 { margin: 0; font-size: 17px; color: #fff3c2; }
+.night__col h3 small { font-size: 12px; opacity: 0.7; }
+.night__warn { margin: 0; font-size: 13px; color: #ffb39e; }
+.night__spots { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.night__spot { display: flex; gap: 10px; align-items: center; width: 100%; padding: 10px; text-align: left; font: inherit; cursor: pointer; color: #e9e6ff; background: rgba(255, 255, 255, 0.06); border: 2px solid #4a4a8a; transition: background 120ms; }
+.night__spot:hover:not(:disabled) { background: rgba(255, 243, 194, 0.12); border-color: #c9a24a; }
+.night__spot:disabled { opacity: 0.45; cursor: not-allowed; }
+.night__spot b { display: block; font-size: 15px; }
+.night__spot small { font-size: 12px; opacity: 0.8; }
+.night__spoticon { font-size: 26px; flex: none; }
+.night__event, .night__story { padding: 10px 12px; color: #2a241c; background: #efe7cf; border: 2px solid #0a0a1c; box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.45); }
+.night__event h4, .night__story h4 { margin: 0 0 4px; font-size: 17px; }
+.night__event p, .night__story p { margin: 0 0 8px; font-size: 14px; line-height: 1.35; }
+.night__choices { display: flex; flex-direction: column; gap: 5px; }
+.night__choice { width: 100%; justify-content: space-between; text-align: left; display: flex; align-items: center; gap: 8px; }
+.night__risk { flex: none; padding: 0 6px; font-size: 11px; border: 1px solid #1a1712; }
+.night__risk--baixo { background: #cfe8c0; }
+.night__risk--médio { background: #f6dc8a; }
+.night__risk--alto { background: #f2a08a; }
+.night__story--good { border-color: #2f6b3b; }
+.night__story--bad { border-color: #8a2d1f; }
+
+.night__moon { right: 260px; top: 14px; }

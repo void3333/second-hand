@@ -59,6 +59,8 @@ export type GameEvent =
   | { readonly type: 'mail'; readonly count: number; readonly late: number }
   /** A letter was handled: paid, collected, a parcel opened, a story finished. */
   | { readonly type: 'letter'; readonly kind: 'paid' | 'collected' | 'item' | 'reward' | 'read' }
+  /** A night situation ended well or badly. */
+  | { readonly type: 'night'; readonly good: boolean; readonly id: string }
   /** An achievement unlocked (the toast and the sound listen to this). */
   | { readonly type: 'achievement'; readonly id: string; readonly tier: 'pequena' | 'media' | 'grande' | 'secreta' }
 

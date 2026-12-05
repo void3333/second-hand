@@ -8,7 +8,8 @@ import { CounterPanel } from './CounterPanel'
 import { DaySummaryModal } from './DaySummaryModal'
 import { Hud } from './Hud'
 import { ShopWindow } from './ShopWindow'
-import { NewsModal, NightModal, ShopModal } from './Modals'
+import { NewsModal, ShopModal } from './Modals'
+import { NightScreen } from './Night'
 import { SidePanel } from './SidePanel'
 import { StockPanel } from './StockPanel'
 import { BuildStamp } from './BuildStamp'
@@ -47,6 +48,7 @@ import './oddity.css'
 import './achievements.css'
 import './stock.css'
 import './mail.css'
+import './night.css'
 
 function LogPanel() {
   const log = useGameStore((s) => s.log)
@@ -65,6 +67,7 @@ function LogPanel() {
 function Playing() {
   const premises = useGameStore((s) => s.game.premises)
   const nightDone = useGameStore((s) => s.nightDone)
+  const nightStory = useGameStore((s) => s.nightStory)
   const modal = useGameStore((s) => s.modal)
   const setModal = useGameStore((s) => s.setModal)
   const nextDay = useGameStore((s) => s.nextDay)
@@ -99,8 +102,8 @@ function Playing() {
           <button type="button" className="btn" onClick={() => setModal('shop')}>
             Loja
           </button>
-          <button type="button" className="btn" onClick={() => setModal('night')} disabled={nightDone}>
-            {nightDone ? 'Garimpo feito' : 'Garimpar'}
+          <button type="button" className={`btn${nightDone && nightStory ? '' : ' night-btn'}`} onClick={() => setModal('night')}>
+            {nightDone && nightStory ? '🌙 Noite vivida' : '🌙 Madrugada'}
           </button>
           <button type="button" className="btn btn--primary btn--big" onClick={nextDay}>
             Próximo dia
@@ -123,7 +126,7 @@ function Playing() {
       {modal === 'summary' && <DaySummaryModal />}
       {modal === 'news' && <NewsModal />}
       {modal === 'shop' && <ShopModal />}
-      {modal === 'night' && <NightModal />}
+      {modal === 'night' && <NightScreen />}
     </main>
   )
 }

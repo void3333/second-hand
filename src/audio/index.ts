@@ -47,6 +47,7 @@ function sfxFor(e: GameEvent): Sfx | null {
     case 'oddity': return 'oddity'
     case 'oddityResult': return e.tone === 'good' ? 'goal' : e.tone === 'bad' ? (e.lost ? 'scrap' : 'error') : 'page'
     case 'mail': return e.count > 0 ? 'bell' : null
+    case 'night': return e.good ? 'goal' : 'inspectBad'
     case 'letter': return e.kind === 'paid' ? 'buy' : e.kind === 'collected' ? 'coin' : e.kind === 'item' ? 'swell' : e.kind === 'reward' ? 'goal' : 'page'
     // Played by the achievement toast, in time with its animation.
     case 'achievement': return null

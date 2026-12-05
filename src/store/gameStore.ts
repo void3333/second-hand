@@ -41,6 +41,8 @@ import {
   spotBonus,
   scheduleArrivals,
   gaveUp,
+  tonight,
+  liveNight,
   deliverMail,
   actOnLetter,
   rollRunModifiers,
@@ -80,6 +82,7 @@ import type {
   Oddity,
   OddOutcome,
   DayPhase,
+  NightOutcome,
   StandId,
 } from '../sim'
 import { ITEMS, itemById } from './catalog'
@@ -214,6 +217,8 @@ export interface GameStore {
   readonly oddity: { readonly event: Oddity; readonly result: OddOutcome | null } | null
   readonly dayMark: DayMark | null
   readonly nightDone: boolean
+  /** Tonight's lived situation and how it ended (one per night; null = still free). */
+  readonly nightStory: { readonly eventId: string; readonly title: string; readonly outcome: NightOutcome; readonly good: boolean; readonly itemName: string | null } | null
   readonly ending: EndingId | null
   readonly tutorialStep: number
   readonly tutorialOn: boolean
@@ -241,6 +246,8 @@ export interface GameStore {
   storeStock: (uid: string) => boolean
   /** Opens a letter and does what it asks (pay, collect, open the parcel, take the reward). */
   openLetter: (id: string) => boolean
+  /** Lives one choice of one of tonight's situations. */
+  liveNightChoice: (eventId: string, choice: number) => void
   inspect: (uid: string) => void
   nextDay: () => void
   buyUpgrade: (id: string) => void
@@ -301,7 +308,7 @@ function dayCrowd(game: GameState, tutorialFirstDay: boolean) {
 
 function fresh(): Pick<
   GameStore,
-  'game' | 'sellers' | 'negotiation' | 'buyers' | 'bids' | 'findings' | 'log' | 'news' | 'modal' | 'nightDone' | 'ending' | 'tutorialStep' | 'tutorialOn' | 'dayMark'
+  'game' | 'sellers' | 'negotiation' | 'buyers' | 'bids' | 'findings' | 'log' | 'news' | 'modal' | 'nightDone' | 'nightStory' | 'ending' | 'tutorialStep' | 'tutorialOn' | 'dayMark'
 > {
   const seed = Date.now() >>> 0
   // Each new year rolls its own rules (Codex's run modifiers): no two runs feel the same.
@@ -317,6 +324,7 @@ function fresh(): Pick<
     news: [],
     modal: null,
     nightDone: false,
+    nightStory: null,
     ending: null,
     tutorialStep: 0,
     tutorialOn: true,
@@ -870,11 +878,27 @@ export const useGameStore = create<GameStore>()((set, get) => {
         buyers: crowd.buyers,
         bids: {},
         nightDone: false,
+        nightStory: null,
         news: lines.length > 0 ? lines : ['Um dia tranquilo na vizinhança.'],
         summary,
         dayMark: markOf(goals.state),
         modal: 'summary',
         log: addLog(log, `Amanheceu o dia ${day}.`, ...lines, ...mailLines, ...(newLetters > 0 ? [`📬 Chegaram ${newLetters} carta(s).`] : [])),
+      })
+    },
+
+    liveNightChoice: (eventId, choice) => {
+      const { game, log, nightStory } = get()
+      if (nightStory) return
+      const event = tonight(game).find((e) => e.id === eventId)
+      if (!event) return
+      const r = liveNight(game, event, choice, ITEMS, allowedCategories(game))
+      if (!r) return
+      emit({ type: 'night', good: r.good, id: event.id })
+      if (r.item) emit({ type: 'buy', price: 0, uid: r.state.stock[r.state.stock.length - 1]?.uid, rarity: r.item.rarity })
+      settle(normalizeShelf(r.state, (d) => itemById(d)), {
+        nightStory: { eventId, title: event.title, outcome: r.outcome, good: r.good, itemName: r.item?.name ?? null },
+        log: addLog(log, `${event.title}: ${r.outcome.text}${r.item ? ` Você ficou com ${r.item.name}.` : ''}`),
       })
     },
 

@@ -55,7 +55,7 @@ Norte: aconchegante e viciante, misturado com tensão, geração procedural e mi
 - [x] T97 (Claude) **Hora do rush:** leva de clientes com barra de paciência, música tensa e reposição da vitrine sob pressão.
 - [ ] T98 (Claude) **Eventos de tensão com barra de tempo:** fiscal na esquina (esconder roubados), ladrão na loja, mudança do vizinho (escolher na caixa).
 - [x] T99 (Claude) **Correio da manhã:** cartas, cobranças, pagamentos, itens comuns, estranhos e épicos, conforme a história.
-- [ ] T100 (Claude) **Madrugada com atividades extras** divertidas e com risco (garimpo, consertos de bancada, rádio pirata, rolês).
+- [x] T100 (Claude) **Madrugada com atividades extras** divertidas e com risco (garimpo, consertos de bancada, rádio pirata, rolês).
 - [ ] T101 (Claude) **Conquista e dor:** combo de vendas, dia perfeito, câmera lenta na venda grande; perda com som grave, música murchando e comentário do Tio Zé.
 - [ ] T102 (GPT) Mais frases de carta por item e por categoria (`src/data`), cartas e correspondências com tom de 1999.
 
