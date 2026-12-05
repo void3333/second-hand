@@ -57,7 +57,7 @@ describe('window furniture (vitrine) and stockroom (depósito)', () => {
     if (!r.ok) throw new Error(r.error)
     for (let seed = 1; seed < 60; seed++) {
       const out = generateBuyers({ ...r.state, rngState: seed * 7919 }, byId, 2)
-      for (const b of out.buyers) expect(b.stockUid).toBe(r.state.stock[1]!.uid)
+      for (const b of out.buyers) expect([r.state.stock[1]!.uid, '']).toContain(b.stockUid)
     }
   })
 

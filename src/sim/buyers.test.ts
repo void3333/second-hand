@@ -18,9 +18,13 @@ function stocked(seed: number, units: number): GameState {
 }
 
 describe('generateBuyers', () => {
-  it('returns nothing when the stock is empty', () => {
+  it('an empty shop still gets customers: they choose from the window when they walk in', () => {
     const r = generateBuyers(createInitialState(1), byId)
-    expect(r.buyers).toEqual([])
+    expect(r.buyers.length).toBeGreaterThan(0)
+    for (const b of r.buyers) {
+      expect(b.stockUid).toBe('')
+      expect(b.priceFraction).toBeGreaterThan(0)
+    }
   })
 
   it('is deterministic and each buyer targets a different unit', () => {
@@ -30,8 +34,10 @@ describe('generateBuyers', () => {
     expect(new Set(a.buyers.map((b) => b.stockUid)).size).toBe(3)
   })
 
-  it('never sends more buyers than units available', () => {
-    expect(generateBuyers(stocked(3, 1), byId, 5).buyers).toHaveLength(1)
+  it('never sends two buyers for the same unit; the rest choose on arrival', () => {
+    const buyers = generateBuyers(stocked(3, 1), byId, 5).buyers
+    expect(buyers).toHaveLength(5)
+    expect(buyers.filter((b) => b.stockUid !== '')).toHaveLength(1)
   })
 
   it('skips units under repair', () => {

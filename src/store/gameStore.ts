@@ -41,6 +41,7 @@ import {
   spotBonus,
   scheduleArrivals,
   gaveUp,
+  priceMultiplier,
   scheduleSellers,
   tensionPlan,
   startTension,
@@ -1325,7 +1326,9 @@ useAmbient.subscribe(({ minutes }) => {
   let repicked = false
   const empty: Buyer[] = []
   const buyers = s.buyers.map((b) => {
-    if (!inside(b) || (b.arriveAt ?? 0) < minutes - delta - 1) return b
+    if (!inside(b)) return b
+    // Already wants a piece that still exists (on display, or even taken to the back): keep it.
+    if (b.stockUid && s.game.stock.some((u) => u.uid === b.stockUid)) return b
     if (shown.some((u) => u.uid === b.stockUid)) return b
     const old = itemById(s.game.stock.find((u) => u.uid === b.stockUid)?.defId ?? '')
     const pick = shown.find((u) => !targeted.has(u.uid))
@@ -1336,8 +1339,9 @@ useAmbient.subscribe(({ minutes }) => {
     targeted.add(pick.uid)
     repicked = true
     const def = itemById(pick.defId)
-    const ratio = old && old.basePrice > 0 ? b.maxPrice / old.basePrice : 1
-    return { ...b, stockUid: pick.uid, maxPrice: Math.max(1, Math.round((def?.basePrice ?? 0) * ratio)) }
+    const ratio = b.priceFraction ?? (old && old.basePrice > 0 ? b.maxPrice / old.basePrice : 0.9)
+    const mult = def ? priceMultiplier(s.game, def.category) : 1
+    return { ...b, stockUid: pick.uid, maxPrice: Math.max(1, Math.round((def?.basePrice ?? 0) * ratio * (b.priceFraction !== undefined ? mult : 1))) }
   })
   if (empty.length > 0) {
     const ids = new Set(empty.map((b) => b.id))

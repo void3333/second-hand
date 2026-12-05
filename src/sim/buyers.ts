@@ -45,6 +45,8 @@ export interface Buyer {
   readonly arriveAt?: number
   /** Minute the waiting clock (re)started: a counter-offer buys a little more patience. */
   readonly waitFrom?: number
+  /** Share of the table price this customer would pay (kept so they can pick another piece on arrival). */
+  readonly priceFraction?: number
 }
 
 /** Game minutes a customer waits once inside: short in the rushes, shorter for the hurried. */
@@ -146,7 +148,7 @@ export function generateBuyers(
   const buyers: Buyer[] = []
   let rng = state.rngState
 
-  for (let i = 0; i < count && pool.length > 0; i++) {
+  for (let i = 0; i < count; i++) {
     const [typeRoll, afterType] = nextRandom(rng)
     const [pickRoll, afterPick] = nextRandom(afterType)
     const [priceRoll, afterPrice] = nextRandom(afterPick)
@@ -158,16 +160,22 @@ export function generateBuyers(
     // The window draws the eye; a fitting window spot (door, spotlight, register) even more.
     const picked = pickWeighted(candidates, pickRoll, (u) => pickWeight(u) * (spotEffect(state, u, defById(u.defId))?.pick ?? 1))
     const def = picked && defById(picked.defId)
-    if (!picked || !def) continue
+    const fraction = rules.maxMin + (rules.maxMax - rules.maxMin) * priceRoll
+    if (!picked || !def) {
+      // Nothing on display yet (an empty shop in the morning): the customer still comes and
+      // chooses from the window when they walk in.
+      buyers.push({ id: `d${state.day}b${i + 1}`, stockUid: '', type, patience: rules.patience, maxPrice: 0, priceFraction: fraction })
+      continue
+    }
     pool.splice(pool.indexOf(picked), 1)
 
-    const fraction = rules.maxMin + (rules.maxMax - rules.maxMin) * priceRoll
     buyers.push({
       id: `d${state.day}b${i + 1}`,
       stockUid: picked.uid,
       type,
       patience: rules.patience,
       maxPrice: Math.max(1, Math.round(def.basePrice * fraction * priceMultiplier(state, def.category))),
+      priceFraction: fraction,
     })
   }
 

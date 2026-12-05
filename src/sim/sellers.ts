@@ -63,7 +63,9 @@ export interface SellerOffer extends Offer {
 export function scheduleSellers<T extends { readonly arriveAt?: number }>(offers: readonly T[], seed: number): readonly T[] {
   let rng = seed >>> 0 || 1
   return offers.map((o, i) => {
+    // Two sellers right at the opening, so the morning starts busy.
     if (i === 0) return { ...o, arriveAt: 8 * 60 }
+    if (i === 1) return { ...o, arriveAt: 8 * 60 + 25 }
     const [roll, next] = nextRandom(rng)
     rng = next
     const u = (i + (roll - 0.5) * 0.7) / offers.length

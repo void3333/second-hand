@@ -1,3 +1,4 @@
+import { useAmbient } from '../store/ambient'
 import { useEffect, useRef } from 'react'
 import { useGameStore } from '../store/gameStore'
 import { play } from '../audio/engine'
@@ -26,9 +27,11 @@ export function ShopWindow() {
   const chatted = useGameStore((s) => s.story.chats)
   const visitors = visitorsToday(day)
 
+  const minute = useAmbient((s) => Math.floor(s.minutes))
+  // Only people who already walked in stand at the door (unique keys even for twin offers).
   const figures: Figure[] = [
-    ...sellers.slice(0, 3).map((s) => ({ id: `s-${s.def.id}-${s.askingPrice}-${s.seller}`, image: `seller-${s.seller}-a-neutral`, role: 'seller' as const })),
-    ...buyers.slice(0, 4).map((b) => ({ id: `b-${b.id}`, image: `${b.type}-a-neutral`, role: 'buyer' as const })),
+    ...sellers.filter((s) => (s.arriveAt ?? 0) <= minute).slice(0, 3).map((s, i) => ({ id: `s${i}-${s.def.id}-${s.askingPrice}-${s.seller}`, image: `seller-${s.seller}-a-neutral`, role: 'seller' as const })),
+    ...buyers.filter((b) => (b.arriveAt ?? 0) <= minute).slice(0, 4).map((b) => ({ id: `b-${b.id}`, image: `${b.type}-a-neutral`, role: 'buyer' as const })),
   ]
   const key = figures.map((f) => f.id).join('|')
 

@@ -121,3 +121,4 @@ Atualizado: 2026-12-04
   - venda grande (lucro de R$ 150+ ou épico/lendário) escurece as bordas, a cena respira, a música abaixa (`duck`) e toca o som `slowmo`;
   - perda (cliente perdido, venda no prejuízo, tensão perdida, item perdido, apreensão, multa, madrugada ruim) traz vinheta vermelha suave, som `ouch` e música abafada por 1,5 s; sem flash;
   - carimbo DIA PERFEITO no resumo do dia com 3 estrelas.
+- Jogabilidade (2026-12-05): partida automática pela interface (`smoke.mjs` na scratchpad: título → intro → 4 dias com compra, venda, vitrine, madrugada, resumo, correio). Corrigido: no dia 1 ninguém aparecia, porque os clientes eram sorteados com a loja vazia. Agora o cliente vem sempre e escolhe ao entrar (`priceFraction`). Dois vendedores logo na abertura. A rua mostra só quem já chegou. Mural de conquistas em páginas (24) e com visual pixel. Bots: esperto 60%, cuidadoso 0%.
