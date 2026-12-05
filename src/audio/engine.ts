@@ -506,37 +506,196 @@ export function setMusicMode(next: MusicMode): void {
   if (ctx) startMusicLoop()
 }
 
+/*
+ * Ambience: what you hear under the music. Rain is three soft layers (a muffled bed that
+ * breathes with slow gusts, a distant low rumble, and scattered droplets panned left/right,
+ * plus the gutter dripping into the bucket now and then). Dry days get a bird now and then in
+ * the morning and crickets at night. Everything sits low, under the music bus.
+ */
 let rainWanted = false
-let rainGain: GainNode | null = null
-let rainSrc: AudioBufferSourceNode | null = null
+let ambientPart: 'day' | 'evening' | 'night' = 'day'
+let rainNodes: { gain: GainNode; srcs: AudioBufferSourceNode[]; lfo: OscillatorNode } | null = null
+let ambTimer: ReturnType<typeof setInterval> | null = null
+let nextDrop = 0
+let nextDrip = 0
+let nextCritter = 0
+
+/** Brown-ish noise (smoother than white): the base of the rain bed. */
+let brownBuffer: AudioBuffer | null = null
+function brown(c: Ctx): AudioBuffer {
+  if (brownBuffer) return brownBuffer
+  const buf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate)
+  const d = buf.getChannelData(0)
+  let last = 0
+  for (let i = 0; i < d.length; i++) {
+    last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02
+    d[i] = last * 3.5
+  }
+  brownBuffer = buf
+  return buf
+}
+
+function startRainBed(c: Ctx, out: GainNode): void {
+  const gain = c.createGain()
+  gain.gain.value = 0.0001
+  gain.connect(out)
+  // Bed: brown noise, band-limited, like rain on a roof heard from inside.
+  const bed = c.createBufferSource()
+  bed.buffer = brown(c)
+  bed.loop = true
+  const bedLp = c.createBiquadFilter()
+  bedLp.type = 'lowpass'
+  bedLp.frequency.value = 1600
+  const bedHp = c.createBiquadFilter()
+  bedHp.type = 'highpass'
+  bedHp.frequency.value = 180
+  const bedGain = c.createGain()
+  bedGain.gain.value = 0.55
+  bed.connect(bedHp).connect(bedLp).connect(bedGain).connect(gain)
+  // Hiss: a thin, very quiet layer of the finer drops.
+  const hiss = c.createBufferSource()
+  hiss.buffer = noiseBuffer
+  hiss.loop = true
+  const hissBp = c.createBiquadFilter()
+  hissBp.type = 'bandpass'
+  hissBp.frequency.value = 3800
+  hissBp.Q.value = 0.6
+  const hissGain = c.createGain()
+  hissGain.gain.value = 0.06
+  hiss.connect(hissBp).connect(hissGain).connect(gain)
+  // Gusts: a slow LFO breathing the bed's volume.
+  const lfo = c.createOscillator()
+  lfo.frequency.value = 0.07
+  const lfoAmt = c.createGain()
+  lfoAmt.gain.value = 0.2
+  lfo.connect(lfoAmt).connect(bedGain.gain)
+  bed.start()
+  hiss.start()
+  lfo.start()
+  rainNodes = { gain, srcs: [bed, hiss], lfo }
+}
+
+/** One droplet: a tiny filtered click somewhere left or right. */
+function droplet(c: Ctx, out: GainNode, when: number, vol: number): void {
+  if (!noiseBuffer) return
+  const src = c.createBufferSource()
+  src.buffer = noiseBuffer
+  src.playbackRate.value = 0.8 + Math.random() * 0.6
+  const bp = c.createBiquadFilter()
+  bp.type = 'bandpass'
+  bp.frequency.value = 1800 + Math.random() * 3200
+  bp.Q.value = 6
+  const g = c.createGain()
+  g.gain.setValueAtTime(vol, when)
+  g.gain.exponentialRampToValueAtTime(0.0001, when + 0.03 + Math.random() * 0.03)
+  const pan = c.createStereoPanner()
+  pan.pan.value = Math.random() * 1.6 - 0.8
+  src.connect(bp).connect(g).connect(pan).connect(out)
+  src.start(when, Math.random() * 0.5, 0.08)
+}
+
+/** The gutter dripping into the bucket: a soft "plink" with a falling pitch. */
+function drip(c: Ctx, out: GainNode, when: number): void {
+  const o = c.createOscillator()
+  o.type = 'sine'
+  const f = 1200 + Math.random() * 500
+  o.frequency.setValueAtTime(f, when)
+  o.frequency.exponentialRampToValueAtTime(f * 0.55, when + 0.12)
+  const g = c.createGain()
+  g.gain.setValueAtTime(0.0001, when)
+  g.gain.exponentialRampToValueAtTime(0.03, when + 0.005)
+  g.gain.exponentialRampToValueAtTime(0.0001, when + 0.22)
+  const pan = c.createStereoPanner()
+  pan.pan.value = 0.55
+  o.connect(g).connect(pan).connect(out)
+  o.start(when)
+  o.stop(when + 0.25)
+}
+
+function chirp(c: Ctx, out: GainNode, when: number): void {
+  // A small bird: two or three quick upward whistles.
+  const n = 2 + Math.floor(Math.random() * 2)
+  const base = 2600 + Math.random() * 1200
+  const pan = c.createStereoPanner()
+  pan.pan.value = Math.random() * 1.4 - 0.7
+  pan.connect(out)
+  for (let i = 0; i < n; i++) {
+    const t = when + i * 0.11
+    const o = c.createOscillator()
+    o.frequency.setValueAtTime(base, t)
+    o.frequency.exponentialRampToValueAtTime(base * 1.35, t + 0.07)
+    const g = c.createGain()
+    g.gain.setValueAtTime(0.0001, t)
+    g.gain.exponentialRampToValueAtTime(0.012, t + 0.01)
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.08)
+    o.connect(g).connect(pan)
+    o.start(t)
+    o.stop(t + 0.09)
+  }
+}
+
+function crickets(c: Ctx, out: GainNode, when: number): void {
+  // A cricket: a short train of high pulses.
+  const f = 4300 + Math.random() * 500
+  const pan = c.createStereoPanner()
+  pan.pan.value = Math.random() * 1.6 - 0.8
+  pan.connect(out)
+  for (let i = 0; i < 6; i++) {
+    const t = when + i * 0.045
+    const o = c.createOscillator()
+    o.frequency.value = f
+    const g = c.createGain()
+    g.gain.setValueAtTime(0.0001, t)
+    g.gain.exponentialRampToValueAtTime(0.006, t + 0.005)
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.03)
+    o.connect(g).connect(pan)
+    o.start(t)
+    o.stop(t + 0.035)
+  }
+}
+
+function ambienceTick(): void {
+  if (!ctx || !musicBus || ctx.state !== 'running') return
+  const c = ctx
+  const now = c.currentTime
+  const horizon = now + 0.3
+  if (rainWanted && rainNodes) {
+    while (nextDrop < horizon) {
+      if (nextDrop < now) nextDrop = now
+      droplet(c, rainNodes.gain, nextDrop, 0.05 + Math.random() * 0.12)
+      nextDrop += 0.05 + Math.random() * 0.22
+    }
+    if (nextDrip < now) nextDrip = now + 1 + Math.random() * 3
+    if (nextDrip < horizon) {
+      drip(c, rainNodes.gain, nextDrip)
+      nextDrip += 1.5 + Math.random() * 3.5
+    }
+    return
+  }
+  if (nextCritter < now) nextCritter = now + 3 + Math.random() * 6
+  if (nextCritter < horizon) {
+    if (ambientPart === 'day') chirp(c, musicBus, nextCritter)
+    else if (ambientPart === 'night') crickets(c, musicBus, nextCritter)
+    nextCritter += ambientPart === 'night' ? 0.8 + Math.random() * 2.2 : 6 + Math.random() * 10
+  }
+}
 
 function applyRain(): void {
   if (!ctx || !noiseBuffer || !musicBus) return
-  if (rainWanted && !rainSrc) {
-    const src = ctx.createBufferSource()
-    src.buffer = noiseBuffer
-    src.loop = true
-    const hp = ctx.createBiquadFilter()
-    hp.type = 'highpass'
-    hp.frequency.value = 700
-    const lp = ctx.createBiquadFilter()
-    lp.type = 'lowpass'
-    lp.frequency.value = 5200
-    rainGain = ctx.createGain()
-    rainGain.gain.value = 0.0001
-    src.connect(hp)
-    hp.connect(lp)
-    lp.connect(rainGain)
-    rainGain.connect(musicBus)
-    src.start()
-    rainSrc = src
-  }
-  if (rainGain && ctx) rainGain.gain.setTargetAtTime(rainWanted ? 0.05 : 0.0001, ctx.currentTime, 1.2)
+  if (rainWanted && !rainNodes) startRainBed(ctx, musicBus)
+  if (rainNodes) rainNodes.gain.gain.setTargetAtTime(rainWanted ? 0.09 : 0.0001, ctx.currentTime, 1.5)
+  if (!ambTimer) ambTimer = setInterval(ambienceTick, 120)
 }
 
-/** Soft rain bed under the music (volume follows the music slider). */
+/** Soft rain under the music (volume follows the music slider). */
 export function setRain(on: boolean): void {
   rainWanted = on
+  applyRain()
+}
+
+/** Time of day for the dry-day ambience (birds in the morning, crickets at night). */
+export function setAmbientPart(part: 'day' | 'evening' | 'night'): void {
+  ambientPart = part
   applyRain()
 }
 

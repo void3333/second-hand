@@ -37,6 +37,8 @@ import {
   ENDINGS,
   rankIndex,
   rankProgress,
+  spotBonus,
+  scheduleArrivals,
   gradeDay,
   weatherOf,
   addSkillXp,
@@ -68,10 +70,12 @@ import { useAmbient } from './ambient'
 import { SCENES } from '../story/scenes'
 import { CHATS, lifeNotes, type NpcId } from '../story/lives'
 import { advance as advanceScene, choose as chooseOption, pickScene, startDialog } from '../story/engine'
-import type { Dialog, Effect, Scene, StoryCtx } from '../story/engine'
+import type { Deal, Dialog, Effect, Scene, StoryCtx } from '../story/engine'
 import { ERROR_TEXT, FINDING_TEXT, money, nameOf, noteText } from './texts'
 import { TUTORIAL } from './tutorial'
 import { buyerResident, offerKey, sellerResident } from './residents'
+import type { Resident } from './residents'
+import { ENCOUNTER_SCENES, FOLLOWUP_SCENES, encountersFor } from '../story/encounters'
 
 
 const MAX_LOG = 40
@@ -125,7 +129,20 @@ export interface StoryState {
   readonly affinity: Readonly<Record<string, number>>
   /** Last day you chatted with each person (one chat per person per day). */
   readonly chats: Readonly<Record<string, number>>
+  /** Follow-up scenes waiting for their day, with who started them. */
+  readonly pending?: Readonly<Record<string, { readonly day: number; readonly guest?: string; readonly vars?: Readonly<Record<string, string>> }>>
+  /** Times each encounter was played. */
+  readonly played?: Readonly<Record<string, number>>
+  /** Last day you talked to each resident (one conversation per resident per day). */
+  readonly talked?: Readonly<Record<string, number>>
+  /** Encounters that started on their own today (a few per day). */
+  readonly auto?: { readonly day: number; readonly n: number }
 }
+
+/** Who an encounter is with: the seller at the counter or a customer. */
+export type TalkTarget = { readonly kind: 'seller' } | { readonly kind: 'buyer'; readonly id: string }
+/** Encounters that start on their own when a seller walks in, per day. */
+const AUTO_TALKS_PER_DAY = 3
 
 const NO_STORY: StoryState = { seen: [], flags: [], affinity: {}, chats: {} }
 
@@ -206,6 +223,10 @@ export interface GameStore {
   closeSummary: () => void
   checkStory: () => void
   talkTo: (npc: NpcId) => void
+  /** Starts a conversation with the seller at the counter or a customer (once per resident per day). */
+  chatWith: (target: TalkTarget, auto?: boolean) => boolean
+  /** The resident behind a target, and whether you already talked today. */
+  guestOf: (target: TalkTarget) => { readonly resident: Resident; readonly talked: boolean } | null
   advanceDialog: () => void
   chooseDialog: (index: number) => void
   skipDialog: () => void
@@ -244,7 +265,7 @@ function dayCrowd(game: GameState, tutorialFirstDay: boolean) {
   }
   const arrivals = generateBuyers(g, (id) => itemById(id), t.buyers)
   g = { ...g, rngState: arrivals.rngState }
-  return { game: g, sellers: offers, negotiation, buyers: arrivals.buyers }
+  return { game: g, sellers: offers, negotiation, buyers: scheduleArrivals(arrivals.buyers, g.rngState ^ (g.day * 7919)) }
 }
 
 function fresh(): Pick<
@@ -290,11 +311,74 @@ let saleStreak = 0
 
 export const useGameStore = create<GameStore>()((set, get) => {
   function sceneOf(id: string): Scene | undefined {
-    return SCENES.find((sc) => sc.id === id) ?? CHATS.find((sc) => sc.id === id)
+    return (
+      SCENES.find((sc) => sc.id === id) ??
+      CHATS.find((sc) => sc.id === id) ??
+      ENCOUNTER_SCENES.find((sc) => sc.id === id) ??
+      FOLLOWUP_SCENES.find((sc) => sc.id === id)
+    )
+  }
+
+  /** The resident, item and price behind a conversation target. */
+  function targetInfo(s: GameStore, target: TalkTarget) {
+    if (target.kind === 'seller') {
+      const offer = s.sellers[0]
+      if (!offer) return null
+      const resident = sellerResident(offer.seller, offerKey(s.game.day, offer))
+      return resident ? { resident, side: 'seller' as const, type: offer.seller, item: offer.def.name, price: s.negotiation?.ask ?? offer.askingPrice, table: offer.def.basePrice } : null
+    }
+    const buyer = s.buyers.find((b) => b.id === target.id)
+    const unit = buyer && s.game.stock.find((u) => u.uid === buyer.stockUid)
+    const def = unit && itemById(unit.defId)
+    if (!buyer || !def) return null
+    const resident = buyerResident(buyer.type, buyer.id)
+    return resident ? { resident, side: 'buyer' as const, type: buyer.type, item: def.name, price: def.basePrice, table: def.basePrice } : null
+  }
+
+  /** A gift lands on the shelf: some unit of that rarity, if there is room. */
+  function giveGift(game: GameState, rarity: NonNullable<Effect['gift']>): GameState {
+    const pool = ITEMS.filter((d) => d.rarity === rarity)
+    const def = pool[(game.day * 7 + game.nextUid * 13) % Math.max(1, pool.length)]
+    if (!def) return game
+    const r = buyItem({ ...game, money: game.money + 1 }, def, 1)
+    if (!r.ok) return game
+    emit({ type: 'buy', price: 0, uid: r.state.stock[r.state.stock.length - 1]?.uid, rarity: def.rarity })
+    return r.state
+  }
+
+  /** A choice's effect on the deal with the guest: price, max the customer pays, or leaving. */
+  function applyDeal(s: GameStore, target: Dialog['target'], deal: Deal | undefined): Partial<GameStore> {
+    if (!deal || !target) return {}
+    const name = s.dialog?.vars?.nome ?? 'O morador'
+    if (target.kind === 'seller') {
+      if (!s.sellers[0]) return {}
+      if (deal.leave) {
+        const next = nextSeller(s.game, s.sellers)
+        return { game: next.game, sellers: next.sellers, negotiation: next.negotiation, log: addLog(s.log, `${name} foi embora sem negócio.`) }
+      }
+      if (deal.ask && s.negotiation) {
+        const m = deal.ask
+        const n = s.negotiation
+        return { negotiation: { ...n, ask: Math.max(1, Math.round(n.ask * m)), reserve: Math.max(1, Math.round(n.reserve * m)) } }
+      }
+      return {}
+    }
+    const buyer = s.buyers.find((b) => b.id === target.id)
+    if (!buyer) return {}
+    if (deal.leave) {
+      return {
+        buyers: s.buyers.filter((b) => b.id !== buyer.id),
+        bids: Object.fromEntries(Object.entries(s.bids).filter(([id]) => id !== buyer.id)),
+        log: addLog(s.log, `${name} foi embora sem comprar.`),
+      }
+    }
+    if (deal.max) return { buyers: s.buyers.map((b) => (b.id === buyer.id ? { ...b, maxPrice: Math.max(1, Math.round(b.maxPrice * deal.max!)) } : b)) }
+    return {}
   }
 
   function storyCtx(s: GameStore): StoryCtx {
-    return { game: s.game, flags: new Set(s.story.flags), weather: weatherOf(s.game.day), rank: rankIndex(s.game), affinity: s.story.affinity }
+    const due = Object.fromEntries(Object.entries(s.story.pending ?? {}).map(([k, v]) => [k, v.day]))
+    return { game: s.game, flags: new Set(s.story.flags), weather: weatherOf(s.game.day), rank: rankIndex(s.game), affinity: s.story.affinity, due }
   }
 
   /** Adds skill experience and announces a level-up (with the perks it unlocks). */
@@ -307,6 +391,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
   /** Money, reputation and heat changes caused by a story choice (small and clamped). */
   function applyEffect(game: GameState, effect?: Effect): GameState {
     if (!effect) return game
+    if (effect.gift) game = giveGift(game, effect.gift)
     return {
       ...game,
       money: Math.max(0, game.money + (effect.money ?? 0)),
@@ -522,7 +607,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
       const buyer = buyers.find((b) => b.id === buyerId)
       if (!buyer) return
       // Shelf combos make the customer willing to pay more (his stored max stays the base value).
-      const bonus = bonusFor(findCombos(get().game.stock, (id) => itemById(id)), buyer.stockUid)
+      const bonus = bonusFor(findCombos(get().game.stock, (id) => itemById(id)), buyer.stockUid) + spotBonus(get().game, buyer.stockUid, (id) => itemById(id))
       const outcome = answerAsk({ ...buyer, maxPrice: Math.round(buyer.maxPrice * (1 + bonus)) }, price)
       if (outcome.kind === 'buy') {
         sellUnit(buyerId, outcome.price, bonus)
@@ -757,10 +842,53 @@ export const useGameStore = create<GameStore>()((set, get) => {
     checkStory: () => {
       const s = get()
       if (s.screen !== 'playing' || s.modal || s.dialog || s.game.day < 2) return
+      // Consequences first: a follow-up whose day has come, played with the same resident.
+      const ctx0 = storyCtx(s)
+      const fu = FOLLOWUP_SCENES.find((sc) => !s.story.seen.includes(sc.id) && sc.when(ctx0))
+      if (fu) {
+        const p = s.story.pending?.[fu.id]
+        const d = startDialog(fu, ctx0)
+        if (d) return set({ dialog: { ...d, guest: p?.guest, vars: p?.vars } })
+      }
       const scene = pickScene(SCENES, storyCtx(s), new Set(s.story.seen))
       if (!scene) return
       const dialog = startDialog(scene, storyCtx(s))
       if (dialog) set({ dialog })
+    },
+
+    guestOf: (target) => {
+      const s = get()
+      const t = targetInfo(s, target)
+      return t ? { resident: t.resident, talked: s.story.talked?.[t.resident.id] === s.game.day } : null
+    },
+
+    chatWith: (target, auto = false) => {
+      const s = get()
+      if (s.screen !== 'playing' || s.modal || s.dialog) return false
+      const t = targetInfo(s, target)
+      if (!t || s.story.talked?.[t.resident.id] === s.game.day) return false
+      const ctx = storyCtx(s)
+      const list = encountersFor(t.side, t.resident.role, ctx, s.story.played ?? {})
+      if (list.length === 0) return false
+      let h = Math.imul(s.game.day * 7919 + t.resident.id.length * 131 + t.resident.id.charCodeAt(t.resident.id.length - 1), 2654435761) >>> 0
+      h ^= h >>> 13
+      const enc = list[h % list.length]!
+      const scene = ENCOUNTER_SCENES.find((sc) => sc.id === `enc:${enc.id}`)
+      const base = scene && startDialog(scene, ctx)
+      if (!base) return false
+      const first = t.resident.name
+      const vars = { nome: first, item: t.item, preco: money(t.price), tabela: money(t.table), type: t.type, seed: String(h) }
+      const auto0 = s.story.auto?.day === s.game.day ? s.story.auto : { day: s.game.day, n: 0 }
+      set({
+        dialog: { ...base, guest: t.resident.id, vars, target },
+        story: {
+          ...s.story,
+          talked: { ...s.story.talked, [t.resident.id]: s.game.day },
+          played: { ...s.story.played, [enc.id]: (s.story.played?.[enc.id] ?? 0) + 1 },
+          auto: auto ? { day: s.game.day, n: auto0.n + 1 } : auto0,
+        },
+      })
+      return true
     },
 
     talkTo: (npc) => {
@@ -785,7 +913,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
       const scene = s.dialog ? sceneOf(s.dialog.sceneId) : undefined
       if (!s.dialog || !scene) return set({ dialog: null })
       const next = advanceScene(scene, s.dialog, storyCtx(s))
-      if (next) set({ dialog: next })
+      if (next) set({ dialog: { ...s.dialog, ...next } })
       else finishScene(scene, false)
     },
 
@@ -795,9 +923,14 @@ export const useGameStore = create<GameStore>()((set, get) => {
       if (!s.dialog || !scene) return
       const picked = chooseOption(scene, s.dialog, index, storyCtx(s))
       if (!picked) return
-      const { choice, dialog } = picked
+      const { choice } = picked
+      const dialog = picked.dialog ? { ...s.dialog, ...picked.dialog } : null
       const flags = choice.flag && !s.story.flags.includes(choice.flag) ? [...s.story.flags, choice.flag] : s.story.flags
-      set({ story: { ...s.story, flags }, game: applyEffect(s.game, choice.effect), dialog })
+      const pending = choice.schedule
+        ? { ...s.story.pending, [choice.schedule.scene]: { day: s.game.day + choice.schedule.inDays, guest: s.dialog.guest, vars: s.dialog.vars } }
+        : s.story.pending
+      const deal = applyDeal({ ...s, game: applyEffect(s.game, choice.effect) }, s.dialog.target, choice.deal)
+      set({ story: { ...s.story, flags, pending }, game: applyEffect(s.game, choice.effect), ...deal, dialog })
       if (!dialog) finishScene(scene, false)
     },
 
@@ -884,3 +1017,22 @@ useGameStore.subscribe((s) => {
   }
 })
 
+
+/*
+ * Sometimes the seller who just walked in starts talking on their own (a few times a day,
+ * never during the tutorial or on day 1): people, not just prices.
+ */
+let lastCounter = ''
+useGameStore.subscribe((s) => {
+  const offer = s.sellers[0]
+  const key = offer ? `${s.game.day}:${offerKey(s.game.day, offer)}` : ''
+  if (key === lastCounter) return
+  lastCounter = key
+  if (!offer || s.screen !== 'playing' || s.tutorialOn || s.game.day < 2) return
+  const auto = s.story.auto?.day === s.game.day ? s.story.auto.n : 0
+  if (auto >= AUTO_TALKS_PER_DAY) return
+  let h = Math.imul(key.length * 97 + s.game.day * 31 + s.sellers.length * 7, 2654435761) >>> 0
+  h ^= h >>> 15
+  if (h % 100 >= 45) return
+  setTimeout(() => useGameStore.getState().chatWith({ kind: 'seller' }, true), 900)
+})

@@ -64,7 +64,7 @@ describe('world', () => {
     expect(moveTo({ ...rich(), reputation: 10 }, 'shop')).toEqual({ ok: false, error: 'LOCKED' })
     expect(moveTo({ ...rich(), money: 10 }, 'shop')).toEqual({ ok: false, error: 'INSUFFICIENT_FUNDS' })
     const moved = moveTo(rich(), 'shop')
-    expect(moved.ok && moved.state.capacity).toBe(14)
+    expect(moved.ok && moved.state.capacity).toBe(capacityFor('shop', []))
   })
 
   it('bench speeds up repairs and traffic grows with place and upgrades', () => {

@@ -1,6 +1,7 @@
 import { priceMultiplier } from './events'
 import { nextRandom } from './rng'
 import { pickWeight } from './synergy'
+import { spotEffect } from './spots'
 import type { GameState, ItemDef, StockItem } from './types'
 
 export type BuyerType = 'haggler' | 'collector' | 'hurried'
@@ -39,6 +40,29 @@ export interface Buyer {
   readonly patience: number
   /** Hidden: the most this buyer will pay. Never show in the UI. */
   readonly maxPrice: number
+  /** Minute of the day the customer walks in (08:15-17:30). Absent = already in the shop. */
+  readonly arriveAt?: number
+}
+
+/** First and last arrival of the day, in minutes after midnight. */
+export const ARRIVAL_WINDOW = { from: 8 * 60 + 15, to: 17 * 60 + 30 } as const
+
+/**
+ * Customers come in through the day, not all at the opening: the day has a rhythm
+ * (a calm morning, a busier afternoon). Evenly spread with a little jitter, sorted.
+ */
+export function scheduleArrivals(buyers: readonly Buyer[], seed: number): readonly Buyer[] {
+  const n = buyers.length
+  if (n === 0) return buyers
+  const span = ARRIVAL_WINDOW.to - ARRIVAL_WINDOW.from
+  const step = span / n
+  let rng = seed >>> 0 || 1
+  return buyers.map((b, i) => {
+    const [roll, next] = nextRandom(rng)
+    rng = next
+    const at = ARRIVAL_WINDOW.from + step * i + (i === 0 ? 0 : roll * step * 0.8)
+    return { ...b, arriveAt: Math.round(Math.min(ARRIVAL_WINDOW.to, at)) }
+  })
 }
 
 export interface BuyersResult {
@@ -48,11 +72,11 @@ export interface BuyersResult {
 }
 
 /** Units in the window (front row) are likelier to catch a customer's eye. */
-function pickWeighted(list: readonly StockItem[], roll: number): StockItem | undefined {
-  const total = list.reduce((sum, u) => sum + pickWeight(u), 0)
+function pickWeighted(list: readonly StockItem[], roll: number, weight: (u: StockItem) => number = pickWeight): StockItem | undefined {
+  const total = list.reduce((sum, u) => sum + weight(u), 0)
   let acc = 0
   for (const u of list) {
-    acc += pickWeight(u)
+    acc += weight(u)
     if (roll * total < acc) return u
   }
   return list[list.length - 1]
@@ -103,7 +127,8 @@ export function generateBuyers(
     const type = pickType(typeRoll, pool, defById)
     const rules = BUYER_TYPES[type]
     const candidates = pool.filter((u) => !rules.onlyRare || isRare(defById(u.defId)))
-    const picked = pickWeighted(candidates, pickRoll)
+    // The window draws the eye; a fitting window spot (door, spotlight, register) even more.
+    const picked = pickWeighted(candidates, pickRoll, (u) => pickWeight(u) * (spotEffect(state, u, defById(u.defId))?.pick ?? 1))
     const def = picked && defById(picked.defId)
     if (!picked || !def) continue
     pool.splice(pool.indexOf(picked), 1)

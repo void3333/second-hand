@@ -26,6 +26,40 @@ const TINT: readonly Key[] = [
   [23 * 60 + 30, 16, 24, 70, 0.5],
 ]
 
+/**
+ * Light over the whole shop (panels too), as a multiply color: white changes nothing, warm in
+ * the morning, neutral at noon, orange at sunset, blue at night.
+ */
+const ROOM: readonly (readonly [number, number, number, number])[] = [
+  [8 * 60, 255, 234, 210],
+  [10 * 60, 255, 252, 246],
+  [15 * 60, 255, 252, 244],
+  [17 * 60 + 30, 255, 222, 182],
+  [19 * 60, 236, 186, 158],
+  [20 * 60 + 30, 150, 160, 210],
+  [23 * 60 + 30, 118, 128, 186],
+]
+
+/** Multiply color and how strong the garage lamp glows (0..1) at a given minute; rain greys it. */
+export function roomLightAt(minutes: number, rain: boolean): { readonly color: string; readonly lamp: number } {
+  let c: readonly number[] = ROOM[ROOM.length - 1]!.slice(1)
+  if (minutes <= ROOM[0]![0]) c = ROOM[0]!.slice(1)
+  else
+    for (let i = 1; i < ROOM.length; i++) {
+      const p = ROOM[i - 1]!
+      const n = ROOM[i]!
+      if (minutes <= n[0]) {
+        const k = (minutes - p[0]) / (n[0] - p[0])
+        c = [1, 2, 3].map((j) => p[j]! + (n[j]! - p[j]!) * k)
+        break
+      }
+    }
+  const grey = rain ? [0.88, 0.91, 0.95] : [1, 1, 1]
+  const [r, g, b] = c.map((v, i) => Math.round(v * grey[i]!))
+  const lamp = Math.max(0, Math.min(1, (minutes - (18 * 60 + 30)) / 90)) * 0.9 + (rain ? 0.25 : 0)
+  return { color: `rgb(${r},${g},${b})`, lamp: Math.min(1, lamp) }
+}
+
 /** rgba() color of the day-light overlay at a given minute (interpolated, never abrupt). */
 export function tintAt(minutes: number): string {
   const first = TINT[0]!

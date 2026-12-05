@@ -41,7 +41,7 @@ describe('screens render without crashing', () => {
   it('playing screen shows the counter, stock, side panel and the tutorial', () => {
     const out = html()
     expect(out).toContain('Balcão')
-    expect(out).toContain('Estoque (0/6)')
+    expect(out).toContain('Estoque (0/10)')
     expect(out).toContain('Clientes')
     expect(out).toContain('Tio Zé')
     expect(out).toContain('Próximo dia')
@@ -55,7 +55,7 @@ describe('screens render without crashing', () => {
     s.nextDay()
     s.setModal(null)
     const out = html()
-    expect(out).toContain('Estoque (2/6)')
+    expect(out).toContain('Estoque (2/10)')
     expect(out).toMatch(/Inspecionar|sem sinais|suspeito/)
   })
 

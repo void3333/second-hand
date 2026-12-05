@@ -82,16 +82,40 @@ export function offerKey(day: number, offer: { readonly def: { readonly id: stri
  * Until a resident has their own art, borrow the type portrait closest in gender and age
  * (the two variants of each type were drawn as different people).
  */
-const VARIANT: Readonly<Record<string, (r: Resident) => 'a' | 'b'>> = {
-  'seller-honest': (r) => (r.age >= 50 ? 'b' : 'a'),
-  'seller-desperate': (r) => (r.gender === 'f' ? 'a' : 'b'),
-  'seller-shady': (r) => (r.gender === 'f' ? 'b' : 'a'),
-  haggler: (r) => (r.gender === 'f' ? 'a' : 'b'),
-  collector: (r) => (r.gender === 'f' || r.age >= 55 ? 'b' : 'a'),
-  hurried: (r) => (r.age < 30 ? 'b' : 'a'),
-}
+/**
+ * The stand-in portraits (used while a resident has no art of their own) and who each one
+ * shows: a woman's name never gets a man's face, nor the other way round.
+ */
+const STAND_INS: readonly { readonly file: string; readonly type: string; readonly gender: 'f' | 'm'; readonly age: number }[] = [
+  { file: 'seller-honest-a', type: 'seller-honest', gender: 'm', age: 18 },
+  { file: 'seller-honest-b', type: 'seller-honest', gender: 'm', age: 70 },
+  { file: 'seller-desperate-a', type: 'seller-desperate', gender: 'f', age: 30 },
+  { file: 'seller-desperate-b', type: 'seller-desperate', gender: 'm', age: 32 },
+  { file: 'seller-shady-a', type: 'seller-shady', gender: 'm', age: 30 },
+  { file: 'seller-shady-b', type: 'seller-shady', gender: 'f', age: 28 },
+  { file: 'haggler-a', type: 'haggler', gender: 'f', age: 42 },
+  { file: 'haggler-b', type: 'haggler', gender: 'm', age: 70 },
+  { file: 'collector-a', type: 'collector', gender: 'm', age: 32 },
+  { file: 'collector-b', type: 'collector', gender: 'f', age: 65 },
+  { file: 'hurried-a', type: 'hurried', gender: 'm', age: 38 },
+  { file: 'hurried-b', type: 'hurried', gender: 'm', age: 20 },
+]
+
+/** Stand-in portrait for a resident: same gender always, same type when possible, nearest age. */
 export function typePortrait(type: string, r: Resident | null, face: 'neutral' | 'happy' | 'angry'): string {
-  return `${type}-${r ? (VARIANT[type]?.(r) ?? 'a') : 'a'}-${face}`
+  if (!r) return `${type}-a-${face}`
+  const gender = r.gender === 'f' ? 'f' : 'm'
+  let best = STAND_INS[0]!
+  let bestScore = Number.POSITIVE_INFINITY
+  for (const p of STAND_INS) {
+    if (p.gender !== gender) continue
+    const score = Math.abs(p.age - r.age) + (p.type === type ? 0 : 25)
+    if (score < bestScore) {
+      best = p
+      bestScore = score
+    }
+  }
+  return `${best.file}-${face}`
 }
 
 /** A resident's own portrait file (art may not exist yet: callers fall back to the type portrait). */

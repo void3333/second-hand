@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { Combo, GameState, ShelfSize, Slot, StockItem } from '../sim'
-import { bonusFor, planDrop } from '../sim'
+import { WINDOW_SPOTS, bonusFor, planDrop, spotCells, spotEffect } from '../sim'
+import type { SpotId } from '../sim'
 import { play } from '../audio/engine'
 import { itemById } from '../store/catalog'
 import { ItemArt, RarityPips } from './ItemArt'
@@ -237,6 +238,16 @@ export function ShelfGrid({ game, stock, size, cell, combos, selected, onSelect,
       <span className="shelf__window" style={{ width: size.cols * cell, height: cell }}>
         VITRINE
       </span>
+      {(['door', 'spotlight', 'register'] as readonly SpotId[]).map((id) => {
+        const x = spotCells(size.cols)[id]
+        const rule = WINDOW_SPOTS[id]
+        return (
+          <span key={id} className={`shelf__spot shelf__spot--${id}`} style={{ left: x * cell, top: 0, width: cell, height: cell }} title={`${rule.name}: ${rule.hint}`}>
+            <i aria-hidden="true">{rule.icon}</i>
+            <small>{rule.name}</small>
+          </span>
+        )
+      })}
       {held?.lifted && item?.slot && (
         <div className="shelf__origin" style={{ left: item.slot.x * cell, top: item.slot.y * cell, width: item.slot.w * cell, height: item.slot.h * cell }} />
       )}
@@ -252,6 +263,7 @@ export function ShelfGrid({ game, stock, size, cell, combos, selected, onSelect,
         const def = itemById(it.defId)
         if (!def || !it.slot) return null
         const bonus = bonusFor(combos, it.uid)
+        const spot = spotEffect(game, it, def)
         const isHeld = held?.lifted && held.uid === it.uid
         const l = landing[it.uid]
         const swapping = plan?.kind === 'swap' && plan.otherUid === it.uid
@@ -263,6 +275,7 @@ export function ShelfGrid({ game, stock, size, cell, combos, selected, onSelect,
               'shelf-item rframe',
               `rar--${def.rarity}`,
               bonus > 0 ? 'shelf-item--combo' : '',
+              spot ? `shelf-item--spot shelf-item--spot-${spot.id}` : '',
               selected === it.uid ? 'shelf-item--selected' : '',
               isHeld ? 'shelf-item--lifted' : '',
               swapping ? 'shelf-item--swapping' : '',
@@ -277,12 +290,18 @@ export function ShelfGrid({ game, stock, size, cell, combos, selected, onSelect,
               ['--fx' as string]: `${l?.fx ?? 0}px`,
               ['--fy' as string]: `${l?.fy ?? 0}px`,
             }}
-            title={def.name}
+            title={spot ? `${def.name} · ${spot.name}: ${spot.hint}` : def.name}
             onPointerDown={(e) => onDown(e, it)}
           >
             <ItemArt def={def} framed={false} />
             <RarityPips rarity={def.rarity} />
             {bonus > 0 && <span className="shelf-item__combo">+{Math.round(bonus * 100)}%</span>}
+            {spot && (
+              <span className="shelf-item__spot" aria-label={spot.name}>
+                {spot.icon}
+                {spot.price > 0 ? ` +${Math.round(spot.price * 100)}%` : ''}
+              </span>
+            )}
           </div>
         )
       })}

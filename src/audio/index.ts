@@ -4,7 +4,7 @@ import { useGameStore } from '../store/gameStore'
 import { useSettings } from '../store/settings'
 import { ENDINGS, weatherOf } from '../sim'
 import { NIGHT_MINUTE, useAmbient } from '../store/ambient'
-import { play, setHidden, setLevels, setLite, setMuffled, setMusicMode, setRain, unlock } from './engine'
+import { play, setHidden, setLevels, setLite, setMuffled, setMusicMode, setRain, setAmbientPart, unlock } from './engine'
 import type { Sfx } from './engine'
 import type { MusicMode } from './music'
 
@@ -105,7 +105,15 @@ export function startAudio(): void {
     setMusicMode(modeNow())
     const { screen, game } = useGameStore.getState()
     setRain(screen === 'playing' && weatherOf(game.day) === 'rain')
+    syncPart()
   }
+  // Birds by day, crickets at night; silence on menus and in the evening rush.
+  function syncPart() {
+    const m = useAmbient.getState().minutes
+    const playing = useGameStore.getState().screen === 'playing'
+    setAmbientPart(!playing ? 'evening' : m < 17 * 60 + 30 ? 'day' : m < 19 * 60 + 30 ? 'evening' : 'night')
+  }
+  useAmbient.subscribe(syncPart)
   syncAudio()
   useGameStore.subscribe(syncAudio)
   // The hour changes only the scene when night falls, so the cheap check runs on the clock too.

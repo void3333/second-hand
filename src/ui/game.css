@@ -2155,3 +2155,78 @@ html[data-crt='on'] .boot { animation: crt-on 520ms ease-out both; }
 .novel__choice:active:not(:disabled) { padding: 6px 14px; font-size: 20px; }
 .novel__choice:active:not(:disabled) { padding-top: 7px; padding-bottom: 5px; }
 .novel__choice b { color: #2f5a50; font-weight: bold; }
+
+/* ============ PONTOS DA VITRINE ============ */
+.shelf__spot {
+  position: absolute; z-index: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 2px dashed rgba(243, 201, 105, 0.55); background: rgba(243, 201, 105, 0.07); color: #f3c969; pointer-events: auto;
+}
+.shelf__spot i { font-style: normal; font-size: 18px; line-height: 1; opacity: 0.85; }
+.shelf__spot small { font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+.shelf__spot--spotlight { background: radial-gradient(circle at 50% 0%, rgba(255, 236, 160, 0.28), rgba(243, 201, 105, 0.05) 70%); }
+.shelf-item--spot { box-shadow: 0 0 0 2px #f3c969, 0 0 12px rgba(243, 201, 105, 0.65); }
+.shelf-item--spot-spotlight { box-shadow: 0 0 0 2px #fff0b0, 0 0 18px rgba(255, 236, 160, 0.9); }
+.shelf-item__spot {
+  position: absolute; left: 2px; top: 2px; z-index: 2; padding: 0 3px; font-size: 10px; line-height: 14px;
+  background: #1d1b17; color: #f3c969; border-radius: 2px; pointer-events: none;
+}
+.badge--spot { background: #fff0c2; border-color: #e0a83c; color: #5e4310; }
+.badge--spotoff { background: #ece6d4; border-color: #a79f86; color: #6b665a; }
+/* Item seen big in the stock detail (the shelf shows them small) */
+.shelf-detail .card .rframe .sprite, .shelf-detail .card .rframe .placeholder { width: 104px; height: 104px; }
+
+/* ============ VIRADA DO DIA (estilo Stardew) ============ */
+.daytr { position: fixed; inset: 0; z-index: 88; display: grid; place-items: center; cursor: pointer; }
+.daytr--night {
+  background: radial-gradient(ellipse at 70% 20%, #2b3a6b 0%, #121a36 45%, #06080f 100%);
+  animation: night-fall 1500ms ease-in-out both; pointer-events: auto;
+}
+@keyframes night-fall { 0% { opacity: 0; } 25% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+.daytr__moon {
+  position: absolute; top: 14%; right: 18%; width: 70px; height: 70px; border-radius: 50%;
+  background: #f4efd2; box-shadow: 0 0 40px rgba(244, 239, 210, 0.6), inset -14px -8px 0 rgba(0, 0, 0, 0.12);
+}
+.daytr__bye { color: #d9e1ff; font-size: 26px; text-shadow: 2px 2px 0 #000; letter-spacing: 0.04em; }
+.daytr--morning { background: rgba(255, 214, 150, 0.18); animation: morning-in 3600ms ease both; }
+@keyframes morning-in { 0% { opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
+.daytr__card {
+  display: grid; justify-items: center; gap: 4px; min-width: min(520px, 86vw); max-width: 620px; padding: 18px 28px 16px;
+  background: #fbf3dc; color: #302f2c; border: 3px solid #302f2c; box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.35);
+  animation: morning-card 600ms cubic-bezier(0.2, 1.4, 0.4, 1) both; text-align: center;
+}
+@keyframes morning-card { 0% { transform: translateY(-30px) scale(0.92); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.daytr__wx { font-size: 44px; line-height: 1; color: #e0a83c; animation: wx-bob 2.4s ease-in-out infinite; }
+.wx--rain .daytr__wx { color: #4f7fb0; }
+.wx--cloudy .daytr__wx { color: #8a8577; }
+@keyframes wx-bob { 50% { transform: translateY(-4px); } }
+.daytr__card small { font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: #45675f; }
+.daytr__card b { font-size: 30px; }
+.daytr__weather { font-size: 14px; color: #6b665a; }
+.daytr__mood { margin: 8px 0 4px; font-size: 18px; font-style: italic; max-width: 520px; }
+.daytr__plan { font-size: 13px; padding: 2px 10px; background: #e8dfc4; border: 1px solid #a79f86; }
+@media (prefers-reduced-motion: reduce) { .daytr--night, .daytr--morning, .daytr__card, .daytr__wx { animation: none; } .daytr--night { display: none; } }
+
+/* Portraits never grow past their native size (512 px art): no upscaling blur or stretching. */
+.novel__portrait { height: min(76vh, 512px); display: flex; align-items: flex-end; }
+.novel .novel__img { width: auto; height: auto; max-height: 100%; max-width: min(512px, 40vw); object-fit: contain; image-rendering: auto; }
+.intro__portrait { max-width: 512px; max-height: 512px; object-fit: contain; }
+
+/* ============ CONVERSAR / ENCONTROS ============ */
+.talk-btn { margin-left: 6px; padding: 1px 8px !important; font-size: 12px; white-space: nowrap; }
+.talk-btn:disabled { opacity: 0.55; cursor: default; }
+.counter__who .talk-btn { margin-left: auto; }
+
+/* Gente em destaque: o rosto de quem você atende é grande, a fala também (sem passar do tamanho da arte). */
+.haggle .haggle__face, .haggle .resident--medium .portrait { width: 96px; height: 96px; }
+.haggle .dial__bubble { font-size: 16px; line-height: 1.3; }
+.buyer__head .portrait--small, .buyer__head .resident--small .portrait { width: 60px; height: 60px; }
+.portrait, .novel__img { image-rendering: auto; object-fit: contain; }
+.haggle .counter__who { flex-wrap: wrap; row-gap: 2px; }
+.haggle .counter__who .talk-btn { margin-left: 0; }
+
+/* ============ LUZ DA HORA (loja inteira) ============ */
+.roomlight { position: fixed; inset: 0; z-index: 45; pointer-events: none; mix-blend-mode: multiply; transition: background-color 2s linear; }
+.roomlamp {
+  position: fixed; inset: 0; z-index: 46; pointer-events: none; mix-blend-mode: screen; transition: opacity 2s linear;
+  background: radial-gradient(ellipse 55% 45% at 50% 0%, rgba(255, 196, 120, 0.42), rgba(255, 170, 90, 0.12) 55%, transparent 80%);
+}

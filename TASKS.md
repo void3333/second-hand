@@ -40,6 +40,7 @@ Pronto quando: nenhuma ação "muda"; vender e comprar dão prazer sozinhos; os 
   Aceite: o resumo cabe sem rolagem; dá para pular.
 - [ ] T57 (Codex) e2e com Playwright: abertura (pular), novo jogo, comprar, arrastar, vender, próximo dia. Rodar em 1280×720 e 1024×768 com toque.
 - [x] T59 (Claude) Modo app e tela cheia: PWA instalável (manifesto, ícones, abre em tela cheia e deitado), botão "Instalar app" no título e em Opções, dica para iPad, tela cheia automática no primeiro toque (Opções > Tela).
+- [x] T68 (Claude) **Gente e clima:** encontros com escolhas e consequências, Conversar, virada do dia estilo Stardew, luz pela hora, chuva nova, clientes ao longo do dia, vitrine com lugares, estoque maior.
 - [ ] T58 (Claude) Atualizar `docs/ui-style.md`: sem rolagem, caderno de loja, manipulação de itens, abertura e CRT.
 
 - [x] T59b (Claude) **Elenco do bairro:** 300 moradores com ficha, rosto, nome e bordões no balcão e nos clientes; ficha ao clicar. Falta: retratos (marco 9 do painel, Codex/GPT) e memória do morador (T73).

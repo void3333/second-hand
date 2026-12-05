@@ -5,6 +5,7 @@ import type { Negotiation, SellerOffer } from '../sim'
 import type { Mood } from '../sim'
 import { INSULT_RATIO, MAX_ROUNDS, hasPerk, maxRoundsFor, moodFuzzFor, sellerMood } from '../sim'
 import { useGameStore } from '../store/gameStore'
+import { TalkButton } from './TalkButton'
 import { SELLER_LABEL } from '../store/texts'
 import { CATEGORY_LABEL, dealOf, formatMoney } from './format'
 import { DealTicket } from './DealTicket'
@@ -51,6 +52,7 @@ function Haggle({ seller, negotiation, resident, patience }: { readonly seller: 
             {resident && <b>{resident.name}</b>}
             {resident && <span>{resident.occupation}, {resident.age}</span>}
             {patience}
+            <TalkButton target={{ kind: 'seller' }} residentId={resident?.id} />
           </p>
         }
         label="Sua proposta em reais"

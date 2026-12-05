@@ -102,3 +102,17 @@ describe('willBuy', () => {
     expect(willBuy(buyer, Number.NaN)).toBe(false)
   })
 })
+
+describe('arrivals through the day', () => {
+  it('spreads customers from the morning to the late afternoon, in order', async () => {
+    const { scheduleArrivals, ARRIVAL_WINDOW } = await import('./buyers')
+    const buyers = Array.from({ length: 6 }, (_, i) => ({ id: `b${i}`, stockUid: `u${i}`, type: 'haggler' as const, patience: 2, maxPrice: 50 }))
+    const out = scheduleArrivals(buyers, 42)
+    const times = out.map((b) => b.arriveAt ?? 0)
+    expect(times[0]).toBe(ARRIVAL_WINDOW.from)
+    expect(times.every((t) => t >= ARRIVAL_WINDOW.from && t <= ARRIVAL_WINDOW.to)).toBe(true)
+    expect([...times].sort((a, b) => a - b)).toEqual(times)
+    expect(times.at(-1)).toBeGreaterThan(15 * 60)
+    expect(scheduleArrivals(buyers, 42)).toEqual(out)
+  })
+})

@@ -1,6 +1,6 @@
 import { LAST_DAY, PREMISES, weatherOf } from '../sim'
 import { NIGHT_MINUTE, useAmbient } from '../store/ambient'
-import { DayLight, Rain } from './Ambient'
+import { DayLight, Rain, RoomLight } from './Ambient'
 import { useClock } from './useClock'
 import { useGameStore } from '../store/gameStore'
 import { assetUrl } from './format'
@@ -17,6 +17,7 @@ import { BootScreens } from './Boot'
 import { SaleBurst } from './SaleBurst'
 import { BuyFly } from './BuyFly'
 import { LiveNumbers } from './LiveNumbers'
+import { DayTransition } from './DayTransition'
 import { shouldBoot } from './bootGate'
 import { watchFps } from '../store/perf'
 import { useSettings } from '../store/settings'
@@ -69,6 +70,7 @@ function Playing() {
         {raining && <div className="daylight daylight--rain" />}
       </SceneBackdrop>
       {raining && <Rain />}
+      <RoomLight rain={raining} />
       <Hud />
       <ShopWindow />
       <div className="stage">
@@ -131,6 +133,7 @@ export function GameScreen() {
       <SaleBurst />
       <BuyFly />
       <LiveNumbers />
+      <DayTransition />
       </div>
       <FxLayer />
     </>

@@ -34,3 +34,16 @@ describe('residents (the cast plays the sellers and customers)', () => {
     expect(residentPortrait({ ...r, expressions: ['neutral'] }, 'angry')).toBe(`${r.id}-neutral`)
   })
 })
+
+describe('stand-in portraits match the gender', () => {
+  it('never shows a man for a woman or a woman for a man', async () => {
+    const { CAST, typePortrait } = await import('./residents')
+    const women = new Set(['seller-desperate-a', 'seller-shady-b', 'haggler-a', 'collector-b'])
+    for (const r of CAST) {
+      for (const type of ['seller-honest', 'seller-desperate', 'seller-shady', 'haggler', 'collector', 'hurried']) {
+        const file = typePortrait(type, r, 'neutral').replace(/-neutral$/, '')
+        expect(women.has(file), `${r.name} (${r.gender}) → ${file}`).toBe(r.gender === 'f')
+      }
+    }
+  })
+})

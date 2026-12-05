@@ -16,17 +16,31 @@ export interface StoryCtx {
   readonly rank: number
   /** How much each person likes you (0-100). */
   readonly affinity: Readonly<Record<string, number>>
+  /** Day each scheduled follow-up scene is due (see Choice.schedule). */
+  readonly due?: Readonly<Record<string, number>>
 }
 
 export interface Effect {
   readonly money?: number
   readonly reputation?: number
   readonly heat?: number
+  /** A free unit of this rarity lands on the shelf (a present, an inheritance, a "leftover"). */
+  readonly gift?: 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary'
+}
+
+/** What a choice does to the deal on the table with the guest (seller at the counter or customer). */
+export interface Deal {
+  /** Multiplies the seller's asking price (0.5 = half). */
+  readonly ask?: number
+  /** Multiplies the most the customer will pay. */
+  readonly max?: number
+  /** The guest walks away. */
+  readonly leave?: boolean
 }
 
 export interface Line {
-  /** Who talks. 'narrator' has no portrait. */
-  readonly who: CharId | 'narrator'
+  /** Who talks. 'narrator' has no portrait; 'guest' is the resident you are dealing with. */
+  readonly who: CharId | 'narrator' | 'guest'
   readonly face?: Face
   readonly text: string | ((c: StoryCtx) => string)
   /** How the balloon looks: normal speech, a shout (spiky), a thought (cloud) or a whisper. */
@@ -39,6 +53,10 @@ export interface Choice {
   readonly text: string
   readonly flag?: string
   readonly effect?: Effect
+  /** Changes the deal on the table (encounters at the counter or with a customer). */
+  readonly deal?: Deal
+  /** Plays a follow-up scene some days later (consequences). */
+  readonly schedule?: { readonly scene: string; readonly inDays: number }
   readonly reply: readonly Line[]
 }
 
@@ -66,6 +84,12 @@ export interface Dialog {
   /** Index of the chosen option while its reply plays, else null. */
   readonly branch: number | null
   readonly bi: number
+  /** Resident id playing 'guest' lines (encounters). */
+  readonly guest?: string
+  /** Text placeholders: {nome}, {item}, {preco}, {tabela}... */
+  readonly vars?: Readonly<Record<string, string>>
+  /** Whose deal the choices change. */
+  readonly target?: { readonly kind: 'seller' } | { readonly kind: 'buyer'; readonly id: string }
 }
 
 export type Current =
@@ -139,4 +163,23 @@ export function choose(scene: Scene, d: Dialog, i: number, ctx: StoryCtx): { dia
 /** First scene (in list order) that has not been seen and whose condition holds. */
 export function pickScene(scenes: readonly Scene[], ctx: StoryCtx, seen: ReadonlySet<string>): Scene | undefined {
   return scenes.find((s) => !seen.has(s.id) && s.when(ctx))
+}
+
+/**
+ * Fills a line for the screen: {nome}, {item}... from the dialog's vars, and {a|b|c}
+ * alternatives picked by the seed var (same dialog, same pick; another day, another pick).
+ */
+export function renderText(text: string, vars: Readonly<Record<string, string>> = {}): string {
+  let n = 0
+  const seed = Number(vars.seed ?? 0)
+  return text.replace(/{([^{}]+)}/g, (whole, body: string) => {
+    if (body.includes('|')) {
+      const opts = body.split('|')
+      n += 1
+      let h = Math.imul(seed + n * 977, 2654435761) >>> 0
+      h ^= h >>> 13
+      return opts[h % opts.length] ?? opts[0] ?? ''
+    }
+    return vars[body] ?? whole
+  })
 }

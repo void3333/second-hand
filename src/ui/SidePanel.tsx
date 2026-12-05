@@ -1,6 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { play } from '../audio/engine'
+import { TalkButton } from './TalkButton'
+import { clockText, useAmbient } from '../store/ambient'
 import type { Buyer, Order } from '../sim'
-import { GOALS, bonusFor, buyerMood, findCombos, hasPerk, moodFuzzFor } from '../sim'
+import { GOALS, bonusFor, spotBonus, buyerMood, findCombos, hasPerk, moodFuzzFor } from '../sim'
 import { itemById } from '../store/catalog'
 import { useGameStore } from '../store/gameStore'
 import { BUYER_LABEL } from '../store/texts'
@@ -35,7 +38,7 @@ function BuyerRow({ buyer }: { readonly buyer: Buyer }) {
   const [price, setPrice] = useState<number>(def?.basePrice ?? 1)
   const resident = buyerResident(buyer.type, buyer.id)
   if (!def || !unit) return null
-  const mood = buyerMood(buyer, price, bonusFor(combos, unit.uid), moodFuzzFor(useGameStore.getState().game))
+  const mood = buyerMood(buyer, price, bonusFor(combos, unit.uid) + spotBonus(useGameStore.getState().game, unit.uid, (id) => itemById(id)), moodFuzzFor(useGameStore.getState().game))
   const face = mood === 'hot' ? 'happy' : mood === 'warm' ? 'neutral' : 'angry'
   const table = def.basePrice
   const pct = (x: number) => Math.round(table * x)
@@ -55,7 +58,7 @@ function BuyerRow({ buyer }: { readonly buyer: Buyer }) {
             {resident ? <b>{resident.name}</b> : null} <span className="buyer__type">{BUYER_LABEL[buyer.type]}</span>
           </p>
           <p className="buyer__want">
-            Quer <b>{def.name}</b>
+            Quer <b>{def.name}</b> <TalkButton target={{ kind: 'buyer', id: buyer.id }} residentId={resident?.id} />
           </p>
         </div>
         <ItemArt className="sprite--tiny" def={def} />
@@ -105,10 +108,34 @@ function BuyerRow({ buyer }: { readonly buyer: Buyer }) {
   )
 }
 
+/** Customers already in the shop (they walk in through the day, see scheduleArrivals). */
+function useArrivedBuyers(): readonly Buyer[] {
+  const all = useGameStore((s) => s.buyers)
+  const minute = useAmbient((s) => Math.floor(s.minutes))
+  return useMemo(() => all.filter((b) => (b.arriveAt ?? 0) <= minute), [all, minute])
+}
+
 function Customers() {
-  const buyers = useGameStore((s) => s.buyers)
+  const buyers = useArrivedBuyers()
+  const all = useGameStore((s) => s.buyers)
+  const count = buyers.length
+  const seen = useRef(count)
+  // The shop bell rings when someone walks in.
+  useEffect(() => {
+    if (count > seen.current) play('bell')
+    seen.current = count
+  }, [count])
   if (buyers.length === 0) {
-    return <p className="empty-note">Nenhum cliente agora. Eles chegam de manhã, se houver estoque.</p>
+    const next = all.find((b) => (b.arriveAt ?? 0) > useAmbient.getState().minutes)
+    return (
+      <p className="empty-note">
+        {next
+          ? `Ninguém na loja agora. O próximo cliente deve aparecer lá pelas ${clockText(next.arriveAt ?? 0)}.`
+          : all.length === 0
+            ? 'Nenhum cliente hoje. Eles aparecem quando há estoque na prateleira.'
+            : 'Por hoje, mais ninguém. Feche o dia quando quiser.'}
+      </p>
+    )
   }
   return <CustomersPaged buyers={buyers} />
 }
@@ -206,7 +233,7 @@ type Tab = 'customers' | 'orders' | 'goals' | 'skills' | 'people'
 
 export function SidePanel() {
   const [tab, setTab] = useState<Tab>('customers')
-  const buyers = useGameStore((s) => s.buyers.length)
+  const buyers = useArrivedBuyers().length
   const orders = useGameStore((s) => s.game.orders.length)
 
   return (

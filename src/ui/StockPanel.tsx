@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { WINDOW_SPOTS, spotEffect, spotOf } from '../sim'
 import type { Finding, StockItem } from '../sim'
 import { bonusFor, findCombos, repairCostFor, repairDays, repairDaysFor, scrapValue, shelfScore, shelfSize } from '../sim'
 import { itemById } from '../store/catalog'
@@ -50,6 +51,9 @@ function StockCard({ item, bonus, onRotate }: { readonly item: StockItem; readon
   const cost = useGameStore((s) => (def ? repairCostFor(s.game, repairCost(def)) : 0))
   if (!def) return null
   const inRepair = item.repairDaysLeft > 0
+  const game = useGameStore.getState().game
+  const spotId = spotOf(game, item)
+  const spot = spotEffect(game, item, def)
 
   return (
     <article className={`card rcard rar--${def.rarity}${finding && finding !== 'nothing' && !item.repaired ? ` card--${finding}` : ''}`}>
@@ -63,6 +67,11 @@ function StockCard({ item, bonus, onRotate }: { readonly item: StockItem; readon
       <div className="badges">
         {bonus > 0 && <span className="badge badge--combo">combo +{Math.round(bonus * 100)}%</span>}
         {item.slot && item.slot.y === 0 && <span className="badge badge--window">na vitrine</span>}
+        {spotId && (spot ? (
+          <span className="badge badge--spot" title={spot.hint}>{spot.icon} {spot.name}{spot.price > 0 ? ` +${Math.round(spot.price * 100)}%` : ''}</span>
+        ) : (
+          <span className="badge badge--spotoff" title={WINDOW_SPOTS[spotId].hint}>{WINDOW_SPOTS[spotId].icon} {WINDOW_SPOTS[spotId].name}: não combina</span>
+        ))}
         {inRepair && <span className="badge badge--repair"><Icon name="badge-repair" />em reparo · {item.repairDaysLeft} d</span>}
         {item.repaired && <span className="badge badge--done">reparado</span>}
         {finding && !item.repaired && (

@@ -22,9 +22,9 @@ export interface Premises {
 }
 
 export const PREMISES: Readonly<Record<PremisesId, Premises>> = {
-  garage: { id: 'garage', name: 'Garagem do Tio Zé', capacity: 6, rent: 120, cost: 0, minReputation: 0, traffic: 0 },
-  shop: { id: 'shop', name: 'Lojinha na Rua 7', capacity: 14, rent: 200, cost: 2500, minReputation: 45, traffic: 3 },
-  gallery: { id: 'gallery', name: 'Box na Galeria Central', capacity: 30, rent: 500, cost: 9000, minReputation: 65, traffic: 6 },
+  garage: { id: 'garage', name: 'Garagem do Tio Zé', capacity: 10, rent: 120, cost: 0, minReputation: 0, traffic: 0 },
+  shop: { id: 'shop', name: 'Lojinha na Rua 7', capacity: 20, rent: 200, cost: 2500, minReputation: 45, traffic: 3 },
+  gallery: { id: 'gallery', name: 'Box na Galeria Central', capacity: 40, rent: 500, cost: 9000, minReputation: 65, traffic: 6 },
 }
 
 export const PREMISES_ORDER: readonly PremisesId[] = ['garage', 'shop', 'gallery']
@@ -103,9 +103,9 @@ export function dateOf(day: number): string {
 export function traffic(state: GameState): { sellers: number; buyers: number } {
   const place = PREMISES[state.premises].traffic
   return {
-    sellers: 2 + place + (hasUpgrade(state, 'phone') ? 1 : 0),
+    sellers: 3 + place + (hasUpgrade(state, 'phone') ? 1 : 0),
     buyers:
-      3 +
+      5 +
       place +
       (hasUpgrade(state, 'window') ? 1 : 0) +
       (hasUpgrade(state, 'ads') ? 1 : 0) +

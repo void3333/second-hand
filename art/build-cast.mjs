@@ -49,6 +49,13 @@ const LAST = ['Silva', 'Souza', 'Oliveira', 'Santos', 'Pereira', 'Lima', 'Carval
 const NICK_PREFIX = { f: ['Dona', 'Tia', 'Vó', ''], m: ['Seu', 'Tio', 'Vô', ''] }
 const NICKS_F = ['Baixinha', 'Alemoa', 'Magrela', 'Neguinha', 'Ruiva', 'Loira', 'Japa', 'Pretinha', 'Galega', 'Professora', 'Doutora', 'Sorriso', 'Pimenta', 'Fumaça', 'Pirata', 'Faísca', 'Pipoca', 'Formiga', 'Tampinha', 'Girafa']
 const NICKS = ['Baixinho', 'Alemão', 'Magrão', 'Neguinho', 'Ruivo', 'Careca', 'Japa', 'Barba', 'Galego', 'Professor', 'Doutor', 'Sorriso', 'Bigode', 'Fumaça', 'Pirata', 'Faísca', 'Pipoca', 'Formiga', 'Tampinha', 'Gigante']
+/**
+ * What is shown: nicknames that never describe a body, skin, hair or origin (place, trade or
+ * habit instead). Same order as the legacy lists above, which only keep ids (and portrait file
+ * names) stable.
+ */
+const SHOWN_NICKS_F = ['da Feira', 'do Salão', 'da Costura', 'do Bolo', 'da Banca', 'da Novela', 'do Pastel', 'da Igreja', 'do Bar', 'Professora', 'Doutora', 'Sorriso', 'Pimenta', 'da Padaria', 'do Disco', 'Faísca', 'Pipoca', 'do Bingo', 'da Locadora', 'do Correio']
+const SHOWN_NICKS = ['da Feira', 'do Rádio', 'da Oficina', 'do Som', 'da Banca', 'do Gás', 'do Pastel', 'da Kombi', 'do Bar', 'Professor', 'Doutor', 'Sorriso', 'do Bingo', 'da Padaria', 'do Disco', 'Faísca', 'Pipoca', 'do Futebol', 'da Locadora', 'do Ônibus']
 
 /** Papel no jogo: diz como o personagem entra no balcão ou na fila de clientes. */
 const ROLES = {
@@ -333,11 +340,14 @@ function makeGenerated(i) {
   const first = pick(FIRST[gender])
   const last = pick(LAST)
   const prefix = age >= 50 ? pick(NICK_PREFIX[gender]) : ''
-  const nickname = chance(0.35) ? pick(gender === 'f' ? NICKS_F : NICKS) : null
-  const name = nickname ? `${first} ${nickname}` : prefix ? `${prefix} ${first}` : `${first} ${last}`
+  const legacyNick = chance(0.35) ? pick(gender === 'f' ? NICKS_F : NICKS) : null
+  const nickname = legacyNick ? (gender === 'f' ? SHOWN_NICKS_F : SHOWN_NICKS)[(gender === 'f' ? NICKS_F : NICKS).indexOf(legacyNick)] : null
+  const legacyName = legacyNick ? `${first} ${legacyNick}` : prefix ? `${prefix} ${first}` : `${first} ${last}`
+  const name = nickname ? `${first} ${nickname}` : legacyName
   const [occupation, outfit] = pick(OCCUPATIONS)
   const rarity = weighted(RARITY)
-  const id = uniqueId(`cast-${slug(name)}`)
+  // The id keeps the legacy name so portraits already made keep their file names.
+  const id = uniqueId(`cast-${slug(legacyName)}`)
   const c = {
     id,
     index: i + 1,

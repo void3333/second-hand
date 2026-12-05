@@ -2,7 +2,9 @@ import { useEffect } from 'react'
 import { rankIndex, weatherOf } from '../sim'
 import { useGameStore } from '../store/gameStore'
 import { CHARACTERS, portraitFile } from '../story/characters'
-import { currentOf, lineText } from '../story/engine'
+import { currentOf, lineText, renderText } from '../story/engine'
+import { ENCOUNTER_SCENES, FOLLOWUP_SCENES } from '../story/encounters'
+import { CAST, residentPortrait, typePortrait } from '../store/residents'
 import type { StoryCtx } from '../story/engine'
 import { CHATS } from '../story/lives'
 import { SCENES } from '../story/scenes'
@@ -25,12 +27,19 @@ export function NovelDialog() {
   const choose = useGameStore((s) => s.chooseDialog)
   const skip = useGameStore((s) => s.skipDialog)
 
-  const scene = dialog ? (SCENES.find((s) => s.id === dialog.sceneId) ?? CHATS.find((s) => s.id === dialog.sceneId)) : undefined
+  const scene = dialog
+    ? (SCENES.find((s) => s.id === dialog.sceneId) ??
+      CHATS.find((s) => s.id === dialog.sceneId) ??
+      ENCOUNTER_SCENES.find((s) => s.id === dialog.sceneId) ??
+      FOLLOWUP_SCENES.find((s) => s.id === dialog.sceneId))
+    : undefined
+  const vars = dialog?.vars
+  const guest = dialog?.guest ? CAST.find((r) => r.id === dialog.guest) : undefined
   const affinity = useGameStore((s) => s.story.affinity)
   const ctx: StoryCtx = { game, flags: new Set(flagsList), weather: weatherOf(game.day), rank: rankIndex(game), affinity }
   const cur = scene && dialog ? currentOf(scene, dialog) : null
   const line = cur?.kind === 'line' ? cur.line : null
-  const text = line ? lineText(line, ctx) : ''
+  const text = line ? renderText(lineText(line, ctx), vars) : ''
   const { shown, done, skip: finishTyping } = useTypewriter(text)
   const choices = cur?.kind === 'choice' ? cur.choices : null
 
@@ -51,7 +60,12 @@ export function NovelDialog() {
 
   if (!scene || !dialog || !cur) return null
   const who = line?.who ?? 'narrator'
-  const info = who === 'narrator' ? null : CHARACTERS[who]
+  const info =
+    who === 'narrator'
+      ? null
+      : who === 'guest'
+        ? { name: guest?.name ?? vars?.nome ?? 'Morador', color: '#45675f' }
+        : CHARACTERS[who]
   const face = line?.face ?? 'neutral'
   const left = who === 'player'
   const kind = line?.kind ?? 'say'
@@ -60,7 +74,7 @@ export function NovelDialog() {
     <div className="novel" role="dialog" aria-label={scene.title} onClick={() => !choices && (done ? advance() : finishTyping())}>
       {scene.bg && <SceneBackdrop soft src={assetUrl('scenes', scene.bg)} fixed />}
       <div className="novel__shade" />
-      <ChapterCard key={scene.id} chapter={scene.chapter} title={scene.title} />
+      <ChapterCard key={scene.id} chapter={renderText(scene.chapter, vars)} title={renderText(scene.title, vars)} />
       <button type="button" className="btn btn--small novel__skip" onClick={(e) => { e.stopPropagation(); skip() }}>
         Pular cena (Esc)
       </button>
@@ -68,7 +82,17 @@ export function NovelDialog() {
       {info && who !== 'narrator' && (
         <div key={`${who}-${face}-${dialog.index}-${dialog.bi}`} className={`novel__portrait novel__portrait--${left ? 'left' : 'right'} face--${face}`}>
           <span className="novel__fx" aria-hidden="true" />
-          <Picture className="novel__img" src={assetUrl('characters', portraitFile(who, face))} alt={info.name} category={info.name} />
+          {who === 'guest' ? (
+            <Picture
+              className="novel__img"
+              src={guest ? assetUrl('characters/cast', residentPortrait(guest, guestFace(face))) : assetUrl('characters', typePortrait(vars?.type ?? 'haggler', null, guestFace(face)))}
+              fallback={assetUrl('characters', typePortrait(vars?.type ?? 'haggler', guest ?? null, guestFace(face)))}
+              alt={info.name}
+              category={info.name}
+            />
+          ) : (
+            <Picture className="novel__img" src={assetUrl('characters', portraitFile(who, face))} alt={info.name} category={info.name} />
+          )}
         </div>
       )}
 
@@ -91,7 +115,7 @@ export function NovelDialog() {
           <div className="novel__choices" onClick={(e) => e.stopPropagation()}>
             {choices.map((c, i) => (
               <button key={i} type="button" className="btn novel__choice" onClick={() => choose(i)}>
-                <b>{i + 1}</b> {c.text}
+                <b>{i + 1}</b> {renderText(c.text, vars)}
               </button>
             ))}
           </div>
@@ -99,6 +123,11 @@ export function NovelDialog() {
       </div>
     </div>
   )
+}
+
+/** Residents have three faces: surprise reads as happy, worry as neutral. */
+function guestFace(face: string): 'neutral' | 'happy' | 'angry' {
+  return face === 'happy' || face === 'surprised' ? 'happy' : face === 'angry' ? 'angry' : 'neutral'
 }
 
 /**

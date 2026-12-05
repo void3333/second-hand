@@ -3397,9 +3397,9 @@
       "id": "cast-sonia-alemoa",
       "index": 33,
       "handmade": false,
-      "name": "Sônia Alemoa",
+      "name": "Sônia do Salão",
       "fullName": "Sônia Santos",
-      "nickname": "Alemoa",
+      "nickname": "do Salão",
       "gender": "f",
       "age": 45,
       "role": "visitor",
@@ -3474,7 +3474,7 @@
           "Sabia que a padaria fechou?"
         ]
       },
-      "backstory": "Sônia Alemoa é aposentado da Light e está montando um som para o carro, peça por peça.",
+      "backstory": "Sônia do Salão é aposentado da Light e está montando um som para o carro, peça por peça.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -3489,9 +3489,9 @@
       "id": "cast-juninho-gigante",
       "index": 34,
       "handmade": false,
-      "name": "Juninho Gigante",
+      "name": "Juninho do Ônibus",
       "fullName": "Juninho Araújo",
-      "nickname": "Gigante",
+      "nickname": "do Ônibus",
       "gender": "m",
       "age": 77,
       "role": "seller-honest",
@@ -3574,7 +3574,7 @@
           "Só quero um preço justo."
         ]
       },
-      "backstory": "Juninho Gigante é carteiro e está sempre devendo alguém na rua.",
+      "backstory": "Juninho do Ônibus é carteiro e está sempre devendo alguém na rua.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -3697,9 +3697,9 @@
       "id": "cast-tereza-neguinha",
       "index": 36,
       "handmade": false,
-      "name": "Tereza Neguinha",
+      "name": "Tereza do Bolo",
       "fullName": "Tereza Rocha",
-      "nickname": "Neguinha",
+      "nickname": "do Bolo",
       "gender": "f",
       "age": 70,
       "role": "buyer-haggler",
@@ -3777,7 +3777,7 @@
           "Ali na feira tem mais barato."
         ]
       },
-      "backstory": "Tereza Neguinha é desempregado de dia e radialista pirata de madrugada.",
+      "backstory": "Tereza do Bolo é desempregado de dia e radialista pirata de madrugada.",
       "secret": null,
       "relationships": [
         {
@@ -4110,9 +4110,9 @@
       "id": "cast-dirceu-bigode",
       "index": 40,
       "handmade": false,
-      "name": "Dirceu Bigode",
+      "name": "Dirceu do Bingo",
       "fullName": "Dirceu Mendes",
-      "nickname": "Bigode",
+      "nickname": "do Bingo",
       "gender": "m",
       "age": 25,
       "role": "buyer-collector",
@@ -4196,7 +4196,7 @@
           "Eu pago bem se for raro."
         ]
       },
-      "backstory": "Dirceu Bigode é office-boy e está montando um som para o carro, peça por peça.",
+      "backstory": "Dirceu do Bingo é office-boy e está montando um som para o carro, peça por peça.",
       "secret": "Está fugindo de um agiota.",
       "relationships": [],
       "quest": {
@@ -5667,9 +5667,9 @@
       "id": "cast-viviane-baixinha",
       "index": 55,
       "handmade": false,
-      "name": "Viviane Baixinha",
+      "name": "Viviane da Feira",
       "fullName": "Viviane Santos",
-      "nickname": "Baixinha",
+      "nickname": "da Feira",
       "gender": "f",
       "age": 77,
       "role": "buyer-regular",
@@ -5749,7 +5749,7 @@
           "Só passando pra dar uma olhada."
         ]
       },
-      "backstory": "Viviane Baixinha largou o emprego de manicure depois de uma briga com o chefe e vive de rolo.",
+      "backstory": "Viviane da Feira largou o emprego de manicure depois de uma briga com o chefe e vive de rolo.",
       "secret": null,
       "relationships": [
         {
@@ -6094,9 +6094,9 @@
       "id": "cast-helena-baixinha",
       "index": 59,
       "handmade": false,
-      "name": "Helena Baixinha",
+      "name": "Helena da Feira",
       "fullName": "Helena Lima",
-      "nickname": "Baixinha",
+      "nickname": "da Feira",
       "gender": "f",
       "age": 75,
       "role": "buyer-hurried",
@@ -6174,7 +6174,7 @@
           "Aceita cheque pré?"
         ]
       },
-      "backstory": "Helena Baixinha trabalha como porteiro de prédio e sonha em abrir o próprio negócio.",
+      "backstory": "Helena da Feira trabalha como porteiro de prédio e sonha em abrir o próprio negócio.",
       "secret": null,
       "relationships": [
         {
@@ -7423,9 +7423,9 @@
       "id": "cast-severino-alemao",
       "index": 72,
       "handmade": false,
-      "name": "Severino Alemão",
+      "name": "Severino do Rádio",
       "fullName": "Severino Silva",
-      "nickname": "Alemão",
+      "nickname": "do Rádio",
       "gender": "m",
       "age": 21,
       "role": "buyer-haggler",
@@ -7508,7 +7508,7 @@
           "Faz por menos que eu levo dois."
         ]
       },
-      "backstory": "Severino Alemão é feirante e está montando um som para o carro, peça por peça.",
+      "backstory": "Severino do Rádio é feirante e está montando um som para o carro, peça por peça.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -7926,9 +7926,9 @@
       "id": "cast-fernanda-ruiva",
       "index": 77,
       "handmade": false,
-      "name": "Fernanda Ruiva",
+      "name": "Fernanda da Banca",
       "fullName": "Fernanda Pereira",
-      "nickname": "Ruiva",
+      "nickname": "da Banca",
       "gender": "f",
       "age": 42,
       "role": "buyer-haggler",
@@ -8009,7 +8009,7 @@
           "Faz por menos que eu levo dois."
         ]
       },
-      "backstory": "Fernanda Ruiva é manicure e está montando um som para o carro, peça por peça.",
+      "backstory": "Fernanda da Banca é manicure e está montando um som para o carro, peça por peça.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -8138,9 +8138,9 @@
       "id": "cast-iracema-formiga",
       "index": 79,
       "handmade": false,
-      "name": "Iracema Formiga",
+      "name": "Iracema do Bingo",
       "fullName": "Iracema Silva",
-      "nickname": "Formiga",
+      "nickname": "do Bingo",
       "gender": "f",
       "age": 61,
       "role": "seller-honest",
@@ -8219,7 +8219,7 @@
           "Tá funcionando, juro. Pode testar."
         ]
       },
-      "backstory": "Iracema Formiga trabalha como dono de lanchonete e sonha em abrir o próprio negócio.",
+      "backstory": "Iracema do Bingo trabalha como dono de lanchonete e sonha em abrir o próprio negócio.",
       "secret": "Deve dinheiro para o Tigrão.",
       "relationships": [
         {
@@ -8987,9 +8987,9 @@
       "id": "cast-cristiano-alemao",
       "index": 87,
       "handmade": false,
-      "name": "Cristiano Alemão",
+      "name": "Cristiano do Rádio",
       "fullName": "Cristiano Vieira",
-      "nickname": "Alemão",
+      "nickname": "do Rádio",
       "gender": "m",
       "age": 25,
       "role": "visitor",
@@ -9065,7 +9065,7 @@
           "Sabia que a padaria fechou?"
         ]
       },
-      "backstory": "Cristiano Alemão largou o emprego de fotógrafo de casamento depois de uma briga com o chefe e vive de rolo.",
+      "backstory": "Cristiano do Rádio largou o emprego de fotógrafo de casamento depois de uma briga com o chefe e vive de rolo.",
       "secret": null,
       "relationships": [
         {
@@ -9620,9 +9620,9 @@
       "id": "cast-antonio-formiga",
       "index": 93,
       "handmade": false,
-      "name": "Antônio Formiga",
+      "name": "Antônio do Futebol",
       "fullName": "Antônio Rocha",
-      "nickname": "Formiga",
+      "nickname": "do Futebol",
       "gender": "m",
       "age": 45,
       "role": "seller-desperate",
@@ -9697,7 +9697,7 @@
           "Faz qualquer preço, moço."
         ]
       },
-      "backstory": "Antônio Formiga é carteiro e jura que já viu o bug do milênio acontecer antes da hora.",
+      "backstory": "Antônio do Futebol é carteiro e jura que já viu o bug do milênio acontecer antes da hora.",
       "secret": "Trabalhou com o Tio Zé na oficina antiga.",
       "relationships": [],
       "quest": null,
@@ -10346,9 +10346,9 @@
       "id": "cast-marlene-japa",
       "index": 100,
       "handmade": false,
-      "name": "Marlene Japa",
+      "name": "Marlene do Pastel",
       "fullName": "Marlene Martins",
-      "nickname": "Japa",
+      "nickname": "do Pastel",
       "gender": "f",
       "age": 70,
       "role": "buyer-collector",
@@ -10426,7 +10426,7 @@
           "Tem com caixa original?"
         ]
       },
-      "backstory": "Marlene Japa é vendedora de cosméticos e jura que já viu o bug do milênio acontecer antes da hora.",
+      "backstory": "Marlene do Pastel é vendedora de cosméticos e jura que já viu o bug do milênio acontecer antes da hora.",
       "secret": null,
       "relationships": [
         {
@@ -10562,9 +10562,9 @@
       "id": "cast-zilda-tampinha",
       "index": 102,
       "handmade": false,
-      "name": "Zilda Tampinha",
+      "name": "Zilda da Locadora",
       "fullName": "Zilda Souza",
-      "nickname": "Tampinha",
+      "nickname": "da Locadora",
       "gender": "f",
       "age": 21,
       "role": "seller-shady",
@@ -10644,7 +10644,7 @@
           "Rapidinho que eu tô com pressa."
         ]
       },
-      "backstory": "Zilda Tampinha é porteiro de prédio e coleciona qualquer coisa que tenha botão.",
+      "backstory": "Zilda da Locadora é porteiro de prédio e coleciona qualquer coisa que tenha botão.",
       "secret": null,
       "relationships": [
         {
@@ -10778,9 +10778,9 @@
       "id": "cast-mauro-fumaca",
       "index": 104,
       "handmade": false,
-      "name": "Mauro Fumaça",
+      "name": "Mauro da Padaria",
       "fullName": "Mauro Almeida",
-      "nickname": "Fumaça",
+      "nickname": "da Padaria",
       "gender": "m",
       "age": 29,
       "role": "buyer-hurried",
@@ -10864,7 +10864,7 @@
           "Embrulha rápido, por favor."
         ]
       },
-      "backstory": "Mauro Fumaça é cozinheira de restaurante há vinte anos e conhece o bairro inteiro pelo nome.",
+      "backstory": "Mauro da Padaria é cozinheira de restaurante há vinte anos e conhece o bairro inteiro pelo nome.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -11084,9 +11084,9 @@
       "id": "cast-sonia-neguinha",
       "index": 107,
       "handmade": false,
-      "name": "Sônia Neguinha",
+      "name": "Sônia do Bolo",
       "fullName": "Sônia Rocha",
-      "nickname": "Neguinha",
+      "nickname": "do Bolo",
       "gender": "f",
       "age": 51,
       "role": "buyer-haggler",
@@ -11161,7 +11161,7 @@
           "Faz por menos que eu levo dois."
         ]
       },
-      "backstory": "Sônia Neguinha veio do interior, virou gerente de locadora e manda dinheiro para a mãe todo mês.",
+      "backstory": "Sônia do Bolo veio do interior, virou gerente de locadora e manda dinheiro para a mãe todo mês.",
       "secret": null,
       "relationships": [],
       "quest": {
@@ -11400,9 +11400,9 @@
       "id": "cast-adriano-formiga",
       "index": 110,
       "handmade": false,
-      "name": "Adriano Formiga",
+      "name": "Adriano do Futebol",
       "fullName": "Adriano Dias",
-      "nickname": "Formiga",
+      "nickname": "do Futebol",
       "gender": "m",
       "age": 73,
       "role": "seller-desperate",
@@ -11479,7 +11479,7 @@
           "Preciso pagar a luz até sexta."
         ]
       },
-      "backstory": "Adriano Formiga é estudante de engenharia e está montando um som para o carro, peça por peça.",
+      "backstory": "Adriano do Futebol é estudante de engenharia e está montando um som para o carro, peça por peça.",
       "secret": null,
       "relationships": [],
       "quest": {
@@ -12442,9 +12442,9 @@
       "id": "cast-mauro-fumaca-2",
       "index": 120,
       "handmade": false,
-      "name": "Mauro Fumaça",
+      "name": "Mauro da Padaria",
       "fullName": "Mauro Rocha",
-      "nickname": "Fumaça",
+      "nickname": "da Padaria",
       "gender": "m",
       "age": 26,
       "role": "seller-honest",
@@ -12518,7 +12518,7 @@
           "Tá funcionando, juro. Pode testar."
         ]
       },
-      "backstory": "Mauro Fumaça trabalha como vendedor de seguros e sonha em abrir o próprio negócio.",
+      "backstory": "Mauro da Padaria trabalha como vendedor de seguros e sonha em abrir o próprio negócio.",
       "secret": null,
       "relationships": [],
       "quest": {
@@ -13093,9 +13093,9 @@
       "id": "cast-sebastiao-neguinho",
       "index": 126,
       "handmade": false,
-      "name": "Sebastião Neguinho",
+      "name": "Sebastião do Som",
       "fullName": "Sebastião Pereira",
-      "nickname": "Neguinho",
+      "nickname": "do Som",
       "gender": "m",
       "age": 24,
       "role": "buyer-collector",
@@ -13173,7 +13173,7 @@
           "Tem com caixa original?"
         ]
       },
-      "backstory": "Sebastião Neguinho é técnico de TV há vinte anos e conhece o bairro inteiro pelo nome.",
+      "backstory": "Sebastião do Som é técnico de TV há vinte anos e conhece o bairro inteiro pelo nome.",
       "secret": null,
       "relationships": [
         {
@@ -13194,9 +13194,9 @@
       "id": "cast-toninho-bigode",
       "index": 127,
       "handmade": false,
-      "name": "Toninho Bigode",
+      "name": "Toninho do Bingo",
       "fullName": "Toninho Vieira",
-      "nickname": "Bigode",
+      "nickname": "do Bingo",
       "gender": "m",
       "age": 41,
       "role": "buyer-haggler",
@@ -13279,7 +13279,7 @@
           "Faz por menos que eu levo dois."
         ]
       },
-      "backstory": "Toninho Bigode é bancário e junta dinheiro para a festa de 15 anos da filha.",
+      "backstory": "Toninho do Bingo é bancário e junta dinheiro para a festa de 15 anos da filha.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -13619,9 +13619,9 @@
       "id": "cast-tatiane-galega",
       "index": 131,
       "handmade": false,
-      "name": "Tatiane Galega",
+      "name": "Tatiane do Bar",
       "fullName": "Tatiane Vieira",
-      "nickname": "Galega",
+      "nickname": "do Bar",
       "gender": "f",
       "age": 27,
       "role": "buyer-collector",
@@ -13703,7 +13703,7 @@
           "Tem com caixa original?"
         ]
       },
-      "backstory": "Tatiane Galega é taxista, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
+      "backstory": "Tatiane do Bar é taxista, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
       "secret": "Já foi preso por receptação, mas ninguém sabe.",
       "relationships": [],
       "quest": null,
@@ -14034,9 +14034,9 @@
       "id": "cast-claudia-loira",
       "index": 135,
       "handmade": false,
-      "name": "Cláudia Loira",
+      "name": "Cláudia da Novela",
       "fullName": "Cláudia Rocha",
-      "nickname": "Loira",
+      "nickname": "da Novela",
       "gender": "f",
       "age": 52,
       "role": "trader",
@@ -14116,7 +14116,7 @@
           "Troco por qualquer coisa que toque fita."
         ]
       },
-      "backstory": "Cláudia Loira é bancário e coleciona qualquer coisa que tenha botão.",
+      "backstory": "Cláudia da Novela é bancário e coleciona qualquer coisa que tenha botão.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -14462,9 +14462,9 @@
       "id": "cast-fatima-alemoa",
       "index": 139,
       "handmade": false,
-      "name": "Fátima Alemoa",
+      "name": "Fátima do Salão",
       "fullName": "Fátima Rocha",
-      "nickname": "Alemoa",
+      "nickname": "do Salão",
       "gender": "f",
       "age": 40,
       "role": "buyer-hurried",
@@ -14543,7 +14543,7 @@
           "Embrulha rápido, por favor."
         ]
       },
-      "backstory": "Fátima Alemoa perdeu tudo numa enchente e recomeçou como taxista.",
+      "backstory": "Fátima do Salão perdeu tudo numa enchente e recomeçou como taxista.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -14670,9 +14670,9 @@
       "id": "cast-geraldo-ruivo",
       "index": 141,
       "handmade": false,
-      "name": "Geraldo Ruivo",
+      "name": "Geraldo da Banca",
       "fullName": "Geraldo Nunes",
-      "nickname": "Ruivo",
+      "nickname": "da Banca",
       "gender": "m",
       "age": 69,
       "role": "buyer-regular",
@@ -14754,7 +14754,7 @@
           "Separa pra mim que eu volto."
         ]
       },
-      "backstory": "Geraldo Ruivo é padeiro e junta dinheiro para a festa de 15 anos da filha.",
+      "backstory": "Geraldo da Banca é padeiro e junta dinheiro para a festa de 15 anos da filha.",
       "secret": "Escreve cartas de amor para a Dona Marta.",
       "relationships": [],
       "quest": {
@@ -15524,9 +15524,9 @@
       "id": "cast-gilmar-ruivo",
       "index": 149,
       "handmade": false,
-      "name": "Gilmar Ruivo",
+      "name": "Gilmar da Banca",
       "fullName": "Gilmar Monteiro",
-      "nickname": "Ruivo",
+      "nickname": "da Banca",
       "gender": "m",
       "age": 79,
       "role": "buyer-regular",
@@ -15607,7 +15607,7 @@
           "Chegou coisa nova?"
         ]
       },
-      "backstory": "Gilmar Ruivo é fotógrafo de casamento, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
+      "backstory": "Gilmar da Banca é fotógrafo de casamento, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
       "secret": null,
       "relationships": [
         {
@@ -17267,9 +17267,9 @@
       "id": "cast-rodrigo-pirata",
       "index": 166,
       "handmade": false,
-      "name": "Rodrigo Pirata",
+      "name": "Rodrigo do Disco",
       "fullName": "Rodrigo Pereira",
-      "nickname": "Pirata",
+      "nickname": "do Disco",
       "gender": "m",
       "age": 55,
       "role": "seller-shady",
@@ -17350,7 +17350,7 @@
           "Não pergunta de onde veio."
         ]
       },
-      "backstory": "Rodrigo Pirata perdeu tudo numa enchente e recomeçou como pedreiro.",
+      "backstory": "Rodrigo do Disco perdeu tudo numa enchente e recomeçou como pedreiro.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -17984,9 +17984,9 @@
       "id": "cast-valdir-barba",
       "index": 173,
       "handmade": false,
-      "name": "Valdir Barba",
+      "name": "Valdir da Kombi",
       "fullName": "Valdir Lima",
-      "nickname": "Barba",
+      "nickname": "da Kombi",
       "gender": "m",
       "age": 68,
       "role": "visitor",
@@ -18064,7 +18064,7 @@
           "Ouvi dizer que o fiscal vem amanhã."
         ]
       },
-      "backstory": "Valdir Barba veio do interior, virou fotógrafo de casamento e manda dinheiro para a mãe todo mês.",
+      "backstory": "Valdir da Kombi veio do interior, virou fotógrafo de casamento e manda dinheiro para a mãe todo mês.",
       "secret": null,
       "relationships": [
         {
@@ -18304,9 +18304,9 @@
       "id": "cast-sonia-neguinha-2",
       "index": 176,
       "handmade": false,
-      "name": "Sônia Neguinha",
+      "name": "Sônia do Bolo",
       "fullName": "Sônia Rodrigues",
-      "nickname": "Neguinha",
+      "nickname": "do Bolo",
       "gender": "f",
       "age": 72,
       "role": "trader",
@@ -18392,7 +18392,7 @@
           "Faço rolo, volto troco, faço tudo."
         ]
       },
-      "backstory": "Sônia Neguinha veio do interior, virou técnico de TV e manda dinheiro para a mãe todo mês.",
+      "backstory": "Sônia do Bolo veio do interior, virou técnico de TV e manda dinheiro para a mãe todo mês.",
       "secret": null,
       "relationships": [
         {
@@ -18641,9 +18641,9 @@
       "id": "cast-zilda-ruiva",
       "index": 179,
       "handmade": false,
-      "name": "Zilda Ruiva",
+      "name": "Zilda da Banca",
       "fullName": "Zilda Monteiro",
-      "nickname": "Ruiva",
+      "nickname": "da Banca",
       "gender": "f",
       "age": 35,
       "role": "seller-honest",
@@ -18720,7 +18720,7 @@
           "Tá funcionando, juro. Pode testar."
         ]
       },
-      "backstory": "Zilda Ruiva perdeu tudo numa enchente e recomeçou como DJ de baile.",
+      "backstory": "Zilda da Banca perdeu tudo numa enchente e recomeçou como DJ de baile.",
       "secret": null,
       "relationships": [],
       "quest": {
@@ -18845,9 +18845,9 @@
       "id": "cast-regina-galega",
       "index": 181,
       "handmade": false,
-      "name": "Regina Galega",
+      "name": "Regina do Bar",
       "fullName": "Regina Lima",
-      "nickname": "Galega",
+      "nickname": "do Bar",
       "gender": "f",
       "age": 16,
       "role": "seller-honest",
@@ -18925,7 +18925,7 @@
           "Tá funcionando, juro. Pode testar."
         ]
       },
-      "backstory": "Regina Galega trabalha como aposentado da Light e sonha em abrir o próprio negócio.",
+      "backstory": "Regina do Bar trabalha como aposentado da Light e sonha em abrir o próprio negócio.",
       "secret": "Já foi preso por receptação, mas ninguém sabe.",
       "relationships": [],
       "quest": null,
@@ -19041,9 +19041,9 @@
       "id": "cast-sonia-pirata",
       "index": 183,
       "handmade": false,
-      "name": "Sônia Pirata",
+      "name": "Sônia do Disco",
       "fullName": "Sônia Vieira",
-      "nickname": "Pirata",
+      "nickname": "do Disco",
       "gender": "f",
       "age": 27,
       "role": "seller-honest",
@@ -19120,7 +19120,7 @@
           "Era do meu pai, cuida bem."
         ]
       },
-      "backstory": "Sônia Pirata trabalha como jogador de várzea e sonha em abrir o próprio negócio.",
+      "backstory": "Sônia do Disco trabalha como jogador de várzea e sonha em abrir o próprio negócio.",
       "secret": null,
       "relationships": [
         {
@@ -19779,9 +19779,9 @@
       "id": "cast-diego-galego",
       "index": 190,
       "handmade": false,
-      "name": "Diego Galego",
+      "name": "Diego do Bar",
       "fullName": "Diego Teixeira",
-      "nickname": "Galego",
+      "nickname": "do Bar",
       "gender": "m",
       "age": 38,
       "role": "buyer-reseller",
@@ -19860,7 +19860,7 @@
           "Levo tudo se fizer preço."
         ]
       },
-      "backstory": "Diego Galego é DJ de baile e coleciona qualquer coisa que tenha botão.",
+      "backstory": "Diego do Bar é DJ de baile e coleciona qualquer coisa que tenha botão.",
       "secret": null,
       "relationships": [
         {
@@ -19889,9 +19889,9 @@
       "id": "cast-debora-girafa",
       "index": 191,
       "handmade": false,
-      "name": "Débora Girafa",
+      "name": "Débora do Correio",
       "fullName": "Débora Dias",
-      "nickname": "Girafa",
+      "nickname": "do Correio",
       "gender": "f",
       "age": 45,
       "role": "seller-desperate",
@@ -19970,7 +19970,7 @@
           "Faz qualquer preço, moço."
         ]
       },
-      "backstory": "Débora Girafa é office-boy e coleciona qualquer coisa que tenha botão.",
+      "backstory": "Débora do Correio é office-boy e coleciona qualquer coisa que tenha botão.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -20610,9 +20610,9 @@
       "id": "cast-osvaldo-barba",
       "index": 198,
       "handmade": false,
-      "name": "Osvaldo Barba",
+      "name": "Osvaldo da Kombi",
       "fullName": "Osvaldo Campos",
-      "nickname": "Barba",
+      "nickname": "da Kombi",
       "gender": "m",
       "age": 44,
       "role": "buyer-hurried",
@@ -20691,7 +20691,7 @@
           "Embrulha rápido, por favor."
         ]
       },
-      "backstory": "Osvaldo Barba é vendedor de seguros, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
+      "backstory": "Osvaldo da Kombi é vendedor de seguros, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
       "secret": null,
       "relationships": [
         {
@@ -20930,9 +20930,9 @@
       "id": "cast-lurdes-galega",
       "index": 201,
       "handmade": false,
-      "name": "Lurdes Galega",
+      "name": "Lurdes do Bar",
       "fullName": "Lurdes Rocha",
-      "nickname": "Galega",
+      "nickname": "do Bar",
       "gender": "f",
       "age": 78,
       "role": "buyer-regular",
@@ -21014,7 +21014,7 @@
           "Chegou coisa nova?"
         ]
       },
-      "backstory": "Lurdes Galega é artesã e está sempre devendo alguém na rua.",
+      "backstory": "Lurdes do Bar é artesã e está sempre devendo alguém na rua.",
       "secret": null,
       "relationships": [
         {
@@ -23006,9 +23006,9 @@
       "id": "cast-renata-neguinha",
       "index": 221,
       "handmade": false,
-      "name": "Renata Neguinha",
+      "name": "Renata do Bolo",
       "fullName": "Renata Santos",
-      "nickname": "Neguinha",
+      "nickname": "do Bolo",
       "gender": "f",
       "age": 48,
       "role": "seller-honest",
@@ -23082,7 +23082,7 @@
           "Tá funcionando, juro. Pode testar."
         ]
       },
-      "backstory": "Renata Neguinha é fotógrafo de casamento e junta dinheiro para a festa de 15 anos da filha.",
+      "backstory": "Renata do Bolo é fotógrafo de casamento e junta dinheiro para a festa de 15 anos da filha.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -23426,9 +23426,9 @@
       "id": "cast-leandro-neguinho",
       "index": 225,
       "handmade": false,
-      "name": "Leandro Neguinho",
+      "name": "Leandro do Som",
       "fullName": "Leandro Santos",
-      "nickname": "Neguinho",
+      "nickname": "do Som",
       "gender": "m",
       "age": 48,
       "role": "buyer-collector",
@@ -23508,7 +23508,7 @@
           "Tem com caixa original?"
         ]
       },
-      "backstory": "Leandro Neguinho é técnico de TV, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
+      "backstory": "Leandro do Som é técnico de TV, viúvo(a), e vem à loja mais pela conversa do que pelas compras.",
       "secret": "Vende para a Tigrão Eletro também.",
       "relationships": [],
       "quest": {
@@ -23639,9 +23639,9 @@
       "id": "cast-aline-galega",
       "index": 227,
       "handmade": false,
-      "name": "Aline Galega",
+      "name": "Aline do Bar",
       "fullName": "Aline Ribeiro",
-      "nickname": "Galega",
+      "nickname": "do Bar",
       "gender": "f",
       "age": 58,
       "role": "visitor",
@@ -23715,7 +23715,7 @@
           "Ouvi dizer que o fiscal vem amanhã."
         ]
       },
-      "backstory": "Aline Galega é taxista e está sempre devendo alguém na rua.",
+      "backstory": "Aline do Bar é taxista e está sempre devendo alguém na rua.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -24145,9 +24145,9 @@
       "id": "cast-patricia-formiga",
       "index": 232,
       "handmade": false,
-      "name": "Patrícia Formiga",
+      "name": "Patrícia do Bingo",
       "fullName": "Patrícia Nunes",
-      "nickname": "Formiga",
+      "nickname": "do Bingo",
       "gender": "f",
       "age": 72,
       "role": "seller-honest",
@@ -24227,7 +24227,7 @@
           "Tá funcionando, juro. Pode testar."
         ]
       },
-      "backstory": "Patrícia Formiga é padeiro e junta dinheiro para a festa de 15 anos da filha.",
+      "backstory": "Patrícia do Bingo é padeiro e junta dinheiro para a festa de 15 anos da filha.",
       "secret": null,
       "relationships": [
         {
@@ -24369,9 +24369,9 @@
       "id": "cast-rosangela-tampinha",
       "index": 234,
       "handmade": false,
-      "name": "Rosângela Tampinha",
+      "name": "Rosângela da Locadora",
       "fullName": "Rosângela Rodrigues",
-      "nickname": "Tampinha",
+      "nickname": "da Locadora",
       "gender": "f",
       "age": 67,
       "role": "trader",
@@ -24450,7 +24450,7 @@
           "Olha o que eu trouxe hoje!"
         ]
       },
-      "backstory": "Rosângela Tampinha é vendedor de seguros há vinte anos e conhece o bairro inteiro pelo nome.",
+      "backstory": "Rosângela da Locadora é vendedor de seguros há vinte anos e conhece o bairro inteiro pelo nome.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -24465,9 +24465,9 @@
       "id": "cast-reinaldo-magrao",
       "index": 235,
       "handmade": false,
-      "name": "Reinaldo Magrão",
+      "name": "Reinaldo da Oficina",
       "fullName": "Reinaldo Costa",
-      "nickname": "Magrão",
+      "nickname": "da Oficina",
       "gender": "m",
       "age": 46,
       "role": "buyer-haggler",
@@ -24548,7 +24548,7 @@
           "Tá caro, hein?"
         ]
       },
-      "backstory": "Reinaldo Magrão é camelô da praça há vinte anos e conhece o bairro inteiro pelo nome.",
+      "backstory": "Reinaldo da Oficina é camelô da praça há vinte anos e conhece o bairro inteiro pelo nome.",
       "secret": null,
       "relationships": [
         {
@@ -24574,9 +24574,9 @@
       "id": "cast-aline-magrela",
       "index": 236,
       "handmade": false,
-      "name": "Aline Magrela",
+      "name": "Aline da Costura",
       "fullName": "Aline Almeida",
-      "nickname": "Magrela",
+      "nickname": "da Costura",
       "gender": "f",
       "age": 41,
       "role": "seller-desperate",
@@ -24654,7 +24654,7 @@
           "Preciso pagar a luz até sexta."
         ]
       },
-      "backstory": "Aline Magrela é jogador de várzea de dia e radialista pirata de madrugada.",
+      "backstory": "Aline da Costura é jogador de várzea de dia e radialista pirata de madrugada.",
       "secret": "Guarda um protótipo de videogame que nunca foi lançado.",
       "relationships": [],
       "quest": {
@@ -24677,9 +24677,9 @@
       "id": "cast-gilmar-careca",
       "index": 237,
       "handmade": false,
-      "name": "Gilmar Careca",
+      "name": "Gilmar do Gás",
       "fullName": "Gilmar Vieira",
-      "nickname": "Careca",
+      "nickname": "do Gás",
       "gender": "m",
       "age": 30,
       "role": "seller-shady",
@@ -24757,7 +24757,7 @@
           "Não pergunta de onde veio."
         ]
       },
-      "backstory": "Gilmar Careca perdeu tudo numa enchente e recomeçou como desempregado.",
+      "backstory": "Gilmar do Gás perdeu tudo numa enchente e recomeçou como desempregado.",
       "secret": null,
       "relationships": [
         {
@@ -24902,9 +24902,9 @@
       "id": "cast-alex-baixinho",
       "index": 239,
       "handmade": false,
-      "name": "Alex Baixinho",
+      "name": "Alex da Feira",
       "fullName": "Alex Souza",
-      "nickname": "Baixinho",
+      "nickname": "da Feira",
       "gender": "m",
       "age": 44,
       "role": "seller-honest",
@@ -24980,7 +24980,7 @@
           "Tá funcionando, juro. Pode testar."
         ]
       },
-      "backstory": "Alex Baixinho perdeu tudo numa enchente e recomeçou como DJ de baile.",
+      "backstory": "Alex da Feira perdeu tudo numa enchente e recomeçou como DJ de baile.",
       "secret": null,
       "relationships": [
         {
@@ -25014,9 +25014,9 @@
       "id": "cast-daniela-fumaca",
       "index": 240,
       "handmade": false,
-      "name": "Daniela Fumaça",
+      "name": "Daniela da Padaria",
       "fullName": "Daniela Lima",
-      "nickname": "Fumaça",
+      "nickname": "da Padaria",
       "gender": "f",
       "age": 53,
       "role": "seller-shady",
@@ -25091,7 +25091,7 @@
           "Nota? Que nota?"
         ]
       },
-      "backstory": "Daniela Fumaça é office-boy de dia e radialista pirata de madrugada.",
+      "backstory": "Daniela da Padaria é office-boy de dia e radialista pirata de madrugada.",
       "secret": null,
       "relationships": [
         {
@@ -25112,9 +25112,9 @@
       "id": "cast-wellington-formiga",
       "index": 241,
       "handmade": false,
-      "name": "Wellington Formiga",
+      "name": "Wellington do Futebol",
       "fullName": "Wellington Silva",
-      "nickname": "Formiga",
+      "nickname": "do Futebol",
       "gender": "m",
       "age": 75,
       "role": "buyer-regular",
@@ -25196,7 +25196,7 @@
           "Chegou coisa nova?"
         ]
       },
-      "backstory": "Wellington Formiga é motorista de ônibus e jura que já viu o bug do milênio acontecer antes da hora.",
+      "backstory": "Wellington do Futebol é motorista de ônibus e jura que já viu o bug do milênio acontecer antes da hora.",
       "secret": "Trabalhou com o Tio Zé na oficina antiga.",
       "relationships": [
         {
@@ -25217,9 +25217,9 @@
       "id": "cast-ivo-baixinho",
       "index": 242,
       "handmade": false,
-      "name": "Ivo Baixinho",
+      "name": "Ivo da Feira",
       "fullName": "Ivo Rodrigues",
-      "nickname": "Baixinho",
+      "nickname": "da Feira",
       "gender": "m",
       "age": 18,
       "role": "seller-shady",
@@ -25292,7 +25292,7 @@
           "Rapidinho que eu tô com pressa."
         ]
       },
-      "backstory": "Ivo Baixinho é office-boy há vinte anos e conhece o bairro inteiro pelo nome.",
+      "backstory": "Ivo da Feira é office-boy há vinte anos e conhece o bairro inteiro pelo nome.",
       "secret": null,
       "relationships": [
         {
@@ -25642,9 +25642,9 @@
       "id": "cast-luana-galega",
       "index": 246,
       "handmade": false,
-      "name": "Luana Galega",
+      "name": "Luana do Bar",
       "fullName": "Luana Ribeiro",
-      "nickname": "Galega",
+      "nickname": "do Bar",
       "gender": "f",
       "age": 30,
       "role": "buyer-haggler",
@@ -25720,7 +25720,7 @@
           "Ali na feira tem mais barato."
         ]
       },
-      "backstory": "Luana Galega é ambulante de praia há vinte anos e conhece o bairro inteiro pelo nome.",
+      "backstory": "Luana do Bar é ambulante de praia há vinte anos e conhece o bairro inteiro pelo nome.",
       "secret": null,
       "relationships": [
         {
@@ -25971,9 +25971,9 @@
       "id": "cast-nelson-tampinha",
       "index": 249,
       "handmade": false,
-      "name": "Nelson Tampinha",
+      "name": "Nelson da Locadora",
       "fullName": "Nelson Barbosa",
-      "nickname": "Tampinha",
+      "nickname": "da Locadora",
       "gender": "m",
       "age": 77,
       "role": "seller-shady",
@@ -26051,7 +26051,7 @@
           "Nota? Que nota?"
         ]
       },
-      "backstory": "Nelson Tampinha trabalha como enfermeira e sonha em abrir o próprio negócio.",
+      "backstory": "Nelson da Locadora trabalha como enfermeira e sonha em abrir o próprio negócio.",
       "secret": null,
       "relationships": [
         {
@@ -26792,9 +26792,9 @@
       "id": "cast-paulo-bigode",
       "index": 257,
       "handmade": false,
-      "name": "Paulo Bigode",
+      "name": "Paulo do Bingo",
       "fullName": "Paulo Moreira",
-      "nickname": "Bigode",
+      "nickname": "do Bingo",
       "gender": "m",
       "age": 21,
       "role": "seller-honest",
@@ -26871,7 +26871,7 @@
           "Era do meu pai, cuida bem."
         ]
       },
-      "backstory": "Paulo Bigode trabalha como desempregado e sonha em abrir o próprio negócio.",
+      "backstory": "Paulo do Bingo trabalha como desempregado e sonha em abrir o próprio negócio.",
       "secret": null,
       "relationships": [
         {
@@ -26897,9 +26897,9 @@
       "id": "cast-leandro-bigode",
       "index": 258,
       "handmade": false,
-      "name": "Leandro Bigode",
+      "name": "Leandro do Bingo",
       "fullName": "Leandro Monteiro",
-      "nickname": "Bigode",
+      "nickname": "do Bingo",
       "gender": "m",
       "age": 51,
       "role": "trader",
@@ -26981,7 +26981,7 @@
           "Troco por qualquer coisa que toque fita."
         ]
       },
-      "backstory": "Leandro Bigode perdeu tudo numa enchente e recomeçou como costureira.",
+      "backstory": "Leandro do Bingo perdeu tudo numa enchente e recomeçou como costureira.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -27197,9 +27197,9 @@
       "id": "cast-dirceu-gigante",
       "index": 261,
       "handmade": false,
-      "name": "Dirceu Gigante",
+      "name": "Dirceu do Ônibus",
       "fullName": "Dirceu Oliveira",
-      "nickname": "Gigante",
+      "nickname": "do Ônibus",
       "gender": "m",
       "age": 42,
       "role": "buyer-hurried",
@@ -27277,7 +27277,7 @@
           "Tô em horário de almoço."
         ]
       },
-      "backstory": "Dirceu Gigante é manicure e jura que já viu o bug do milênio acontecer antes da hora.",
+      "backstory": "Dirceu do Ônibus é manicure e jura que já viu o bug do milênio acontecer antes da hora.",
       "secret": null,
       "relationships": [],
       "quest": {
@@ -27607,9 +27607,9 @@
       "id": "cast-wagner-barba",
       "index": 265,
       "handmade": false,
-      "name": "Wagner Barba",
+      "name": "Wagner da Kombi",
       "fullName": "Wagner Martins",
-      "nickname": "Barba",
+      "nickname": "da Kombi",
       "gender": "m",
       "age": 21,
       "role": "buyer-reseller",
@@ -27689,7 +27689,7 @@
           "Quanto sai no atacado?"
         ]
       },
-      "backstory": "Wagner Barba é aposentado da Light e jura que já viu o bug do milênio acontecer antes da hora.",
+      "backstory": "Wagner da Kombi é aposentado da Light e jura que já viu o bug do milênio acontecer antes da hora.",
       "secret": "Deve dinheiro para o Tigrão.",
       "relationships": [
         {
@@ -27924,9 +27924,9 @@
       "id": "cast-mauro-careca",
       "index": 268,
       "handmade": false,
-      "name": "Mauro Careca",
+      "name": "Mauro do Gás",
       "fullName": "Mauro Gomes",
-      "nickname": "Careca",
+      "nickname": "do Gás",
       "gender": "m",
       "age": 29,
       "role": "buyer-collector",
@@ -28010,7 +28010,7 @@
           "Tem com caixa original?"
         ]
       },
-      "backstory": "Mauro Careca veio do interior, virou padeiro e manda dinheiro para a mãe todo mês.",
+      "backstory": "Mauro do Gás veio do interior, virou padeiro e manda dinheiro para a mãe todo mês.",
       "secret": null,
       "relationships": [
         {
@@ -29268,9 +29268,9 @@
       "id": "cast-raimunda-pirata",
       "index": 281,
       "handmade": false,
-      "name": "Raimunda Pirata",
+      "name": "Raimunda do Disco",
       "fullName": "Raimunda Martins",
-      "nickname": "Pirata",
+      "nickname": "do Disco",
       "gender": "f",
       "age": 76,
       "role": "buyer-haggler",
@@ -29345,7 +29345,7 @@
           "Faz por menos que eu levo dois."
         ]
       },
-      "backstory": "Raimunda Pirata é técnico de TV de dia e radialista pirata de madrugada.",
+      "backstory": "Raimunda do Disco é técnico de TV de dia e radialista pirata de madrugada.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -29886,9 +29886,9 @@
       "id": "cast-simone-tampinha",
       "index": 287,
       "handmade": false,
-      "name": "Simone Tampinha",
+      "name": "Simone da Locadora",
       "fullName": "Simone Vieira",
-      "nickname": "Tampinha",
+      "nickname": "da Locadora",
       "gender": "f",
       "age": 57,
       "role": "trader",
@@ -29965,7 +29965,7 @@
           "Troco por qualquer coisa que toque fita."
         ]
       },
-      "backstory": "Simone Tampinha é DJ de baile e junta dinheiro para a festa de 15 anos da filha.",
+      "backstory": "Simone da Locadora é DJ de baile e junta dinheiro para a festa de 15 anos da filha.",
       "secret": null,
       "relationships": [],
       "quest": null,
@@ -31033,9 +31033,9 @@
       "id": "cast-priscila-neguinha",
       "index": 298,
       "handmade": false,
-      "name": "Priscila Neguinha",
+      "name": "Priscila do Bolo",
       "fullName": "Priscila Campos",
-      "nickname": "Neguinha",
+      "nickname": "do Bolo",
       "gender": "f",
       "age": 80,
       "role": "buyer-regular",
@@ -31114,7 +31114,7 @@
           "Só passando pra dar uma olhada."
         ]
       },
-      "backstory": "Priscila Neguinha é costureira e junta dinheiro para a festa de 15 anos da filha.",
+      "backstory": "Priscila do Bolo é costureira e junta dinheiro para a festa de 15 anos da filha.",
       "secret": null,
       "relationships": [
         {
