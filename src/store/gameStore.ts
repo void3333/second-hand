@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import {
+  inWindow,
   capacityFor,
   answerAsk,
   autoArrange,
@@ -496,7 +497,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
     const def = unit ? itemById(unit.defId) : undefined
     apply(sellItem(game, uid, price), (sold) => {
       saleStreak += 1
-      emit({ type: 'sale', price, profit: price - paid, streak: saleStreak, name, rarity: def?.rarity, paid, combo: bonus, window: unit?.slot?.y === 0 })
+      emit({ type: 'sale', price, profit: price - paid, streak: saleStreak, name, rarity: def?.rarity, paid, combo: bonus, window: unit ? inWindow(unit) : false })
       if (rankIndex(sold) > rankIndex(game)) emit({ type: 'rankup', rank: rankIndex(sold) })
       const gone = new Set(buyers.filter((b) => b.stockUid === uid).map((b) => b.id))
       const skilled = gain(sold, 'haggle', 3 + (price >= buyer.maxPrice * (1 + bonus) * 0.95 ? 3 : 0))
@@ -765,7 +766,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
         profit,
         bargains: mark.bargains ?? 0,
         shelfScore: shelfScore(game, (id) => itemById(id)).score,
-        windowItems: game.stock.filter((s) => s.slot?.y === 0).length,
+        windowItems: game.stock.filter(inWindow).length,
       })
       const summary: DaySummary = {
         day: game.day,

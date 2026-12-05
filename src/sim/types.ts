@@ -91,6 +91,8 @@ export interface GameState {
   readonly reputation: number
   /** Max number of units in stock. */
   readonly capacity: number
+  /** Fine cells per base cell side of the shelf grid (missing = 1, old saves). */
+  readonly shelfGrid?: number
   readonly stock: readonly StockItem[]
   readonly rngState: number
   readonly nextUid: number

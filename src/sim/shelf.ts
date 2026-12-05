@@ -20,7 +20,12 @@ export const FOOTPRINT: Readonly<Record<Category, { readonly w: number; readonly
   car: { w: 2, h: 1 },
 }
 
-/** Grid cells per unit of capacity. Lower = tighter shelf = harder puzzle. */
+/** Each base cell is split SUB×SUB: an item that took 1 cell now takes 4 small ones (finer placement, bigger art). */
+export const SUB = 2
+/** The window: the top band of the shelf, one base row (SUB fine rows) tall. */
+export const WINDOW_ROWS = SUB
+
+/** Base cells per unit of capacity. Lower = tighter shelf = harder puzzle. */
 export const SPACE_PER_SLOT = 2.2
 /** Units in the front row (the window) are this many times more likely to be picked by a customer. */
 export const WINDOW_WEIGHT = 2
@@ -32,14 +37,15 @@ export interface ShelfSize {
 
 export function footprintOf(def: Pick<ItemDef, 'category'>): { w: number; h: number } {
   const f = FOOTPRINT[def.category]
-  return { w: f.w, h: f.h }
+  return { w: f.w * SUB, h: f.h * SUB }
 }
 
 export function shelfSize(capacity: number): ShelfSize {
   if (capacity <= 0) return { cols: 0, rows: 0 }
+  // Laid out in base cells (taller than wide: the shelf scrolls down), then split SUB×SUB.
   const cells = Math.ceil(capacity * SPACE_PER_SLOT)
-  const cols = Math.min(22, Math.max(3, Math.ceil(Math.sqrt(cells * 1.6))))
-  return { cols, rows: Math.ceil(cells / cols) }
+  const cols = Math.min(11, Math.max(3, Math.ceil(Math.sqrt(cells * 0.9))))
+  return { cols: cols * SUB, rows: Math.ceil(cells / cols) * SUB }
 }
 
 export function overlaps(a: Slot, b: Slot): boolean {
@@ -103,6 +109,16 @@ export function moveItem(state: GameState, uid: string, x: number, y: number, ro
  * smaller shelf). A unit that cannot be placed as is gets squeezed to 1x1.
  */
 export function normalizeShelf(state: GameState, defById: (id: string) => ItemDef | undefined): GameState {
+  // Saves from before the fine grid: every slot grows SUB× in place.
+  if ((state.shelfGrid ?? 1) !== SUB) {
+    const k = SUB / (state.shelfGrid ?? 1)
+    const scale = (v: number) => Math.round(v * k)
+    state = {
+      ...state,
+      shelfGrid: SUB,
+      stock: state.stock.map((s) => (s.slot ? { ...s, slot: { x: scale(s.slot.x), y: scale(s.slot.y), w: scale(s.slot.w), h: scale(s.slot.h) } } : s)),
+    }
+  }
   const size = shelfSize(state.capacity)
   const taken: Slot[] = []
   const valid = new Set<string>()

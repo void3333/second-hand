@@ -38,7 +38,7 @@ describe('shelf grid', () => {
     s = buy(s, game)
     const slots = s.stock.map((u) => u.slot)
     expect(slots.every((x) => x !== undefined)).toBe(true)
-    expect(s.stock[0]?.slot).toMatchObject({ w: 2, h: 2 })
+    expect(s.stock[0]?.slot).toMatchObject({ w: 4, h: 4 })
     const size = shelfSize(s.capacity)
     s.stock.forEach((u, i) => {
       const others = s.stock.filter((_, j) => j !== i).flatMap((o) => (o.slot ? [o.slot] : []))
@@ -60,10 +60,10 @@ describe('shelf grid', () => {
     s = buy(s, game)
     const radioUid = s.stock[0]?.uid ?? ''
     const gameUid = s.stock[1]?.uid ?? ''
-    const free = moveItem(s, radioUid, 0, 1, false)
-    expect(free.ok && free.state.stock[0]?.slot).toEqual({ x: 0, y: 1, w: 2, h: 1 })
-    const spun = moveItem(s, radioUid, 0, 1, true)
-    expect(spun.ok && spun.state.stock[0]?.slot).toEqual({ x: 0, y: 1, w: 1, h: 2 })
+    const free = moveItem(s, radioUid, 0, 2, false)
+    expect(free.ok && free.state.stock[0]?.slot).toEqual({ x: 0, y: 2, w: 4, h: 2 })
+    const spun = moveItem(s, radioUid, 0, 2, true)
+    expect(spun.ok && spun.state.stock[0]?.slot).toEqual({ x: 0, y: 2, w: 2, h: 4 })
     const target = s.stock[1]?.slot
     expect(moveItem(s, radioUid, target?.x ?? 0, target?.y ?? 0, false)).toEqual({ ok: false, error: 'NO_SPACE' })
     expect(moveItem(s, gameUid, -1, 0, false)).toEqual({ ok: false, error: 'NO_SPACE' })
@@ -185,5 +185,15 @@ describe('drop: move or swap', () => {
     const size = shelfSize(s.capacity)
     expect(planDrop(s, a, { x: size.cols, y: 0, w: 1, h: 1 }).kind).toBe('blocked')
     expect(dropItem(s, a, 0.5, 0, false).ok).toBe(false)
+  })
+})
+
+describe('fine grid migration', () => {
+  it('old saves (1 cell per item) grow 2× in place', () => {
+    const s = createInitialState(1, { capacity: 40 })
+    const old = { ...s, shelfGrid: undefined, stock: [{ uid: 'a', defId: 'x', slot: { x: 1, y: 0, w: 2, h: 1 } }] } as unknown as typeof s
+    const fixed = normalizeShelf(old, () => undefined)
+    expect(fixed.shelfGrid).toBe(2)
+    expect(fixed.stock[0]?.slot).toEqual({ x: 2, y: 0, w: 4, h: 2 })
   })
 })

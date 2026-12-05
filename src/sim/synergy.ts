@@ -1,4 +1,4 @@
-import { shelfSize, touches, WINDOW_WEIGHT } from './shelf'
+import { shelfSize, touches, WINDOW_ROWS, WINDOW_WEIGHT } from './shelf'
 import type { GameState, ItemDef, StockItem } from './types'
 
 /** Price bonus for a group of same-category units sitting edge to edge. */
@@ -55,7 +55,7 @@ export function bonusFor(combos: readonly Combo[], uid: string): number {
 
 /** Units in the front row (the window). */
 export function inWindow(item: StockItem): boolean {
-  return item.slot?.y === 0
+  return item.slot !== undefined && item.slot.y < WINDOW_ROWS
 }
 
 export function pickWeight(item: StockItem): number {

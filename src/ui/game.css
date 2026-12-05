@@ -2388,3 +2388,64 @@ html[data-quality='low'] .night__clock b { opacity: 0; } html[data-quality='low'
 
 /* Botões: hover e clique só mudam o brilho; a moldura (e o tamanho) é sempre a mesma. */
 .btn, .btn:hover:not(:disabled), .btn:active:not(:disabled) { transform: none !important; transition: filter 80ms; }
+
+/* ============ Prateleira com sub-grade (cada item ocupa 2×2 das células antigas) ============ */
+.shelf-scroll { display: block !important; overflow-x: hidden !important; overflow-y: auto !important; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: #8a7a55 transparent; }
+.shelf-scroll > .shelf { position: relative !important; margin: 0 auto; }
+.shelf__window { font-size: 8px !important; letter-spacing: 0.2em; padding: 1px 4px !important; }
+/* Lugares da vitrine: moldura tracejada por cima dos itens (não bloqueia o arrasto) e etiqueta no topo. */
+.shelf__spot { z-index: 3 !important; pointer-events: none !important; background: transparent !important; border: 2px dashed rgba(243, 201, 105, 0.8) !important; display: block !important; box-sizing: border-box; }
+.shelf__spot--spotlight { border-color: rgba(255, 240, 176, 0.95) !important; background: radial-gradient(ellipse at 50% 0%, rgba(255, 236, 160, 0.22), transparent 70%) !important; }
+.shelf__spotTag { position: absolute; left: 50%; top: -1px; transform: translateX(-50%); pointer-events: auto; display: inline-flex; align-items: center; gap: 2px; padding: 0 4px; font: bold 8px/12px var(--font-ui, inherit); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; color: #2a2112; background: #f3c969; border-radius: 0 0 3px 3px; cursor: help; }
+.shelf__spot--spotlight .shelf__spotTag { background: #fff0b0; }
+.shelf__spotTag i { font-style: normal; font-size: 9px; }
+/* Textos dentro da prateleira: menores e nítidos. */
+.shelf .shelf-item__combo, .shelf .shelf-item__spot { font-size: 8px !important; line-height: 10px !important; letter-spacing: 0; text-shadow: none; -webkit-font-smoothing: none; }
+.shelf .shelf-item .rpips { transform: scale(0.6); }
+
+/* Efeitos de expressão: junto ao topo da cabeça, do lado de fora do rosto (acima e ao lado da têmpora). */
+.novel__fx { top: 9% !important; right: 17% !important; left: auto !important; }
+.novel__portrait--left .novel__fx { left: 17% !important; right: auto !important; }
+.face--angry .novel__fx { top: 12% !important; }
+.face--worried .novel__fx { top: 17% !important; right: 21% !important; }
+.novel__portrait--left.face--worried .novel__fx { left: 21% !important; right: auto !important; }
+.face--surprised .novel__fx { top: 4% !important; right: 14% !important; }
+
+/* ===== Efeitos de expressão v3: no lugar original (junto ao rosto), desenho mais legível ===== */
+.novel__fx { top: 10% !important; right: 12% !important; left: auto !important; }
+.novel__portrait--left .novel__fx { left: 12% !important; right: auto !important; }
+/* Feliz: três estrelinhas de 4 pontas com brilho, piscando em tempos diferentes (sem bolas sobre o olho). */
+.face--happy .novel__fx { width: 64px !important; height: 64px !important; top: 6% !important; }
+.face--happy .novel__fx::before { left: 30px; top: 0; width: 28px; height: 28px; }
+.face--happy .novel__fx::after { left: 8px; top: 30px; width: 16px; height: 16px; }
+.face--happy .novel__fx { background: radial-gradient(circle at 80% 78%, #fffbe0 0 3px, transparent 4px) !important; }
+.face--happy .novel__fx::before, .face--happy .novel__fx::after { background: linear-gradient(#fffbe6, #ffd95e); filter: drop-shadow(0 0 2px rgba(255, 220, 90, 0.95)) drop-shadow(1px 1px 0 rgba(120, 80, 0, 0.6)); }
+/* Bravo: a "veia" de mangá, quatro arcos vermelhos virados para dentro, pulsando. */
+.face--angry .novel__fx {
+  width: 40px !important; height: 40px !important; top: 8% !important; border-radius: 0 !important; filter: drop-shadow(1px 1px 0 rgba(70, 10, 0, 0.7)) !important;
+  background:
+    radial-gradient(circle at 0 0, transparent 46%, #e0391f 47% 72%, transparent 73%) left top / 50% 50% no-repeat,
+    radial-gradient(circle at 100% 0, transparent 46%, #e0391f 47% 72%, transparent 73%) right top / 50% 50% no-repeat,
+    radial-gradient(circle at 0 100%, transparent 46%, #e0391f 47% 72%, transparent 73%) left bottom / 50% 50% no-repeat,
+    radial-gradient(circle at 100% 100%, transparent 46%, #e0391f 47% 72%, transparent 73%) right bottom / 50% 50% no-repeat !important;
+  clip-path: none !important;
+}
+/* Preocupado: gota de suor com brilho, na têmpora, escorrendo. */
+.face--worried .novel__fx { width: 20px !important; height: 30px !important; top: 16% !important; right: 16% !important; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38% !important; }
+.novel__portrait--left.face--worried .novel__fx { left: 16% !important; right: auto !important; }
+.face--worried .novel__fx::after { content: ''; position: absolute; left: 22%; top: 38%; width: 4px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); }
+/* Surpreso: "!" saltando com raios curtos atrás. */
+.face--surprised .novel__fx { width: 76px !important; height: 76px !important; top: 2% !important; right: 8% !important; }
+.face--surprised .novel__fx::after { font-size: 44px !important; }
+.face--angry .novel__fx { background-size: 44% 44% !important; }
+
+/* Dica do jogo (substitui o balão cinza do navegador). */
+.gametip { position: fixed; z-index: 200; max-width: 300px; padding: 5px 9px; pointer-events: none; font-size: 13px; line-height: 1.3; color: #f1ead4; background: #26231d; border: 2px solid #c9a24a; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45); white-space: pre-line; animation: gametip-in 120ms ease-out both; }
+@keyframes gametip-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .gametip { animation: none; } }
+
+/* Ficha do item (embaixo da prateleira): nome numa linha só e selos que não encobrem o preço. */
+.shelf-detail .card__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shelf-detail .card .badges { display: flex; flex-wrap: wrap; gap: 3px; max-height: 44px; overflow: hidden; }
+.shelf-detail .card .badge { font-size: 11px; line-height: 16px; padding: 0 4px; }
+.shelf-detail .card__paid, .shelf-detail .imeta { margin: 0; line-height: 1.25; }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { Combo, GameState, ShelfSize, Slot, StockItem } from '../sim'
-import { WINDOW_SPOTS, bonusFor, planDrop, spotCells, spotEffect } from '../sim'
+import { WINDOW_ROWS, WINDOW_SPOTS, bonusFor, planDrop, spotEffect, spotZones } from '../sim'
 import type { SpotId } from '../sim'
 import { play } from '../audio/engine'
 import { itemById } from '../store/catalog'
@@ -235,16 +235,18 @@ export function ShelfGrid({ game, stock, size, cell, combos, selected, onSelect,
       style={{ width: size.cols * cell, height: size.rows * cell, backgroundSize: `${cell}px ${cell}px` }}
       aria-label="Prateleira"
     >
-      <span className="shelf__window" style={{ width: size.cols * cell, height: cell }}>
+      <span className="shelf__window" style={{ width: size.cols * cell, height: WINDOW_ROWS * cell }}>
         VITRINE
       </span>
       {(['door', 'spotlight', 'register'] as readonly SpotId[]).map((id) => {
-        const x = spotCells(size.cols)[id]
+        const z = spotZones(size.cols)[id]
         const rule = WINDOW_SPOTS[id]
         return (
-          <span key={id} className={`shelf__spot shelf__spot--${id}`} style={{ left: x * cell, top: 0, width: cell, height: cell }} title={`${rule.name}: ${rule.hint}`}>
-            <i aria-hidden="true">{rule.icon}</i>
-            <small>{rule.name}</small>
+          <span key={id} className={`shelf__spot shelf__spot--${id}`} style={{ left: z.x * cell, top: z.y * cell, width: z.w * cell, height: z.h * cell }}>
+            <b className="shelf__spotTag" data-tip={`${rule.name}: ${rule.hint}`}>
+              <i aria-hidden="true">{rule.icon}</i>
+              {rule.name}
+            </b>
           </span>
         )
       })}

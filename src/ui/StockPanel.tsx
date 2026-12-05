@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { WINDOW_SPOTS, spotEffect, spotOf } from '../sim'
+import { WINDOW_SPOTS, inWindow, spotEffect, spotOf } from '../sim'
 import type { Finding, StockItem } from '../sim'
 import { bonusFor, findCombos, repairCostFor, repairDays, repairDaysFor, scrapValue, shelfScore, shelfSize } from '../sim'
 import { itemById } from '../store/catalog'
@@ -37,8 +37,10 @@ function useFitCell(cols: number, rows: number): { ref: (el: HTMLDivElement | nu
   useEffect(() => () => observer.current?.disconnect(), [])
   if (box.w === 0 || box.h === 0) return { ref, cell: typeof window === 'undefined' || window.innerWidth >= 1500 ? 80 : 64 }
   // minus the shelf frame (border + padding) so the last column never clips
-  const cell = Math.floor(Math.min((box.w - 8) / cols, (box.h - 8) / rows))
-  return { ref, cell: Math.max(16, Math.min(96, cell)) }
+  // Fits the width; the shelf scrolls down when it is taller than the panel.
+  void rows
+  const cell = Math.floor((box.w - 8) / cols)
+  return { ref, cell: Math.max(14, Math.min(48, cell)) }
 }
 
 function StockCard({ item, bonus, onRotate }: { readonly item: StockItem; readonly bonus: number; readonly onRotate: () => void }) {
@@ -66,7 +68,7 @@ function StockCard({ item, bonus, onRotate }: { readonly item: StockItem; readon
       </p>
       <div className="badges">
         {bonus > 0 && <span className="badge badge--combo">combo +{Math.round(bonus * 100)}%</span>}
-        {item.slot && item.slot.y === 0 && <span className="badge badge--window">na vitrine</span>}
+        {inWindow(item) && <span className="badge badge--window">na vitrine</span>}
         {spotId && (spot ? (
           <span className="badge badge--spot" title={spot.hint}>{spot.icon} {spot.name}{spot.price > 0 ? ` +${Math.round(spot.price * 100)}%` : ''}</span>
         ) : (

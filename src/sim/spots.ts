@@ -1,5 +1,5 @@
-import { shelfSize } from './shelf'
-import type { GameState, ItemDef, StockItem } from './types'
+import { SUB, WINDOW_ROWS, overlaps, shelfSize } from './shelf'
+import type { GameState, ItemDef, Slot, StockItem } from './types'
 
 /**
  * Window spots: three marked places in the window row, each with its own rule. The player
@@ -57,20 +57,27 @@ export const WINDOW_SPOTS: Readonly<Record<SpotId, SpotRule>> = {
   },
 }
 
-/** Cell of each spot in the window row (row 0) for a shelf this wide. */
-export function spotCells(cols: number): Readonly<Record<SpotId, number>> {
-  return { door: 0, spotlight: Math.floor((cols - 1) / 2), register: Math.max(0, cols - 1) }
+/**
+ * Area of each spot in the window band: two base cells wide (one on narrow shelves) and the
+ * whole band tall, so a small toy, a radio or the corner of a TV can all sit on it.
+ * Door on the left, spotlight in the middle, register on the right.
+ */
+export function spotZones(cols: number): Readonly<Record<SpotId, Slot>> {
+  const w = Math.min(cols, cols >= 6 * SUB ? 2 * SUB : SUB)
+  const mid = Math.floor((cols - w) / 2 / SUB) * SUB
+  return {
+    door: { x: 0, y: 0, w, h: WINDOW_ROWS },
+    spotlight: { x: mid, y: 0, w, h: WINDOW_ROWS },
+    register: { x: Math.max(0, cols - w), y: 0, w, h: WINDOW_ROWS },
+  }
 }
 
-/** The spot a unit sits on (its footprint covers the spot cell in the window row), if any. */
+/** The spot a unit sits on (its footprint touches the spot's area), if any. Spotlight wins ties. */
 export function spotOf(state: GameState, unit: StockItem): SpotId | null {
   const slot = unit.slot
-  if (!slot || slot.y !== 0) return null
-  const cells = spotCells(shelfSize(state.capacity).cols)
-  for (const id of ['spotlight', 'door', 'register'] as const) {
-    const x = cells[id]
-    if (x >= slot.x && x < slot.x + slot.w) return id
-  }
+  if (!slot) return null
+  const zones = spotZones(shelfSize(state.capacity).cols)
+  for (const id of ['spotlight', 'door', 'register'] as const) if (overlaps(slot, zones[id])) return id
   return null
 }
 

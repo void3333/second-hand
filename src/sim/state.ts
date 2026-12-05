@@ -24,6 +24,7 @@ export function createInitialState(seed: number, options: InitialOptions = {}): 
     money: options.money ?? 500,
     reputation: options.reputation ?? 50,
     capacity: options.capacity ?? 40,
+    shelfGrid: 2,
     stock: [],
     rngState: seed >>> 0,
     nextUid: 1,
