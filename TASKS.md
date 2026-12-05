@@ -59,6 +59,16 @@ Norte: aconchegante e viciante, misturado com tensão, geração procedural e mi
 - [x] T101 (Claude) **Conquista e dor:** combo de vendas, dia perfeito, câmera lenta na venda grande; perda com som grave, música murchando e comentário do Tio Zé.
 - [ ] T102 (GPT) Mais frases de carta por item e por categoria (`src/data`), cartas e correspondências com tom de 1999.
 
+## v2.0 "Cozy" (pedido do humano em 2026-12-05)
+- [x] T112 (Claude) **HUD estável:** a linha do relógio não muda de tamanho; clima em ícone; "rua calma" acende o botão 4× em vez de surgir um selo.
+- [x] T113 (Claude) **Mais clientes:** garagem com 13 por dia (rebalanceado: esperto 50%, cuidadoso 3%).
+- [x] T114 (Claude) **Só som gravado:** 68 efeitos e ambientes CC0 (OpenGameArt/Kenney), músicas gravadas em todas as cenas, porta de enrolar em sincronia com a animação. Créditos em `public/audio/CREDITS.md`. Falta: recomprimir as 7 músicas novas (5-7 MB cada) com ffmpeg.
+- [ ] T115 (Claude) **Tutorial novo:** aponta onde clicar (seta e destaque no elemento real), explica o porquê, nunca esconde a interface; texto que prende criança e adulto; o Tio Zé ensinando (poses do lote `ui2-tutorial`).
+- [ ] T116 (Claude) **Correio novo:** abrir o envelope (animação e som), carimbos, "abrir tudo", pacotes que se desembrulham; tudo com a arte do lote `ui2-mail`.
+- [ ] T117 (Claude) **Imersão e cozy:** cada ação com som e movimento próprios (gaveta do caixa, papel, porta); transições suaves de luz e clima; detalhes de rua (passantes, carro, chuva na vitrine); ritmo de manhã aconchegante.
+- [ ] T118 (Claude) **Trocar SVG, CSS desenhado e emoji pelas imagens do Codex** (issue #7), lote a lote, conferindo por print.
+- [ ] T119 (Codex) **Arte da 2.0** (issue #7).
+
 ## v0.2.6 "Nunca Parado" (EM ANDAMENTO, pedido do humano em 2026-12-05: "não pode ter hora sem nada acontecendo")
 - [x] T103 (Claude) **Ritmo:** clientes 5 → 9 por dia na garagem e vendedores 3 → 5; os vendedores chegam ao longo do dia (`scheduleSellers`), não todos de manhã; o relógio corre 4× sozinho quando a loja está vazia ("⏩ rua calma").
 - [x] T104 (Claude) **Vida na tela:** cliente fala enquanto espera (`chatter` do Codex, muda com a paciência); Tio Zé e vizinhos comentam o que acontece (`commentary`, no máximo 1 a cada 20 s); rádio AM com notícias a cada 2 horas de jogo (`radio`).
