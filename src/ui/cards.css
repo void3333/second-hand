@@ -203,3 +203,29 @@
 .meter .meter__fill.tone-bg--danger { background: linear-gradient(to bottom, #f2a08a 0 30%, #b8442c 30% 100%) !important; }
 .meter .meter__fill.tone-bg--good { background: linear-gradient(to bottom, #b4e0a0 0 30%, #5c9a48 30% 100%) !important; }
 @media (prefers-reduced-motion: reduce) { .meter .meter__fill { transition: none; } }
+
+/* ---------------------------------------------------------------------
+   Balcão sem rolagem, nunca: abas Negócio e Vendedor, sininho de novidade.
+   --------------------------------------------------------------------- */
+.counter__body { overflow: hidden !important; }
+.counter__tabs { display: flex; gap: 3px; padding: 6px 8px 0; border-bottom: 2px solid #2b2720; flex: none; }
+.counter__tab { flex: 1 1 0; padding: 5px 6px 4px; font: inherit; font-size: 14px; cursor: pointer; color: var(--ink-soft, #4a4035); background: #d3c59c; border: 2px solid #2b2720; border-bottom: 0; border-radius: 4px 4px 0 0; margin-bottom: -2px; }
+.counter__tab--on { color: var(--ink, #2a241c); background: #e4d9bb; font-weight: bold; }
+.counter__tab--bell { background: #ffe0a0; animation: bell-tab 0.9s ease-in-out infinite alternate; }
+.bell { display: inline-block; margin-left: 4px; animation: bell-ring 1.2s ease-in-out infinite; transform-origin: 50% 10%; }
+@keyframes bell-ring { 0%, 60%, 100% { transform: rotate(0); } 10% { transform: rotate(16deg); } 20% { transform: rotate(-14deg); } 30% { transform: rotate(10deg); } 40% { transform: rotate(-6deg); } }
+@keyframes bell-tab { from { filter: brightness(1); } to { filter: brightness(1.12); } }
+.counter__cat { font-size: 12px; opacity: 0.75; margin-left: 6px; }
+.counter__info .counter__price { margin: 4px 0 0; }
+.clue--hint { width: 100%; text-align: left; font: inherit; font-size: 13px; cursor: pointer; }
+.clue--big { font-size: 15px; padding: 8px 10px; }
+.counter__person { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.counter__personhead { display: flex; gap: 10px; align-items: center; }
+.counter__personhead .resface, .counter__personhead > :first-child { flex: none; }
+.counter__personname { margin: 0; font-size: 20px; font-weight: bold; }
+.counter__personjob { margin: 2px 0 4px; font-size: 13px; opacity: 0.8; }
+.counter__quote { margin: 0; font-size: 15px; font-style: italic; }
+.counter__bio { margin: 0; font-size: 13px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.counter__noclue { margin: 0; font-size: 13px; opacity: 0.7; }
+.counter__talk { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) { .counter__tab--bell, .bell { animation: none; } }

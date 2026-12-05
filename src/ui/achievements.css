@@ -86,7 +86,7 @@
 .mural__tier--grande { background: #f6dc8a; }
 .mural__tier--secreta { color: #fff; background: #7a4ab0; }
 .mural__meta { margin: 0; font-size: 12px; opacity: 0.75; flex-basis: 100%; }
-.mural__close { position: absolute; right: 18px; top: 18px; }
+.mural__close { margin-left: auto; flex: none; }
 .mural__tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 6px; }
 .mural__tab { padding: 3px 8px; font: inherit; font-size: 13px; cursor: pointer; color: #1d1b17; background: #e8dfc4; border: 2px solid #1d1b17; transform: rotate(-1deg); }
 .mural__tab:nth-child(even) { transform: rotate(1deg); }
@@ -126,3 +126,10 @@
   .achbtn__new, .mural, .mural__newtag, .mural__pin--new, .mural__detail { animation: none !important; }
   .achtoast { animation: ach-out 1ms linear calc(var(--ms) - 1ms) both !important; }
 }
+
+/* Cabeçalho do mural: título e Fechar na 1ª linha; progresso e níveis na 2ª; totais na 3ª. */
+.mural__head h2 { order: 0; flex: 1 1 auto; }
+.mural__close { order: 1; }
+.mural__total { order: 2; }
+.mural__tiers { order: 3; }
+.mural__meta { order: 4; }
