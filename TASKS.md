@@ -29,7 +29,7 @@ Pronto quando: nenhuma ação "muda"; vender e comprar dão prazer sozinhos; os 
   Aceite: teste do engine para a prioridade; Opções com volume separado de ambiente.
 - [x] T53 (Claude) **Vibração no tablet** (`navigator.vibrate`) nos picos: venda, achado, golpe e aluguel pago. Opções > Tela tem liga/desliga.
   Aceite: sem erro em navegador sem suporte.
-- [ ] T54 (Claude) **Números vivos.** Todo dinheiro, XP e reputação que muda conta na tela e mostra "+R$ 40" flutuando de onde veio.
+- [x] T54 (Claude) **Números vivos.** Todo dinheiro, XP e reputação que muda conta na tela e mostra "+R$ 40" flutuando de onde veio.
   Aceite: um componente só, reaproveitado no HUD, nos painéis e nos modais.
 - [x] T55 (Claude) **Primeiros 10 minutos.** Achado garantido no 1º vendedor (`withFirstFind`) e fim do dia 1 com festa (Tio Zé comenta o achado, confete).
   - a 1ª oferta do jogo é um achado garantido (raro barato, com revelação);

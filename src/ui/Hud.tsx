@@ -75,7 +75,7 @@ export function Hud() {
           <b>{clock}</b> · {WEATHER_LABEL[weather]} · dia {game.day}
         </span>
       </div>
-      <div className="hud__block">
+      <div className="hud__block" data-hud="money">
         <span className="hud__label"><Icon name="icon-money" />Dinheiro</span>
         <span className={`hud__value tone--${moneyTone}`}><CountUp value={game.money} format={formatMoney} /></span>
         <span className={`hud__sub ${delta > 0 ? 'tone--good' : delta < 0 ? 'tone--danger' : ''}`}>
@@ -89,15 +89,15 @@ export function Hud() {
           {covered ? (rentTone === 'good' ? 'garantido ✓' : 'cobre, mas apertado') : `faltam ${formatMoney(rent - game.money)}`}
         </span>
       </div>
-      <div className="hud__block" title={nextText}>
-        <span className="hud__label"><Icon name="icon-reputation" />Reputação · {game.reputation}/100</span>
+      <div className="hud__block" title={nextText} data-hud="rep">
+        <span className="hud__label"><Icon name="icon-reputation" />Reputação · <CountUp value={game.reputation} format={String} />/100</span>
         <Meter value={game.reputation} tone={repTone} label="Reputação" />
-        <span className="hud__sub" title="Posto na carreira: vendas, lucro, metas e reputação">
-          {rank.rank.name} {Math.round(rank.progress * 100)}%
+        <span className="hud__sub" title="Posto na carreira: vendas, lucro, metas e reputação" data-hud="rank">
+          {rank.rank.name} <CountUp value={Math.round(rank.progress * 100)} format={(n) => `${n}%`} />
         </span>
       </div>
-      <div className="hud__block">
-        <span className="hud__label"><Icon name="icon-heat" />Polícia · {game.heat}/100</span>
+      <div className="hud__block" data-hud="heat">
+        <span className="hud__label"><Icon name="icon-heat" />Polícia · <CountUp value={game.heat} format={String} />/100</span>
         <Meter value={game.heat} tone={heatTone} label="Atenção da polícia" />
         <span className={`hud__sub tone--${heatTone}`}>{heatText}</span>
       </div>

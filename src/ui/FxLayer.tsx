@@ -118,9 +118,6 @@ export function FxLayer() {
           }
           break
         }
-        case 'buy':
-          text(x, y - 20, `-R$ ${Math.round(e.price).toLocaleString('pt-BR')}`, '#f3e3a6')
-          break
         case 'shelfMove':
           burst(x, y + 10, 7, { colors: ['#b8b29f', '#8d8670', '#d6cfb6'], speed: 90, up: 20, g: 120, size: 4, life: 0.45 })
           break

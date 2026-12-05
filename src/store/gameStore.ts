@@ -345,7 +345,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
     const goals = completeGoals(game)
     const ending = checkEnding(goals.state, (id) => itemById(id))
     const logs = goals.done.map((g) => `Meta cumprida: ${g.name}! ${g.rewardMoney > 0 ? `+${money(g.rewardMoney)}` : ''}`.trim())
-    if (goals.done.length > 0) emit({ type: 'goal' })
+    if (goals.done.length > 0) emit({ type: 'goal', money: goals.done.reduce((sum, g) => sum + g.rewardMoney, 0) })
     const log = logs.length > 0 ? addLog(extra.log ?? get().log, ...logs) : (extra.log ?? get().log)
     if (ending) return finish(goals.state, ending, { ...extra, log })
     put({ ...extra, game: goals.state, log })

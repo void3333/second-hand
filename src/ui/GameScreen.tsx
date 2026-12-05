@@ -16,6 +16,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { BootScreens } from './Boot'
 import { SaleBurst } from './SaleBurst'
 import { BuyFly } from './BuyFly'
+import { LiveNumbers } from './LiveNumbers'
 import { shouldBoot } from './bootGate'
 import { watchFps } from '../store/perf'
 import { useSettings } from '../store/settings'
@@ -129,6 +130,7 @@ export function GameScreen() {
       <SkillToast />
       <SaleBurst />
       <BuyFly />
+      <LiveNumbers />
       </div>
       <FxLayer />
     </>

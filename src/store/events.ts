@@ -20,7 +20,7 @@ export type GameEvent =
       readonly window?: boolean
     }
   | { readonly type: 'error' }
-  | { readonly type: 'goal' }
+  | { readonly type: 'goal'; readonly money?: number }
   | { readonly type: 'newDay'; readonly day: number }
   | { readonly type: 'haggle'; readonly outcome: 'counter' | 'walked' }
   | { readonly type: 'shelfMove' }
