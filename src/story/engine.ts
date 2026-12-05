@@ -177,7 +177,7 @@ export function renderText(text: string, vars: Readonly<Record<string, string>> 
       const opts = body.split('|')
       n += 1
       let h = Math.imul(seed + n * 977, 2654435761) >>> 0
-      h ^= h >>> 13
+      h = (h ^ (h >>> 13)) >>> 0
       return opts[h % opts.length] ?? opts[0] ?? ''
     }
     return vars[body] ?? whole

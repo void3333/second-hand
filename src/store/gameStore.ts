@@ -73,7 +73,7 @@ import { advance as advanceScene, choose as chooseOption, pickScene, startDialog
 import type { Deal, Dialog, Effect, Scene, StoryCtx } from '../story/engine'
 import { ERROR_TEXT, FINDING_TEXT, money, nameOf, noteText } from './texts'
 import { TUTORIAL } from './tutorial'
-import { buyerResident, offerKey, sellerResident } from './residents'
+import { buyerResident, offerKey, rosterFor, sellerResident } from './residents'
 import type { Resident } from './residents'
 import { ENCOUNTER_SCENES, FOLLOWUP_SCENES, encountersFor } from '../story/encounters'
 
@@ -325,7 +325,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
       const offer = s.sellers[0]
       if (!offer) return null
       const resident = sellerResident(offer.seller, offerKey(s.game.day, offer))
-      return resident ? { resident, side: 'seller' as const, type: offer.seller, item: offer.def.name, price: s.negotiation?.ask ?? offer.askingPrice, table: offer.def.basePrice } : null
+      return resident ? { resident, side: 'seller' as const, type: `seller-${offer.seller}`, item: offer.def.name, price: s.negotiation?.ask ?? offer.askingPrice, table: offer.def.basePrice } : null
     }
     const buyer = s.buyers.find((b) => b.id === target.id)
     const unit = buyer && s.game.stock.find((u) => u.uid === buyer.stockUid)
@@ -871,7 +871,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
       const list = encountersFor(t.side, t.resident.role, ctx, s.story.played ?? {})
       if (list.length === 0) return false
       let h = Math.imul(s.game.day * 7919 + t.resident.id.length * 131 + t.resident.id.charCodeAt(t.resident.id.length - 1), 2654435761) >>> 0
-      h ^= h >>> 13
+      h = (h ^ (h >>> 13)) >>> 0
       const enc = list[h % list.length]!
       const scene = ENCOUNTER_SCENES.find((sc) => sc.id === `enc:${enc.id}`)
       const base = scene && startDialog(scene, ctx)
@@ -1032,7 +1032,21 @@ useGameStore.subscribe((s) => {
   const auto = s.story.auto?.day === s.game.day ? s.story.auto.n : 0
   if (auto >= AUTO_TALKS_PER_DAY) return
   let h = Math.imul(key.length * 97 + s.game.day * 31 + s.sellers.length * 7, 2654435761) >>> 0
-  h ^= h >>> 15
+  h = (h ^ (h >>> 15)) >>> 0
   if (h % 100 >= 45) return
   setTimeout(() => useGameStore.getState().chatWith({ kind: 'seller' }, true), 900)
 })
+
+/* The day's cast is handed out in a fixed order (counter queue, then customers), so nobody
+ * appears twice and no two people share a face; a reload keeps the same people. */
+let rosterKey = ''
+function castToday(s: GameStore): void {
+  const key = `${s.game.day}|${s.sellers.length}|${s.buyers.length}`
+  if (key === rosterKey) return
+  rosterKey = key
+  rosterFor(s.game.day)
+  for (const o of s.sellers) sellerResident(o.seller, offerKey(s.game.day, o))
+  for (const b of s.buyers) buyerResident(b.type, b.id)
+}
+castToday(useGameStore.getState())
+useGameStore.subscribe(castToday)

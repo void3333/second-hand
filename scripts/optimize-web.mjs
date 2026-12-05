@@ -18,6 +18,8 @@ const GROUPS = {
   // Fundo em foco suave (atrás da interface): meia resolução e borrado; o navegador estica suavizando.
   'scenes-soft': { from: 'scenes', ext: 'jpg', make: (img) => img.resize(960, 540, { fit: 'cover' }).blur(2.4).jpeg({ quality: 82, mozjpeg: true, progressive: true }) },
   characters: { ext: 'png', make: (img) => img.png({ compressionLevel: 9, effort: 8 }) },
+  // Retratos do elenco (subpasta): sem esta linha eles não iam para o site publicado.
+  'characters/cast': { ext: 'png', make: (img) => img.png({ compressionLevel: 9, effort: 8 }) },
   items: { ext: 'png', make: (img) => img.png({ compressionLevel: 9, effort: 8 }) },
   fx: { ext: 'png', make: (img) => img.png({ compressionLevel: 9, effort: 8 }) },
 }

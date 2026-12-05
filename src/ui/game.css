@@ -2230,3 +2230,18 @@ html[data-crt='on'] .boot { animation: crt-on 520ms ease-out both; }
   position: fixed; inset: 0; z-index: 46; pointer-events: none; mix-blend-mode: screen; transition: opacity 2s linear;
   background: radial-gradient(ellipse 55% 45% at 50% 0%, rgba(255, 196, 120, 0.42), rgba(255, 170, 90, 0.12) 55%, transparent 80%);
 }
+/* Item grande no detalhe, sempre dentro da moldura. */
+.shelf-detail > .card > .rframe { width: 112px !important; height: 112px !important; overflow: hidden; box-sizing: border-box; }
+.shelf-detail > .card > .rframe .sprite, .shelf-detail > .card > .rframe .placeholder { width: 100% !important; height: 100% !important; max-width: 100%; max-height: 100%; object-fit: contain; }
+
+/* Cabeçalho como selo: os dentes são o próprio papel (mesma textura, sem emenda, sem linha). */
+.hud.window {
+  box-shadow: none; filter: none; padding-bottom: 12px; position: relative;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 5px) no-repeat, radial-gradient(circle 6px at 6px 0, #000 97%, transparent 100%) left bottom / 12px 6px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 5px) no-repeat, radial-gradient(circle 6px at 6px 0, #000 97%, transparent 100%) left bottom / 12px 6px repeat-x;
+}
+.hud.window::after { content: none; }
+
+/* O palco é escalado (--ui-z): o retrato nunca passa de 512 px reais na tela, nem de 76% da altura. */
+.novel__portrait { height: min(calc(76vh / var(--ui-z, 1)), calc(512px / var(--ui-z, 1))) !important; }
+.novel .novel__img { max-width: calc(512px / var(--ui-z, 1)) !important; max-height: 100% !important; }

@@ -3,7 +3,7 @@ export function formatMoney(value: number): string {
 }
 
 /** Groups that have a light copy in public/assets/web (made by scripts/optimize-web.mjs). */
-const WEB_EXT: Readonly<Record<string, string>> = { scenes: 'jpg', characters: 'png', items: 'png', fx: 'png' }
+const WEB_EXT: Readonly<Record<string, string>> = { scenes: 'jpg', characters: 'png', 'characters/cast': 'png', items: 'png', fx: 'png' }
 
 export function itemImageUrl(image: string): string {
   return `${import.meta.env.BASE_URL}assets/web/items/${image}`

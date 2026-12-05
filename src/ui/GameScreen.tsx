@@ -121,7 +121,7 @@ export function GameScreen() {
   const endBoot = useCallback(() => setBoot(false), [])
   return (
     <>
-      <div className="viewport" style={{ width: view.w, height: view.h, transform: view.z === 1 ? undefined : `scale(${view.z})` }}>
+      <div className="viewport" style={{ width: view.w, height: view.h, transform: view.z === 1 ? undefined : `scale(${view.z})`, ['--ui-z' as string]: view.z }}>
       {boot ? <BootScreens onDone={endBoot} /> : screen === 'title' ? <TitleScreen /> : screen === 'intro' ? <Intro /> : screen === 'ended' ? <EndingScreen /> : <Playing />}
       {screen === 'title' && !boot && <BuildStamp />}
       <OptionsModal />
