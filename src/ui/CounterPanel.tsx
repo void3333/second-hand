@@ -13,7 +13,7 @@ import { ItemArt, RarityTag } from './ItemArt'
 import { PriceDial } from './PriceDial'
 import { ResidentFace } from './ResidentFace'
 import type { Resident } from '../store/residents'
-import { offerKey, residentMeta, sellerResident, signatureLine, typePortrait } from '../store/residents'
+import { offerKey, sellerResident, signatureLine, typePortrait } from '../store/residents'
 
 const SELLER_LINES = {
   insulted: 'Tá de brincadeira?!',
@@ -37,7 +37,7 @@ function Haggle({ seller, negotiation, resident, patience }: { readonly seller: 
   const shownMood = reveal ? mood : lastMood
   const face = shownMood === 'hot' ? 'happy' : shownMood === 'warm' || shownMood === undefined ? 'neutral' : 'angry'
   const faceEl = (
-    <ResidentFace key={shownMood ?? 'idle'} resident={resident} face={face} typePortrait={typePortrait(`seller-${seller.seller}`, resident, face)} className="haggle__face" />
+    <ResidentFace key={shownMood ?? 'idle'} resident={resident} face={face} typePortrait={typePortrait(`seller-${seller.seller}`, resident, face)} className="haggle__face" size="small" />
   )
   // The resident speaks in their own voice at the extremes.
   const lines = resident ? { ...SELLER_LINES, insulted: resident.voice.angry, hot: `${resident.voice.happy} Fechamos?` } : SELLER_LINES
@@ -48,11 +48,9 @@ function Haggle({ seller, negotiation, resident, patience }: { readonly seller: 
       <PriceDial
         lead={faceEl}
         heading={
-          <p className="counter__who" title={resident ? `${residentMeta(resident)}. ${resident.backstory}` : undefined}>
+          <p className="counter__who">
             {resident && <b>{resident.name}</b>}
-            {resident && <span>{resident.occupation}, {resident.age}</span>}
             {patience}
-            <TalkButton target={{ kind: 'seller' }} residentId={resident?.id} />
           </p>
         }
         label="Sua proposta em reais"
@@ -78,6 +76,36 @@ function Haggle({ seller, negotiation, resident, patience }: { readonly seller: 
   )
 }
 
+type CounterTab = 'deal' | 'seller'
+
+/** The person at the counter: face, who they are, what they say, and what you notice. */
+function SellerTab({ seller, resident }: { readonly seller: SellerOffer; readonly resident: Resident | null }) {
+  const day = useGameStore((s) => s.game.day)
+  return (
+    <div className="counter__person">
+      <div className="counter__personhead">
+        <ResidentFace resident={resident} face="neutral" typePortrait={typePortrait(`seller-${seller.seller}`, resident, 'neutral')} />
+        <div>
+          <p className="counter__personname">{resident ? resident.name : SELLER_LABEL[seller.seller]}</p>
+          {resident && <p className="counter__personjob">{resident.occupation}, {resident.age} · {resident.neighborhood}</p>}
+          <span className={`counter__seller seller--${seller.seller}`}>{SELLER_LABEL[seller.seller]}</span>
+        </div>
+      </div>
+      {resident && <p className="counter__quote">“{signatureLine(resident, seller.def.id)}”</p>}
+      {resident && <p className="counter__bio">{resident.backstory}</p>}
+      {seller.clue ? (
+        <p className="clue clue--big">🔍 Você nota: {seller.clue}</p>
+      ) : (
+        <p className="counter__noclue">Nada de estranho à vista. Inspecione depois de comprar para ter certeza.</p>
+      )}
+      <div className="counter__talk">
+        <TalkButton target={{ kind: 'seller' }} residentId={resident?.id} />
+        <span className="small">Uma conversa por pessoa por dia (dia {day}).</span>
+      </div>
+    </div>
+  )
+}
+
 export function CounterPanel() {
   const seller = useGameStore((s) => s.sellers[0])
   const waiting = useGameStore((s) => Math.max(0, s.sellers.length - 1))
@@ -89,10 +117,20 @@ export function CounterPanel() {
   const resident = seller ? sellerResident(seller.seller, offerKey(day, seller)) : null
   const rarity = seller?.def.rarity
   const uid = seller?.def.id
+  const key = seller ? `${day}:${offerKey(day, seller)}` : ''
+  const [tab, setTab] = useState<CounterTab>('deal')
+  // The bell rings on the "Vendedor" tab for every new person until you look (louder with a clue).
+  const [seenKey, setSeenKey] = useState('')
+  const bell = key !== '' && seenKey !== key && tab !== 'seller'
   // Each new item at the counter announces its rarity with its own stinger.
   useEffect(() => {
     if (rarity) play(STINGER[rarity])
   }, [uid, rarity])
+
+  function openTab(t: CounterTab) {
+    setTab(t)
+    if (t === 'seller') setSeenKey(key)
+  }
 
   return (
     <section className={`window counter counter--${rarity ?? 'none'}`} aria-label="Balcão">
@@ -100,38 +138,56 @@ export function CounterPanel() {
         Balcão {waiting > 0 ? `· ${waiting} esperando na fila` : '· sem fila'}
       </div>
       {seller && negotiation ? (
-        <div className="counter__body">
-          <div className="counter__item">
-            <ItemArt className="sprite--medium" def={seller.def} />
-            <div className="counter__info">
-              <p className="counter__name" title={`${seller.def.name} · ${CATEGORY_LABEL[seller.def.category]}`}>{seller.def.name}</p>
-              <p className="counter__tags">
-                <RarityTag rarity={seller.def.rarity} />
-                <span className={`counter__seller seller--${seller.seller}`}>{SELLER_LABEL[seller.seller]}</span>
-              </p>
+        <>
+          <div className="counter__tabs" role="tablist">
+            <button type="button" role="tab" aria-selected={tab === 'deal'} className={`counter__tab${tab === 'deal' ? ' counter__tab--on' : ''}`} onClick={() => openTab('deal')}>
+              Negócio
+            </button>
+            <button type="button" role="tab" aria-selected={tab === 'seller'} className={`counter__tab${tab === 'seller' ? ' counter__tab--on' : ''}${bell ? ' counter__tab--bell' : ''}`} onClick={() => openTab('seller')} data-tip={bell ? (seller.clue ? 'Tem uma pista sobre este vendedor!' : 'Vendedor novo: veja quem é') : undefined}>
+              Vendedor {bell && <span className="bell" aria-label="novidade">🔔{seller.clue ? '!' : ''}</span>}
+            </button>
+          </div>
+          {tab === 'seller' ? (
+            <div className="counter__body">
+              <SellerTab seller={seller} resident={resident} />
             </div>
-          </div>
-          <p className="counter__price">
-            Pede <b>{formatMoney(negotiation.ask)}</b>
-            <span className={`deal tone-bg--${dealOf(negotiation.ask, seller.def.basePrice).tone}`}>{dealOf(negotiation.ask, seller.def.basePrice).text}</span>
-            <span className="counter__table">tabela {formatMoney(seller.def.basePrice)}</span>
-          </p>
-          {seller.clue && <p className="clue">Você nota: {seller.clue}</p>}
-          <Haggle key={`${seller.def.id}-${negotiation.ask}-${negotiation.round}`} seller={seller} negotiation={negotiation} resident={resident} patience={
-            <span className={`counter__patience${maxRoundsFor(useGameStore.getState().game, MAX_ROUNDS) - 1 - negotiation.round <= 1 ? ' counter__patience--low' : ''}`} title="Quantas ofertas ele ainda aguenta antes de ir embora">
-                {'●'.repeat(Math.max(0, maxRoundsFor(useGameStore.getState().game, MAX_ROUNDS) - 1 - negotiation.round))}
-                {'○'.repeat(Math.min(maxRoundsFor(useGameStore.getState().game, MAX_ROUNDS) - 1, negotiation.round))}
-              </span>
-          } />
-          <div className="button-row counter__close">
-            <button type="button" className="btn btn--good" onClick={accept}>
-              Aceitar {formatMoney(negotiation.ask)}
-            </button>
-            <button type="button" className="btn" onClick={decline}>
-              Recusar
-            </button>
-          </div>
-        </div>
+          ) : (
+            <div className="counter__body">
+              <div className="counter__item">
+                <ItemArt className="sprite--medium" def={seller.def} />
+                <div className="counter__info">
+                  <p className="counter__name">{seller.def.name}</p>
+                  <p className="counter__tags">
+                    <RarityTag rarity={seller.def.rarity} />
+                    <span className="counter__cat">{CATEGORY_LABEL[seller.def.category]}</span>
+                  </p>
+                  <p className="counter__price">
+                    Pede <b>{formatMoney(negotiation.ask)}</b>
+                    <span className={`deal tone-bg--${dealOf(negotiation.ask, seller.def.basePrice).tone}`}>{dealOf(negotiation.ask, seller.def.basePrice).text}</span>
+                    <span className="counter__table">tabela {formatMoney(seller.def.basePrice)}</span>
+                  </p>
+                </div>
+              </div>
+              {seller.clue && (
+                <button type="button" className="clue clue--hint" onClick={() => openTab('seller')}>🔍 Tem algo estranho… veja na aba Vendedor</button>
+              )}
+              <Haggle key={`${seller.def.id}-${negotiation.ask}-${negotiation.round}`} seller={seller} negotiation={negotiation} resident={resident} patience={
+                <span className={`counter__patience${maxRoundsFor(useGameStore.getState().game, MAX_ROUNDS) - 1 - negotiation.round <= 1 ? ' counter__patience--low' : ''}`} data-tip="Quantas ofertas ele ainda aguenta antes de ir embora">
+                    {'●'.repeat(Math.max(0, maxRoundsFor(useGameStore.getState().game, MAX_ROUNDS) - 1 - negotiation.round))}
+                    {'○'.repeat(Math.min(maxRoundsFor(useGameStore.getState().game, MAX_ROUNDS) - 1, negotiation.round))}
+                  </span>
+              } />
+              <div className="button-row counter__close">
+                <button type="button" className="btn btn--good" onClick={accept}>
+                  Aceitar {formatMoney(negotiation.ask)}
+                </button>
+                <button type="button" className="btn" onClick={decline}>
+                  Recusar
+                </button>
+              </div>
+            </div>
+          )}
+        </>
       ) : (
         <p className="empty-note">Ninguém no balcão. Os próximos vendedores chegam amanhã de manhã.</p>
       )}
