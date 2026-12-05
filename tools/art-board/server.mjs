@@ -17,6 +17,8 @@ const ASSETS = path.join(ROOT, 'art', 'assets.json')
 const PROGRESS = path.join(ROOT, 'art', 'progress.json')
 const CAST = path.join(ROOT, 'art', 'cast.json')
 const PUBLIC_ASSETS = path.join(ROOT, 'public', 'assets')
+const ACHIEVEMENT_SHEETS = 'tools/art-board/achievement-sheets'
+const ACHIEVEMENT_BATCHES = path.join(HERE, 'achievement-batches.json')
 const PORT = Number(process.env.PORT) || 5174
 
 async function readJson(file, fallback) {
@@ -48,13 +50,35 @@ async function readBody(req) {
   return Buffer.concat(await collect(req)).toString('utf8')
 }
 
+async function boardState(catalog, progress, assets, cast) {
+  const achievements = await readJson(ACHIEVEMENT_BATCHES, [])
+  const full = buildState(catalog, progress, {
+    ...assets,
+    groups: { ...assets.groups, achievements: { label: 'Conquistas', dir: 'achievements' } },
+    batches: [...assets.batches, ...achievements],
+  }, cast)
+  const batches = new Map(achievements.map(batch => [batch.id, batch]))
+  for (const entry of full.assetBatches) {
+    const batch = batches.get(entry.id)
+    if (!batch) continue
+    const raw = `${ACHIEVEMENT_SHEETS}/${batch.id}.png`
+    entry.commands = entry.commands.replaceAll(entry.raw, raw).replace(/(--max \d+)/, '$1 --grid 5x2')
+    entry.commit = `git add ${raw} public/assets/achievements/\ngit commit -m "feat(assets): ${batch.title}"`
+    entry.raw = raw
+    entry.prompt = batch.prompt
+    entry.done = existsSync(path.join(ROOT, raw)) &&
+      batch.names.every(name => existsSync(path.join(PUBLIC_ASSETS, 'achievements', `${name}.png`)))
+  }
+  return full
+}
+
 /** Estado completo. Lote marcado como feito mas sem os arquivos em public/assets volta a pendente (e o painel avisa). */
 async function fullState() {
   const catalog = await readJson(CATALOG, [])
   const progress = await readJson(PROGRESS, { done: {} })
   const assets = await readJson(ASSETS, { groups: {}, batches: [] })
   const cast = (await readJson(CAST, { cast: [] })).cast
-  const full = buildState(catalog, progress, assets, cast)
+  const full = await boardState(catalog, progress, assets, cast)
   const missing = (b) => b.items.filter((i) => !existsSync(path.join(PUBLIC_ASSETS, i.thumbs[0].replace('/img/', ''))))
   for (const b of [...full.batches, ...full.assetBatches]) {
     b.hasRaw = existsSync(path.join(ROOT, b.raw))
@@ -135,7 +159,7 @@ const server = createServer(async (req, res) => {
       const catalog = await readJson(CATALOG, [])
       const progress = await readJson(PROGRESS, { done: {} })
       const assets = await readJson(ASSETS, { groups: {}, batches: [] })
-      const state = buildState(catalog, progress, assets)
+      const state = await boardState(catalog, progress, assets)
       const entry =
         kind === 'items'
           ? state.batches.find((b) => String(b.batch) === id)
@@ -148,7 +172,7 @@ const server = createServer(async (req, res) => {
       const tokens = sliceLine?.slice('npm run '.length).split(' ').filter(Boolean) ?? []
       const script = tokens[0] === 'slice' ? 'slice-sheet.mjs' : tokens[0] === 'slice:assets' ? 'slice-assets.mjs' : null
       const args = tokens.slice(tokens.indexOf('--') + 1)
-      const rel = args.find((a) => a.startsWith('raw/'))
+      const rel = args.find((a) => a === entry.raw)
       if (!script || !rel || !args.every((a) => /^[A-Za-z0-9_./=:-]+$/.test(a))) {
         return send(res, 500, '{"error":"não consegui montar o comando de fatiar"}')
       }
@@ -161,10 +185,12 @@ const server = createServer(async (req, res) => {
       }
 
       const target = path.join(ROOT, rel)
+      await mkdir(path.dirname(target), { recursive: true })
       if (existsSync(target)) {
         if (!replace) return send(res, 409, JSON.stringify({ error: `${rel} já existe`, exists: true }))
-        await mkdir(path.join(ROOT, 'raw', '_old'), { recursive: true })
-        await rename(target, path.join(ROOT, 'raw', '_old', `${Date.now()}-${path.basename(rel)}`))
+        const archive = path.join(path.dirname(target), '_old')
+        await mkdir(archive, { recursive: true })
+        await rename(target, path.join(archive, `${Date.now()}-${path.basename(rel)}`))
       }
       await writeFile(target, body)
 
@@ -173,7 +199,7 @@ const server = createServer(async (req, res) => {
           resolve({ ok: !error, output: `${stdout}${stderr}`.trim() }),
         )
       })
-      if (run.ok) {
+      if (run.ok && entry.group !== 'achievements') {
         const key = kind === 'assets' ? 'assets' : 'done'
         progress[key] = progress[key] ?? {}
         progress[key][kind === 'assets' ? id : Number(id)] = new Date().toISOString().slice(0, 10)
@@ -181,17 +207,17 @@ const server = createServer(async (req, res) => {
         if (kind === 'items') {
           await new Promise((resolve) => execFile(process.execPath, [path.join(ROOT, 'scripts', 'export-items.mjs')], { cwd: ROOT }, resolve))
         }
-      } else {
+      } else if (!run.ok) {
         await rename(target, `${target}.falhou`).catch(() => undefined)
       }
       return send(res, run.ok ? 200 : 422, JSON.stringify({ ok: run.ok, output: run.output.slice(-1500) }))
     }
 
-    // Folha original gerada: /raw/<arquivo>.png (só dentro de raw/).
-    const raw = /^\/raw\/([a-z0-9-]+\.png)$/.exec(url.pathname)
+    // Folhas de conquistas ficam fora da pasta publicada pelo Vite.
+    const raw = /^\/(raw|tools\/art-board\/achievement-sheets)\/([a-z0-9-]+\.png)$/.exec(url.pathname)
     if (req.method === 'GET' && raw) {
       try {
-        return send(res, 200, await readFile(path.join(ROOT, 'raw', raw[1])), 'image/png')
+        return send(res, 200, await readFile(path.join(ROOT, raw[1], raw[2])), 'image/png')
       } catch {
         return send(res, 404, '{}')
       }

@@ -1,0 +1,382 @@
+[
+  {
+    "id": "achievements-balcao",
+    "group": "achievements",
+    "title": "Conquistas · Balcão",
+    "mode": "keyed",
+    "tier": 9,
+    "rank": 0,
+    "layout": {
+      "cols": 5,
+      "rows": 2
+    },
+    "max": 144,
+    "names": [
+      "balcao-primeira-via",
+      "balcao-campainha",
+      "balcao-gaveta-verde",
+      "balcao-venda-do-mes",
+      "balcao-dobra-papel",
+      "balcao-canhoto-azul",
+      "balcao-fim-da-bobina",
+      "balcao-cem-balcao",
+      "balcao-separado",
+      "balcao-guiche"
+    ],
+    "subjects": [
+      "stamped white receipt",
+      "brass service bell",
+      "open emerald cash drawer",
+      "heavy cash register",
+      "origami banknote crane",
+      "blue carbon copy booklet",
+      "unraveling paper roll",
+      "wooden abacus with beads",
+      "parcel tied with green string",
+      "postal pigeonhole cabinet"
+    ],
+    "prompt": "Create ONE polished 2D game sprite sheet with exactly TEN ORIGINAL achievement icons for a 1999 Brazilian used electronics shop game. Flat, completely uniform vivid chroma key MAGENTA (#FF00FF) background edge to edge. No magenta tones in artwork. Style: punchy hand-painted low-resolution late-90s game item sprites, hand-tooled enamel, warm workshop light, rich colors, restrained pixel dither, dark outline for readability at 48px. Each achievement is a unique object silhouette, different material, composition and color story from the others; no repeated medal shape, shield, halo, frames or cards. All objects entirely isolated. Exact layout is 5 equal columns by 2 equal rows; functionally aligned for engine slicing. Use landscape format. In each cell center the entire object both vertically and horizontally; leave at least 15% padding on all sides; never cross into neighboring cells. Keep the middle gutter and every outside edge solid magenta. No drop shadows outside the object's silhouette. No text, letters, artist marks, icons beyond these ten, or real brands. Theme Balcão. Exact reading order:\nTop left to right: 1. stamped white receipt; 2. brass service bell; 3. open emerald cash drawer; 4. heavy cash register; 5. origami banknote crane.\nBottom left to right: 6. blue carbon copy booklet; 7. unraveling paper roll; 8. wooden abacus with beads; 9. parcel tied with green string; 10. postal pigeonhole cabinet."
+  },
+  {
+    "id": "achievements-barganha",
+    "group": "achievements",
+    "title": "Conquistas · Barganha",
+    "mode": "keyed",
+    "tier": 9,
+    "rank": 1,
+    "layout": {
+      "cols": 5,
+      "rows": 2
+    },
+    "max": 144,
+    "names": [
+      "barganha-regua",
+      "barganha-passo-atras",
+      "barganha-fala-troco",
+      "barganha-tres-cifras",
+      "barganha-precinho",
+      "barganha-margem-carimbada",
+      "barganha-centavos",
+      "barganha-areguado",
+      "barganha-pe-de-meia",
+      "barganha-prejuizo"
+    ],
+    "subjects": [
+      "yellow slide rule",
+      "swiveling empty stool",
+      "two ceramic cups joined by thread",
+      "three coins balanced on edge",
+      "copper and leather coin purse",
+      "purple pricing stamp",
+      "split coin with gears",
+      "curling retractable measuring tape",
+      "glass jar stuffed with coins",
+      "cracked calculator pinning a receipt"
+    ],
+    "prompt": "Create ONE polished 2D game sprite sheet with exactly TEN ORIGINAL achievement icons for a 1999 Brazilian used electronics shop game. Flat, completely uniform vivid chroma key MAGENTA (#FF00FF) background edge to edge. No magenta tones in artwork. Style: punchy hand-painted low-resolution late-90s game item sprites, hand-tooled enamel, warm workshop light, rich colors, restrained pixel dither, dark outline for readability at 48px. Each achievement is a unique object silhouette, different material, composition and color story from the others; no repeated medal shape, shield, halo, frames or cards. All objects entirely isolated. Exact layout is 5 equal columns by 2 equal rows; functionally aligned for engine slicing. Use landscape format. In each cell center the entire object both vertically and horizontally; leave at least 15% padding on all sides; never cross into neighboring cells. Keep the middle gutter and every outside edge solid magenta. No drop shadows outside the object's silhouette. No text, letters, artist marks, icons beyond these ten, or real brands. Theme Barganha. Exact reading order:\nTop left to right: 1. yellow slide rule; 2. swiveling empty stool; 3. two ceramic cups joined by thread; 4. three coins balanced on edge; 5. copper and leather coin purse.\nBottom left to right: 6. purple pricing stamp; 7. split coin with gears; 8. curling retractable measuring tape; 9. glass jar stuffed with coins; 10. cracked calculator pinning a receipt."
+  },
+  {
+    "id": "achievements-vitrine",
+    "group": "achievements",
+    "title": "Conquistas · Vitrine",
+    "mode": "keyed",
+    "tier": 9,
+    "rank": 2,
+    "layout": {
+      "cols": 5,
+      "rows": 2
+    },
+    "max": 144,
+    "names": [
+      "vitrine-atras-do-vidro",
+      "vitrine-holofote",
+      "vitrine-reflexo-caro",
+      "vitrine-dupla",
+      "vitrine-trio",
+      "vitrine-saiu-casado",
+      "vitrine-companhia",
+      "vitrine-madeira",
+      "vitrine-ima-calcada",
+      "vitrine-mini-loja"
+    ],
+    "subjects": [
+      "glass display with wiping cloth",
+      "rotating retro spotlight",
+      "gold pendant in convex mirror",
+      "interlocking puzzle devices",
+      "three plugs joined by cable",
+      "two hangtags attached with safety pin",
+      "five brass bolts on velvet",
+      "wood shelf with L brackets",
+      "horseshoe magnet pulling gold star",
+      "miniature variegated shop in shadowbox"
+    ],
+    "prompt": "Create ONE polished 2D game sprite sheet with exactly TEN ORIGINAL achievement icons for a 1999 Brazilian used electronics shop game. Flat, completely uniform vivid chroma key MAGENTA (#FF00FF) background edge to edge. No magenta tones in artwork. Style: punchy hand-painted low-resolution late-90s game item sprites, hand-tooled enamel, warm workshop light, rich colors, restrained pixel dither, dark outline for readability at 48px. Each achievement is a unique object silhouette, different material, composition and color story from the others; no repeated medal shape, shield, halo, frames or cards. All objects entirely isolated. Exact layout is 5 equal columns by 2 equal rows; functionally aligned for engine slicing. Use landscape format. In each cell center the entire object both vertically and horizontally; leave at least 15% padding on all sides; never cross into neighboring cells. Keep the middle gutter and every outside edge solid magenta. No drop shadows outside the object's silhouette. No text, letters, artist marks, icons beyond these ten, or real brands. Theme Vitrine. Exact reading order:\nTop left to right: 1. glass display with wiping cloth; 2. rotating retro spotlight; 3. gold pendant in convex mirror; 4. interlocking puzzle devices; 5. three plugs joined by cable.\nBottom left to right: 6. two hangtags attached with safety pin; 7. five brass bolts on velvet; 8. wood shelf with L brackets; 9. horseshoe magnet pulling gold star; 10. miniature variegated shop in shadowbox."
+  },
+  {
+    "id": "achievements-oficina",
+    "group": "achievements",
+    "title": "Conquistas · Oficina",
+    "mode": "keyed",
+    "tier": 9,
+    "rank": 3,
+    "layout": {
+      "cols": 5,
+      "rows": 2
+    },
+    "max": 144,
+    "names": [
+      "oficina-lupa",
+      "oficina-numero",
+      "oficina-chiado",
+      "oficina-solda",
+      "oficina-plantao",
+      "oficina-maleta",
+      "oficina-etiqueta",
+      "oficina-plaqueta",
+      "oficina-resto",
+      "oficina-manual"
+    ],
+    "subjects": [
+      "magnifying glass over circuitry",
+      "number punch set",
+      "analog oscilloscope with jagged line",
+      "soldering iron with pilot light",
+      "vice with row of circuit boards",
+      "red toolbox and sockets",
+      "peeling paper seal",
+      "scratched metal plate and flashlight",
+      "bin of springs",
+      "wirebound manual and wrench"
+    ],
+    "prompt": "Create ONE polished 2D game sprite sheet with exactly TEN ORIGINAL achievement icons for a 1999 Brazilian used electronics shop game. Flat, completely uniform vivid chroma key MAGENTA (#FF00FF) background edge to edge. No magenta tones in artwork. Style: punchy hand-painted low-resolution late-90s game item sprites, hand-tooled enamel, warm workshop light, rich colors, restrained pixel dither, dark outline for readability at 48px. Each achievement is a unique object silhouette, different material, composition and color story from the others; no repeated medal shape, shield, halo, frames or cards. All objects entirely isolated. Exact layout is 5 equal columns by 2 equal rows; functionally aligned for engine slicing. Use landscape format. In each cell center the entire object both vertically and horizontally; leave at least 15% padding on all sides; never cross into neighboring cells. Keep the middle gutter and every outside edge solid magenta. No drop shadows outside the object's silhouette. No text, letters, artist marks, icons beyond these ten, or real brands. Theme Oficina. Exact reading order:\nTop left to right: 1. magnifying glass over circuitry; 2. number punch set; 3. analog oscilloscope with jagged line; 4. soldering iron with pilot light; 5. vice with row of circuit boards.\nBottom left to right: 6. red toolbox and sockets; 7. peeling paper seal; 8. scratched metal plate and flashlight; 9. bin of springs; 10. wirebound manual and wrench."
+  },
+  {
+    "id": "achievements-garimpo",
+    "group": "achievements",
+    "title": "Conquistas · Garimpo",
+    "mode": "keyed",
+    "tier": 9,
+    "rank": 4,
+    "layout": {
+      "cols": 5,
+      "rows": 2
+    },
+    "max": 144,
+    "names": [
+      "garimpo-lamparina",
+      "garimpo-chapa",
+      "garimpo-luva",
+      "garimpo-sacos",
+      "garimpo-carrinho",
+      "garimpo-ambar",
+      "garimpo-fundo",
+      "garimpo-armario",
+      "garimpo-estojo",
+      "garimpo-fechadura"
+    ],
+    "subjects": [
+      "kerosene lantern",
+      "crushed tin with raised lid",
+      "torn patched work glove",
+      "burlap sacks piled by curb",
+      "iron handcart loaded with junk",
+      "amber cassette buried in scrap",
+      "inspection mirror on long pole",
+      "patched teal steel locker",
+      "reclaimed parts in tin organizer",
+      "ornate restored lock"
+    ],
+    "prompt": "Create ONE polished 2D game sprite sheet with exactly TEN ORIGINAL achievement icons for a 1999 Brazilian used electronics shop game. Flat, completely uniform vivid chroma key MAGENTA (#FF00FF) background edge to edge. No magenta tones in artwork. Style: punchy hand-painted low-resolution late-90s game item sprites, hand-tooled enamel, warm workshop light, rich colors, restrained pixel dither, dark outline for readability at 48px. Each achievement is a unique object silhouette, different material, composition and color story from the others; no repeated medal shape, shield, halo, frames or cards. All objects entirely isolated. Exact layout is 5 equal columns by 2 equal rows; functionally aligned for engine slicing. Use landscape format. In each cell center the entire object both vertically and horizontally; leave at least 15% padding on all sides; never cross into neighboring cells. Keep the middle gutter and every outside edge solid magenta. No drop shadows outside the object's silhouette. No text, letters, artist marks, icons beyond these ten, or real brands. Theme Garimpo. Exact reading order:\nTop left to right: 1. kerosene lantern; 2. crushed tin with raised lid; 3. torn patched work glove; 4. burlap sacks piled by curb; 5. iron handcart loaded with junk.\nBottom left to right: 6. amber cassette buried in scrap; 7. inspection mirror on long pole; 8. patched teal steel locker; 9. reclaimed parts in tin organizer; 10. ornate restored lock."
+  },
+  {
+    "id": "achievements-colecao",
+    "group": "achievements",
+    "title": "Conquistas · Coleção",
+    "mode": "keyed",
+    "tier": 9,
+    "rank": 5,
+    "layout": {
+      "cols": 5,
+      "rows": 2
+    },
+    "max": 144,
+    "names": [
+      "colecao-ficha",
+      "colecao-dez-etiquetas",
+      "colecao-catalogo",
+      "colecao-cem-modelos",
+      "colecao-arquivo",
+      "colecao-veludo",
+      "colecao-selo",
+      "colecao-amostras",
+      "colecao-leilao",
+      "colecao-embrulho"
+    ],
+    "subjects": [
+      "index card on stand",
+      "fan of ten inventory tags",
+      "thick yellow binder",
+      "display of miniature appliances",
+      "archive drawers and orange amp",
+      "velvet box with prism",
+      "embossed radiant radio tower medallion",
+      "fan of five material swatches",
+      "auction paddle and transistor",
+      "lilac gift with wax seal"
+    ],
+    "prompt": "Create ONE polished 2D game sprite sheet with exactly TEN ORIGINAL achievement icons for a 1999 Brazilian used electronics shop game. Flat, completely uniform vivid chroma key MAGENTA (#FF00FF) background edge to edge. No magenta tones in artwork. Style: punchy hand-painted low-resolution late-90s game item sprites, hand-tooled enamel, warm workshop light, rich colors, restrained pixel dither, dark outline for readability at 48px. Each achievement is a unique object silhouette, different material, composition and color story from the others; no repeated medal shape, shield, halo, frames or cards. All objects entirely isolated. Exact layout is 5 equal columns by 2 equal rows; functionally aligned for engine slicing. Use landscape format. In each cell center the entire object both vertically and horizontally; leave at least 15% padding on all sides; never cross into neighboring cells. Keep the middle gutter and every outside edge solid magenta. No drop shadows outside the object's silhouette. No text, letters, artist marks, icons beyond these ten, or real brands. Theme Coleção. Exact reading order:\nTop left to right: 1. index card on stand; 2. fan of ten inventory tags; 3. thick yellow binder; 4. display of miniature appliances; 5. archive drawers and orange amp.\nBottom left to right: 6. velvet box with prism; 7. embossed radiant radio tower medallion; 8. fan of five material swatches; 9. auction paddle and transistor; 10. lilac gift with wax seal."
+  },
+  {
+    "id": "achievements-calendario",
+    "group": "achievements",
+    "title": "Conquistas · Calendário",
+    "mode": "keyed",
+    "tier": 9,
+    "rank": 6,
+    "layout": {
+      "cols": 5,
+      "rows": 2
+    },
+    "max": 144,
+    "names": [
+      "calendario-primeiro-dia",
+      "calendario-sete-folhas",
+      "calendario-virou-mes",
+      "calendario-vespera",
+      "calendario-um-brilho",
+      "calendario-tres-marcas",
+      "calendario-tres-dias",
+      "calendario-fecha-conta",
+      "calendario-aluguel",
+      "calendario-segundo-aviso"
+    ],
+    "subjects": [
+      "small hourglass with key",
+      "calendar with folded corners",
+      "two turning desktop flip sheets",
+      "midnight clock and confetti",
+      "single enamel star punched in paper",
+      "three brass stars on paperclip",
+      "three slips pinned under a roller stamp",
+      "adding machine with circular tape",
+      "rent envelope with blue date seal",
+      "wrinkled bill under stopped alarm clock"
+    ],
+    "prompt": "Create ONE polished 2D game sprite sheet with exactly TEN ORIGINAL achievement icons for a 1999 Brazilian used electronics shop game. Flat, completely uniform vivid chroma key MAGENTA (#FF00FF) background edge to edge. No magenta tones in artwork. Style: punchy hand-painted low-resolution late-90s game item sprites, hand-tooled enamel, warm workshop light, rich colors, restrained pixel dither, dark outline for readability at 48px. Each achievement is a unique object silhouette, different material, composition and color story from the others; no repeated medal shape, shield, halo, frames or cards. All objects entirely isolated. Exact layout is 5 equal columns by 2 equal rows; functionally aligned for engine slicing. Use landscape format. In each cell center the entire object both vertically and horizontally; leave at least 15% padding on all sides; never cross into neighboring cells. Keep the middle gutter and every outside edge solid magenta. No drop shadows outside the object's silhouette. No text, letters, artist marks, icons beyond these ten, or real brands. Theme Calendário. Exact reading order:\nTop left to right: 1. small hourglass with key; 2. calendar with folded corners; 3. two turning desktop flip sheets; 4. midnight clock and confetti; 5. single enamel star punched in paper.\nBottom left to right: 6. three brass stars on paperclip; 7. three slips pinned under a roller stamp; 8. adding machine with circular tape; 9. rent envelope with blue date seal; 10. wrinkled bill under stopped alarm clock."
+  },
+  {
+    "id": "achievements-carreira",
+    "group": "achievements",
+    "title": "Conquistas · Carreira",
+    "mode": "keyed",
+    "tier": 9,
+    "rank": 7,
+    "layout": {
+      "cols": 5,
+      "rows": 2
+    },
+    "max": 144,
+    "names": [
+      "carreira-placa",
+      "carreira-subiu",
+      "carreira-praca",
+      "carreira-cofrezinho",
+      "carreira-rua-sete",
+      "carreira-galeria",
+      "carreira-reforma",
+      "carreira-lista",
+      "carreira-caderno",
+      "carreira-esquina"
+    ],
+    "subjects": [
+      "illuminated flip sign",
+      "two rung ladder with bronze medal",
+      "town bulletin board and pin",
+      "aqua safe with bundles",
+      "ceramic doorway tile on keyring",
+      "accordion gate and terrazzo floor",
+      "blueprint roll and mallet",
+      "checklist and red pencil",
+      "overstuffed spiral book",
+      "street corner and unlit beacon"
+    ],
+    "prompt": "Create ONE polished 2D game sprite sheet with exactly TEN ORIGINAL achievement icons for a 1999 Brazilian used electronics shop game. Flat, completely uniform vivid chroma key MAGENTA (#FF00FF) background edge to edge. No magenta tones in artwork. Style: punchy hand-painted low-resolution late-90s game item sprites, hand-tooled enamel, warm workshop light, rich colors, restrained pixel dither, dark outline for readability at 48px. Each achievement is a unique object silhouette, different material, composition and color story from the others; no repeated medal shape, shield, halo, frames or cards. All objects entirely isolated. Exact layout is 5 equal columns by 2 equal rows; functionally aligned for engine slicing. Use landscape format. In each cell center the entire object both vertically and horizontally; leave at least 15% padding on all sides; never cross into neighboring cells. Keep the middle gutter and every outside edge solid magenta. No drop shadows outside the object's silhouette. No text, letters, artist marks, icons beyond these ten, or real brands. Theme Carreira. Exact reading order:\nTop left to right: 1. illuminated flip sign; 2. two rung ladder with bronze medal; 3. town bulletin board and pin; 4. aqua safe with bundles; 5. ceramic doorway tile on keyring.\nBottom left to right: 6. accordion gate and terrazzo floor; 7. blueprint roll and mallet; 8. checklist and red pencil; 9. overstuffed spiral book; 10. street corner and unlit beacon."
+  },
+  {
+    "id": "achievements-vizinhanca",
+    "group": "achievements",
+    "title": "Conquistas · Vizinhança",
+    "mode": "keyed",
+    "tier": 9,
+    "rank": 8,
+    "layout": {
+      "cols": 5,
+      "rows": 2
+    },
+    "max": 144,
+    "names": [
+      "vizinhanca-cadeira",
+      "vizinhanca-cinco-copos",
+      "vizinhanca-diario",
+      "vizinhanca-varal",
+      "vizinhanca-batida",
+      "vizinhanca-historia-boa",
+      "vizinhanca-gelo",
+      "vizinhanca-recortes",
+      "vizinhanca-corrida",
+      "vizinhanca-fila"
+    ],
+    "subjects": [
+      "painted folding stool and coffee cup",
+      "five mugs on round table",
+      "pocket diary with folded map",
+      "paper notes strung on clothesline",
+      "door knocker shaped like a ceramic hand",
+      "retro orange radio with sparks",
+      "ice pack on overturned flowerpot",
+      "three torn newspaper pieces and pins",
+      "flip-tile scoreboard on wheels",
+      "velvet queue barriers and exit lamp"
+    ],
+    "prompt": "Create ONE polished 2D game sprite sheet with exactly TEN ORIGINAL achievement icons for a 1999 Brazilian used electronics shop game. Flat, completely uniform vivid chroma key MAGENTA (#FF00FF) background edge to edge. No magenta tones in artwork. Style: punchy hand-painted low-resolution late-90s game item sprites, hand-tooled enamel, warm workshop light, rich colors, restrained pixel dither, dark outline for readability at 48px. Each achievement is a unique object silhouette, different material, composition and color story from the others; no repeated medal shape, shield, halo, frames or cards. All objects entirely isolated. Exact layout is 5 equal columns by 2 equal rows; functionally aligned for engine slicing. Use landscape format. In each cell center the entire object both vertically and horizontally; leave at least 15% padding on all sides; never cross into neighboring cells. Keep the middle gutter and every outside edge solid magenta. No drop shadows outside the object's silhouette. No text, letters, artist marks, icons beyond these ten, or real brands. Theme Vizinhança. Exact reading order:\nTop left to right: 1. painted folding stool and coffee cup; 2. five mugs on round table; 3. pocket diary with folded map; 4. paper notes strung on clothesline; 5. door knocker shaped like a ceramic hand.\nBottom left to right: 6. retro orange radio with sparks; 7. ice pack on overturned flowerpot; 8. three torn newspaper pieces and pins; 9. flip-tile scoreboard on wheels; 10. velvet queue barriers and exit lamp."
+  },
+  {
+    "id": "achievements-lendas",
+    "group": "achievements",
+    "title": "Conquistas · Lendas",
+    "mode": "keyed",
+    "tier": 9,
+    "rank": 9,
+    "layout": {
+      "cols": 5,
+      "rows": 2
+    },
+    "max": 144,
+    "names": [
+      "lendas-outro-lado",
+      "lendas-bonde",
+      "lendas-chaveiro",
+      "lendas-lados",
+      "lendas-escritura",
+      "lendas-prosperidade",
+      "lendas-resistencia",
+      "lendas-apreensao",
+      "lendas-rebobina",
+      "lendas-mil-vendas"
+    ],
+    "subjects": [
+      "closed shop ledger with key on top",
+      "midnight tram covered with confetti",
+      "three dissimilar keys on steel ring",
+      "unusual three reel tape cartridge",
+      "rolled deed sealed with dark wax",
+      "iron shop crest with gilded vines",
+      "patched storefront shutter with intact hinge",
+      "two seized cartons wrapped with warning tape",
+      "rewind spindle with curling black tape",
+      "commemorative mechanical counter on walnut stand"
+    ],
+    "prompt": "Create ONE polished 2D game sprite sheet with exactly TEN ORIGINAL achievement icons for a 1999 Brazilian used electronics shop game. Flat, completely uniform vivid chroma key MAGENTA (#FF00FF) background edge to edge. No magenta tones in artwork. Style: punchy hand-painted low-resolution late-90s game item sprites, hand-tooled enamel, warm workshop light, rich colors, restrained pixel dither, dark outline for readability at 48px. Each achievement is a unique object silhouette, different material, composition and color story from the others; no repeated medal shape, shield, halo, frames or cards. All objects entirely isolated. Exact layout is 5 equal columns by 2 equal rows; functionally aligned for engine slicing. Use landscape format. In each cell center the entire object both vertically and horizontally; leave at least 15% padding on all sides; never cross into neighboring cells. Keep the middle gutter and every outside edge solid magenta. No drop shadows outside the object's silhouette. No text, letters, artist marks, icons beyond these ten, or real brands. Theme Lendas. Exact reading order:\nTop left to right: 1. closed shop ledger with key on top; 2. midnight tram covered with confetti; 3. three dissimilar keys on steel ring; 4. unusual three reel tape cartridge; 5. rolled deed sealed with dark wax.\nBottom left to right: 6. iron shop crest with gilded vines; 7. patched storefront shutter with intact hinge; 8. two seized cartons wrapped with warning tape; 9. rewind spindle with curling black tape; 10. commemorative mechanical counter on walnut stand."
+  }
+]

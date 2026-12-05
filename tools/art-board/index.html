@@ -335,7 +335,7 @@ function renderMain() {
     const j = await r.json()
     $('drop')?.classList.remove('busy')
     if (r.status === 409) {
-      if (confirm('Este lote já tem uma folha salva. Substituir? (a antiga vai para raw/_old)')) return send(file, true)
+      if (confirm('Este lote já tem uma folha salva. Substituir? A versão anterior fica na pasta _old.')) return send(file, true)
       out.textContent = 'Cancelado.'
       return
     }
@@ -380,7 +380,7 @@ function go(key, copyIt = true) {
 }
 
 /* ---------------- utilidades ---------------- */
-const rawName = (e) => (e.kind === 'items' ? 'raw/lote' + e.ref + '.png' : 'raw/' + e.ref + '.png')
+const rawName = (e) => e.raw
 const post = (url, body) => fetch(url, { method: 'POST', body: JSON.stringify(body) })
 let toastTimer = null
 function toast(text) {
