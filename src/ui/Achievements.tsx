@@ -99,6 +99,9 @@ export function AchievementsButton({ className = 'btn btn--small' }: { readonly 
 
 type Filter = 'all' | AchCategory
 
+/** Medals per page of the mural (6 × 4). */
+const MURAL_PAGE = 24
+
 function when(iso: string): string {
   const d = new Date(iso)
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('pt-BR')
@@ -114,7 +117,12 @@ export function AchievementsMural() {
   const unlocked = useAchievements((s) => s.unlocked)
   const freshList = useAchievements((s) => s.fresh)
   const meta = useAchievements((s) => s.meta)
-  const [filter, setFilter] = useState<Filter>('all')
+  const [filter, setFilterRaw] = useState<Filter>('all')
+  const [page, setPage] = useState(0)
+  const setFilter = (f: Filter) => {
+    setFilterRaw(f)
+    setPage(0)
+  }
   const [pick, setPick] = useState<string | null>(null)
   const fresh = useMemo(() => new Set(freshList), [freshList])
 
@@ -130,6 +138,10 @@ export function AchievementsMural() {
 
   const list = useMemo(() => ACHIEVEMENTS.filter((a) => filter === 'all' || a.category === filter), [filter])
   if (!open) return null
+  // Pages, never a scrollbar: 24 medals at a time.
+  const pages = Math.max(1, Math.ceil(list.length / MURAL_PAGE))
+  const pg = Math.min(page, pages - 1)
+  const shownList = list.slice(pg * MURAL_PAGE, pg * MURAL_PAGE + MURAL_PAGE)
 
   const got = (a: Achievement) => Boolean(unlocked[a.id])
   const count = ACHIEVEMENTS.filter(got).length
@@ -171,8 +183,13 @@ export function AchievementsMural() {
             )
           })}
         </nav>
+        <div className="mural__pager">
+          <button type="button" className="btn btn--small" disabled={pg === 0} onClick={() => setPage(pg - 1)} aria-label="Página anterior">◀</button>
+          <span>página {pg + 1} de {pages}</span>
+          <button type="button" className="btn btn--small" disabled={pg >= pages - 1} onClick={() => setPage(pg + 1)} aria-label="Próxima página">▶</button>
+        </div>
         <div className="mural__grid">
-          {list.map((a, i) => {
+          {shownList.map((a, i) => {
             const has = got(a)
             return (
               <button

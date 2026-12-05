@@ -133,3 +133,55 @@
 .mural__total { order: 2; }
 .mural__tiers { order: 3; }
 .mural__meta { order: 4; }
+
+/* =====================================================================
+   MURAL v2: em páginas (nunca passa da tela) e com cara de pixel art:
+   medalhas quadradas com moldura em degraus, cores chapadas, sombras duras.
+   ===================================================================== */
+.mural__board {
+  height: min(720px, calc(100vh / var(--ui-z, 1) - 40px)) !important;
+  grid-template-rows: auto auto auto 1fr !important;
+  image-rendering: pixelated;
+  background:
+    repeating-conic-gradient(#a87a46 0 25%, #b2834c 0 50%) 0 0 / 8px 8px,
+    #ab7d48 !important;
+}
+.mural__head, .mural__tab, .mural__pin, .mural__detail { border-radius: 0 !important; }
+.mural__head { transform: none; box-shadow: 4px 4px 0 #3a2614; }
+.mural__tab { transform: none !important; box-shadow: 2px 2px 0 #3a2614; }
+.mural__pager { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 6px; color: #1d1b17; font-size: 13px; }
+.mural__pager span { padding: 1px 8px; background: #efe6cc; border: 2px solid #1d1b17; }
+.mural__grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; grid-auto-rows: max-content; gap: 10px !important; padding: 4px 4px 0 !important; }
+.mural__pin { transform: none !important; padding: 10px 4px 6px; background: #efe6cc; border: 3px solid #1d1b17 !important; box-shadow: 4px 4px 0 #3a2614 !important; transition: none; }
+.mural__pin:hover, .mural__pin--on { transform: translate(-2px, -2px) !important; box-shadow: 6px 6px 0 #3a2614 !important; }
+.mural__pin--on { outline: 3px solid #f3d98a; outline-offset: 0; }
+.mural__tack { border-radius: 0 !important; width: 10px; height: 10px; margin-left: -5px; top: -7px; background: #c9302a !important; box-shadow: 2px 2px 0 #3a2614 !important; }
+.mural__pin--got .mural__tack { background: #e0a83c !important; }
+.mural__name { font-size: 12px; }
+.mural__newtag { transform: none; border: 2px solid #1d1b17; }
+
+/* Medalha quadrada em pixel: moldura de 2 tons em degraus, miolo chapado, ícone pixelado. */
+.medal {
+  --m1: #c98a4a; --m2: #8a5428; --mfill: #f2e2be;
+  border-radius: 0 !important; padding: 0 !important; background: var(--mfill) !important;
+  box-shadow:
+    0 0 0 3px var(--m1),
+    0 0 0 6px var(--m2),
+    4px 4px 0 6px rgba(0, 0, 0, 0.35) !important;
+  margin: 6px;
+}
+.medal::before { display: none; }
+.medal img { width: 84% !important; height: 84% !important; image-rendering: pixelated; filter: none; }
+.medal--media { --m1: #dfe5ea; --m2: #6c757d; --mfill: #f4f6f8; }
+.medal--grande { --m1: #f0c860; --m2: #8a5e12; --mfill: #fff3cc; }
+.medal--secreta { --m1: #b98ae6; --m2: #3d1a63; --mfill: #efe2ff; }
+.medal--locked { --m1: #6d675c; --m2: #3e3a33; --mfill: #4e4a42; }
+.medal--locked img { filter: brightness(0) opacity(0.5) !important; }
+.medal__q { color: #a8a090; font-size: 24px; }
+/* Aviso de desbloqueio no mesmo estilo (sem raios lisos girando). */
+.achtoast { border-radius: 0; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5); }
+.achtoast__rays { border-radius: 0; background: repeating-conic-gradient(rgba(255, 220, 130, 0.22) 0 15deg, transparent 15deg 30deg); image-rendering: pixelated; }
+/* Moldura em degraus com bordas reais (a sombra múltipla não aparecia). */
+.medal { box-sizing: border-box; border: 3px solid var(--m1) !important; outline: 3px solid var(--m2); outline-offset: 0; box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.35) !important; margin: 4px 4px 6px; }
+.medal--locked img { filter: brightness(0) opacity(0.35) !important; }
+.mural__pin { padding: 8px 4px 5px; gap: 2px; }
