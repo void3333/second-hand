@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { STREAK_STEPS, play } from '../audio'
+import { STINGER, STREAK_STEPS, play } from '../audio'
 import type { Rarity } from '../sim'
 import { onGameEvent } from '../store/events'
 import { formatMoney } from './format'
@@ -112,7 +112,7 @@ export function SaleBurst() {
       if (now >= p.stampAt)
         once('stamp', () => {
           play('cash', STREAK_STEPS[Math.min(STREAK_STEPS.length, Math.max(1, sale.streak)) - 1] ?? 0)
-          if (RARE.includes(sale.rarity)) play('goal')
+          if (RARE.includes(sale.rarity)) play(STINGER[sale.rarity])
           buzz(sale.profit > 0 ? [18, 40, 28] : 30)
         })
       setT(now)

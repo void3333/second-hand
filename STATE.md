@@ -1,10 +1,10 @@
 # STATE.md
 
 ## Onde paramos (atualize a cada sessão; máx. 15 linhas)
-- **Versão em andamento:** v0.2 "Sentir" (TASKS.md). Feito: T50, T51, T53-T56, T59, T59b, T68 (gente e clima). Falta: T52 (identidade sonora, parte feita com áudio CC0), T57 (e2e, Codex), T58 (docs/ui-style).
+- **Versão em andamento:** v0.2 "Sentir" (TASKS.md). Feito: T50-T56, T59, T59b, T68 (gente e clima). Falta: T57 (e2e, Codex), T58 (docs/ui-style).
 - **Jogo publicado:** https://second-hand-game.github.io/ (build mais recente = último commit "deploy:" do repo da org). Branch de trabalho `feat/alpha-jogavel`, espelhado em `main`.
 - **Agora no jogo:** 300 moradores (150 já com retrato próprio, todos com nome único, o Codex segue a fila `cast` do painel), 31 conversas com escolhas e consequências, virada do dia com porta de enrolar e cartão da manhã, luz pela hora, música e chuva gravadas CC0, vitrine com 3 lugares, estoque 4× (40/80/160) numa sub-grade (`SUB = 2` em `src/sim/shelf.ts`: cada item ocupa 2×2 das células antigas, a grade rola na vertical, saves antigos migram por `shelfGrid`), vitrine com 2 linhas e Porta/Holofote/Caixa como áreas 4×2 (`spotZones`), dicas do jogo no lugar do `title` do navegador (`src/ui/GameTip.tsx`).
-- **Próximo do Claude:** T52 (stingers de raridade, ambiente por lugar), T21 (migração de save) antes da v0.3, depois a v0.3 (T60 em diante).
+- **Próximo do Claude:** T21 (migração de save) antes da v0.3, depois a v0.3 (T60 em diante). T52 precisa de playtest de ouvido (volumes do ambiente).
 - **Próximo do Codex:** retratos `cast` pelo painel (rodar `node art/build-cast-art.mjs` depois), T57 (e2e), T9b (atlas de sprites para portais).
 - **Humano:** publicar no itch.io (pacote pronto em `publish/itch/`, passo a passo em `docs/PUBLICAR.md`), decidir Pix e CrazyGames.
 - **Manual:** `AGENTS.md` (regras e papéis), `docs/AGENTES.md` (instalar, comandos, painel de arte, deploy), `docs/PUBLICAR.md` (portais).
@@ -105,3 +105,4 @@ Atualizado: 2026-12-04
 - Publicados os retratos do Codex: 150 moradores com 3 a 5 expressões (todas ≤ 512 px).
 - 16 nomes repetidos renomeados sem mudar ids (ex.: o segundo "Mauro da Padaria" virou "Mauro Rocha"); teste novo garante nomes únicos.
 - Pendente do Codex: refazer o retrato da Cida Carvalho (rosto ambíguo).
+- Identidade sonora T52 (2026-12-05): 5 stingers de raridade (`stCommon`…`stLegendary`, `STINGER` em `src/audio/index.ts`) no balcão e na venda rara. Famílias de som (dinheiro, papel, plástico, metal, voz) com variação de tom por família; sons novos `plastic`, `metal`, `voice` (murmúrio por personagem no diálogo, tom fixo por quem fala). Prioridade de vozes (`admits`/`priorityOf`): UI usa até 50% das vozes, normal 80%, importantes 100%; o mesmo som não empilha (intervalo mínimo de 50 ms). Ambiente sintetizado em barramento próprio (`src/audio/ambience.ts` = mix puro por lugar e hora; garagem: ventilador e rádio AM; Rua 7: trânsito; Galeria: gente e ar-condicionado; pássaros de dia, grilos à noite, carro passando). A chuva foi para o barramento do ambiente. Opções > Som tem o slider "Ambiente" (salvo). Falta: ajustar volumes de ouvido no playtest.

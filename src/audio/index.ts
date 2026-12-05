@@ -3,12 +3,22 @@ import type { GameEvent } from '../store/events'
 import { useGameStore } from '../store/gameStore'
 import { useSettings } from '../store/settings'
 import { ENDINGS, weatherOf } from '../sim'
+import type { Rarity } from '../sim'
 import { NIGHT_MINUTE, useAmbient } from '../store/ambient'
-import { play, setHidden, setLevels, setLite, setMuffled, setMusicMode, setRain, setAmbientPart, unlock } from './engine'
+import { play, setHidden, setLevels, setLite, setMuffled, setMusicMode, setRain, setAmbientPart, setAmbientPlace, unlock } from './engine'
 import type { Sfx } from './engine'
 import type { MusicMode } from './music'
 
 export { play, unlock }
+
+/** The rarity stinger: one sound per level, from a tiny knock (common) to a fanfare (legendary). */
+export const STINGER: Readonly<Record<Rarity, Sfx>> = {
+  common: 'stCommon',
+  uncommon: 'stUncommon',
+  rare: 'stRare',
+  epic: 'stEpic',
+  legendary: 'stLegendary',
+}
 export { setBooting }
 export type { Sfx }
 
@@ -94,8 +104,8 @@ export function startAudio(): void {
   })
 
   const syncLevels = () => {
-    const { music, sfx, tier } = useSettings.getState()
-    setLevels(music, sfx)
+    const { music, sfx, ambient, tier } = useSettings.getState()
+    setLevels(music, sfx, ambient)
     setLite(tier === 'low')
   }
   syncLevels()
@@ -107,11 +117,12 @@ export function startAudio(): void {
     setRain(screen === 'playing' && weatherOf(game.day) === 'rain')
     syncPart()
   }
-  // Birds by day, crickets at night; silence on menus and in the evening rush.
+  // The shop's own background (garage, Rua 7, gallery) by the hour; silence on menus.
   function syncPart() {
     const m = useAmbient.getState().minutes
-    const playing = useGameStore.getState().screen === 'playing'
-    setAmbientPart(!playing ? 'evening' : m < 17 * 60 + 30 ? 'day' : m < 19 * 60 + 30 ? 'evening' : 'night')
+    const { screen, game } = useGameStore.getState()
+    setAmbientPlace(screen === 'playing' ? game.premises : null)
+    setAmbientPart(m < 17 * 60 + 30 ? 'day' : m < 19 * 60 + 30 ? 'evening' : 'night')
   }
   useAmbient.subscribe(syncPart)
   syncAudio()
@@ -135,4 +146,11 @@ export function startAudio(): void {
     play(paused ? 'pause' : 'resume')
   })
   document.addEventListener('visibilitychange', () => setHidden(document.hidden))
+}
+
+/** A stable pitch per speaker (−5…+5 semitones), so each character's murmur is their own. */
+export function voicePitch(who: string): number {
+  let h = 0
+  for (let i = 0; i < who.length; i++) h = (h * 31 + who.charCodeAt(i)) | 0
+  return (Math.abs(h) % 11) - 5
 }

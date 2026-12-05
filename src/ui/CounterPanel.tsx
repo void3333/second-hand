@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { play } from '../audio/engine'
+import { STINGER, play } from '../audio'
 import type { Negotiation, SellerOffer } from '../sim'
 import type { Mood } from '../sim'
 import { INSULT_RATIO, MAX_ROUNDS, hasPerk, maxRoundsFor, moodFuzzFor, sellerMood } from '../sim'
@@ -89,11 +89,9 @@ export function CounterPanel() {
   const resident = seller ? sellerResident(seller.seller, offerKey(day, seller)) : null
   const rarity = seller?.def.rarity
   const uid = seller?.def.id
-  // Reveal sound grows with rarity (higher and brighter).
+  // Each new item at the counter announces its rarity with its own stinger.
   useEffect(() => {
-    if (rarity === 'rare') play('goal')
-    else if (rarity === 'epic') play('goal', 4)
-    else if (rarity === 'legendary') play('rankup')
+    if (rarity) play(STINGER[rarity])
   }, [uid, rarity])
 
   return (

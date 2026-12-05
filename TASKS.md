@@ -20,7 +20,7 @@ Pronto quando: nenhuma ação "muda"; vender e comprar dão prazer sozinhos; os 
   Aceite: dá para pular com toque; dura no máximo 1,6 s; com `reduced-motion`, mostra só o total.
 - [x] T51 (Claude) **Compra com peso.** O item voa do balcão para a prateleira, onde cai no primeiro espaço livre e pulsa. O dinheiro sai contando no HUD. Na régua de pechincha: tique a cada passo e paciência do vendedor como batimento que acelera.
   Aceite: compra, recusa e "vendedor desistiu" têm sons e animações próprios.
-- [ ] T52 (Claude) **Identidade sonora.**
+- [x] T52 (Claude) **Identidade sonora.**
   - 5 "stingers" de raridade, um por nível;
   - famílias de som (dinheiro, papel, plástico, metal, voz);
   - ambiente da garagem (rua, rádio AM baixinho, ventilador) que muda por lugar e hora;

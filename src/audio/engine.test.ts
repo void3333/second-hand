@@ -78,6 +78,68 @@ describe('audio engine (fake WebAudio)', () => {
     vi.unstubAllGlobals()
   })
 
+  it('priority: UI noise yields first, important sounds keep the last voices', async () => {
+    const engine = await import('./engine')
+    expect(engine.admits(0, 13, 28)).toBe(true)
+    expect(engine.admits(0, 14, 28)).toBe(false)
+    expect(engine.admits(1, 22, 28)).toBe(false)
+    expect(engine.admits(2, 27, 28)).toBe(true)
+    expect(engine.admits(2, 28, 28)).toBe(false)
+    expect(engine.priorityOf('click')).toBe(0)
+    expect(engine.priorityOf('stLegendary')).toBe(2)
+  })
+
+  it('with the voices busy, a click is dropped but a rarity stinger still plays', async () => {
+    const { FakeCtx } = makeFake()
+    vi.stubGlobal('window', { AudioContext: FakeCtx })
+    let now = 0
+    const clock = vi.spyOn(performance, 'now').mockImplementation(() => now)
+    const engine = await import('./engine')
+    engine.unlock()
+    // Fake voices never end, so the count only grows: fill past the UI and normal shares.
+    for (let i = 0; i < 6 && engine.voices() < 23; i++) {
+      now += 100
+      engine.play('cash')
+      engine.play('coin')
+    }
+    expect(engine.voices()).toBeGreaterThanOrEqual(14)
+    now += 100
+    expect(engine.play('click')).toBe(false)
+    expect(engine.play('stRare')).toBe(true)
+    clock.mockRestore()
+    vi.unstubAllGlobals()
+  })
+
+  it('the same sound never stacks on itself', async () => {
+    const { FakeCtx } = makeFake()
+    vi.stubGlobal('window', { AudioContext: FakeCtx })
+    const clock = vi.spyOn(performance, 'now').mockImplementation(() => 1000)
+    const engine = await import('./engine')
+    engine.unlock()
+    expect(engine.play('goal')).toBe(true)
+    expect(engine.play('goal')).toBe(false)
+    expect(engine.play('stEpic')).toBe(true)
+    clock.mockRestore()
+    vi.unstubAllGlobals()
+  })
+
+  it('new effects, stingers and the ambience run with valid parameters', async () => {
+    const { FakeCtx, stats } = makeFake()
+    vi.stubGlobal('window', { AudioContext: FakeCtx })
+    let now = 0
+    const clock = vi.spyOn(performance, 'now').mockImplementation(() => (now += 1000))
+    const engine = await import('./engine')
+    engine.unlock()
+    for (const n of ['plastic', 'metal', 'voice', 'stCommon', 'stUncommon', 'stRare', 'stEpic', 'stLegendary'] as const) engine.play(n)
+    engine.setAmbientPlace('garage')
+    engine.setAmbientPart('night')
+    engine.setAmbientPlace('gallery')
+    engine.setAmbientPlace(null)
+    expect(stats.bad).toEqual([])
+    clock.mockRestore()
+    vi.unstubAllGlobals()
+  })
+
   it('does not play when the effects volume is zero', async () => {
     const { FakeCtx, stats } = makeFake()
     vi.stubGlobal('window', { AudioContext: FakeCtx })

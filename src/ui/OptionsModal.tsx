@@ -37,6 +37,8 @@ export function OptionsModal() {
   const setOpen = useSettings((s) => s.setOpen)
   const music = useSettings((s) => s.music)
   const sfx = useSettings((s) => s.sfx)
+  const ambient = useSettings((s) => s.ambient)
+  const setAmbient = useSettings((s) => s.setAmbient)
   const quality = useSettings((s) => s.quality)
   const tier = useSettings((s) => s.tier)
   const setMusic = useSettings((s) => s.setMusic)
@@ -53,6 +55,7 @@ export function OptionsModal() {
       <h3>Som</h3>
       <Slider label="Música" value={music} onChange={setMusic} />
       <Slider label="Efeitos" value={sfx} onChange={setSfx} />
+      <Slider label="Ambiente" value={ambient} onChange={setAmbient} />
       <h3>Qualidade gráfica</h3>
       <div className="opt__choices" role="radiogroup" aria-label="Qualidade gráfica">
         {QUALITY_OPTIONS.map((o) => (

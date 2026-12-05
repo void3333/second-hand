@@ -44,6 +44,8 @@ function readDevice(): DeviceInfo {
 interface Persisted {
   readonly music: number
   readonly sfx: number
+  /** Background ambience (street, fan, radio, rain). */
+  readonly ambient: number
   readonly quality: QualitySetting
   /** Set when the FPS watchdog had to lower the tier while on "auto". */
   readonly autoTier: Tier | null
@@ -57,7 +59,7 @@ interface Persisted {
   readonly haptics: boolean
 }
 
-const DEFAULTS: Persisted = { music: 0.5, sfx: 0.7, quality: 'auto', autoTier: null, crt: true, boot: true, fullscreen: true, haptics: true }
+const DEFAULTS: Persisted = { music: 0.5, sfx: 0.7, ambient: 0.5, quality: 'auto', autoTier: null, crt: true, boot: true, fullscreen: true, haptics: true }
 
 function load(): Persisted {
   try {
@@ -67,7 +69,7 @@ function load(): Persisted {
     const level = (v: unknown, d: number) => (typeof v === 'number' && v >= 0 && v <= 1 ? v : d)
     const quality = p.quality === 'low' || p.quality === 'medium' || p.quality === 'high' ? p.quality : 'auto'
     const autoTier = p.autoTier === 'low' || p.autoTier === 'medium' ? p.autoTier : null
-    return { music: level(p.music, DEFAULTS.music), sfx: level(p.sfx, DEFAULTS.sfx), quality, autoTier, crt: typeof p.crt === 'boolean' ? p.crt : DEFAULTS.crt, boot: typeof p.boot === 'boolean' ? p.boot : DEFAULTS.boot, fullscreen: typeof p.fullscreen === 'boolean' ? p.fullscreen : DEFAULTS.fullscreen, haptics: typeof p.haptics === 'boolean' ? p.haptics : DEFAULTS.haptics }
+    return { music: level(p.music, DEFAULTS.music), sfx: level(p.sfx, DEFAULTS.sfx), ambient: level(p.ambient, DEFAULTS.ambient), quality, autoTier, crt: typeof p.crt === 'boolean' ? p.crt : DEFAULTS.crt, boot: typeof p.boot === 'boolean' ? p.boot : DEFAULTS.boot, fullscreen: typeof p.fullscreen === 'boolean' ? p.fullscreen : DEFAULTS.fullscreen, haptics: typeof p.haptics === 'boolean' ? p.haptics : DEFAULTS.haptics }
   } catch {
     return DEFAULTS
   }
@@ -78,6 +80,7 @@ export interface SettingsStore extends Persisted {
   readonly open: boolean
   setMusic: (v: number) => void
   setSfx: (v: number) => void
+  setAmbient: (v: number) => void
   setQuality: (q: QualitySetting) => void
   setCrt: (on: boolean) => void
   setBoot: (on: boolean) => void
@@ -103,6 +106,7 @@ export const useSettings = create<SettingsStore>()((set, get) => ({
   open: false,
   setMusic: (music) => set({ music: Math.max(0, Math.min(1, music)) }),
   setSfx: (sfx) => set({ sfx: Math.max(0, Math.min(1, sfx)) }),
+  setAmbient: (ambient) => set({ ambient: Math.max(0, Math.min(1, ambient)) }),
   setQuality: (quality) => {
     const next = { ...get(), quality, autoTier: quality === 'auto' ? null : get().autoTier }
     set({ quality, autoTier: next.autoTier, tier: resolve(next, detected) })
@@ -130,7 +134,7 @@ function sync(s: SettingsStore): void {
   }
   try {
     if (typeof localStorage !== 'undefined') {
-      const out: Persisted = { music: s.music, sfx: s.sfx, quality: s.quality, autoTier: s.autoTier, crt: s.crt, boot: s.boot, fullscreen: s.fullscreen, haptics: s.haptics }
+      const out: Persisted = { music: s.music, sfx: s.sfx, ambient: s.ambient, quality: s.quality, autoTier: s.autoTier, crt: s.crt, boot: s.boot, fullscreen: s.fullscreen, haptics: s.haptics }
       localStorage.setItem(KEY, JSON.stringify(out))
     }
   } catch {

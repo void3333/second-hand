@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { play, voicePitch } from '../audio'
 import { rankIndex, weatherOf } from '../sim'
 import { useGameStore } from '../store/gameStore'
 import { CHARACTERS, portraitFile } from '../story/characters'
@@ -41,6 +42,12 @@ export function NovelDialog() {
   const line = cur?.kind === 'line' ? cur.line : null
   const text = line ? renderText(lineText(line, ctx), vars) : ''
   const { shown, done, skip: finishTyping } = useTypewriter(text)
+  // Each speaker murmurs at their own pitch when a line starts (the narrator stays silent).
+  const speaker = line?.who ?? 'narrator'
+  useEffect(() => {
+    if (!text || speaker === 'narrator') return
+    play('voice', voicePitch(speaker))
+  }, [text, speaker])
   const choices = cur?.kind === 'choice' ? cur.choices : null
 
   useEffect(() => {
