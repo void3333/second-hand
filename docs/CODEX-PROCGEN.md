@@ -56,7 +56,7 @@ Regras:
    - Cada um: `{ id, name, description, effects: { key: string, value: number }[] }`. As chaves ficam listadas num `type`, e o Claude aplica as regras.
    - Sem combinações que se anulem (teste).
 
-7. **`requests.ts`: pedidos de clientes.**
+7. [x] **`requests.ts`: pedidos de clientes.** Encomendas nas 12 categorias com quatro perfis, prazo, orçamento e gorjeta.
    - `customerRequest(seed, ctx)` gera encomendas com motivo e personalidade: "Meu pai faz 60 anos, quero um rádio igual ao dele", "Preciso de uma fita de vídeo para gravar o casamento até sexta".
    - Formato: `{ text, wants: { category?, tag?, maxPrice?, rarityMin? }, deadlineDays, tipPct, mood }`.
 
