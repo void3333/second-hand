@@ -50,3 +50,21 @@
 .pausedtag { position: fixed; left: 50%; top: 62px; z-index: 64; transform: translateX(-50%); pointer-events: none; padding: 4px 14px; font-size: 18px; letter-spacing: 3px; color: #fff6d8; background: rgba(28, 24, 20, 0.88); border: 2px solid #c9542f; }
 .pausedtag span { margin-left: 10px; font-size: 12px; letter-spacing: 0; opacity: 0.75; }
 @media (prefers-reduced-motion: reduce) { .timectl--paused .timectl__btn--on { animation: none; } }
+
+/* Relógio de válvula no HUD */
+.hud__block--clock { display: flex !important; flex-direction: row !important; align-items: center; gap: 8px; }
+.hud__clockinfo { display: flex; flex-direction: column; min-width: 0; }
+.clockdial { position: relative; display: inline-block; width: 120px; height: 70px; flex: none; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.35)); }
+.clockdial svg { display: block; }
+.clockdial__time { position: absolute; left: 50%; bottom: 13px; transform: translateX(-50%); padding: 0 4px; font-family: var(--font-mono); font-size: 13px; line-height: 13px; color: #2a241c; background: rgba(246, 237, 210, 0.92); border: 1px solid #6b5326; }
+.clockdial__needle { transition: transform 1s linear; }
+.clockdial__star { animation: star-twinkle 2.4s ease-in-out infinite alternate; }
+.clockdial__sun { animation: sun-spin 24s linear infinite; }
+@keyframes star-twinkle { from { opacity: 0.35; } to { opacity: 1; } }
+@keyframes sun-spin { to { transform: rotate(360deg); } }
+.clockdial--paused .clockdial__needle { transition: none; }
+.clockdial--paused .clockdial__time { color: #c9542f; animation: chip-pulse 0.9s ease-in-out infinite alternate; }
+.clockdial--almoco .clockdial__time, .clockdial--fimTarde .clockdial__time { background: #ffe0a0; border-color: #e09030; }
+@media (prefers-reduced-motion: reduce) {
+  .clockdial__needle, .clockdial__star, .clockdial__sun, .clockdial--paused .clockdial__time { animation: none; transition: none; }
+}

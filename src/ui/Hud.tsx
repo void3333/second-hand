@@ -16,11 +16,11 @@ import { itemById } from '../store/catalog'
 import { useGameStore } from '../store/gameStore'
 import { formatMoney } from './format'
 import { rankProgress } from '../sim'
-import { clockText, useAmbient } from '../store/ambient'
 import { CountUp } from './CountUp'
 import { Icon } from './Icon'
 import { PhaseChip } from './PhaseBanner'
 import { TimeControls } from './TimeControls'
+import { ClockDial } from './ClockDial'
 
 /** Color meaning used everywhere: good = green, caution = amber, danger = red, brand = teal. */
 export type Tone = 'good' | 'caution' | 'danger' | 'brand'
@@ -45,7 +45,6 @@ function useDayStart(day: number, money: number): number {
 
 export function Hud() {
   const game = useGameStore((s) => s.game)
-  const clock = useAmbient((s) => clockText(s.minutes))
   const weather = weatherOf(game.day)
   const event = activeEvent(game)
   const rent = rentForWeek(game.premises, weekOf(game.day))
@@ -70,12 +69,15 @@ export function Hud() {
   // Three lines per block at most (label, value, one detail): the HUD must stay short so every panel fits.
   return (
     <header className="hud window">
-      <div className="hud__block" title={`Dia ${game.day} de ${LAST_DAY}`}>
-        <span className="hud__label"><Icon name="icon-calendar" />{PREMISES[game.premises].name}</span>
-        <span className="hud__value">{dateOf(game.day)}</span>
-        <span className={`hud__sub hud__clock wx--${weather}`} title="Hora e tempo (só ambiente)">
-          <b>{clock}</b> <TimeControls /> <PhaseChip /> · {WEATHER_LABEL[weather]} · dia {game.day}
-        </span>
+      <div className="hud__block hud__block--clock">
+        <ClockDial />
+        <div className="hud__clockinfo" data-tip={`Dia ${game.day} de ${LAST_DAY}`}>
+          <span className="hud__label"><Icon name="icon-calendar" />{PREMISES[game.premises].name}</span>
+          <span className="hud__value">{dateOf(game.day)}</span>
+          <span className={`hud__sub hud__clock wx--${weather}`}>
+            <TimeControls /> <PhaseChip /> · {WEATHER_LABEL[weather]}
+          </span>
+        </div>
       </div>
       <div className="hud__block" data-hud="money">
         <span className="hud__label"><Icon name="icon-money" />Dinheiro</span>
