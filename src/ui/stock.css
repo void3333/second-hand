@@ -1,0 +1,80 @@
+/* =====================================================================
+   INVENTÁRIO v3: VITRINE (4 móveis, a única coisa que vende) sobre o DEPÓSITO
+   (caixas grandes e iguais, em páginas). Nada de rolagem, nada por cima de item.
+   Carregado depois de cards.css.
+   ===================================================================== */
+.stock { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.stockbar { display: flex; align-items: center; gap: 14px; padding: 6px 10px; flex: none; font-size: 13px; border-bottom: 2px solid rgba(0, 0, 0, 0.15); }
+.stockbar b { font-size: 15px; }
+.stockbar__count--urgent b { color: #b8442c; animation: chip-pulse 0.6s ease-in-out infinite alternate; }
+.stockbar__hint { flex: 1; text-align: right; font-size: 12px; opacity: 0.65; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stock__body { flex: 1 1 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 8px; padding: 8px; overflow: hidden; }
+
+/* ---------- Vitrine ---------- */
+.vitrine { display: flex; flex-direction: column; gap: 8px; padding: 10px 10px 8px; background: linear-gradient(to bottom, #3b3328, #2a241c); border: 3px solid #15130f; box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.45); }
+.vitrine__row { display: grid; grid-template-columns: 1fr 0.8fr 1fr; gap: 10px; align-items: end; }
+.stand { display: flex; flex-direction: column; align-items: stretch; gap: 0; min-width: 0; }
+.stand__furniture { position: relative; padding: 8px 8px 10px; border-radius: 4px 4px 0 0; }
+.stand__slots { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; position: relative; z-index: 1; }
+.stand--front .stand__slots { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.stand__slot { position: relative; aspect-ratio: 1; max-height: 92px; display: grid; place-items: center; border-radius: 3px; }
+.stand__slot--empty { border: 2px dashed rgba(255, 240, 200, 0.35); background: rgba(0, 0, 0, 0.18); }
+.stand__slot--urgent { border-color: #e0573a; background: rgba(224, 87, 58, 0.16); animation: slot-urgent 0.7s ease-in-out infinite alternate; }
+.stand__slot--over { outline: 3px solid #f3d98a; outline-offset: 2px; background: rgba(243, 217, 138, 0.25); }
+.stand__empty { font-size: 22px; color: rgba(255, 240, 200, 0.45); pointer-events: none; }
+.stand__slot--urgent .stand__empty { font-size: 13px; letter-spacing: 1px; color: #ffb39e; text-transform: uppercase; }
+@keyframes slot-urgent { from { box-shadow: 0 0 0 0 rgba(224, 87, 58, 0); } to { box-shadow: 0 0 0 3px rgba(224, 87, 58, 0.55); } }
+.stand__plaque { display: flex; flex-direction: column; align-items: center; padding: 3px 6px 4px; color: #2a241c; background: linear-gradient(to bottom, #e9dcb4, #cdbb8a); border: 2px solid #15130f; border-top: 0; font-size: 12px; line-height: 1.2; text-align: center; }
+.stand__plaque b { font-size: 13px; }
+.stand__plaque span { opacity: 0.75; font-size: 11px; }
+/* Os móveis, em CSS: cesto de vime, pedestal com luz, balcão de madeira, prateleira. */
+.stand--door .stand__furniture { background: repeating-linear-gradient(45deg, #b98a4e 0 6px, #a27540 6px 12px), #b98a4e; border: 3px solid #5b3d22; border-bottom: 0; }
+.stand--spotlight .stand__furniture { background: linear-gradient(to bottom, #4a4458, #2c2838); border: 3px solid #15130f; border-bottom: 0; overflow: hidden; }
+.stand__light { position: absolute; left: 50%; top: -30px; width: 160%; height: 180%; transform: translateX(-50%); background: radial-gradient(ellipse at 50% 0%, rgba(255, 236, 170, 0.55), rgba(255, 236, 170, 0.12) 45%, transparent 70%); pointer-events: none; }
+.stand--register .stand__furniture { background: linear-gradient(to bottom, #8a5a34, #6e4426); border: 3px solid #3a2614; border-bottom: 0; box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.12); }
+.stand--front .stand__furniture { background: linear-gradient(to bottom, #a3743f 0 6px, #7a5228 6px), #7a5228; border: 3px solid #3a2614; border-bottom: 0; }
+.stand--front .stand__slot { max-height: 84px; }
+/* Enquanto arrasta: os móveis que combinam acendem. */
+.stand--fits .stand__furniture { box-shadow: 0 0 0 3px #8fd0b4, inset 0 0 18px rgba(143, 208, 180, 0.35); }
+.stand--nofit .stand__furniture { filter: saturate(0.6) brightness(0.85); }
+
+/* ---------- Unidades (vitrine e depósito) ---------- */
+.unit { position: relative; display: grid; place-items: center; width: 100%; height: 100%; box-sizing: border-box; padding: 4px; cursor: grab; touch-action: none; background: radial-gradient(circle at 50% 40%, #fff8e4, #d9caa0); border: 2px solid #15130f; border-radius: 3px; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4); transition: transform 90ms; }
+.unit img, .unit .picture { max-width: 100%; max-height: 100%; object-fit: contain; image-rendering: pixelated; pointer-events: none; }
+.unit:hover { transform: translateY(-2px) scale(1.05); z-index: 2; }
+.unit .rpips { pointer-events: none; }
+.unit--lifted { opacity: 0.25; }
+.unit--nofit { filter: saturate(0.5); }
+.unit--repair { filter: grayscale(0.7); cursor: not-allowed; }
+.unit__combo { position: absolute; right: -6px; top: -8px; padding: 0 4px; font-size: 11px; color: #1d1b17; background: #f3d98a; border: 2px solid #15130f; }
+.unit__repair { position: absolute; left: 2px; bottom: 2px; font-size: 11px; padding: 0 3px; background: #2b2620; color: #f4ead0; }
+.unit--ghost { position: fixed; z-index: 140; width: 76px; height: 76px; pointer-events: none; transform: rotate(-6deg) scale(1.1); box-shadow: 6px 10px 0 rgba(0, 0, 0, 0.35); }
+
+/* ---------- Depósito ---------- */
+.deposit { display: flex; flex-direction: column; min-height: 0; padding: 6px 8px 8px; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.05) 0 22px, transparent 22px 24px), #c9b98e; border: 3px solid #5b4a2c; }
+.deposit--target { outline: 3px dashed #2a6b62; outline-offset: -6px; }
+.deposit__head { display: flex; align-items: center; gap: 10px; flex: none; margin-bottom: 6px; font-size: 13px; }
+.deposit__head span { opacity: 0.75; }
+.deposit__head .pager { margin-left: auto; }
+.deposit__grid { flex: 1 1 0; min-height: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; overflow: hidden; }
+.deposit__grid .unit--box { width: 76px; height: 76px; flex: none; }
+.deposit__empty { margin: auto; font-size: 13px; opacity: 0.7; text-align: center; }
+
+/* ---------- Carta flutuante: sempre inteira na tela ---------- */
+.icard-wrap { position: fixed; z-index: 120; width: 300px; pointer-events: none; }
+.icard-wrap--pinned { pointer-events: auto; }
+.icard-wrap .icard { animation: icard-in 140ms ease-out both; }
+.icard { --tilt: 0deg !important; }
+.icard__art { height: 128px; }
+.icard__facts dd { text-align: right; overflow-wrap: anywhere; }
+.icard__facts div { align-items: baseline; }
+.icard__flavor { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.icard__prov { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.icard__tape { top: -4px; left: 12px; width: 60px; height: 16px; transform: rotate(-12deg); }
+.icard__stain { z-index: 0; }
+.icard__art img, .icard__art .picture { position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stand__slot--urgent, .stockbar__count--urgent b { animation: none; }
+  .unit { transition: none; }
+}

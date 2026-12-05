@@ -74,6 +74,17 @@ export function ItemCard({ def, unit, finding, extra, actions, className = '', s
         <div className="icard__art">
           <ItemArt def={def} framed={false} />
           {look.stamp && <span className={`icard__stamp icard__stamp--${look.condition}`}>{look.stamp}</span>}
+          {/* Wear marks live on the picture, never over the text. */}
+          {look.stains.map((st, i) => (
+            <i
+              key={i}
+              className={`icard__stain icard__stain--${st.kind}`}
+              style={{ left: `${st.x}%`, top: `${st.y}%`, width: st.size, height: st.size * 0.8, transform: `translate(-50%, -50%) rotate(${st.rot}deg)` }}
+              aria-hidden="true"
+            />
+          ))}
+          {look.crack && <i className="icard__crack" aria-hidden="true" />}
+          {look.tape && <i className="icard__tape" aria-hidden="true" />}
         </div>
         <div className="icard__row">
           <RarityTag rarity={def.rarity} />
@@ -112,16 +123,6 @@ export function ItemCard({ def, unit, finding, extra, actions, className = '', s
         <p className="icard__flavor">“{flavor}”</p>
         {actions && <div className="icard__actions">{actions}</div>}
       </div>
-      {look.stains.map((s, i) => (
-        <i
-          key={i}
-          className={`icard__stain icard__stain--${s.kind}`}
-          style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.size, height: s.size * 0.8, transform: `translate(-50%, -50%) rotate(${s.rot}deg)` }}
-          aria-hidden="true"
-        />
-      ))}
-      {look.crack && <i className="icard__crack" aria-hidden="true" />}
-      {look.tape && <i className="icard__tape" aria-hidden="true" />}
       {look.holo && <i className="icard__holo" aria-hidden="true" />}
       {look.foil && <i className="icard__shine" aria-hidden="true" />}
     </article>

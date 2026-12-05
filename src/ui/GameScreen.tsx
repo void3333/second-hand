@@ -44,6 +44,7 @@ import './phases.css'
 import './rush.css'
 import './oddity.css'
 import './achievements.css'
+import './stock.css'
 
 function LogPanel() {
   const log = useGameStore((s) => s.log)
