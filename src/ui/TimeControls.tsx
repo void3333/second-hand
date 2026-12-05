@@ -25,6 +25,7 @@ function keysBusy(e: KeyboardEvent): boolean {
 export function TimeControls() {
   const speed = useAmbient((s) => s.speed)
   const setSpeed = useAmbient((s) => s.setSpeed)
+  const skipping = useAmbient((s) => s.skipping)
 
   useEffect(() => {
     let resumeTo: Speed = 1
@@ -59,9 +60,9 @@ export function TimeControls() {
           type="button"
           role="radio"
           aria-checked={speed === s}
-          className={`timectl__btn${speed === s ? ' timectl__btn--on' : ''}`}
+          className={`timectl__btn${speed === s ? ' timectl__btn--on' : ''}${skipping && s === 4 ? ' timectl__btn--auto' : ''}`}
           onClick={() => setSpeed(s)}
-          data-tip={`${LABEL[s].name} · tecla ${i + 1}${s === 0 ? ' ou P' : ''}`}
+          data-tip={skipping && s === 4 ? 'Rua calma: ninguém na loja, o tempo corre sozinho até alguém entrar' : `${LABEL[s].name} · tecla ${i + 1}${s === 0 ? ' ou P' : ''}`}
         >
           {LABEL[s].icon}
         </button>

@@ -20,7 +20,9 @@ import { rankProgress } from '../sim'
 import { CountUp } from './CountUp'
 import { Icon } from './Icon'
 import { PhaseChip } from './PhaseBanner'
-import { SkipTag, TimeControls } from './TimeControls'
+import { TimeControls } from './TimeControls'
+
+const WEATHER_ICON = { clear: '☀', cloudy: '☁', rain: '🌧' } as const
 import { ClockDial } from './ClockDial'
 
 /** Color meaning used everywhere: good = green, caution = amber, danger = red, brand = teal. */
@@ -76,8 +78,10 @@ export function Hud() {
         <div className="hud__clockinfo" data-tip={`Dia ${game.day} de ${LAST_DAY}`}>
           <span className="hud__label"><Icon name="icon-calendar" />{PREMISES[game.premises].name}</span>
           <span className="hud__value">{dateOf(game.day)}</span>
-          <span className={`hud__sub hud__clock wx--${weather}`}>
-            <TimeControls /> <PhaseChip /> <SkipTag /> · {WEATHER_LABEL[weather]}
+          <span className={`hud__sub hud__clock hud__clockrow wx--${weather}`}>
+            <TimeControls />
+            <PhaseChip />
+            <span className={`wxchip wxchip--${weather}`} data-tip={`Tempo: ${WEATHER_LABEL[weather]}`} aria-label={WEATHER_LABEL[weather]}>{WEATHER_ICON[weather]}</span>
           </span>
         </div>
       </div>

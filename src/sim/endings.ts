@@ -52,7 +52,7 @@ export const ENDINGS: Readonly<Record<EndingId, Ending>> = {
 
 /** Goal for the "buyout" ending and the money needed to claim the new year win. */
 export const BUYOUT_COST = 22000
-export const PROSPER_NET_WORTH = 10500
+export const PROSPER_NET_WORTH = 10000
 /**
  * Staying in the garage the whole year must not be the safe way to win ("poupar não basta"):
  * from the garage the New Year goal is higher. Moving to a real shop brings it back down.

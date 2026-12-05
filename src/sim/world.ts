@@ -115,7 +115,7 @@ export function dateOf(day: number): string {
 export function traffic(state: GameState): { sellers: number; buyers: number } {
   const place = PREMISES[state.premises].traffic
   const buyers =
-    9 +
+    13 +
     place +
     (hasUpgrade(state, 'window') ? 1 : 0) +
     (hasUpgrade(state, 'ads') ? 1 : 0) +
