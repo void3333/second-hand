@@ -1,3 +1,4 @@
+import { PatienceBar, WaitStrip } from './Patience'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { play } from '../audio/engine'
 import { TalkButton } from './TalkButton'
@@ -63,6 +64,7 @@ function BuyerRow({ buyer }: { readonly buyer: Buyer }) {
         </div>
         <ItemArt className="sprite--tiny" def={def} />
       </div>
+      <PatienceBar buyer={buyer} />
       <div className="buyer__main">
         {bid !== undefined && (
           <p className="buyer__bid">
@@ -144,6 +146,7 @@ function CustomersPaged({ buyers }: { readonly buyers: readonly Buyer[] }) {
   const { page, pages, setPage, slice } = usePage(buyers.length, 1)
   return (
     <>
+      <WaitStrip buyers={buyers} current={page} onPick={setPage} />
       <PagerBar page={page} pages={pages} onPage={setPage} label="Cliente" />
       {slice(buyers).map((b) => (
         <BuyerRow key={b.id} buyer={b} />

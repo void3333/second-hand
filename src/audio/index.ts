@@ -43,6 +43,7 @@ function sfxFor(e: GameEvent): Sfx | null {
     case 'skillup': return 'goal'
     case 'ending': return e.win ? 'win' : 'lose'
     case 'start': return 'start'
+    case 'buyerLeft': return 'walked'
   }
 }
 

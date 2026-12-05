@@ -37,6 +37,7 @@ import { useUiScale } from './uiScale'
 import './game.css'
 import './cards.css'
 import './phases.css'
+import './rush.css'
 
 function LogPanel() {
   const log = useGameStore((s) => s.log)

@@ -41,6 +41,7 @@ import {
   rankProgress,
   spotBonus,
   scheduleArrivals,
+  gaveUp,
   gradeDay,
   weatherOf,
   addSkillXp,
@@ -620,7 +621,8 @@ export const useGameStore = create<GameStore>()((set, get) => {
       if (outcome.kind === 'buy') {
         sellUnit(buyerId, outcome.price, bonus)
       } else if (outcome.kind === 'counter') {
-        const kept = { ...outcome.buyer, maxPrice: buyer.maxPrice }
+        // Haggling keeps him interested: the waiting clock starts again.
+        const kept = { ...outcome.buyer, maxPrice: buyer.maxPrice, waitFrom: Math.floor(useAmbient.getState().minutes) }
         emit({ type: 'haggle', outcome: 'counter' })
         set({
           buyers: buyers.map((b) => (b.id === buyerId ? kept : b)),
@@ -1058,3 +1060,35 @@ function castToday(s: GameStore): void {
 }
 castToday(useGameStore.getState())
 useGameStore.subscribe(castToday)
+
+/*
+ * Customers who wait too long give up and leave: the sale is lost and the streak breaks.
+ * The waiting clock stops while a conversation, a modal or the first tutorial day is on.
+ */
+let lastWaitMinute = useAmbient.getState().minutes
+useAmbient.subscribe(({ minutes }) => {
+  const delta = minutes - lastWaitMinute
+  lastWaitMinute = minutes
+  const s = useGameStore.getState()
+  if (s.screen !== 'playing' || s.buyers.length === 0 || delta <= 0) return
+  const inside = (b: Buyer) => (b.arriveAt ?? 0) <= minutes
+  if (s.dialog || s.modal || (s.tutorialOn && s.game.day === 1)) {
+    // Paused: push every waiting clock forward by the time that passed.
+    useGameStore.setState({ buyers: s.buyers.map((b) => (inside(b) ? { ...b, waitFrom: (b.waitFrom ?? b.arriveAt ?? 0) + delta } : b)) })
+    return
+  }
+  const gone = s.buyers.filter((b) => gaveUp(b, minutes))
+  if (gone.length === 0) return
+  saleStreak = 0
+  const ids = new Set(gone.map((b) => b.id))
+  const lines = gone.map((b) => {
+    const who = buyerWho(b)
+    emit({ type: 'buyerLeft', name: who?.name ?? 'Cliente' })
+    return `${who?.name ?? 'Um cliente'} cansou de esperar e foi embora: "${who?.voice.angry ?? 'Demora demais.'}"`
+  })
+  useGameStore.setState({
+    buyers: s.buyers.filter((b) => !ids.has(b.id)),
+    bids: Object.fromEntries(Object.entries(s.bids).filter(([id]) => !ids.has(id))),
+    log: addLog(s.log, ...lines),
+  })
+})

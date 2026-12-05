@@ -1,5 +1,5 @@
 import { priceMultiplier } from './events'
-import { crowdMinute } from './dayparts'
+import { crowdMinute, isRush, phaseAt } from './dayparts'
 import { nextRandom } from './rng'
 import { pickWeight } from './synergy'
 import { spotEffect } from './spots'
@@ -41,8 +41,34 @@ export interface Buyer {
   readonly patience: number
   /** Hidden: the most this buyer will pay. Never show in the UI. */
   readonly maxPrice: number
-  /** Minute of the day the customer walks in (08:15-17:30). Absent = already in the shop. */
+  /** Minute of the day the customer walks in (08:15-18:45). Absent = already in the shop. */
   readonly arriveAt?: number
+  /** Minute the waiting clock (re)started: a counter-offer buys a little more patience. */
+  readonly waitFrom?: number
+}
+
+/** Game minutes a customer waits once inside: short in the rushes, shorter for the hurried. */
+export function waitLimit(buyer: Pick<Buyer, 'type' | 'arriveAt'>): number {
+  const phase = phaseAt(buyer.arriveAt ?? ARRIVAL_WINDOW.from)
+  const base = isRush(phase) ? RUSH_WAIT : CALM_WAIT
+  const k = buyer.type === 'hurried' ? 0.6 : buyer.type === 'collector' ? 1.3 : 1
+  return Math.round(base * k)
+}
+
+/** Game minutes of patience in a rush and in the calm parts (1.5 game minutes = 1 real second). */
+export const RUSH_WAIT = 50
+export const CALM_WAIT = 140
+
+/** Patience left, 1 (just walked in) … 0 (leaving now). Not yet inside = 1. */
+export function waitLeft(buyer: Pick<Buyer, 'type' | 'arriveAt' | 'waitFrom'>, minute: number): number {
+  const start = buyer.waitFrom ?? buyer.arriveAt ?? 0
+  if (minute < (buyer.arriveAt ?? 0)) return 1
+  return Math.max(0, Math.min(1, 1 - (minute - start) / waitLimit(buyer)))
+}
+
+/** True when the customer is inside and ran out of patience. */
+export function gaveUp(buyer: Pick<Buyer, 'type' | 'arriveAt' | 'waitFrom'>, minute: number): boolean {
+  return minute >= (buyer.arriveAt ?? 0) && waitLeft(buyer, minute) <= 0
 }
 
 /** First and last arrival of the day, in minutes after midnight. */
