@@ -51,7 +51,13 @@ function pool(roles: readonly string[]): Resident[] {
   const k = roles.join('|')
   let p = weightedPools.get(k)
   if (!p) {
-    p = roles.flatMap((role) => (byRole.get(role) ?? []).flatMap((r) => Array<Resident>(WEIGHT[r.rarity]).fill(r)))
+    // The cast on screen is the residents with their own portrait (no new art is planned);
+    // a role with nobody drawn falls back to everyone in it.
+    p = roles.flatMap((role) => {
+      const all = byRole.get(role) ?? []
+      const drawn = all.filter((r) => CAST_WITH_ART.has(r.id))
+      return (drawn.length > 0 ? drawn : all).flatMap((r) => Array<Resident>(WEIGHT[r.rarity]).fill(r))
+    })
     weightedPools.set(k, p)
   }
   return p

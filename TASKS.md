@@ -65,7 +65,7 @@ Pronto quando: o 1º achado raro sai em menos de 10 min; há 1 revelação forte
   Aceite: 1,5 a 3 s, pulável; teste de que o resultado já está decidido antes da animação (o jogo não "rola" durante a animação).
 - [ ] T61 (Claude) **Lotes fechados** (`src/sim/lots.ts`): caixa de feira, saco de sucata, herança. Vêm com 3 a 6 itens às cegas, preço fechado e abertura item a item. **Pity:** 1 item raro ou melhor garantido a cada N lotes, e o caderno mostra quantos faltam.
   Aceite: testes de distribuição e do pity, determinísticos com semente.
-- [ ] T62 (GPT) Arte dos lotes (caixa, saco, maleta de herança) e textos de origem com tom de 1999.
+- [x] ~~T62 (GPT) Arte dos lotes (caixa, saco, maleta de herança) e textos de origem com tom de 1999.~~ **Cancelado em 2026-12-05: a arte do jogo foi encerrada (itens e elenco ficam como estão).**
 - [ ] T63 (Claude) **Caderno de Achados.** 1001 silhuetas por categoria e estrelas por estado (com defeito, consertado, perfeito). Filtro por raridade. Sem rolagem: páginas por categoria.
   Aceite: o progresso fica no save e é migrado pelo T21.
 - [ ] T64 (Claude + GPT) **Coleções temáticas** (ex.: "Sala de 1985", "Escritório do contador"). Completar uma dá bônus pequeno e permanente na partida. GPT define as listas em `src/data/collections.json`; Claude, a regra e a UI.
@@ -80,7 +80,7 @@ Pronto quando: no playtest, a maioria joga 3 dias ou mais na primeira sessão.
 - [ ] T70 (Claude) **Prévia de amanhã** no fim do dia: 1 ou 2 promessas (vendedor misterioso, feira, encomenda vencendo, fiscal). Sempre deixa um laço aberto.
 - [ ] T71 (Claude) **Semana com chefe.** O aluguel vira evento: meta da semana, bônus por pagar adiantado e cena curta do senhorio.
 - [ ] T72 (Claude) **Eventos absurdos com escolha** (6 ou mais): o homem dos 40 controles remotos, o rádio que fala sozinho, a blitz, a mudança do vizinho... Cada um tem consequência e um "momento" de print.
-- [ ] T73 (GPT) Textos e arte dos eventos absurdos (tom de 1999, sem marcas reais).
+- [x] ~~T73 (GPT) Textos e arte dos eventos absurdos (tom de 1999, sem marcas reais).~~ **Cancelado em 2026-12-05: a arte do jogo foi encerrada (itens e elenco ficam como estão).**
 - [ ] T74 (Claude) **Clientes que voltam:** guardam memória do que compraram, pedem continuação ("tem a fita 2?") e reclamam de golpe. Liga com as vidas dos NPCs.
 - [ ] T24 (Claude) Mais tipos de cliente (6 ou mais) e de vendedor, com pistas de comportamento (pistas, não números).
 - [ ] T32 (Claude) Tendências de mercado por categoria, com aviso no jornal do dia.
@@ -89,7 +89,7 @@ Pronto quando: no playtest, a maioria joga 3 dias ou mais na primeira sessão.
 ## v0.5 "A Loja É Minha": sandbox e expansão
 - [ ] T80 (Claude) Decoração (pôster, luz, tapete, rádio) com bônus pequeno de atmosfera; posicionada como os itens da prateleira.
 - [ ] T81 (Claude) Prateleiras temáticas e vitrine montada: combos de exibição por tema.
-- [ ] T82 (GPT) Arte das decorações e da evolução visual da loja a cada expansão.
+- [x] ~~T82 (GPT) Arte das decorações e da evolução visual da loja a cada expansão.~~ **Cancelado em 2026-12-05: a arte do jogo foi encerrada (itens e elenco ficam como estão).**
 - [ ] T83 (Claude) Bancada de reparo jogável: minijogo curto e opcional; quem não quiser, paga o técnico.
 - [ ] T28 (Claude) Funcionários simples (técnico, balconista) com salário diário.
 
@@ -115,7 +115,7 @@ Pronto quando: no playtest, a maioria joga 3 dias ou mais na primeira sessão.
 - [ ] T10a (humano) Criar a página no itch.io com o zip de `publish/itch/`, com "Donate" ligado. Passo a passo em `docs/PUBLICAR.md` §1.
 - [ ] T9b (Codex) Pacote completo para portais com anúncio (CrazyGames, GameDistribution): sprites de itens e retratos em atlas (menos de 300 arquivos e menos de 60 MB), ícone, capturas e descrição.
 - [ ] T9d (Codex + Claude) Adaptador de SDK do portal (anúncio só no fim do dia), isolado do jogo base. Só com aprovação humana.
-- [ ] T69 (Codex) Retratos de todo o elenco (fila `cast` do painel) e `node art/build-cast-art.mjs` a cada leva. **150/300 prontos e publicados** (2026-12-05).
+- [x] ~~T69 (Codex) Retratos de todo o elenco (fila `cast` do painel) e `node art/build-cast-art.mjs` a cada leva. **150/300 prontos e publicados** (2026-12-05).~~ **Cancelado em 2026-12-05: a arte do jogo foi encerrada (itens e elenco ficam como estão).**
   - [ ] Refazer `cast-cida-carvalho` (Cida, mulher de 29): o rosto atual ficou ambíguo.
 - [x] T70 (Claude) Nomes únicos no elenco (`uniqueNames` em `art/build-cast.mjs`, com teste); ids e retratos mantidos.
 - [x] T71 (Claude) Prateleira em sub-grade 2×2 (itens maiores, rolagem), Porta/Holofote/Caixa como áreas da vitrine, dica do jogo no lugar do `title`.
@@ -133,14 +133,16 @@ Pronto quando: no playtest, a maioria joga 3 dias ou mais na primeira sessão.
 - [ ] T37 (Claude) Cenários diferentes (camelô, shopping) como desbloqueio da v0.6.
 - [ ] Fase 11: backend (contas, nuvem, placar online), PWA, tradução en/es. Só com dados e aprovação humana.
 
-## Arte pendente (GPT)
-- [ ] Última leva depois do lote 150: incomuns, épicos e lendários, com silhuetas elaboradas e protótipos bizarros. Em espera até pedido do dono.
-- [ ] Logo VOID STUDIOS (hoje em CSS) e ícone de cartão de memória da tela de gravação (`public/assets/ui/`).
-- [ ] Ícones das perícias e dos perks, e selo de "nível subiu" (hoje: letra inicial, marcado com `PLACEHOLDER-ART`).
-- [ ] Retratos `worried`/`surprised` de Marta, Moura e Tigrão, e moldura `portrait-frame`.
-- [ ] Arte da régua de pechincha e do tíquete do negócio; molduras por raridade.
+## Arte (ENCERRADA em 2026-12-05)
+Decisão do humano: nada de imagem nova. Ficam 755 itens com arte no jogo (os itens sem arte não entram no sorteio) e o elenco na tela são os 150 moradores com retrato próprio (`src/store/residents.ts`). Daqui em diante o jogo cresce só em mecânica, qualidade de vida, personagens (texto, rotina, memória) e polimento. Os metadados dos itens (`year`, `origin`, `tags`) seguem como tarefa de dados, não de arte.
+
+- [x] ~~Última leva depois do lote 150: incomuns, épicos e lendários, com silhuetas elaboradas e protótipos bizarros. Em espera até pedido do dono.~~ **Cancelado em 2026-12-05: a arte do jogo foi encerrada (itens e elenco ficam como estão).**
+- [x] ~~Logo VOID STUDIOS (hoje em CSS) e ícone de cartão de memória da tela de gravação (`public/assets/ui/`).~~ **Cancelado em 2026-12-05: a arte do jogo foi encerrada (itens e elenco ficam como estão).**
+- [x] ~~Ícones das perícias e dos perks, e selo de "nível subiu" (hoje: letra inicial, marcado com `PLACEHOLDER-ART`).~~ **Cancelado em 2026-12-05: a arte do jogo foi encerrada (itens e elenco ficam como estão).**
+- [x] ~~Retratos `worried`/`surprised` de Marta, Moura e Tigrão, e moldura `portrait-frame`.~~ **Cancelado em 2026-12-05: a arte do jogo foi encerrada (itens e elenco ficam como estão).**
+- [x] ~~Arte da régua de pechincha e do tíquete do negócio; molduras por raridade.~~ **Cancelado em 2026-12-05: a arte do jogo foi encerrada (itens e elenco ficam como estão).**
 - [ ] Metadados reais dos itens (`year`, `origin`, `tags`) em `art/catalog.json` (hoje derivados em `src/ui/rarity.ts`).
-- [ ] Cenas dos eventos de vida dos NPCs (resfriado, feira, blitz).
+- [x] ~~Cenas dos eventos de vida dos NPCs (resfriado, feira, blitz).~~ **Cancelado em 2026-12-05: a arte do jogo foi encerrada (itens e elenco ficam como estão).**
 
 ## Rotina a cada versão
 - [ ] Lint, testes e e2e verdes; save antigo abre.

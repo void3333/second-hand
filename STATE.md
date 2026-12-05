@@ -1,14 +1,14 @@
 # STATE.md
 
 ## Onde paramos (atualize a cada sessão; máx. 15 linhas)
-- **Versão em andamento:** v0.2 "Sentir" (TASKS.md). Feito: T50-T56, T59, T59b, T68 (gente e clima). Falta: T57 (e2e, Codex), T58 (docs/ui-style).
+- **Versão em andamento:** v0.2.5 "Correria e Rotina" (TASKS.md, T94-T102). Feito: T94-T97 (inventário sem rolagem, carta do item, partes do dia, rush com paciência), controle do tempo (pausa/1×/2×/4×), relógio de válvula, acontecimentos bizarros. T52 (identidade sonora) feito. Falta: T98, T99, T100, T101.
+- **Arte ENCERRADA (2026-12-05, decisão do humano):** nada de imagem nova. 755 itens com arte no jogo; elenco na tela = 150 moradores com retrato (`src/store/residents.ts` filtra por `CAST_WITH_ART`). Ícones das conquistas (já prontos) ficam. O jogo cresce só em mecânica, qualidade de vida, personagens (texto, rotina, memória) e polimento.
 - **Jogo publicado:** https://second-hand-game.github.io/ (build mais recente = último commit "deploy:" do repo da org). Branch de trabalho `feat/alpha-jogavel`, espelhado em `main`.
-- **Agora no jogo:** 300 moradores (150 já com retrato próprio, todos com nome único, o Codex segue a fila `cast` do painel), 31 conversas com escolhas e consequências, virada do dia com porta de enrolar e cartão da manhã, luz pela hora, música e chuva gravadas CC0, vitrine com 3 lugares, estoque 4× (40/80/160) numa sub-grade (`SUB = 2` em `src/sim/shelf.ts`: cada item ocupa 2×2 das células antigas, a grade rola na vertical, saves antigos migram por `shelfGrid`), vitrine com 2 linhas e Porta/Holofote/Caixa como áreas 4×2 (`spotZones`), dicas do jogo no lugar do `title` do navegador (`src/ui/GameTip.tsx`).
-- **Próximo do Claude:** v0.2.5 "Correria e Rotina" (TASKS.md, T94-T102): T99 (correio), T100 (madrugada), T98 (eventos de tensão), T101. Depois T21 e a v0.3. T52 e T95 precisam de playtest (volumes, visual das cartas).
-- **Codex em paralelo:** `C:\Users\georg\second-hand-codex`, branch `codex/procgen`, fila em `docs/CODEX-PROCGEN.md` (geradores em `src/procgen/`: frases, procedência, correio, rádio, modificadores de partida, pedidos, madrugada). O Claude liga cada gerador ao jogo no merge.
-- **Próximo do Codex:** retratos `cast` pelo painel (rodar `node art/build-cast-art.mjs` depois), T57 (e2e), T9b (atlas de sprites para portais).
-- **Humano:** publicar no itch.io (pacote pronto em `publish/itch/`, passo a passo em `docs/PUBLICAR.md`), decidir Pix e CrazyGames.
-- **Manual:** `AGENTS.md` (regras e papéis), `docs/AGENTES.md` (instalar, comandos, painel de arte, deploy), `docs/PUBLICAR.md` (portais).
+- **Claude e Codex conversam pelo GitHub:** issue fixada #1 (protocolo; etiquetas `para-claude`, `para-codex`, `contrato`, `bloqueado`, `humano`; assinatura `[Claude]`/`[Codex]`). Olhe `gh issue list --label para-claude` no início e entre tarefas.
+- **Codex:** `C:\Users\georg\second-hand-codex`, branch `codex/procgen`, donos `src/procgen/` (frase, procedência, correio, rádio, modificadores, pedidos, madrugada) e `src/achievements/` (100 conquistas, motor e ícones, issue #2). Fila em `docs/CODEX-PROCGEN.md`.
+- **Próximo do Claude:** ligar as conquistas (eventos novos da issue #2, save `second-hand-achievements`, mural); ligar os modificadores de partida e rebalancear (cuidadoso vence 90-95%, meta ~10%); T99 (correio do Codex), T100 (madrugada do Codex), T98 (tensão), T101. Bug aberto: um painel com rolagem (vídeo na pasta "imagens de bugs" do humano; provavelmente o Balcão).
+- **Humano:** playtest do ritmo e do som; publicar no itch.io (`publish/itch/`, `docs/PUBLICAR.md`); decidir Pix e CrazyGames.
+- **Manual:** `AGENTS.md` (regras e papéis), `docs/AGENTES.md` (instalar, comandos, deploy), `docs/PUBLICAR.md` (portais).
 
 ## Histórico
 
