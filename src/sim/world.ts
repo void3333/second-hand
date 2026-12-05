@@ -121,8 +121,8 @@ export function traffic(state: GameState): { sellers: number; buyers: number } {
     (hasUpgrade(state, 'ads') ? 1 : 0) +
     (state.reputation >= 60 ? 1 : 0)
   return {
-    // The flea-market weekday of this run brings two more sellers to the counter.
-    sellers: 3 + place + (hasUpgrade(state, 'phone') ? 1 : 0) + (isFairDay(state) ? 2 : 0),
+    // The flea-market weekday of this run brings one more seller to the counter (two broke the balance).
+    sellers: 3 + place + (hasUpgrade(state, 'phone') ? 1 : 0) + (isFairDay(state) ? 1 : 0),
     buyers: Math.max(1, Math.round(buyers * runPct(state, 'customerTrafficPct'))),
   }
 }

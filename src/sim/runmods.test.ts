@@ -26,11 +26,11 @@ describe('run modifiers bend the year', () => {
   })
   it('traffic, fair day, repairs, demand and rain', () => {
     expect(traffic(withMods(mod('t', 'customerTrafficPct', 18))).buyers).toBeGreaterThan(traffic(base()).buyers)
-    // Day 1 is a Wednesday (3); a fair on Wednesdays brings two more sellers.
+    // Day 1 is a Wednesday (3); a fair on Wednesdays brings one more seller.
     expect(weekdayOf(1)).toBe(3)
     const fair = { ...withMods(mod('f', 'fairWeekday', 3)), day: 1 }
     expect(isFairDay(fair)).toBe(true)
-    expect(traffic(fair).sellers).toBe(traffic({ ...base(), day: 1 }).sellers + 2)
+    expect(traffic(fair).sellers).toBe(traffic({ ...base(), day: 1 }).sellers + 1)
     expect(repairCostFor(withMods(mod('p', 'repairCostPct', 16)), 100)).toBe(116)
     expect(priceMultiplier(withMods(mod('a', 'audioDemandPct', 22)), 'audio')).toBeCloseTo(1.22)
     expect(priceMultiplier(withMods(mod('v', 'rivalPressurePct', 25)), 'video')).toBeLessThan(1)

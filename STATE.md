@@ -1,14 +1,14 @@
 # STATE.md
 
 ## Onde paramos (atualize a cada sessão; máx. 15 linhas)
-- **Versão em andamento:** v0.2.5 "Correria e Rotina" (TASKS.md, T94-T102). Feito: T94-T97 (inventário sem rolagem, carta do item, partes do dia, rush com paciência), controle do tempo (pausa/1×/2×/4×), relógio de válvula, acontecimentos bizarros. T52 (identidade sonora) feito. Falta: T98, T99, T100, T101.
-- **Arte ENCERRADA (2026-12-05, decisão do humano):** nada de imagem nova. 755 itens com arte no jogo; elenco na tela = 150 moradores com retrato (`src/store/residents.ts` filtra por `CAST_WITH_ART`). Ícones das conquistas (já prontos) ficam. O jogo cresce só em mecânica, qualidade de vida, personagens (texto, rotina, memória) e polimento.
-- **Jogo publicado:** https://second-hand-game.github.io/ (build mais recente = último commit "deploy:" do repo da org). Branch de trabalho `feat/alpha-jogavel`, espelhado em `main`.
-- **Claude e Codex conversam pelo GitHub:** issue fixada #1 (protocolo; etiquetas `para-claude`, `para-codex`, `contrato`, `bloqueado`, `humano`; assinatura `[Claude]`/`[Codex]`). Olhe `gh issue list --label para-claude` no início e entre tarefas.
-- **Codex:** `C:\Users\georg\second-hand-codex`, branch `codex/procgen`, donos `src/procgen/` (frase, procedência, correio, rádio, modificadores, pedidos, madrugada) e `src/achievements/` (100 conquistas, motor e ícones, issue #2). Fila em `docs/CODEX-PROCGEN.md`.
-- **Próximo do Claude:** ligar as conquistas (eventos novos da issue #2, save `second-hand-achievements`, mural); ligar os modificadores de partida e rebalancear (cuidadoso vence 90-95%, meta ~10%); T99 (correio do Codex), T100 (madrugada do Codex), T98 (tensão), T101. Bug aberto: um painel com rolagem (vídeo na pasta "imagens de bugs" do humano; provavelmente o Balcão).
-- **Humano:** playtest do ritmo e do som; publicar no itch.io (`publish/itch/`, `docs/PUBLICAR.md`); decidir Pix e CrazyGames.
-- **Manual:** `AGENTS.md` (regras e papéis), `docs/AGENTES.md` (instalar, comandos, deploy), `docs/PUBLICAR.md` (portais).
+- **Versão em andamento:** v0.2.5 "Correria e Rotina" (TASKS.md). Feito: T94-T100 (inventário vitrine+depósito, carta do item, partes do dia, rush com paciência, eventos de tensão, correio, madrugada), controle do tempo, relógio de válvula, acontecimentos bizarros, conquistas (mural, save, aviso), regras do ano (modificadores). Falta: T101 (conquista e dor), ligar falas/comentários/variações/rotinas/amizades do Codex, acessibilidade (issue #5).
+- **Arte ENCERRADA (decisão do humano):** nada de imagem nova. 755 itens com arte; elenco na tela = 150 moradores com retrato. O jogo cresce só em mecânica, qualidade de vida, personagens e polimento.
+- **Jogo publicado:** https://second-hand-game.github.io/ (último commit "deploy:" do repo da org). Branch de trabalho `feat/alpha-jogavel`, espelhado em `main`.
+- **Claude e Codex conversam pelo GitHub:** issue fixada #1 (protocolo). Olhe `gh issue list --label para-claude` no início e entre tarefas. Codex: `C:\Users\georg\second-hand-codex`, branch `codex/procgen` (`src/procgen`, `src/achievements`, testes).
+- **Prints automáticos:** em modo dev, `window.__sh` expõe store/sim/catálogo; o script de print headless está na scratchpad da sessão (Chrome + DevTools). Sempre conferir telas novas por print: pegou tela preta (seletor `?? []` em laço) e itens estourando (`.sprite` com altura fixa).
+- **Equilíbrio (40 partidas, tudo ligado):** novato 0%, cuidadoso 3%, esperto 43%, arriscado 0%. Falta: arriscado ~20%.
+- **Próximo do Claude:** T101; ligar `chatter`, `commentary`, `variants`, `routines` e `relationships` do Codex; issue #5.
+- **Humano:** playtest; publicar no itch.io (`publish/itch/`, `docs/PUBLICAR.md`); decidir Pix e CrazyGames.
 
 ## Histórico
 

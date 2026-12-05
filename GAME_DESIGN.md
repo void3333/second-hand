@@ -73,8 +73,8 @@ Pesquisa: o loop de "Probably Stolen" (lojista que compra de clientes, revende c
 
 ### Rebalanceamento de 2026-12-05 (40 partidas por perfil)
 Antes: cuidadoso (só poupa) vencia 90-95%, esperto 30-40%: ficar parado na garagem era o jeito seguro de ganhar.
-- **Virada Próspera** pede R$ 9.000 numa loja de verdade (lojinha ou galeria) e **R$ 13.000 na garagem** (`prosperGoal`). A meta no HUD mostra o valor do lugar atual.
-- **Valor do ponto comercial:** o patrimônio conta 25% do custo de mudança do lugar atual (`pointValue`; "passar o ponto"). Crescer vira investimento, não dinheiro jogado fora.
+- **Virada Próspera** pede R$ 9.000 numa loja de verdade (lojinha ou galeria) e **R$ 12.500 na garagem** (`prosperGoal`). A meta no HUD mostra o valor do lugar atual.
+- **Valor do ponto comercial:** o patrimônio conta 30% do custo de mudança do lugar atual (`pointValue`; "passar o ponto"). Crescer vira investimento, não dinheiro jogado fora.
 - **Aluguel da Galeria:** R$ 500 → R$ 380 por semana.
 - Resultado (com a vitrine): novato 0%, cuidadoso 10%, esperto 55%, arriscado 0% (quase sempre preso). Falta: o arriscado está punido demais (meta ~20%).
 
@@ -92,3 +92,8 @@ Antes: cuidadoso (só poupa) vencia 90-95%, esperto 30-40%: ficar parado na gara
   - Holofote: raro ou melhor, com +15%.
   - Caixa: itens pequenos, com +10%.
 - **Combo:** mesma categoria no mesmo móvel (2 ou mais), de +2% a +10%.
+
+### Medição de 2026-12-05, com tudo ligado (40 partidas por perfil)
+Com regras sorteadas, eventos de tensão, correio com multa e madrugada: novato 0%, cuidadoso 3%, esperto 43%, arriscado 0%.
+- A feira traz +1 vendedor no dia dela (com +2, o esperto chegava a 85%: relatório do Codex em `tools/balance/modificadores.md`).
+- Falta: o arriscado ainda nunca vence (meta ~20%). "Peças em falta" derruba o esperto para cerca de 20%.

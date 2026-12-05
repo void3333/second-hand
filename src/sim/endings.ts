@@ -57,7 +57,7 @@ export const PROSPER_NET_WORTH = 9000
  * Staying in the garage the whole year must not be the safe way to win ("poupar não basta"):
  * from the garage the New Year goal is higher. Moving to a real shop brings it back down.
  */
-export const PROSPER_GARAGE_NET_WORTH = 13000
+export const PROSPER_GARAGE_NET_WORTH = 12500
 
 /** The New Year net-worth goal for where the shop is now. */
 export function prosperGoal(state: Pick<GameState, 'premises'>): number {
@@ -68,7 +68,7 @@ export function prosperGoal(state: Pick<GameState, 'premises'>): number {
  * Share of the move-in price that the shop's commercial point is worth ("passar o ponto"):
  * growing into a bigger place is an investment, not money thrown away.
  */
-export const POINT_VALUE_SHARE = 0.25
+export const POINT_VALUE_SHARE = 0.3
 
 /** What the commercial point is worth if you passed it on today. */
 export function pointValue(state: Pick<GameState, 'premises'>): number {

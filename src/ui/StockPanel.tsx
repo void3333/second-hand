@@ -352,7 +352,7 @@ export function StockPanel() {
         return (da?.category ?? '').localeCompare(db?.category ?? '') || (rank[da?.rarity ?? 'common'] ?? 4) - (rank[db?.rarity ?? 'common'] ?? 4)
       })
   }, [game.stock])
-  const fit = useFit(64)
+  const fit = useFit(62)
   const pages = Math.max(1, Math.ceil(back.length / fit.perPage))
   const pg = Math.min(page, pages - 1)
   const pageItems = back.slice(pg * fit.perPage, pg * fit.perPage + fit.perPage)

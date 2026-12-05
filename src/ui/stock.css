@@ -138,3 +138,16 @@
 .stand { min-width: 0; }
 /* Balcão: nome do item em no máximo duas linhas. */
 .counter__name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* Respiro: os itens não encostam no alto do móvel nem uns nos outros, e pousam numa tábua. */
+.stand__furniture { padding: 12px 12px 6px; }
+.stand__slots { gap: 12px !important; padding-bottom: 6px; border-bottom: 5px solid rgba(40, 24, 10, 0.55); }
+.stand--front .stand__slots { gap: 14px !important; }
+.stand--spotlight .stand__slots { border-bottom-color: rgba(10, 10, 20, 0.6); }
+.vitrine { gap: 12px; padding: 12px 12px 10px; }
+.vitrine__row { gap: 14px; }
+
+.stock { --slot: 60px; }
+.stand__furniture { padding: 10px 10px 4px; }
+.stand__slots { padding-bottom: 4px; }
+.vitrine { padding: 10px; gap: 10px; }
+.deposit__grid .unit--box { width: 62px; height: 62px; }
