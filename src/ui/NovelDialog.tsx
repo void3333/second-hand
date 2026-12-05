@@ -60,10 +60,7 @@ export function NovelDialog() {
     <div className="novel" role="dialog" aria-label={scene.title} onClick={() => !choices && (done ? advance() : finishTyping())}>
       {scene.bg && <SceneBackdrop soft src={assetUrl('scenes', scene.bg)} fixed />}
       <div className="novel__shade" />
-      <div className="novel__chapter">
-        <small>{scene.chapter}</small>
-        <b>{scene.title}</b>
-      </div>
+      <ChapterCard key={scene.id} chapter={scene.chapter} title={scene.title} />
       <button type="button" className="btn btn--small novel__skip" onClick={(e) => { e.stopPropagation(); skip() }}>
         Pular cena (Esc)
       </button>
@@ -100,6 +97,32 @@ export function NovelDialog() {
           </div>
         )}
       </div>
+    </div>
+  )
+}
+
+/**
+ * Chapter card: a VHS tape label stuck on the screen ("CAP. 1", the month on a strip, the title
+ * in big letters). Readable on any backdrop: it is an opaque label, not loose text.
+ */
+function ChapterCard({ chapter, title }: { readonly chapter: string; readonly title: string }) {
+  const m = /^Capítulo\s+(\d+)\s*·\s*(.+)$/.exec(chapter)
+  return (
+    <div className="novel__chapter" aria-label={`${chapter}: ${title}`}>
+      <span className="novel__chapnum" aria-hidden="true">
+        {m ? (
+          <>
+            <small>cap.</small>
+            {m[1]}
+          </>
+        ) : (
+          '✎'
+        )}
+      </span>
+      <span className="novel__chaptext">
+        <small>{m ? m[2] : chapter}</small>
+        <b>{title}</b>
+      </span>
     </div>
   )
 }

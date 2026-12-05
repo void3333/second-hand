@@ -2116,3 +2116,42 @@ html[data-crt='on'] .boot { animation: crt-on 520ms ease-out both; }
 .counter__price { white-space: nowrap; }
 /* Safety net: if a long name or a clue still does not fit, the counter scrolls instead of hiding the buttons. */
 .counter__body { overflow-y: auto !important; scrollbar-width: thin; }
+
+/* ============ CAPÍTULO = etiqueta de fita VHS ============ */
+.novel__chapter {
+  top: 128px; display: flex; align-items: stretch; gap: 0; max-width: min(560px, 60vw);
+  color: #1d1b17; text-shadow: none; background: #f3ecd8; border: 3px solid #1d1b17;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5); transform: rotate(-2deg); transform-origin: left center;
+  animation: chapter-in 520ms cubic-bezier(0.2, 1.6, 0.4, 1) both; z-index: 3;
+}
+/* two strips of tape holding the label */
+.novel__chapter::before, .novel__chapter::after {
+  content: ''; position: absolute; top: -12px; width: 64px; height: 22px; background: rgba(236, 214, 138, 0.75);
+  border: 1px solid rgba(120, 100, 40, 0.35);
+}
+.novel__chapter::before { left: 18px; transform: rotate(-6deg); }
+.novel__chapter::after { right: 18px; transform: rotate(5deg); }
+.novel__chapnum {
+  display: grid; place-items: center; align-content: center; min-width: 74px; padding: 6px 10px;
+  background: #1d1b17; color: #f3c969; font-size: 40px; line-height: 1; font-weight: bold;
+}
+.novel__chapnum small { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #e0a83c; }
+.novel__chaptext { display: grid; gap: 4px; padding: 8px 16px 10px; min-width: 0; }
+.novel__chaptext small {
+  justify-self: start; padding: 1px 8px; background: #e0a83c; color: #1d1b17;
+  font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: bold;
+}
+.novel__chaptext b { font-size: 28px; line-height: 1.1; }
+@keyframes chapter-in {
+  0% { transform: rotate(-8deg) translateX(-40px) scale(1.25); opacity: 0; }
+  60% { transform: rotate(-1deg) scale(0.97); opacity: 1; }
+  100% { transform: rotate(-2deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .novel__chapter { animation: none; } }
+
+/* Dialogue choices keep their size on hover/press (the generic .btn:hover padding was winning). */
+.novel__choice,
+.novel__choice:hover:not(:disabled),
+.novel__choice:active:not(:disabled) { padding: 6px 14px; font-size: 20px; }
+.novel__choice:active:not(:disabled) { padding-top: 7px; padding-bottom: 5px; }
+.novel__choice b { color: #2f5a50; font-weight: bold; }
