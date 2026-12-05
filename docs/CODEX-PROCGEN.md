@@ -45,7 +45,7 @@ Regras:
    - `radioBulletin(seed, { day, weather, hour })` devolve uma vinheta e de 1 a 3 notícias fictícias do bairro e da cidade em 1999 (feira, falta de luz, time da várzea, bug do milênio, novela fictícia, preço do dólar fictício).
    - Às vezes, uma notícia que **vira oportunidade** de jogo: `{ text, effect?: { kind: 'demand' | 'supply' | 'heat', category?, days } }`.
 
-6. **`runs.ts`: modificadores de partida** (cada partida é diferente).
+6. [x] **`runs.ts`: modificadores de partida** (cada partida é diferente). Trinta modificadores em dez eixos, com sorteio sem efeitos concorrentes.
    - `runModifiers(seed)` devolve de 2 a 3 modificadores entre pelo menos 30, por exemplo:
      - "Ano do dólar alto: importados +20%";
      - "Bairro chuvoso";
