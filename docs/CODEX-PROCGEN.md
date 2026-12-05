@@ -21,7 +21,7 @@ Regras:
 
 1. [x] **`grammar.ts`: motor de gramática** (no estilo do Tracery, escrito do zero). Regras `#simbolo#`, modificadores (`.maiuscula`, `.plural`, artigo `o/a/um/uma` com gênero), escolha ponderada, sem repetir a mesma expansão duas vezes seguidas. Tudo com semente. É a base dos outros geradores. Motor ponderado com concordância e testes de diversidade.
 
-2. **`flavor.ts`: frase da carta do item.**
+2. [x] **`flavor.ts`: frase da carta do item.** Cartas com 25 observações em cada uma das 12 categorias e mais de 10 mil combinações testadas.
    - `flavorFor(seed, { name, category, rarity, condition })` devolve 1 ou 2 frases curtas.
    - Condição: `'lixo' | 'usado' | 'bom' | 'impecavel' | 'defeito' | 'falso' | 'reparado'`.
    - Pelo menos 25 regras por categoria (as 12 de `CATEGORIES`), mais variações por raridade (lendário soa mítico, comum soa banal ou triste) e por condição.
