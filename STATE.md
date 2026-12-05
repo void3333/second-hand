@@ -7,12 +7,13 @@
 - **Claude e Codex conversam pelo GitHub:** issue fixada #1 (protocolo). Olhe `gh issue list --label para-claude` no início e entre tarefas. Codex: `C:\Users\georg\second-hand-codex`, branch `codex/procgen` (`src/procgen`, `src/achievements`, testes).
 - **Prints automáticos:** em modo dev, `window.__sh` expõe store/sim/catálogo; o script de print headless está na scratchpad da sessão (Chrome + DevTools). Sempre conferir telas novas por print: pegou tela preta (seletor `?? []` em laço) e itens estourando (`.sprite` com altura fixa).
 - **Equilíbrio (40 partidas, ritmo novo):** novato 0%, cuidadoso 3%, esperto 53%, arriscado 0%. Falta: arriscado ~20% (T110).
-- **Próximo do Claude:** v0.2.6 "Nunca Parado" (TASKS.md): T106-T111. Já feito: ritmo (T103), vida na tela (T104), rebalanceamento (T105).
+- **Próximo do Claude:** v2.0 "Cozy" (TASKS.md): T116 correio novo, T117 imersão, T118 trocar SVG/emoji pela arte do Codex (issue #7); depois T106-T111. Feito na 2.0: HUD estável, 13 clientes, só som gravado (T114), tutorial novo (T115).
+- **Tutorial:** `src/store/tutorial.ts` (passos com `target` = seletor CSS do elemento real) e `src/ui/Tutorial.tsx` (cartão posicionado ao lado do alvo, nunca em cima). Mudou classe de painel? Confira os seletores.
 - **Humano:** playtest; publicar no itch.io (`publish/itch/`, `docs/PUBLICAR.md`); decidir Pix e CrazyGames.
 
 ## Histórico
 
-Atualizado: 2026-12-04
+Atualizado: 2026-12-05
 
 - Repositório GitHub criado: https://github.com/void3333/second-hand (privado). Pasta local: D:\DEV.
 - Teste de arte APROVADO: 5 itens PS1 consistentes (console original, sem copiar produto real).

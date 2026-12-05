@@ -562,23 +562,6 @@ body::after {
   font-size: 13px;
 }
 
-.tutorial {
-  display: flex;
-  gap: 8px;
-  padding: 8px;
-  background: #efe2b6;
-  border-color: #fff5d2 #7a6a2e #7a6a2e #fff5d2;
-}
-
-.tutorial__main {
-  flex: 1;
-}
-
-.tutorial__text {
-  margin: 0 0 4px;
-  font-size: 13px;
-}
-
 /* ---- modais ---- */
 .overlay {
   position: fixed;
@@ -1108,7 +1091,6 @@ html, body, button, input { font-variant-ligatures: none; font-feature-settings:
 }
 .titlebar__close { right: 10px; top: 4px; }
 .stage .window, .stage .stock, .bottom .log { background-color: var(--paper); }
-.tutorial.window { background-color: #efe2b6; }
 
 /* Cartões e fichas: um tom abaixo do papel, com borda — nunca mais claros. */
 .card {
@@ -1601,7 +1583,6 @@ html[data-quality='low'] .rtag.rar--legendary::after { display: none; }
 .bottom { grid-template-columns: minmax(280px, 1fr) minmax(340px, 440px); }
 .bottom > .log { grid-column: 1; grid-row: 1; }
 .bottom > .actions { grid-column: 2; grid-row: 1; }
-.bottom > .tutorial { grid-column: 1 / -1; grid-row: 2; }
 .imeta { display: flex; flex-wrap: wrap; align-items: baseline; margin: 2px 0; }
 .ticket__profit b .countup { font: inherit; }
 .ticket__profit b { font-size: 30px; }

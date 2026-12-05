@@ -41,7 +41,7 @@ import { SceneBackdrop } from './SceneBackdrop'
 import { NovelDialog } from './NovelDialog'
 import { OptionsModal } from './OptionsModal'
 import { EndingScreen, TitleScreen } from './Screens'
-import { Tutorial } from './Tutorial'
+import { Tutorial, TutorialButton } from './Tutorial'
 import { useUiScale } from './uiScale'
 import './game.css'
 import './cards.css'
@@ -54,6 +54,7 @@ import './mail.css'
 import './night.css'
 import './tension.css'
 import './moments.css'
+import './tutorial.css'
 
 function LogPanel() {
   const log = useGameStore((s) => s.log)
@@ -102,7 +103,6 @@ function Playing() {
       </div>
       <div className="bottom">
         <LogPanel />
-        <Tutorial />
         <div className="actions">
           <button type="button" className="btn" onClick={() => setModal('shop')}>
             Loja
@@ -125,6 +125,7 @@ function Playing() {
             </button>
             <AchievementsButton />
             <MailButton />
+            <TutorialButton />
           </div>
         </div>
       </div>
@@ -132,6 +133,7 @@ function Playing() {
       {modal === 'news' && <NewsModal />}
       {modal === 'shop' && <ShopModal />}
       {modal === 'night' && <NightScreen />}
+      <Tutorial />
     </main>
   )
 }

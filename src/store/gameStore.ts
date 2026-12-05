@@ -286,6 +286,10 @@ export interface GameStore {
   setIntroIndex: (index: number) => void
   tutorialNext: () => void
   tutorialSkip: () => void
+  /** One step back (to reread). */
+  tutorialBack: () => void
+  /** Opens the tutorial again from the start (steps already done pass by themselves). */
+  tutorialRestart: () => void
 }
 
 let nextLogId = 1
@@ -1201,6 +1205,8 @@ export const useGameStore = create<GameStore>()((set, get) => {
 
     tutorialNext: () => put({ tutorialStep: get().tutorialStep + 1 }),
     tutorialSkip: () => set({ tutorialOn: false }),
+    tutorialBack: () => set({ tutorialStep: Math.max(0, get().tutorialStep - 1) }),
+    tutorialRestart: () => set({ tutorialOn: true, tutorialStep: 0 }),
   }
 })
 

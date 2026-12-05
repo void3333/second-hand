@@ -72,12 +72,19 @@ describe('game store', () => {
 
   it('buying advances the tutorial and the queue', () => {
     store().tutorialNext() // welcome
-    expect(store().tutorialStep).toBe(1)
+    store().tutorialNext() // clock
+    store().tutorialNext() // counter
+    expect(store().tutorialStep).toBe(3)
     const before = store().sellers.length
     store().acceptOffer()
     expect(store().game.stats.bought).toBe(1)
     expect(store().sellers.length).toBe(before - 1)
-    expect(store().tutorialStep).toBe(2) // 'buy' satisfied -> 'inspect'
+    expect(store().tutorialStep).toBeGreaterThanOrEqual(4) // 'buy' satisfied -> 'stock' (or past it)
+    store().tutorialBack()
+    expect(store().tutorialStep).toBeGreaterThanOrEqual(3)
+    store().tutorialSkip()
+    store().tutorialRestart()
+    expect(store().tutorialOn).toBe(true)
   })
 
   it('a haggle below the floor annoys the seller; the queue moves on', () => {
