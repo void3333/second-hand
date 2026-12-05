@@ -34,7 +34,7 @@ Regras:
      - um segredo opcional (raro).
    - Roubado e falso deixam **pistas sutis** no texto, sem dizer a palavra.
 
-4. **`mail.ts`: correio da manhã** (para o T99).
+4. [x] **`mail.ts`: correio da manhã** (para o T99). Até quatro correspondências, com entregas, valores sugeridos e cartas em capítulos.
    - `morningMail(seed, ctx)` devolve de 0 a 4 correspondências.
    - Tipos: carta pessoal, cobrança, boleto, pagamento de encomenda, propaganda, recado do Tio Zé, pacote com item (comum, estranho ou épico), carta misteriosa em série (uma história em capítulos ao longo de dias).
    - Formato de cada uma: `{ id, kind, from, subject, body, money?, itemHint?, chainId?, chainStep? }`.
