@@ -60,7 +60,7 @@ Regras:
    - `customerRequest(seed, ctx)` gera encomendas com motivo e personalidade: "Meu pai faz 60 anos, quero um rádio igual ao dele", "Preciso de uma fita de vídeo para gravar o casamento até sexta".
    - Formato: `{ text, wants: { category?, tag?, maxPrice?, rarityMin? }, deadlineDays, tipPct, mood }`.
 
-8. **`nightEvents.ts`: atividades da madrugada** (para o T100).
+8. [x] **`nightEvents.ts`: atividades da madrugada** (para o T100). Cinco situações com escolhas, riscos e resultados ponderados.
    - Tabela gerada de situações de madrugada (garimpo no ferro-velho, conserto na bancada, rádio pirata, feira clandestina, ajudar vizinho), cada uma com 2 ou 3 escolhas e resultados com chance.
    - Formato: `{ id, title, text, choices: { label, risk: 0-1, outcomes: { chance, text, money?, item?, heat?, rep? }[] }[] }`.
 
