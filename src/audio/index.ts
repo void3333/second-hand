@@ -2,10 +2,11 @@ import { onGameEvent } from '../store/events'
 import type { GameEvent } from '../store/events'
 import { useGameStore } from '../store/gameStore'
 import { useSettings } from '../store/settings'
-import { ENDINGS, weatherOf } from '../sim'
+import { ENDINGS, isRush, phaseAt, phaseInfo, weatherOf } from '../sim'
+import type { DayPhase } from '../sim'
 import type { Rarity } from '../sim'
-import { NIGHT_MINUTE, useAmbient } from '../store/ambient'
-import { play, setHidden, setLevels, setLite, setMuffled, setMusicMode, setRain, setAmbientPart, setAmbientPlace, unlock } from './engine'
+import { useAmbient } from '../store/ambient'
+import { play, setHidden, setLevels, setLite, setMuffled, setMusicMode, setRain, setAmbientBusy, setAmbientPart, setAmbientPlace, unlock } from './engine'
 import type { Sfx } from './engine'
 import type { MusicMode } from './music'
 
@@ -68,8 +69,27 @@ export function modeNow(): MusicMode {
   if (modal === 'shop') return 'shop'
   if (modal === 'night') return 'scavenge'
   if (game.heat >= 60) return 'tense'
-  if (useAmbient.getState().minutes >= NIGHT_MINUTE) return 'night'
-  return weatherOf(game.day) === 'rain' ? 'rain' : 'calm'
+  return phaseMusic(phaseAt(useAmbient.getState().minutes), weatherOf(game.day) === 'rain')
+}
+
+/** The music of each part of the day. Rain softens the calm parts; the rushes stay rushes. */
+export function phaseMusic(phase: DayPhase, rain: boolean): MusicMode {
+  switch (phase) {
+    case 'manha': return rain ? 'rain' : 'morning'
+    case 'almoco': return 'rush'
+    case 'tarde': return rain ? 'rain' : 'afternoon'
+    case 'fimTarde': return 'dusk'
+    case 'noite': return 'night'
+    case 'madrugada': return 'scavenge'
+  }
+}
+
+/** The sound that marks a new part of the day (the morning has the shop opening, night its music box). */
+export function phaseSound(from: DayPhase, to: DayPhase): Sfx | null {
+  if (isRush(to)) return 'rushIn'
+  if (isRush(from) && to === 'tarde') return 'calmIn'
+  if (to === 'noite') return 'night'
+  return null
 }
 
 /** Semitones above normal for sale #1, #2, #3...: a major scale going up, so a streak sounds like a melody. */
@@ -123,18 +143,23 @@ export function startAudio(): void {
     const { screen, game } = useGameStore.getState()
     setAmbientPlace(screen === 'playing' ? game.premises : null)
     setAmbientPart(m < 17 * 60 + 30 ? 'day' : m < 19 * 60 + 30 ? 'evening' : 'night')
+    setAmbientBusy(screen === 'playing' ? phaseInfo(phaseAt(m)).tension : 0)
   }
   useAmbient.subscribe(syncPart)
   syncAudio()
   useGameStore.subscribe(syncAudio)
-  // The hour changes only the scene when night falls, so the cheap check runs on the clock too.
-  let wasNight = useAmbient.getState().minutes >= NIGHT_MINUTE
+  // Each part of the day changes the music, the ambience and plays its own cue.
+  let lastPhase = phaseAt(useAmbient.getState().minutes)
   useAmbient.subscribe((a) => {
-    const night = a.minutes >= NIGHT_MINUTE
-    if (night === wasNight) return
-    wasNight = night
+    const phase = phaseAt(a.minutes)
+    if (phase === lastPhase) return
+    const from = lastPhase
+    lastPhase = phase
     syncAudio()
-    if (night && useGameStore.getState().screen === 'playing') play('night')
+    // A new day resets the clock to the morning: that is the shop opening, not a phase cue.
+    if (phase === 'manha') return
+    const cue = phaseSound(from, phase)
+    if (cue && useGameStore.getState().screen === 'playing') play(cue)
   })
   // Options/pause: music goes behind a wall, with a soft whoosh each way.
   let paused = useSettings.getState().open

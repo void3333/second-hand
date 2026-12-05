@@ -56,6 +56,8 @@ export type Sfx =
   | 'stRare'
   | 'stEpic'
   | 'stLegendary'
+  | 'rushIn'
+  | 'calmIn'
 
 /**
  * Sound families: each effect belongs to one, and the family decides how much every play
@@ -397,6 +399,19 @@ const EFFECTS: Record<Sfx, () => void> = {
    * Rarity stingers: one per level, each longer and brighter than the one below, so the ear
    * learns the ladder before the eye reads the badge.
    */
+  // A rush starts: the shop bell twice, a quick rising run and a snare-ish roll.
+  rushIn: () => {
+    tone({ freq: 1760, type: 'sine', dur: 0.4, vol: 0.08, bus: sfxBus })
+    tone({ freq: 1760, type: 'sine', dur: 0.5, vol: 0.08, delay: 0.16, bus: sfxBus })
+    ;[392, 494, 587, 698, 784].forEach((f, i) => tone({ freq: f, dur: 0.08, vol: 0.07, delay: 0.32 + i * 0.05, bus: sfxBus, lowpass: 3000 }))
+    ;[0, 0.04, 0.08, 0.12, 0.16, 0.2].forEach((d, i) => noise(0.05, 0.04 + i * 0.012, 'bandpass', 2400, 0.36 + d))
+  },
+  // The rush is over: a long exhale (a falling pad) and a soft chime.
+  calmIn: () => {
+    noise(0.9, 0.035, 'lowpass', 1800, 0, 250)
+    ;[659, 587, 523].forEach((f, i) => tone({ freq: f, type: 'sine', dur: 0.9, vol: 0.06, attack: 0.05, delay: 0.1 + i * 0.22, bus: sfxBus }))
+    tone({ freq: 1568, type: 'sine', dur: 0.8, vol: 0.035, delay: 0.75, bus: sfxBus })
+  },
   stCommon: () => {
     tone({ freq: 660, type: 'triangle', dur: 0.08, vol: 0.06, bus: sfxBus })
     tone({ freq: 880, type: 'triangle', dur: 0.12, vol: 0.05, delay: 0.07, bus: sfxBus })
@@ -440,7 +455,7 @@ export function familyOf(name: Sfx): Family {
   return FAMILY[name] ?? (name.startsWith('st') || name === 'tick' ? 'ui' : 'music')
 }
 
-const IMPORTANT: ReadonlySet<Sfx> = new Set<Sfx>(['cash', 'goal', 'rankup', 'win', 'lose', 'open', 'close', 'day', 'night', 'boot', 'error', 'stCommon', 'stUncommon', 'stRare', 'stEpic', 'stLegendary'])
+const IMPORTANT: ReadonlySet<Sfx> = new Set<Sfx>(['rushIn', 'calmIn', 'cash', 'goal', 'rankup', 'win', 'lose', 'open', 'close', 'day', 'night', 'boot', 'error', 'stCommon', 'stUncommon', 'stRare', 'stEpic', 'stLegendary'])
 const MINOR: ReadonlySet<Sfx> = new Set<Sfx>(['click', 'tick', 'type', 'pickup', 'snap', 'page', 'autosave', 'voice', 'plastic'])
 
 export function priorityOf(name: Sfx): Priority {
@@ -758,6 +773,7 @@ export function setRain(on: boolean): void {
  */
 let ambPlace: AmbientPlace | null = null
 let ambPart: DayPart = 'day'
+let ambBusy = 0
 let ambTimer: ReturnType<typeof setInterval> | null = null
 let ambNoise: AudioBuffer | null = null
 let ambEvents = 0
@@ -820,7 +836,7 @@ function ensureLayers(): void {
 }
 
 function currentMix(): AmbientMix {
-  return ambientMix(ambPlace, ambPart)
+  return ambientMix(ambPlace, ambPart, ambBusy)
 }
 
 function applyAmbience(): void {
@@ -935,6 +951,14 @@ function ambientTick(): void {
 export function setAmbientPlace(place: AmbientPlace | null): void {
   if (place === ambPlace) return
   ambPlace = place
+  applyAmbience()
+}
+
+/** How busy the street is (0..1): the rushes fill it with cars and voices. */
+export function setAmbientBusy(busy: number): void {
+  const b = Math.max(0, Math.min(1, busy))
+  if (Math.abs(b - ambBusy) < 0.01) return
+  ambBusy = b
   applyAmbience()
 }
 

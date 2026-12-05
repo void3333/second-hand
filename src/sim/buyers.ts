@@ -1,4 +1,5 @@
 import { priceMultiplier } from './events'
+import { crowdMinute } from './dayparts'
 import { nextRandom } from './rng'
 import { pickWeight } from './synergy'
 import { spotEffect } from './spots'
@@ -45,23 +46,23 @@ export interface Buyer {
 }
 
 /** First and last arrival of the day, in minutes after midnight. */
-export const ARRIVAL_WINDOW = { from: 8 * 60 + 15, to: 17 * 60 + 30 } as const
+export const ARRIVAL_WINDOW = { from: 8 * 60 + 15, to: 18 * 60 + 45 } as const
 
 /**
  * Customers come in through the day, not all at the opening: the day has a rhythm
- * (a calm morning, a busier afternoon). Evenly spread with a little jitter, sorted.
+ * (a calm morning, a lunch rush, a lazy afternoon, the after-work rush). Sorted.
  */
 export function scheduleArrivals(buyers: readonly Buyer[], seed: number): readonly Buyer[] {
   const n = buyers.length
   if (n === 0) return buyers
-  const span = ARRIVAL_WINDOW.to - ARRIVAL_WINDOW.from
-  const step = span / n
   let rng = seed >>> 0 || 1
+  // Equal steps along the crowd curve (dayparts): the lunch and after-work rushes fill up.
   return buyers.map((b, i) => {
     const [roll, next] = nextRandom(rng)
     rng = next
-    const at = ARRIVAL_WINDOW.from + step * i + (i === 0 ? 0 : roll * step * 0.8)
-    return { ...b, arriveAt: Math.round(Math.min(ARRIVAL_WINDOW.to, at)) }
+    const u = i === 0 ? 0 : (i + (roll - 0.5) * 0.8) / n
+    const at = crowdMinute(u, ARRIVAL_WINDOW.from, ARRIVAL_WINDOW.to)
+    return { ...b, arriveAt: Math.round(Math.max(ARRIVAL_WINDOW.from, Math.min(ARRIVAL_WINDOW.to, at))) }
   })
 }
 

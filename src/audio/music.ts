@@ -10,7 +10,11 @@ export type MusicMode =
   | 'off'
   | 'title' // main menu
   | 'intro' // the opening story
-  | 'calm' // the shop during the day
+  | 'calm' // the shop during the day (fallback)
+  | 'morning' // 08:00-11:30: coffee and the radio
+  | 'rush' // lunch and after-work rushes: busy, fun, a little frantic
+  | 'afternoon' // 14:00-17:00: lazy sun on the counter
+  | 'dusk' // the after-work light, warm and urgent
   | 'rain' // rainy day
   | 'night' // after 19:00
   | 'tense' // police on your tail
@@ -63,6 +67,10 @@ const SCENES: Readonly<Record<Exclude<MusicMode, 'off'>, Scene>> = {
   title: { bpm: 62, chords: [c(48, MAJ7), c(57, MIN7), c(53, MAJ7), c(55, SIX)], drums: 'none', rest: 0.25, slots: [1.67, 3], high: false, stab: false },
   intro: { bpm: 58, chords: [c(53, MAJ7), c(57, MIN7), c(50, MIN7), c(55, SIX)], drums: 'none', rest: 0.45, slots: [1.67, 3.33], high: true, stab: false },
   calm: { bpm: 72, chords: [c(53, MAJ7), c(52, MIN7), c(50, MIN7), c(48, MAJ7)], drums: 'soft', rest: 0.32, slots: [1.33, 2, 2.67, 3.33], high: false, stab: true },
+  morning: { bpm: 70, chords: [c(48, MAJ7), c(57, MIN7), c(53, MAJ7), c(55, SIX)], drums: 'brush', rest: 0.35, slots: [1, 2, 2.67, 3.33], high: true, stab: true },
+  rush: { bpm: 104, chords: [c(50, MIN7), c(55, DOM7), c(48, MAJ7), c(57, DOM7)], drums: 'groove', rest: 0.16, slots: [0.5, 1, 1.5, 2, 2.5, 3, 3.5], high: false, stab: true },
+  afternoon: { bpm: 64, chords: [c(53, MAJ7), c(52, MIN7), c(50, MIN7), c(55, SIX)], drums: 'brush', rest: 0.46, slots: [1.33, 2.67, 3.33], high: false, stab: false },
+  dusk: { bpm: 80, chords: [c(51, MAJ7), c(48, MIN7), c(53, MIN7), c(46, DOM7)], drums: 'soft', rest: 0.26, slots: [1, 1.67, 2.33, 3, 3.5], high: false, stab: true },
   rain: { bpm: 64, chords: [c(50, MIN7), c(46, MAJ7), c(53, MAJ7), c(48, SIX)], drums: 'brush', rest: 0.4, slots: [1.33, 2.67, 3.33], high: false, stab: true },
   night: { bpm: 54, chords: [c(48, MAJ7), c(52, MIN7), c(57, MIN7), c(53, MAJ7)], drums: 'none', rest: 0.5, slots: [1, 2.33, 3.33], high: true, stab: false },
   tense: { bpm: 84, chords: [c(57, MIN7), c(50, MIN7), c(52, DOM7), c(57, MIN7)], drums: 'groove', rest: 0.32, slots: [1.33, 2, 2.67, 3.33], high: false, stab: true },

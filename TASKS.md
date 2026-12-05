@@ -51,7 +51,7 @@ Norte: aconchegante e viciante, misturado com tensão, geração procedural e mi
 
 - [x] T94 (Claude) **Inventário espaçoso, sem rolagem.** A prateleira deita e cabe inteira no painel; vitrine com 2 fileiras; Porta, Holofote e Caixa bem maiores.
 - [x] T95 (Claude) **Carta do item.** No hover, uma carta bonita com todos os metadados (ano, origem, tags, tabela, pago, lugar ideal, frase). Cada item tem a sua variação procedural (padrão, cor, moldura, carimbo, inclinação). Raro ou melhor brilha (foil, holo); lixo e comum vêm sujos, amassados e rasgados; defeito descoberto racha; falso leva carimbo. Clique fixa a carta com as ações.
-- [ ] T96 (Claude) **Horas do dia com clima próprio:** manhã, meio-dia, tarde, fim de tarde, noite e madrugada, cada uma com música, ambiente, ritmo de clientes e tensão. Transições com som e luz.
+- [x] T96 (Claude) **Horas do dia com clima próprio:** manhã, meio-dia, tarde, fim de tarde, noite e madrugada, cada uma com música, ambiente, ritmo de clientes e tensão. Transições com som e luz.
 - [ ] T97 (Claude) **Hora do rush:** leva de clientes com barra de paciência, música tensa e reposição da vitrine sob pressão.
 - [ ] T98 (Claude) **Eventos de tensão com barra de tempo:** fiscal na esquina (esconder roubados), ladrão na loja, mudança do vizinho (escolher na caixa).
 - [ ] T99 (Claude) **Correio da manhã:** cartas, cobranças, pagamentos, itens comuns, estranhos e épicos, conforme a história.
