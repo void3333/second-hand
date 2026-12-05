@@ -1,8 +1,11 @@
 // Balance harness: bots with different skill play whole runs through the real store.
-// BALANCE=1 runs the baseline. BALANCE=procgen samples 20 runs per bot after integration.
+// BALANCE=1 samples the live rules. BALANCE=procgen isolates each modifier on the same 20 seeds.
+// BALANCE_PROFILE=0..3 optionally selects one bot for an independent worker.
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { runModifiers } from '../procgen'
+import { runModifiers } from '../procgen/runs'
+import type { RunModifier } from '../procgen/runs'
 import { PREMISES, PREMISES_ORDER, UPGRADES, canBuyout, hasUpgrade, netWorth } from '../sim'
+import * as runmods from '../sim/runmods'
 import { ITEMS, itemById } from './catalog'
 import { useGameStore } from './gameStore'
 
@@ -116,10 +119,16 @@ function playDay(skill: Skill): void {
 
 afterEach(() => vi.restoreAllMocks())
 
-function startRun(seed: number): void {
+function startRun(seed: number, modifiers?: readonly RunModifier[]): void {
   vi.spyOn(Date, 'now').mockReturnValue(seed)
-  store().newGame()
-  store().tutorialSkip()
+  const roll = modifiers === undefined ? undefined : vi.spyOn(runmods, 'rollRunModifiers').mockReturnValue(modifiers)
+  try {
+    store().newGame()
+    store().tutorialSkip()
+    if (modifiers !== undefined) expect(store().game.runMods).toEqual(modifiers)
+  } finally {
+    roll?.mockRestore()
+  }
 }
 
 function playRun(skill: Skill): string {
@@ -136,37 +145,21 @@ function balanceFlag(wins: number, runs: number): string {
   return wins / runs > 0.9 ? 'acima de 90%' : wins / runs < 0.05 ? 'abaixo de 5%' : ''
 }
 
-function selectScenarios() {
-  const candidates = Array.from({ length: 1000 }, (_, index) => {
-    const seed = 1000 + index * 7919
-    return { seed, modifiers: runModifiers(seed) }
-  })
-  const scenarios: typeof candidates = []
-  const appearances = new Map<string, number>()
-  // Select by modifier coverage before playing any run.
-  const score = (scenario: (typeof candidates)[number]) => scenario.modifiers.reduce(
-    (sum, { id }) => sum + 1 / 4 ** (appearances.get(id) ?? 0), 0,
-  )
-  for (let index = 0; index < 20; index++) {
-    let best = 0
-    for (let candidate = 1; candidate < candidates.length; candidate++) {
-      if (score(candidates[candidate]) > score(candidates[best])) best = candidate
-    }
-    const [selected] = candidates.splice(best, 1)
-    scenarios.push(selected)
-    for (const { id } of selected.modifiers) appearances.set(id, (appearances.get(id) ?? 0) + 1)
-  }
-  return scenarios
+const balanceSeeds = Array.from({ length: 20 }, (_, index) => 1000 + index * 7919)
+
+function modifierCatalog(): RunModifier[] {
+  const rolls = Array.from({ length: 1000 }, (_, seed) => runModifiers(seed)).flat()
+  return [...new Map(rolls.map(modifier => [modifier.id, modifier])).values()]
+    .sort((a, b) => a.id.localeCompare(b.id))
 }
 
-function verifyActiveModifiers(expected: ReturnType<typeof runModifiers>): void {
-  const game: ReturnType<typeof store>['game'] & {
-    readonly runModifiers?: ReturnType<typeof runModifiers>
-  } = store().game
-  expect(
-    game.runModifiers,
-    'Integração pendente: o jogo precisa registrar em game.runModifiers os modificadores efetivamente aplicados à partida.',
-  ).toEqual(expected)
+function victories(skill: Skill, modifiers?: readonly RunModifier[]): boolean[] {
+  return balanceSeeds.map(seed => {
+    startRun(seed, modifiers)
+    const ending = playRun(skill)
+    expect(ending, `Partida sem final para ${skill.name}, semente ${seed}`).not.toBe('none')
+    return won(ending)
+  })
 }
 
 describe('limites do relatório de balanceamento', () => {
@@ -177,11 +170,20 @@ describe('limites do relatório de balanceamento', () => {
     expect(balanceFlag(1, 20)).toBe('')
   })
 
-  it('cobre os 30 modificadores em 20 sementes distintas', () => {
-    const scenarios = selectScenarios()
-    expect(new Set(scenarios.map(scenario => scenario.seed)).size).toBe(20)
-    expect(new Set(scenarios.flatMap(scenario => scenario.modifiers.map(modifier => modifier.id))).size)
-      .toBeGreaterThanOrEqual(30)
+  it('enumera os 30 modificadores e usa 20 sementes distintas', () => {
+    expect(new Set(balanceSeeds).size).toBe(20)
+    expect(modifierCatalog()).toHaveLength(30)
+  })
+
+  it('injeta a condição antes da criação da partida e conserva o sorteio no jogo normal', () => {
+    const seed = balanceSeeds[0]
+    const [modifier] = modifierCatalog()
+    startRun(seed, [modifier])
+    expect(store().game.runMods).toEqual([modifier])
+    startRun(seed, [])
+    expect(store().game.runMods).toEqual([])
+    startRun(seed)
+    expect(store().game.runMods).toEqual(runModifiers(seed ^ 0x5eed))
   })
 })
 
@@ -222,35 +224,29 @@ describe.skipIf(!env.BALANCE || env.BALANCE === 'procgen')('balance', () => {
 })
 
 describe.skipIf(env.BALANCE !== 'procgen')('balanceamento dos modificadores', () => {
-  it('relata vitórias em 20 sementes por perfil e sinaliza taxas extremas', () => {
-    const scenarios = selectScenarios()
-    const lines: string[] = []
-    for (const skill of SKILLS) {
-      const results = new Map<string, { runs: number; wins: number }>()
-      let wins = 0
-      for (const { seed, modifiers } of scenarios) {
-        startRun(seed)
-        verifyActiveModifiers(modifiers)
-        const victory = Number(won(playRun(skill)))
-        wins += victory
-        for (const { id } of modifiers) {
-          const row = results.get(id) ?? { runs: 0, wins: 0 }
-          row.runs++
-          row.wins += victory
-          results.set(id, row)
+  const selected = env.BALANCE_PROFILE
+  if (selected !== undefined && !/^[0-3]$/.test(selected)) throw new Error('BALANCE_PROFILE deve ser de 0 a 3.')
+  for (const [profile, skill] of SKILLS.entries()) {
+    it.skipIf(selected !== undefined && Number(selected) !== profile)(skill.name, () => {
+      const baseline = victories(skill, [])
+      const rolled = victories(skill)
+      const results = modifierCatalog().map(({ id, ...modifier }) => {
+        const treatment = victories(skill, [{ id, ...modifier }])
+        const wins = treatment.filter(Boolean).length
+        return {
+          id, wins, flag: balanceFlag(wins, balanceSeeds.length),
+          gained: treatment.filter((won, index) => won && !baseline[index]).length,
+          lost: treatment.filter((won, index) => !won && baseline[index]).length,
         }
+      })
+      const summary = {
+        profile, name: skill.name, runs: balanceSeeds.length,
+        baseline: baseline.filter(Boolean).length, rolled: rolled.filter(Boolean).length, results,
       }
-      lines.push(`${skill.name}: ${wins}/${scenarios.length} vitórias`)
-      for (const [id, row] of [...results].sort(([a], [b]) => a.localeCompare(b))) {
-        const flag = balanceFlag(row.wins, row.runs)
-        const percent = (100 * row.wins / row.runs).toFixed(1)
-        lines.push(`  ${id}: ${row.wins}/${row.runs} (${percent}%)${flag ? ` · ${flag}` : ''}`)
-      }
-    }
-    // Os efeitos aparecem juntos; as taxas são alertas para investigação, não efeitos isolados.
-    // eslint-disable-next-line no-console
-    console.log(`\nMODIFICADORES PRESENTES NAS PARTIDAS POR PERFIL\n${lines.join('\n')}`)
-  }, 600_000)
+      // eslint-disable-next-line no-console
+      console.log(`BALANCE_RESULT ${JSON.stringify(summary)}`)
+    }, 600_000)
+  }
 })
 
 describe.skipIf(!env.TRACE)('trace', () => {
