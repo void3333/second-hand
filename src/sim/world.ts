@@ -24,7 +24,7 @@ export interface Premises {
 export const PREMISES: Readonly<Record<PremisesId, Premises>> = {
   garage: { id: 'garage', name: 'Garagem do Tio Zé', capacity: 10, rent: 120, cost: 0, minReputation: 0, traffic: 0 },
   shop: { id: 'shop', name: 'Lojinha na Rua 7', capacity: 20, rent: 200, cost: 2500, minReputation: 45, traffic: 3 },
-  gallery: { id: 'gallery', name: 'Box na Galeria Central', capacity: 40, rent: 500, cost: 9000, minReputation: 65, traffic: 6 },
+  gallery: { id: 'gallery', name: 'Box na Galeria Central', capacity: 40, rent: 380, cost: 9000, minReputation: 65, traffic: 6 },
 }
 
 export const PREMISES_ORDER: readonly PremisesId[] = ['garage', 'shop', 'gallery']
