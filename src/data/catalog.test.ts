@@ -1,3 +1,4 @@
+import { readdir, stat } from 'node:fs/promises'
 import { describe, expect, it } from 'vitest'
 import rawItems from './items.json'
 
@@ -66,6 +67,17 @@ describe('items.json (exported from art/catalog.json)', () => {
       expect(String(i.image).startsWith(`${String(i.category)}-`)).toBe(true)
       expect((i.name as string).trim().length).toBeGreaterThan(0)
     }
+  })
+
+  it('every item marked as illustrated has an exact-case, nonempty source PNG', async () => {
+    const assets = new URL('../../public/assets/items/', import.meta.url)
+    const names = new Set((await readdir(assets, { withFileTypes: true }))
+      .filter(entry => entry.isFile()).map(entry => entry.name))
+    const images = items.filter(item => item.hasArt === true).map(item => String(item.image))
+    expect(images.length).toBeGreaterThan(0)
+    expect(images.filter(name => !names.has(name))).toEqual([])
+    const empty = await Promise.all(images.map(async name => (await stat(new URL(name, assets))).size === 0 ? name : null))
+    expect(empty.filter(name => name !== null)).toEqual([])
   })
 
   it('names contain no brand or real product names', () => {
