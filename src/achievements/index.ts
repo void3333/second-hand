@@ -1,2 +1,5 @@
+export { ACHIEVEMENTS, ACHIEVEMENT_CATEGORIES } from './catalog'
+export type { AchCategory, Achievement, AchTier } from './catalog'
 export { createAchProgress } from './types'
 export type { AchEvent, AchInput, AchMeta, AchProgress, AchSnapshot } from './types'
+export { checkAchievements } from './unlock'
