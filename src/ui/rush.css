@@ -1,0 +1,25 @@
+/* =====================================================================
+   HORA DO RUSH (T97): paciência dos clientes.
+   ===================================================================== */
+.patience { position: relative; height: 16px; margin: 4px 0 6px; background: #2b2620; border: 2px solid #15130f; overflow: hidden; }
+.patience__fill { position: absolute; left: 0; top: 0; bottom: 0; background: #5fa35a; transition: width 900ms linear, background-color 400ms; }
+.patience--warn .patience__fill { background: #e0a83c; }
+.patience--bad .patience__fill { background: #d0482f; animation: patience-pulse 0.6s ease-in-out infinite alternate; }
+.patience__label { position: relative; z-index: 1; display: block; padding-left: 6px; font-size: 11px; line-height: 12px; color: #f4ead0; text-shadow: 0 1px 0 #000; text-transform: uppercase; letter-spacing: 1px; }
+@keyframes patience-pulse { from { filter: brightness(1); } to { filter: brightness(1.35); } }
+.patience--bad { box-shadow: 0 0 0 2px rgba(208, 72, 47, 0.5); }
+
+.waitstrip { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.waitstrip__who { display: flex; align-items: center; gap: 4px; padding: 2px 5px; border: 2px solid rgba(0, 0, 0, 0.35); background: rgba(255, 255, 255, 0.35); cursor: pointer; font: inherit; }
+.waitstrip__who--on { border-color: #2a241c; background: #fff6d8; }
+.waitstrip__n { font-size: 12px; font-weight: bold; }
+.waitstrip__bar { position: relative; width: 34px; height: 7px; background: #2b2620; }
+.waitstrip__bar i { position: absolute; left: 0; top: 0; bottom: 0; background: #5fa35a; transition: width 900ms linear; }
+.waitstrip__who--warn .waitstrip__bar i { background: #e0a83c; }
+.waitstrip__who--bad .waitstrip__bar i { background: #d0482f; }
+.waitstrip__who--bad { animation: patience-pulse 0.6s ease-in-out infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) {
+  .patience--bad .patience__fill, .waitstrip__who--bad { animation: none; }
+  .patience__fill, .waitstrip__bar i { transition: none; }
+}

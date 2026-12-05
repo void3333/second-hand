@@ -40,6 +40,15 @@ interface Landing {
   readonly n: number
 }
 
+/** Where an item sits on screen (in UI units), for the card that floats beside it. */
+export interface ShelfAnchor {
+  readonly uid: string
+  readonly left: number
+  readonly top: number
+  readonly right: number
+  readonly bottom: number
+}
+
 interface Props {
   readonly game: GameState
   readonly stock: readonly StockItem[]
@@ -49,11 +58,21 @@ interface Props {
   readonly selected: string | null
   readonly onSelect: (uid: string) => void
   readonly onDrop: (uid: string, x: number, y: number, rotate: boolean) => boolean
+  /** Mouse over an item (null = left it, or picked it up). */
+  readonly onHover?: (anchor: ShelfAnchor | null) => void
+  /** A tap without dragging: pin the item's card. */
+  readonly onPin?: (anchor: ShelfAnchor) => void
+}
+
+function anchorOf(uid: string, el: Element): ShelfAnchor {
+  const z = getUiScale()
+  const r = el.getBoundingClientRect()
+  return { uid, left: r.left / z, top: r.top / z, right: r.right / z, bottom: r.bottom / z }
 }
 
 const LIFT_PX = 5
 
-export function ShelfGrid({ game, stock, size, cell, combos, selected, onSelect, onDrop }: Props) {
+export function ShelfGrid({ game, stock, size, cell, combos, selected, onSelect, onDrop, onHover, onPin }: Props) {
   const gridRef = useRef<HTMLDivElement>(null)
   const [held, setHeldState] = useState<Held | null>(null)
   const heldRef = useRef<Held | null>(null)
@@ -108,7 +127,12 @@ export function ShelfGrid({ game, stock, size, cell, combos, selected, onSelect,
     const it = h ? stock.find((s) => s.uid === h.uid) : undefined
     setHeld(null)
     if (!h || !it?.slot) return
-    if (!h.lifted) return // a tap: selection only
+    if (!h.lifted) {
+      // A tap: pin the card.
+      const el = gridRef.current?.querySelector(`[data-uid="${it.uid}"]`)
+      if (el) onPin?.(anchorOf(it.uid, el))
+      return
+    }
     const g = geometry(h, it)
     const p = planDrop(game, h.uid, g.slot)
     const from = (s: Slot) => ({ fx: g.left - (g.rect.left + s.x * cell), fy: g.top - (g.rect.top + s.y * cell) })
@@ -292,8 +316,14 @@ export function ShelfGrid({ game, stock, size, cell, combos, selected, onSelect,
               ['--fx' as string]: `${l?.fx ?? 0}px`,
               ['--fy' as string]: `${l?.fy ?? 0}px`,
             }}
-            title={spot ? `${def.name} · ${spot.name}: ${spot.hint}` : def.name}
-            onPointerDown={(e) => onDown(e, it)}
+            onPointerDown={(e) => {
+              onHover?.(null)
+              onDown(e, it)
+            }}
+            onPointerEnter={(e) => {
+              if (!heldRef.current?.lifted && e.pointerType === 'mouse') onHover?.(anchorOf(it.uid, e.currentTarget))
+            }}
+            onPointerLeave={() => onHover?.(null)}
           >
             <ItemArt def={def} framed={false} />
             <RarityPips rarity={def.rarity} />

@@ -58,12 +58,13 @@ export const WINDOW_SPOTS: Readonly<Record<SpotId, SpotRule>> = {
 }
 
 /**
- * Area of each spot in the window band: two base cells wide (one on narrow shelves) and the
- * whole band tall, so a small toy, a radio or the corner of a TV can all sit on it.
+ * Area of each spot in the window band: about a quarter of the shelf wide (at least two base
+ * cells) and the whole band tall, so a TV fits whole and a few small things fit together.
  * Door on the left, spotlight in the middle, register on the right.
  */
 export function spotZones(cols: number): Readonly<Record<SpotId, Slot>> {
-  const w = Math.min(cols, cols >= 6 * SUB ? 2 * SUB : SUB)
+  const base = Math.floor(cols / SUB)
+  const w = Math.min(cols, Math.max(2, Math.floor(base / 4)) * SUB)
   const mid = Math.floor((cols - w) / 2 / SUB) * SUB
   return {
     door: { x: 0, y: 0, w, h: WINDOW_ROWS },

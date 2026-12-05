@@ -1,4 +1,5 @@
 import { priceMultiplier } from './events'
+import { crowdMinute, isRush, phaseAt } from './dayparts'
 import { nextRandom } from './rng'
 import { pickWeight } from './synergy'
 import { spotEffect } from './spots'
@@ -40,28 +41,54 @@ export interface Buyer {
   readonly patience: number
   /** Hidden: the most this buyer will pay. Never show in the UI. */
   readonly maxPrice: number
-  /** Minute of the day the customer walks in (08:15-17:30). Absent = already in the shop. */
+  /** Minute of the day the customer walks in (08:15-18:45). Absent = already in the shop. */
   readonly arriveAt?: number
+  /** Minute the waiting clock (re)started: a counter-offer buys a little more patience. */
+  readonly waitFrom?: number
+}
+
+/** Game minutes a customer waits once inside: short in the rushes, shorter for the hurried. */
+export function waitLimit(buyer: Pick<Buyer, 'type' | 'arriveAt'>): number {
+  const phase = phaseAt(buyer.arriveAt ?? ARRIVAL_WINDOW.from)
+  const base = isRush(phase) ? RUSH_WAIT : CALM_WAIT
+  const k = buyer.type === 'hurried' ? 0.6 : buyer.type === 'collector' ? 1.3 : 1
+  return Math.round(base * k)
+}
+
+/** Game minutes of patience in a rush and in the calm parts (1.5 game minutes = 1 real second). */
+export const RUSH_WAIT = 50
+export const CALM_WAIT = 140
+
+/** Patience left, 1 (just walked in) … 0 (leaving now). Not yet inside = 1. */
+export function waitLeft(buyer: Pick<Buyer, 'type' | 'arriveAt' | 'waitFrom'>, minute: number): number {
+  const start = buyer.waitFrom ?? buyer.arriveAt ?? 0
+  if (minute < (buyer.arriveAt ?? 0)) return 1
+  return Math.max(0, Math.min(1, 1 - (minute - start) / waitLimit(buyer)))
+}
+
+/** True when the customer is inside and ran out of patience. */
+export function gaveUp(buyer: Pick<Buyer, 'type' | 'arriveAt' | 'waitFrom'>, minute: number): boolean {
+  return minute >= (buyer.arriveAt ?? 0) && waitLeft(buyer, minute) <= 0
 }
 
 /** First and last arrival of the day, in minutes after midnight. */
-export const ARRIVAL_WINDOW = { from: 8 * 60 + 15, to: 17 * 60 + 30 } as const
+export const ARRIVAL_WINDOW = { from: 8 * 60 + 15, to: 18 * 60 + 45 } as const
 
 /**
  * Customers come in through the day, not all at the opening: the day has a rhythm
- * (a calm morning, a busier afternoon). Evenly spread with a little jitter, sorted.
+ * (a calm morning, a lunch rush, a lazy afternoon, the after-work rush). Sorted.
  */
 export function scheduleArrivals(buyers: readonly Buyer[], seed: number): readonly Buyer[] {
   const n = buyers.length
   if (n === 0) return buyers
-  const span = ARRIVAL_WINDOW.to - ARRIVAL_WINDOW.from
-  const step = span / n
   let rng = seed >>> 0 || 1
+  // Equal steps along the crowd curve (dayparts): the lunch and after-work rushes fill up.
   return buyers.map((b, i) => {
     const [roll, next] = nextRandom(rng)
     rng = next
-    const at = ARRIVAL_WINDOW.from + step * i + (i === 0 ? 0 : roll * step * 0.8)
-    return { ...b, arriveAt: Math.round(Math.min(ARRIVAL_WINDOW.to, at)) }
+    const u = i === 0 ? 0 : (i + (roll - 0.5) * 0.8) / n
+    const at = crowdMinute(u, ARRIVAL_WINDOW.from, ARRIVAL_WINDOW.to)
+    return { ...b, arriveAt: Math.round(Math.max(ARRIVAL_WINDOW.from, Math.min(ARRIVAL_WINDOW.to, at))) }
   })
 }
 

@@ -7,6 +7,8 @@ import type { MusicMode } from './music'
 export const TRACKS: Partial<Record<MusicMode, readonly string[]>> = {
   title: ['title-letting-go'],
   calm: ['day-poor-but-happy', 'day-blue-skies', 'day-new-shoes', 'day-clouds'],
+  morning: ['day-new-shoes', 'day-blue-skies'],
+  afternoon: ['day-poor-but-happy', 'day-clouds'],
   rain: ['rain-fire-place', 'rain-winter-blues'],
   night: ['night-small-towns', 'night-a-little-off'],
   tense: ['tense-shut-in'],

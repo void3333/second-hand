@@ -40,18 +40,21 @@ const PART: Readonly<Record<DayPart, { street: number; radio: number; crowd: num
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v))
 
-/** Mix for the moment. `place` null = not in the shop (menus, intro): silence. */
-export function ambientMix(place: AmbientPlace | null, part: DayPart): AmbientMix {
+/**
+ * Mix for the moment. `place` null = not in the shop (menus, intro): silence.
+ * `busy` (0..1, the part of the day's tension) fills the street and the crowd in the rushes.
+ */
+export function ambientMix(place: AmbientPlace | null, part: DayPart, busy = 0): AmbientMix {
   if (!place) return SILENT
   const p = PLACE[place]
   const t = PART[part]
   // Birds and crickets are outside: they reach you as much as the street does.
   const outdoors = Math.min(1, p.street / 0.5)
   return {
-    street: clamp(p.street * t.street),
+    street: clamp(p.street * t.street * (1 + 0.5 * busy)),
     fan: clamp(p.fan),
-    radio: clamp(p.radio * t.radio),
-    crowd: clamp(p.crowd * t.crowd),
+    radio: clamp(p.radio * t.radio * (1 - 0.4 * busy)),
+    crowd: clamp((p.crowd + 0.25 * busy) * t.crowd * (1 + 0.6 * busy)),
     birds: clamp(t.birds * outdoors),
     crickets: clamp(t.crickets * outdoors),
   }

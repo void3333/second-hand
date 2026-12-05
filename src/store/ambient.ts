@@ -78,16 +78,27 @@ export function tintAt(minutes: number): string {
   return `rgba(${last[1]},${last[2]},${last[3]},${last[4]})`
 }
 
+/** Clock speeds the player picks: paused, normal, fast, very fast. */
+export const SPEEDS = [0, 1, 2, 4] as const
+export type Speed = (typeof SPEEDS)[number]
+
 interface AmbientStore {
   readonly minutes: number
+  /** 0 = paused. Multiplies how fast the day runs (customers' patience follows the clock). */
+  readonly speed: Speed
+  /** Real seconds passed (the clock applies the speed). */
   advance: (seconds: number) => void
   reset: () => void
+  setSpeed: (speed: Speed) => void
 }
 
 export const useAmbient = create<AmbientStore>()((set) => ({
   minutes: OPEN_MINUTE,
-  advance: (seconds) => set((s) => ({ minutes: Math.min(LAST_MINUTE, s.minutes + seconds * MINUTES_PER_SECOND) })),
+  speed: 1,
+  advance: (seconds) =>
+    set((s) => (s.speed === 0 ? s : { minutes: Math.min(LAST_MINUTE, s.minutes + seconds * s.speed * MINUTES_PER_SECOND) })),
   reset: () => set({ minutes: OPEN_MINUTE }),
+  setSpeed: (speed) => set({ speed }),
 }))
 
 // A new day (or a new game) starts the clock again at opening time.

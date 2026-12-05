@@ -22,6 +22,9 @@ import { shouldBoot } from './bootGate'
 import { watchFps } from '../store/perf'
 import { useSettings } from '../store/settings'
 import { DayBanner } from './DayBanner'
+import { PhaseBanner } from './PhaseBanner'
+import { PausedTag } from './TimeControls'
+import { OddityCard } from './OddityCard'
 import { FxLayer } from './FxLayer'
 import { RankToast } from './RankToast'
 import { SaveIndicator } from './SaveIndicator'
@@ -34,6 +37,10 @@ import { EndingScreen, TitleScreen } from './Screens'
 import { Tutorial } from './Tutorial'
 import { useUiScale } from './uiScale'
 import './game.css'
+import './cards.css'
+import './phases.css'
+import './rush.css'
+import './oddity.css'
 
 function LogPanel() {
   const log = useGameStore((s) => s.log)
@@ -127,6 +134,9 @@ export function GameScreen() {
       <OptionsModal />
       <SaveIndicator />
       <DayBanner />
+      <PhaseBanner />
+      <PausedTag />
+      <OddityCard />
       <NovelDialog />
       <RankToast />
       <SkillToast />

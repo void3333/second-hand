@@ -35,6 +35,12 @@ export type GameEvent =
   | { readonly type: 'shop'; readonly open: boolean }
   | { readonly type: 'save'; readonly manual: boolean }
   | { readonly type: 'load' }
+  /** A customer got tired of waiting and left (a lost sale). */
+  | { readonly type: 'buyerLeft'; readonly name: string }
+  /** Something bizarre walks in. */
+  | { readonly type: 'oddity' }
+  /** How it ended: good, bad or neutral. */
+  | { readonly type: 'oddityResult'; readonly tone: 'good' | 'bad' | 'neutral'; readonly lost: boolean }
 
 type Listener = (event: GameEvent) => void
 

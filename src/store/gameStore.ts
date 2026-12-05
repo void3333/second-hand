@@ -41,6 +41,12 @@ import {
   rankProgress,
   spotBonus,
   scheduleArrivals,
+  gaveUp,
+  addFoundItem,
+  nextRandom,
+  resolveOddity,
+  makeOddity,
+  oddityPlan,
   gradeDay,
   weatherOf,
   addSkillXp,
@@ -63,6 +69,8 @@ import type {
   Result,
   SellerOffer,
   DayStar,
+  Oddity,
+  OddOutcome,
 } from '../sim'
 import { ITEMS, itemById } from './catalog'
 import { emit, onGameEvent } from './events'
@@ -192,6 +200,8 @@ export interface GameStore {
   readonly story: StoryState
   /** The conversation on screen, if any. */
   readonly dialog: Dialog | null
+  /** A bizarre happening on screen (and how it ended, once chosen). */
+  readonly oddity: { readonly event: Oddity; readonly result: OddOutcome | null } | null
   readonly dayMark: DayMark | null
   readonly nightDone: boolean
   readonly ending: EndingId | null
@@ -222,6 +232,9 @@ export interface GameStore {
   scavenge: (spotId: string) => void
   buyout: () => void
   setModal: (modal: Modal) => void
+  /** Picks a choice of the current oddity (its outcome is rolled and applied). */
+  chooseOddity: (index: number) => void
+  closeOddity: () => void
   closeSummary: () => void
   checkStory: () => void
   talkTo: (npc: NpcId) => void
@@ -531,19 +544,20 @@ export const useGameStore = create<GameStore>()((set, get) => {
     introIndex: resume.introIndex,
     story: saved?.story ? { affinity: {}, chats: {}, ...saved.story } : NO_STORY,
     dialog: resume.screen === 'playing' ? ((resume.dialog as Dialog | null) ?? null) : null,
+    oddity: null,
     hasSave: saved !== null,
     setIntroIndex: (introIndex) => set({ introIndex }),
 
     newGame: () => {
       clearSave()
-      set({ ...fresh(), summary: null, story: NO_STORY, dialog: null, screen: 'playing', hasSave: false })
+      set({ ...fresh(), summary: null, story: NO_STORY, dialog: null, oddity: null, screen: 'playing', hasSave: false })
     },
 
     beginIntro: () => {
       emit({ type: 'start' })
       saleStreak = 0
       clearSave()
-      set({ ...fresh(), summary: null, introIndex: 0, story: NO_STORY, dialog: null, screen: 'intro', hasSave: false })
+      set({ ...fresh(), summary: null, introIndex: 0, story: NO_STORY, dialog: null, oddity: null, screen: 'intro', hasSave: false })
     },
 
     finishIntro: () => set({ screen: 'playing' }),
@@ -558,7 +572,7 @@ export const useGameStore = create<GameStore>()((set, get) => {
       emit({ type: 'load' })
       const s = loadSave()
       if (!s) return
-      set({ ...s, story: s.story ? { affinity: {}, chats: {}, ...s.story } : NO_STORY, dialog: null, summary: null, dayMark: null, game: normalizeShelf(withCapacity(s.game), (id) => itemById(id)), screen: 'playing', hasSave: true })
+      set({ ...s, story: s.story ? { affinity: {}, chats: {}, ...s.story } : NO_STORY, dialog: null, oddity: null, summary: null, dayMark: null, game: normalizeShelf(withCapacity(s.game), (id) => itemById(id)), screen: 'playing', hasSave: true })
     },
 
     toTitle: () => set({ screen: 'title', hasSave: loadSave() !== null, modal: null }),
@@ -620,7 +634,8 @@ export const useGameStore = create<GameStore>()((set, get) => {
       if (outcome.kind === 'buy') {
         sellUnit(buyerId, outcome.price, bonus)
       } else if (outcome.kind === 'counter') {
-        const kept = { ...outcome.buyer, maxPrice: buyer.maxPrice }
+        // Haggling keeps him interested: the waiting clock starts again.
+        const kept = { ...outcome.buyer, maxPrice: buyer.maxPrice, waitFrom: Math.floor(useAmbient.getState().minutes) }
         emit({ type: 'haggle', outcome: 'counter' })
         set({
           buyers: buyers.map((b) => (b.id === buyerId ? kept : b)),
@@ -834,6 +849,61 @@ export const useGameStore = create<GameStore>()((set, get) => {
             : `Você se machucou no garimpo e gastou ${money(outcome.cost)} no farmacêutico.`
       settle(gain(result.state, 'scavenge', 6), { nightDone: true, log: addLog(log, text) })
     },
+
+    chooseOddity: (index) => {
+      const { oddity, game, log, findings, buyers } = get()
+      if (!oddity || oddity.result) return
+      const choice = oddity.event.choices[index] ?? oddity.event.choices[oddity.event.choices.length - 1]
+      if (!choice) return
+      const [roll, rngState] = nextRandom(game.rngState)
+      const outcome = resolveOddity(choice, roll)
+      let g: GameState = {
+        ...game,
+        rngState,
+        money: Math.max(0, game.money + (outcome.money ?? 0)),
+        reputation: Math.max(0, Math.min(100, game.reputation + (outcome.rep ?? 0))),
+        heat: Math.max(0, Math.min(100, game.heat + (outcome.heat ?? 0))),
+      }
+      const extra: string[] = []
+      let lostUid: string | null = null
+      if (outcome.loseItem) {
+        const pool = g.stock.filter((u) => u.repairDaysLeft === 0)
+        const [r2, rng2] = nextRandom(g.rngState)
+        const lost = pool[Math.floor(r2 * pool.length)]
+        g = { ...g, rngState: rng2 }
+        if (lost) {
+          lostUid = lost.uid
+          g = { ...g, stock: g.stock.filter((u) => u.uid !== lost.uid) }
+          extra.push(`Você perdeu: ${nameOf(lost.defId)}.`)
+        }
+      }
+      if (outcome.item) {
+        const want = outcome.item
+        const cats = allowedCategories(g)
+        const pool = ITEMS.filter((d) => d.rarity === want.rarity && (want.category ? d.category === want.category : cats.includes(d.category)))
+        const [r3, rng3] = nextRandom(g.rngState)
+        g = { ...g, rngState: rng3 }
+        const def = pool[Math.floor(r3 * pool.length)]
+        if (def) {
+          const found = addFoundItem(g, def)
+          if (found.ok) {
+            g = found.state
+            extra.push(`Ganhou: ${def.name}!`)
+          } else extra.push(`Não coube na prateleira: ${def.name} ficou para trás.`)
+        }
+      }
+      const good = (outcome.money ?? 0) > 0 || (outcome.rep ?? 0) > 0 || Boolean(outcome.item)
+      const bad = (outcome.money ?? 0) < 0 || (outcome.rep ?? 0) < 0 || (outcome.heat ?? 0) > 0 || Boolean(lostUid)
+      emit({ type: 'oddityResult', tone: bad && !good ? 'bad' : good && !bad ? 'good' : bad ? 'bad' : 'neutral', lost: Boolean(lostUid) })
+      settle(g, {
+        oddity: { event: oddity.event, result: outcome },
+        findings: lostUid ? Object.fromEntries(Object.entries(findings).filter(([k]) => k !== lostUid)) : findings,
+        buyers: lostUid ? buyers.filter((b) => b.stockUid !== lostUid) : buyers,
+        log: addLog(log, `${oddity.event.title}: ${outcome.text}`, ...extra),
+      })
+    },
+
+    closeOddity: () => set({ oddity: null }),
 
     buyout: () => {
       const { game } = get()
@@ -1058,3 +1128,60 @@ function castToday(s: GameStore): void {
 }
 castToday(useGameStore.getState())
 useGameStore.subscribe(castToday)
+
+/*
+ * Customers who wait too long give up and leave: the sale is lost and the streak breaks.
+ * The waiting clock stops while a conversation, a modal or the first tutorial day is on.
+ */
+let lastWaitMinute = useAmbient.getState().minutes
+useAmbient.subscribe(({ minutes }) => {
+  const delta = minutes - lastWaitMinute
+  lastWaitMinute = minutes
+  const s = useGameStore.getState()
+  if (s.screen !== 'playing' || s.buyers.length === 0 || delta <= 0) return
+  const inside = (b: Buyer) => (b.arriveAt ?? 0) <= minutes
+  if (s.dialog || s.modal || s.oddity || (s.tutorialOn && s.game.day === 1)) {
+    // Paused: push every waiting clock forward by the time that passed.
+    useGameStore.setState({ buyers: s.buyers.map((b) => (inside(b) ? { ...b, waitFrom: (b.waitFrom ?? b.arriveAt ?? 0) + delta } : b)) })
+    return
+  }
+  const gone = s.buyers.filter((b) => gaveUp(b, minutes))
+  if (gone.length === 0) return
+  saleStreak = 0
+  const ids = new Set(gone.map((b) => b.id))
+  const lines = gone.map((b) => {
+    const who = buyerWho(b)
+    emit({ type: 'buyerLeft', name: who?.name ?? 'Cliente' })
+    return `${who?.name ?? 'Um cliente'} cansou de esperar e foi embora: "${who?.voice.angry ?? 'Demora demais.'}"`
+  })
+  useGameStore.setState({
+    buyers: s.buyers.filter((b) => !ids.has(b.id)),
+    bids: Object.fromEntries(Object.entries(s.bids).filter(([id]) => !ids.has(id))),
+    log: addLog(s.log, ...lines),
+  })
+})
+
+/*
+ * Oddities: 0-2 bizarre happenings a day, at hours rolled when the day starts. They never
+ * interrupt a conversation, a modal or the tutorial day; a missed slot waits for a free moment.
+ */
+let oddDay = -1
+let oddPlan: readonly number[] = []
+let oddNext = 0
+useAmbient.subscribe(({ minutes }) => {
+  const s = useGameStore.getState()
+  if (s.screen !== 'playing') return
+  if (oddDay !== s.game.day) {
+    oddDay = s.game.day
+    oddPlan = oddityPlan(s.game.rngState, s.game.day)
+    oddNext = 0
+  }
+  const at = oddPlan[oddNext]
+  if (at === undefined || minutes < at) return
+  if (s.dialog || s.modal || s.oddity || s.tutorialOn) return
+  oddNext++
+  const shelf = s.game.stock.map((u) => itemById(u.defId)?.name).filter((n): n is string => Boolean(n))
+  const event = makeOddity((s.game.rngState ^ Math.imul(s.game.day * 31 + oddNext, 2654435761)) >>> 0, { day: s.game.day, shelf, money: s.game.money })
+  emit({ type: 'oddity' })
+  useGameStore.setState({ oddity: { event, result: null } })
+})
